@@ -1,0 +1,15 @@
+{
+  "name": "ivi-presentacion",
+  "private": true,
+  "description": "Entorno para la presentación (HyperFrames + Paper Shaders + Claude Animation Base)",
+  "scripts": {
+    "hf": "hyperframes",
+    "cab:video": "cd herramientas/claude-animation-base && node render.mjs --clip --out=out/video.mp4"
+  },
+  "dependencies": {
+    "hyperframes": "^0.10.4",
+    "@paper-design/shaders": "^0.0.82",
+    "@paper-design/shaders-react": "^0.0.82",
+    "gsap": "^3.12.5"
+  }
+}
