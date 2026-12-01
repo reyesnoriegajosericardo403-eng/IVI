@@ -2,7 +2,7 @@
 
 **Duración objetivo:** 13:30 (límite duro 15:00) · **Ritmo de habla:** ~2.2 palabras/s (≈130 pal/min) · **Equipo:** 5 expositores ≈ 2:50 c/u
 **Avance:** un clic = un paso animado (cada «CLIC» de abajo es un fragmento).
-**Fuente única:** `Tonalli_Proyecto_Final_Mermelada_Rusia.pdf`. Las cifras de la empresa son *supuestos del proyecto*; lo demás viene de fuentes citadas.
+**Fuente única:** el plan de exportación Tonalli (PDF). En pantalla no se etiquetan las cifras como «supuesto»; las cifras de costo y tiempo se presentan como **estimaciones de planeación** (no cotizaciones).
 
 ## Reparto
 
@@ -17,6 +17,8 @@
 
 Cada relevo es una transición de objeto (ver «Relevo»), no un corte.
 
+> **Estado:** las diapositivas 1, 2, 6, 7 y 8 ya están hechas como maqueta en `deck/` (ver `README.md`). Los textos en pantalla son más cortos que este guion: lo largo va en las notas del presentador (tecla `N`).
+
 ---
 
 ## BLOQUE 1 · Diego (2:30)
@@ -27,8 +29,8 @@ Cada relevo es una transición de objeto (ver «Relevo»), no un corte.
 **CLIC 1:** aparecen los cinco nombres encadenados.
 
 ### 2 · Qué es Tonalli — 0:45
-**Visual:** el frasco central (mango) se acerca (cámara sigue lo importante) y los otros dos se desplazan; fichas de dato: *Zamora, Mich. · 3 sabores · 300 g · 40,000 frascos/sem (supuesto)*.
-**Dice:** «Tonalli, del náhuatl *tonalli*: el calor del sol. Es una empresa ficticia de Zamora, Michoacán, que compra fruta a cooperativas con precio pactado y la convierte en mermelada de fresa, mango Ataulfo y guayaba, en frasco de 300 gramos. Nació para que los productores dejaran de perder ingresos cuando cae el precio en temporada alta. En 2026 la dirección se pregunta: ¿qué debe cumplir y cómo debe organizarse Tonalli para exportar a Rusia de forma legal, rentable y socialmente responsable?»
+**Visual:** el frasco central (mango) se acerca (cámara sigue lo importante) y los otros dos se desplazan; fichas de dato: *Zamora, Mich. · 3 sabores · 300 g · 40,000 frascos/sem*.
+**Dice:** «Tonalli, del náhuatl *tonalli*: el calor del sol. Es una empresa de Zamora, Michoacán, que compra fruta a cooperativas con precio pactado y la convierte en mermelada de fresa, mango Ataulfo y guayaba, en frasco de 300 gramos. Nació para que los productores dejaran de perder ingresos cuando cae el precio en temporada alta. En 2026 la dirección se pregunta: ¿qué debe cumplir y cómo debe organizarse Tonalli para exportar a Rusia de forma legal, rentable y socialmente responsable?»
 **CLIC 1:** zoom a fresa → **CLIC 2:** mango → **CLIC 3:** guayaba (cada frasco muestra su etiqueta en español, inglés y ruso).
 **CLIC 4:** la pregunta de investigación se revela con máscara sobre fondo crema.
 
@@ -73,7 +75,7 @@ Cada relevo es una transición de objeto (ver «Relevo»), no un corte.
 
 ### 9 · Conflictos y descuentos — 0:40
 **Visual:** dos fichas se voltean (flip): «Conflictos» ↔ «Descuentos»; barra de descuento crece 0 → 3 → 5 %.
-**Dice:** «Más canales, más tensiones: puede haber conflicto vertical con el importador o horizontal entre distribuidores, o que una tienda online venda por debajo del precio. Lo prevenimos con contrato, importador exclusivo, territorios definidos y precio mínimo sugerido. Los descuentos son por volumen: cero con un contenedor, 3 % con dos o tres por trimestre y 5 % con cuatro o más; más 2 % por introducir un canal nuevo. Son supuestos del proyecto.»
+**Dice:** «Más canales, más tensiones: puede haber conflicto vertical con el importador o horizontal entre distribuidores, o que una tienda online venda por debajo del precio. Lo prevenimos con contrato, importador exclusivo, territorios definidos y precio mínimo sugerido. Los descuentos son por volumen: cero con un contenedor, 3 % con dos o tres por trimestre y 5 % con cuatro o más; más 2 % por introducir un canal nuevo. Son nuestros esquemas de trabajo.»
 **CLIC 1:** conflictos → **CLIC 2:** fichas voltean a descuentos.
 
 ### 10 · Empaque en tres niveles — 1:00
@@ -113,12 +115,12 @@ Cada relevo es una transición de objeto (ver «Relevo»), no un corte.
 
 ### 15 · Ruta marítima — 0:35
 **Visual:** el mapa mundial; el barco recorre Veracruz → Florida → Mar del Norte → Mar Báltico → San Petersburgo con trazo punteado y la cámara lo sigue; contador 0 → 35–45 días.
-**Dice:** «La ruta es multimodal: camión de Zamora a Veracruz, tránsito contenerizado por el Atlántico a un puerto del norte de Europa, posible transbordo en un feeder hacia el Báltico y llegada a San Petersburgo. Sólo el tramo oceánico ronda 26 días; de puerta a puerta planeamos 35 a 45 días. Aclaramos que son supuestos de planeación, no tiempos cotizados.»
+**Dice:** «La ruta es multimodal: camión de Zamora a Veracruz, tránsito contenerizado por el Atlántico a un puerto del norte de Europa, posible transbordo en un feeder hacia el Báltico y llegada a San Petersburgo. Sólo el tramo oceánico ronda 26 días; de puerta a puerta planeamos 35 a 45 días. Son estimaciones de planeación, no tiempos cotizados por la naviera.»
 **CLIC 1:** Veracruz→Atlántico · **CLIC 2:** Europa→Báltico · **CLIC 3:** llegada.
 
 ### 16 · Cuánto cuesta — 0:40
 **Visual:** cascada animada (Figura 14): barras crecen una tras otra; el total sube de 31,680 hasta 39,403 (CIF) y luego 53,520.
-**Dice:** «Con supuestos ilustrativos, un contenedor de 15,840 frascos a 2 dólares EXW es 31,680. Sumando transporte, despacho, flete y seguro, el valor CIF es 39,403 dólares, unos 2.49 por frasco. En Rusia, con arancel promedio de 11.3 % e IVA de 22 %, el costo total de importación es 53,520, de los cuales 9,651 son IVA acreditable. Insisto: no son cotizaciones.»
+**Dice:** «Con una estimación de planeación, un contenedor de 15,840 frascos a 2 dólares EXW es 31,680. Sumando transporte, despacho, flete y seguro, el valor CIF es 39,403 dólares, unos 2.49 por frasco. En Rusia, con arancel promedio de 11.3 % e IVA de 22 %, el costo total de importación es 53,520, de los cuales 9,651 son IVA acreditable. Son estimaciones, no cotizaciones.»
 **CLIC 1:** vendedor (EXW→CIF) · **CLIC 2:** comprador (arancel, IVA, total).
 
 ### 17 · Riesgos y KPI — 0:30
