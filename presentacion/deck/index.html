@@ -9,18 +9,19 @@
 <body>
 <div id="viewport">
   <div id="stage">
-    <div id="bg"></div>
-    <div id="floaters"></div>
-    <canvas id="globe" width="1920" height="1080"></canvas>
-    <div id="glabels"></div>
-    <div id="jars"></div>
-    <div id="scenes"></div>
-    <div id="fx"></div>
-    <div id="vignette"></div>
-    <div id="grain"></div>
-    <div id="curtain"></div>
-    <div id="hud"><span id="hudNum">01</span><span id="hudStep"></span></div>
-    <div id="bar"><i id="barFill"></i></div>
+    <div id="bg" class="layer"></div>
+    <div id="decor" class="layer"></div>
+    <canvas id="world" width="1920" height="1080"></canvas>
+    <div id="lbl-globe" class="layer"></div>
+    <div id="lbl-container" class="layer"></div>
+    <div id="lbl-ship" class="layer"></div>
+    <div id="scenes" class="layer"></div>
+    <div id="fx" class="layer"></div>
+    <div id="vignette" class="layer"></div>
+    <div id="grain" class="layer"></div>
+    <div id="journey" class="layer"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div id="hint" class="layer"></div>
+    <div id="curtain" class="layer"></div>
   </div>
   <aside id="notes" hidden><h4 id="notesWho"></h4><p id="notesTxt"></p></aside>
 </div>

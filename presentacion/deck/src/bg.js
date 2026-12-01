@@ -32,5 +32,5 @@ export function createBg(parent) {
 // Tween de paleta dentro de la línea de tiempo maestra (reversible).
 export function palette(M, t, dur, from, to, bg) {
   const p = { k: 0 };
-  M.fromTo(p, { k: 0 }, { k: 1, duration: dur, ease: 'power2.inOut', onUpdate: () => bg.mix(from, to, p.k) }, t);
+  M.fromTo(p, { k: 0 }, { k: 1, duration: dur, ease: 'power2.inOut', immediateRender: false, onUpdate: () => bg.mix(from, to, p.k) }, t);
 }

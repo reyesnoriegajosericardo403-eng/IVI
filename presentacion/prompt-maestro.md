@@ -1,46 +1,32 @@
-# Prompt maestro v2 — dirección de arte + negociación internacional
+# Prompt maestro v3 — película interactiva de la cadena de suministro Tonalli
 
-> Rol doble. **Diseñador gráfico / director de arte**: composición, jerarquía, ritmo, color y movimiento con intención. **Negociador internacional de cadena de suministro**: cada pantalla debe contestar «¿qué decide el comprador ruso, qué riesgo se transfiere, quién paga qué y qué documento lo respalda?». Si una animación no ayuda a entender eso, se corta.
+> **Rol doble.** Director de arte de documental (composición, tipografía, ritmo, luz, movimiento con intención) **y** negociador internacional de cadena de suministro (cada escena responde qué compra el importador ruso, dónde se transfiere el riesgo, quién paga qué y qué documento lo respalda). Si un efecto no ayuda a entender eso, se corta.
 
-## Misión
-Una presentación **cinematográfica, de tono documental y lúdico**, de **13:30 min** (tope 15:00) para **5 expositores**, que se vive como un video continuo: la mermelada Tonalli recorre toda la cadena, de la parcela en Michoacán al consumidor ruso. Se presenta como una propuesta real de negocio: **sin ninguna referencia a trabajo escolar, curso, profesora o «empresa ficticia»**.
+## 1. Qué se entrega
+Una presentación web de **18 diapositivas, 13:30–14:30 min**, cinco expositores, avance por clic con animación, que se vive como **una sola película**: un frasco Tonalli viaja de la parcela en Michoacán a la mesa de una familia en San Petersburgo. Propuesta real de negocio: **cero** referencias a escuela, curso, profesor o «empresa ficticia». Guion único en `deck/src/content.js` (de ahí salen las notas del presentador y `guion.md`).
 
-## Narrativa (un solo viaje)
-Hilo conductor: *un frasco viaja*. Cada capítulo = una estación del viaje; cada relevo entre expositores = una **transformación de objeto** (fruta → pulpa → frasco → caja → tarima → contenedor → documentos → ficha de canal). Prohibidos los cortes secos y las diapositivas «de viñetas».
+## 2. Reglas de diseño (de Impeccable, Emil Kowalski, Taste Skill y frontend-design de Anthropic)
+- **Modo «Experience»:** la obra manda; la interfaz se retira. Un solo objeto protagonista por escena.
+- **Prohibido:** etiquetas en mayúsculas espaciadas sobre los títulos (eyebrows), números de sección decorativos, emojis como iconos, barras de color a un lado de una tarjeta, tarjetas idénticas con sombra gris, cristal/blur decorativo, texto en degradado, cadenas «A · B · C», resaltar una sola palabra del título con otro color.
+- **Tipografía con historia:** *Alegreya* (Huerta Tipográfica, Argentina) para la voz y los títulos; *Golos Text* (ParaType, Rusia) para datos, cifras tabulares y etiquetas. Latinoamérica habla, Rusia mide. Ambas con cirílico. Títulos en minúscula de oración, 76–112 px; cuerpo 34–40 px; datos 28–32 px; nunca por debajo de 26 px en proyector.
+- **Texto que no estorba:** una columna de lectura a la izquierda (máx. 720 px, ≤ 45 caracteres por línea) o un tercio inferior; el objeto 3D ocupa el resto. Contraste ≥ 4.5:1 con velo sutil donde haya 3D detrás.
+- **Paleta cerrada de marca:** guinda `#7E0C20`, fresa `#B2122F`, fondo `#940E2D`, ámbar `#D8791B`, dorado `#D6A430`, ámbar claro `#F2A33A`, guayaba `#B84A66`, hoja `#4C7A34`, café `#7A5A4D`, café oscuro `#3A1F1A`, crema `#FFF7EC`. El rojo de alerta de conflicto es el fresa con rayado.
+- **Iconos:** SVG dibujados en un solo trazo (2.5 px, puntas redondas), nunca emoji.
 
-## Dirección de arte
-- **Paleta cerrada:** guinda `#7E0C20`, rojo fresa `#B2122F`, fondo `#940E2D`, ámbar `#D8791B`, dorado `#D6A430`, ámbar claro `#F2A33A`, rosa guayaba `#B84A66`, verde hoja `#4C7A34`, café `#7A5A4D`, café oscuro `#3A1F1A`, crema `#FFF7EC`. Nada fuera de ella (el mapa usa café/crema; México en ámbar, Rusia en rojo).
-- **Tipografía:** Fraunces (títulos, calidez editorial) + Inter (cuerpo, con cirílico para etiquetas rusas). Título ≥ 76 px, cuerpo ≥ 30 px en 1920×1080 (se proyecta).
-- **Capas de «película»:** fondo vivo con Paper Shaders (mesh gradient) que cambia de paleta por capítulo, grano de película, viñeta, *lower-third* documental con nombre y rol del expositor.
-- **Ilustración propia en vectores animables** (frascos, frutas, sellos, cinta de producción); nunca capturas del PDF.
+## 3. Movimiento (Emil Kowalski)
+- Entradas con ease-out fuerte `cubic-bezier(0.23, 1, 0.32, 1)`; desplazamientos en pantalla con ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)`; nada de ease-in en entradas. Nada aparece desde escala 0 (mínimo 0.9 + opacidad).
+- **Una entrada por contenedor**, cascadas cortas (30–80 ms) y **no uniformes**: el protagonista primero y más lejos; lo decorativo solo se desvanece.
+- Las técnicas pedidas: **texto revelado desde máscara**, **movimientos encadenados**, **cámara que sigue lo importante**, **un objeto o ficha que se transforma en la siguiente escena** (frasco → caja → tarima → contenedor → buque → documentos…).
+- Nada queda quieto: deriva de cámara, flotación de los frascos, olas, líneas que fluyen. Respeta `prefers-reduced-motion` (sin flotación ambiental).
 
-## Reglas de movimiento (todas obligatorias)
-1. Nada está quieto: frutas flotantes, respiración de frascos, cinta en marcha, globo con deriva de cámara.
-2. **Texto revelado desde una máscara** (títulos y frases clave).
-3. **Movimientos encadenados** (cascadas con *stagger*; cada elemento dispara el siguiente).
-4. **La cámara sigue lo importante** (zoom al frasco en foco; paneo sobre la cinta; vuelo del globo detrás del barco).
-5. **Transformar una ficha/objeto en la siguiente escena** en cada relevo.
-6. **Mapa 3D dinámico**: globo terráqueo real (Three.js), la ruta se dibuja línea a línea, barco de contenedores recorriendo Veracruz → Atlántico → Báltico → San Petersburgo con contador de días.
-7. Curvas con intención (`expo.out`, `back.out`, `power3.inOut`), 0.5–1.5 s, 60 fps.
+## 4. Escenas 3D (Three.js, un solo lienzo compartido)
+- **Frascos 3D** de vidrio con mermelada, tapa dorada y etiqueta real (español al frente, ruso atrás) que flotan, giran y viajan entre diapositivas; se pueden girar arrastrando.
+- **Globo 3D** con relieve de fronteras nítidas: estados de México con **líneas de abasto que fluyen hacia Zamora** (fresa y guayaba de Michoacán, mango del Soconusco, alternativas en Baja California y Guanajuato); ruta suave Veracruz → Atlántico → Róterdam (transbordo) → estrechos daneses → Báltico → San Petersburgo; **zonas de conflicto rayadas** (Ucrania y Mar Negro; Mar Rojo y Golfo de Adén) y la ruta descartada a Novorossiysk tachada.
+- **Contenedor de 20 pies en 3D**, orbitable con el dedo/ratón: frasco → caja de 12 → tarima de 120 cajas → 11 tarimas (7 + 4) con colores por sabor y medidas reales.
+- **Buque portacontenedores 3D** en el puerto de Veracruz al atardecer: la grúa sube el contenedor, al cruzar la borda **el riesgo se transfiere** (CIF), el buque zarpa y llega a San Petersburgo.
 
-## Interacción
-Clic / → / espacio = avanza un paso **con animación**; ← o clic derecho = retrocede; `N` notas del presentador (texto del guion por expositor); `F` pantalla completa. Cada estado debe verse bien si se llega por salto. Un clic durante una animación la completa al instante.
+## 5. Interacción
+Clic / → / espacio: avanza con animación · ← / clic derecho: retrocede · arrastrar: gira el objeto 3D · `N`: notas del expositor · `F`: pantalla completa. Cada estado se ve bien si se llega por salto; un clic durante una animación la completa.
 
-## Lente de negociador (qué debe mostrar cada capítulo)
-| Capítulo | Pregunta que contesta | Prueba visual |
-|---|---|---|
-| Origen y producción | ¿Hay oferta estable y trazable? | lotes, PEPS, 12 etapas con puntos de control |
-| Sanitario/normas | ¿Cumplimos lo que exige el comprador? | sellos COFEPRIS, NOM, HACCP, EAC, etiqueta en ruso |
-| Canales | ¿Quién compra y cómo evitamos conflictos? | importador exclusivo, 3 canales, descuentos por volumen |
-| Incoterm CIF | ¿Dónde se transfiere el riesgo y quién paga qué? | línea de tiempo con corte de riesgo «a bordo» |
-| Aduana y costos | ¿Cuánto cuesta aterrizar y qué documentos se necesitan? | cascada EXW → CIF → costo total; pila de documentos |
-| Riesgos y dictamen | ¿Qué podría salir mal y cuándo no se embarca? | matriz, 3 condiciones previas, piloto de un contenedor |
-
-## Proceso
-1. Maqueta de 5 diapositivas (1, 2, 6, 7, 8) → revisión.
-2. Resto por bloque de expositor, con captura de cada paso y revisión de recortes/contraste.
-3. Ensayo cronometrado leyendo las notas: 13:00–14:00.
-4. Entrega: URL para proyector (con internet), copia estática y PDF de respaldo.
-
-## Criterios de aceptación
-18 diapositivas · ~58 clics · 0 colores fuera de paleta · 0 texto cortado · 0 menciones escolares/«ficticio» · 60 fps en un portátil común.
+## 6. Criterios de aceptación
+18 diapositivas · misión, visión y valores presentes · 0 colores fuera de paleta · 0 texto cortado o tapado · 0 menciones escolares · 0 emojis · 60 fps en iPad/portátil (pixel ratio limitado) · sin WebGL sigue funcionando con fondo estático.

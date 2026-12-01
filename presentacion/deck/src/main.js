@@ -1,121 +1,163 @@
 import gsap from 'gsap';
-import { createBg } from './bg.js';
-import { createGlobe } from './globe.js';
-import { jar, JARS, strawberry, mango, guava } from './art.js';
-import { s01 } from './slides/s01.js';
-import { s02 } from './slides/s02.js';
-import { s06 } from './slides/s06.js';
-import { s07 } from './slides/s07.js';
-import { s08 } from './slides/s08.js';
+import { CustomEase } from 'gsap/CustomEase';
+import { createBg, palette } from './bg.js';
+import { createWorld } from './world/world.js';
+import { createJars } from './world/jars.js';
+import { createGlobe } from './world/globe.js';
+import { createContainer } from './world/container.js';
+import { createShip } from './world/ship.js';
+import { SLIDES, TEAM } from './content.js';
+import * as A from './slides/a.js';
+import * as B from './slides/b.js';
+import * as Cc from './slides/c.js';
+import * as D from './slides/d.js';
+import * as E from './slides/e.js';
 
+gsap.registerPlugin(CustomEase);
+CustomEase.create('out', '0.23,1,0.32,1');      // entradas (Emil Kowalski)
+CustomEase.create('inout', '0.77,0,0.175,1');   // desplazamientos en pantalla
 const $ = (s) => document.querySelector(s);
 const stage = $('#stage');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- escala del escenario 1920×1080 ----
+let world = null;
 function fit() {
   const s = Math.min(innerWidth / 1920, innerHeight / 1080);
   stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
-  stage.style.left = '0'; stage.style.top = '0';
-  window.__globe && window.__globe.setPixelRatio(Math.min(2, Math.max(1, s * (devicePixelRatio || 1))));
+  world && world.setPixelRatio(Math.min(1.6, Math.max(0.9, s * (devicePixelRatio || 1))));
 }
 
+// ---- fondo vivo y mundo 3D (con respaldo si no hay WebGL) ----
 let bg;
-try { bg = createBg($('#bg')); } catch (e) {
-  console.warn('Sin WebGL: fondo estático', e);
-  $('#bg').style.background = 'linear-gradient(135deg,#5E0618,#B2122F 55%,#D8791B)';
-  bg = { mix() {} };
+try { bg = createBg($('#bg')); } catch (e) { $('#bg').style.background = 'linear-gradient(135deg,#5E0618,#B2122F 55%,#D8791B)'; bg = { mix() {} }; }
+const stub = (extra) => ({ P: { on: 0 }, update() {}, ...extra });
+let jars, globe, cont, ship;
+try {
+  world = createWorld($('#world'));
+  world.renderer.shadowMap.enabled = true; world.renderer.shadowMap.type = world.THREE.PCFSoftShadowMap;
+  globe = world.add(createGlobe(world, $('#lbl-globe')));
+  cont = world.add(createContainer(world, $('#lbl-container')));
+  ship = world.add(createShip(world, $('#lbl-ship')));
+  jars = world.add(createJars(world));
+} catch (e) {
+  console.warn('Sin WebGL: escenas 3D desactivadas', e);
+  world = null;
+  jars = stub({ J: { fresa: {}, mango: {}, guayaba: {} } }); globe = stub({ G: {}, L: {} }); cont = stub({ S: {} }); ship = stub({ S: {} });
 }
-let globe;
-try { globe = createGlobe($('#globe'), $('#glabels')); } catch (e) {
-  console.warn('Sin WebGL: globo desactivado', e);
-  globe = { G: {}, render() {}, canvas: $('#globe'), setPixelRatio() {} };
-}
-window.__globe = globe;
 addEventListener('resize', fit); fit();
+document.fonts && document.fonts.ready.then(() => jars.redraw && jars.redraw());
+Promise.all(['800 60px Alegreya', '500 30px "Golos Text"', '500 30px "Golos Text"'].map((f) => document.fonts.load(f, 'Джем ábc'))).then(() => jars.redraw && jars.redraw());
 
-// ---- capa persistente de frascos y frutas flotantes ----
-const jarsEl = $('#jars');
-for (const k of ['fresa', 'mango', 'guayaba']) {
-  const w = document.createElement('div'); w.className = 'jarwrap'; w.dataset.k = k;
-  w.innerHTML = `<div class="bob">${jar(JARS[k])}</div>`; jarsEl.appendChild(w);
-}
-const floaters = $('#floaters');
-const FRUITS = [strawberry, mango, guava];
-const fl = [];
-for (let i = 0; i < 14; i++) {
-  const d = document.createElement('div'); d.className = 'fl';
-  const sz = 70 + ((i * 37) % 70);
-  d.innerHTML = `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}">${FRUITS[i % 3](1)}</svg>`;
-  floaters.appendChild(d); fl.push(d);
-}
-
-const M = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+// ---- línea de tiempo maestra ----
+const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
 const stops = [], meta = [];
+const lines = (t) => gsap.utils.toArray(t).flatMap((e) => (e.classList && e.classList.contains('ln') ? [e] : [...e.querySelectorAll('.ln')]));
 const ctx = {
-  M, bg, globe, $, jars: [...document.querySelectorAll('.jarwrap')], floaters: fl,
-  stop(t, info) { stops.push(t); meta.push(info); },
+  M, gsap, bg, palette: (t, d, a, b) => palette(M, t, d, a, b, bg), world, jars, J: jars.J, globe, G: globe.G, GL: globe.L, cont, CS: cont.S, ship, SS: ship.S, reduced,
+  stop(t, slide, step) { stops.push(t); meta.push({ slide, step }); },
   pad(t) { M.set({}, {}, t); },
-  mask(targets, t, o = {}) {
-    return M.fromTo(gsap.utils.toArray(targets).flatMap((e) => [...e.querySelectorAll(':scope > span')]), { yPercent: 112, skewY: 4 },
-      { yPercent: 0, skewY: 0, duration: o.dur ?? 1, ease: 'expo.out', stagger: o.stagger ?? 0.12 }, t);
+  // texto revelado desde una máscara, con desenfoque que se disuelve; cascada no uniforme
+  reveal(targets, t, o = {}) {
+    const ls = lines(targets); if (!ls.length) return;
+    const ics = gsap.utils.toArray(targets).flatMap((e) => (e.querySelectorAll ? [...e.querySelectorAll('.ic, .hair')] : []));
+    if (ics.length) { gsap.set(ics, { autoAlpha: 0 }); M.to(ics, { autoAlpha: 1, duration: 0.6, ease: 'power2.out', stagger: 0.05 }, t + 0.1); }
+    gsap.set(ls, { yPercent: 108 });
+    M.fromTo(ls, { yPercent: 108, filter: `blur(${o.blur ?? 6}px)` }, {
+      yPercent: 0, filter: 'blur(0px)', duration: o.dur ?? 1.0, ease: 'out', immediateRender: false,
+      stagger: (i) => (o.stagger ?? 0.075) * i * (1 - i * 0.035),
+    }, t);
   },
-  unmask(targets, t, o = {}) {
-    return M.to(gsap.utils.toArray(targets).flatMap((e) => [...e.querySelectorAll(':scope > span')]), { yPercent: -112, duration: o.dur ?? 0.6, ease: 'power3.in', stagger: o.stagger ?? 0.06 }, t);
+  conceal(targets, t, o = {}) {
+    const ls = lines(targets); if (!ls.length) return;
+    const ics = gsap.utils.toArray(targets).flatMap((e) => (e.querySelectorAll ? [...e.querySelectorAll('.ic, .hair')] : []));
+    if (ics.length) M.to(ics, { autoAlpha: 0, duration: 0.3, ease: 'power2.out' }, t);
+    M.to(ls, { yPercent: -60, opacity: 0, duration: o.dur ?? 0.4, ease: 'power2.out', stagger: 0.025 }, t);
   },
+  show(el, t, o = {}) { gsap.set(el, { autoAlpha: 0, y: o.y ?? 24, scale: o.s ?? 1 }); M.to(el, { autoAlpha: 1, y: 0, scale: 1, duration: o.dur ?? 0.8, ease: 'out', stagger: o.stagger ?? 0 }, t); },
+  hide(el, t, o = {}) { M.to(el, { autoAlpha: 0, y: o.y ?? -16, duration: o.dur ?? 0.35, ease: 'power2.out', stagger: o.stagger ?? 0 }, t); },
   sceneOn(el, t) { M.set(el, { autoAlpha: 1 }, t); },
   sceneOff(el, t) { M.set(el, { autoAlpha: 0 }, t); },
+  on3d(set, t, v = 1) { M.set(set.P, { on: v }, t); },
+  jar(k, props, t, dur = 1.4, ease = 'inout') { M.to(jars.J[k], { ...props, duration: dur, ease }, t); },
+  hideLT(el, t) { const lt = el.querySelector('.lt'); if (lt) M.to(lt, { autoAlpha: 0, y: 10, duration: 0.4, ease: 'power2.out' }, t); },
+  lowerThird(el, t) {
+    const lt = el.querySelector('.lt'); if (!lt) return;
+    gsap.set(lt.querySelector('.rule'), { scaleX: 0 });
+    M.to(lt.querySelector('.rule'), { scaleX: 1, duration: 0.6, ease: 'out' }, t);
+    ctx.reveal(lt, t + 0.1, { stagger: 0.08, blur: 3 });
+  },
+  hint(t, on = true) { M.to('#hint', { autoAlpha: on ? 0.8 : 0, duration: 0.4 }, t); },
 };
 
 // ---- escenas ----
-const slides = [s01, s02, s06, s07, s08];
+const MODS = [A.s01, A.s02, A.s03, A.s04, B.s05, B.s06, B.s07, Cc.s08, Cc.s09, Cc.s10, D.s11, D.s12, D.s13, E.s14, E.s15, E.s16, E.s17, E.s18];
 const scenesEl = $('#scenes');
-for (const s of slides) {
-  const el = document.createElement('section'); el.className = 'scene'; el.id = 'sc-' + s.id;
-  scenesEl.appendChild(el); s.el = el; s.mount(el, ctx);
-}
+MODS.forEach((m, i) => {
+  const el = document.createElement('section'); el.className = 'scene'; el.id = 'sc-' + m.id;
+  scenesEl.appendChild(el); m.el = el; m.content = SLIDES[i]; m.mount(el, ctx);
+});
+ctx.scene = (id) => MODS.find((m) => m.id === id).el;
 let t = 0;
-slides.forEach((s, i) => { s.firstStop = stops.length; t = s.build(ctx, t + 0.05, i); s.stopCount = stops.length - s.firstStop; });
+MODS.forEach((m, i) => {
+  const before = stops.length;
+  t = m.build(ctx, t + 0.06, i);
+  const made = stops.length - before, want = SLIDES[i].steps.length;
+  if (made !== want) console.warn(`Diapositiva ${m.id}: ${made} paradas, guion ${want}`);
+});
 ctx.pad(t + 0.1);
-window.__M = M; window.__stops = stops;
+gsap.set('.scene', { autoAlpha: 0 }); gsap.set('#sc-s01', { autoAlpha: 1 }); bg.mix('guinda', 'guinda', 1); $('#lbl-container').classList.add('on-light-labels');
+$('#hint').innerHTML = `${'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11.5V7a1.5 1.5 0 0 1 3 0v6.5c0 4-2.5 7.5-6.5 7.5-3 0-4.6-1.6-6-4l-1.8-3a1.5 1.5 0 0 1 2.4-1.7L8 15"/></svg>'}<span>Arrastra para girar</span>`;
+window.__M = M; window.__stops = stops; window.__world = world;
 
-// ---- ambiente (no depende de los clics) ----
+// ---- render y ambiente ----
 const t0 = performance.now();
+const lblLayers = { globe: $('#lbl-globe'), container: $('#lbl-container'), ship: $('#lbl-ship') };
 gsap.ticker.add(() => {
   const time = (performance.now() - t0) / 1000;
-  document.querySelectorAll('.bob').forEach((b, i) => { b.style.transform = `translateY(${Math.sin(time * 1.1 + i * 1.7) * 9}px) rotate(${Math.sin(time * .8 + i) * 1.2}deg)`; });
-  fl.forEach((d, i) => {
-    const ph = i * 1.37;
-    d.style.transform = `translate(${(d._x ?? 0) + Math.sin(time * .5 + ph) * 40}px, ${(d._y ?? 0) + Math.cos(time * .4 + ph) * 34}px) rotate(${Math.sin(time * .35 + ph) * 25}deg) scale(${d._s ?? 1})`;
-  });
-  if (globe.canvas.style.opacity !== '0') globe.render(time);
+  if (reduced) jars.J && Object.values(jars.J).forEach((j) => (j.float = 0));
+  if (world) {
+    for (const s of world.sets) if (lblLayers[s.name]) lblLayers[s.name].style.display = s.P.on > 0.001 ? 'block' : 'none';
+    if (world.anyOn()) world.render(time); else world.renderer.clear();
+  }
 });
-fl.forEach((d, i) => { const right = i % 4 !== 0; d._x = right ? 1000 + ((i * 131) % 820) : (i * 211) % 700; d._y = right ? 30 + ((i * 197) % 900) : 930 + (i % 2) * 60; d._s = .8 + (i % 4) * .15; gsap.set(d, { autoAlpha: 0 }); });
-gsap.set(['.scene'], { autoAlpha: 0 }); gsap.set('#sc-s01', { autoAlpha: 1 });
-window.__fl = fl;
 
-// ---- navegación ----
+// ---- navegación (clic avanza, arrastre gira el 3D) ----
 let idx = 0, tw = null;
-const hudNum = $('#hudNum'), hudStep = $('#hudStep'), barFill = $('#barFill');
+const segs = [...document.querySelectorAll('#journey i b')];
+const ORDER = ['diego', 'daniel', 'tania', 'jose', 'natalia'];
 function hud() {
-  const info = meta[idx] || {};
-  hudNum.textContent = String(info.n ?? 1).padStart(2, '0');
-  hudStep.textContent = info.step ? `· ${info.step}` : '';
-  barFill.style.width = `${(idx / (stops.length - 1)) * 100}%`;
-  const n = $('#notes'); $('#notesWho').textContent = `${info.speaker || ''} — ${info.title || ''}`; $('#notesTxt').textContent = info.notes || '';
+  const { slide, step } = meta[idx];
+  const sl = SLIDES[slide];
+  const who = ORDER.indexOf(sl.who);
+  const mine = SLIDES.map((s, i) => [s, i]).filter(([s]) => s.who === sl.who);
+  const pos = mine.findIndex(([, i]) => i === slide);
+  segs.forEach((b, i) => { b.style.width = i < who ? '100%' : i > who ? '0%' : `${((pos + (step + 1) / sl.steps.length) / mine.length) * 100}%`; });
+  $('#notesWho').textContent = `${sl.n}. ${sl.title} — ${TEAM[sl.who].name} (${sl.sec} s)`;
+  $('#notesTxt').textContent = sl.steps[step];
 }
 function go(i, fast) {
   i = Math.max(0, Math.min(stops.length - 1, i));
   if (tw) { tw.kill(); tw = null; }
+  if (meta[i] && meta[idx] && meta[i].slide !== meta[idx].slide && world) { world.drag.x = 0; world.drag.y = 0; }
   const target = stops[i], from = M.time();
-  const forward = target >= from;
   idx = i; hud();
   if (fast) { M.time(target); return; }
   const dist = Math.abs(target - from);
-  tw = gsap.to(M, { time: target, duration: forward ? dist : Math.min(dist * 0.55, 2.2), ease: 'none', onComplete: () => { tw = null; } });
+  tw = gsap.to(M, { time: target, duration: target >= from ? dist : Math.min(dist * 0.5, 2), ease: 'none', onComplete: () => { tw = null; } });
 }
 function next() { if (tw && tw.isActive()) { go(idx, true); return; } go(idx + 1); }
 function prev() { if (tw && tw.isActive()) { go(idx, true); return; } go(idx - 1); }
-addEventListener('pointerdown', (e) => { if (e.button === 0) next(); });
+let down = null;
+addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = { x: e.clientX, y: e.clientY, bx: world ? world.drag.x : 0, by: world ? world.drag.y : 0, moved: false }; });
+addEventListener('pointermove', (e) => {
+  document.body.style.cursor = 'default'; clearTimeout(hideCursor); hideCursor = setTimeout(() => (document.body.style.cursor = 'none'), 1800);
+  if (!down || !world) return;
+  const dx = e.clientX - down.x, dy = e.clientY - down.y;
+  if (!down.moved && Math.hypot(dx, dy) > 10) down.moved = true;
+  if (down.moved) { const s = 1920 / innerWidth; world.drag.active = true; world.drag.x = down.bx + dx * s; world.drag.y = down.by + dy * s; }
+});
+addEventListener('pointerup', (e) => { if (down && !down.moved) { if (e.clientX < innerWidth * 0.12) prev(); else next(); } if (world) world.drag.active = false; down = null; });
 addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 addEventListener('keydown', (e) => {
   if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
@@ -125,8 +167,8 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'n' || e.key === 'N') { const n = $('#notes'); n.hidden = !n.hidden; }
   else if (e.key === 'f' || e.key === 'F') { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) {} }
 });
-let hide; addEventListener('pointermove', () => { document.body.style.cursor = 'default'; clearTimeout(hide); hide = setTimeout(() => (document.body.style.cursor = 'none'), 1800); });
+let hideCursor;
 window.__go = go; window.__idx = () => idx;
 M.time(0); hud();
-const q = new URLSearchParams(location.search);
-if (q.has('at')) go(+q.get('at'), true);
+const q = location.hash.match(/^#p(\d+)$/);
+if (q) go(+q[1], true);

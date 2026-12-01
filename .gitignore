@@ -50,3 +50,4 @@ graphify-out/cache/
 presentacion/node_modules/
 presentacion/herramientas/*/node_modules/
 presentacion/herramientas/*/out/
+.claude/skills/design-taste-frontend/assets/
