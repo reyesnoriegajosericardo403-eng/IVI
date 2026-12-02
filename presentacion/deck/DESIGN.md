@@ -12,7 +12,8 @@
 | mango / guayaba | #D8791B / #B84A66 | sabores |
 
 ## Tipografía
-- Voz y títulos: **Bodoni Moda** 600–700 (alto contraste; itálica para sabores y frases). Títulos 70–104 px, nunca por debajo de 40 px.
+- Títulos grandes: **BodoniTitle** (Bodoni Moda fijada en tamaño óptico 11: trazo fino firme, letra más ancha) 700, +1.5 % de espaciado. Títulos 70–104 px.
+- Subtítulos con voz: **Bodoni Moda** 600 (itálica para sabores y frases).
 - Texto, datos y cirílico: **Jost** 400–600, cifras tabulares.
 
 ## Composición

@@ -2,6 +2,9 @@
 @font-face{font-family:Bodoni;src:url(dist/fonts/bodoni-latin.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
 @font-face{font-family:Bodoni;src:url(dist/fonts/bodoni-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:Bodoni;font-style:italic;src:url(dist/fonts/bodoni-latin-italic.woff2) format('woff2');font-weight:400 900;font-display:block}
+@font-face{font-family:BodoniTitle;src:url(dist/fonts/bodoni-title-latin.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2264-2265}
+@font-face{font-family:BodoniTitle;src:url(dist/fonts/bodoni-title-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:BodoniTitle;font-style:italic;src:url(dist/fonts/bodoni-title-latin-italic.woff2) format('woff2');font-weight:400 900;font-display:block}
 @font-face{font-family:Jost;src:url(dist/fonts/jost-latin.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2264-2265}
 @font-face{font-family:Jost;src:url(dist/fonts/jost-latin-ext.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:Jost;src:url(dist/fonts/jost-cyr.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -29,7 +32,8 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .scene .a{position:absolute}
 
 /* ---- tipografía ---- */
-.disp{font-family:Bodoni,Didot,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;font-optical-sizing:auto}
+/* títulos: Bodoni a tamaño óptico de texto (trazo fino más firme y letra más ancha) */
+.disp{font-family:BodoniTitle,Bodoni,Didot,serif;font-weight:700;line-height:1.04;letter-spacing:.015em;text-wrap:balance}
 .lead{font-family:Jost,sans-serif;font-weight:400;font-size:38px;line-height:1.34;text-wrap:pretty}
 .body{font-size:31px;line-height:1.4;font-weight:400;text-wrap:pretty}
 .data{font-variant-numeric:tabular-nums lining-nums;font-weight:600}
@@ -100,7 +104,7 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .ficha.open{opacity:1;visibility:visible;transform:none;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
 .ficha .x{position:absolute;right:18px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(92,15,34,.08);color:var(--guinda);font:500 28px Jost;cursor:pointer}
 .ficha .n{display:block;color:var(--dorado);font-size:22px}
-.ficha h3{font-family:Bodoni,serif;font-weight:700;font-size:42px;line-height:1.05;color:var(--guinda);margin:6px 0 14px;padding-right:40px}
+.ficha h3{font-family:BodoniTitle,Bodoni,serif;font-weight:700;font-size:42px;line-height:1.05;color:var(--guinda);margin:6px 0 14px;padding-right:40px}
 .ficha p{font-size:25px;line-height:1.4}
 .ficha dl{margin-top:18px;display:grid;gap:4px}
 .ficha dt{font-family:Bodoni,serif;font-style:italic;font-weight:600;font-size:24px;color:var(--fresa);margin-top:8px}
@@ -112,3 +116,16 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .capbox .st{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;margin-top:12px;opacity:.34}
 .capbox .st b{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid currentColor}
 .capbox .st span{font-size:26px;line-height:1.25}
+.clabel.pr{font-family:Jost,sans-serif;font-size:24px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(22,5,10,.82);border:1px solid rgba(207,174,107,.6);color:var(--crema);text-shadow:none}
+.on-light-labels .clabel.pr{color:var(--crema);text-shadow:none}
+
+/* canales: cartelas ancladas en la maqueta */
+.why{position:absolute;left:0;top:0;opacity:0;translate:-50% -100%;width:max-content;max-width:430px;padding:14px 18px 15px;border-radius:14px;background:rgba(22,5,10,.86);border:1px solid rgba(207,174,107,.5);color:var(--crema);box-shadow:0 18px 30px -18px rgba(0,0,0,.8);will-change:transform,opacity}
+.why b{display:block;font-family:BodoniTitle,Bodoni,serif;font-weight:700;font-size:30px;line-height:1.1;letter-spacing:.01em}
+.why span{display:block;font-size:21px;line-height:1.32;margin-top:6px;opacity:.9}
+.why.c-retail{border-color:#B2122F}.why.c-retail b{color:#F08A9C}
+.why.c-horeca{border-color:#D86A86}.why.c-horeca b{color:#F2A9BB}
+.why.c-online{border-color:#CFAE6B}.why.c-online b{color:#E2C487}
+.why.alert{border-color:#B2122F;background:rgba(80,6,20,.9)}.why.alert b{color:#FF9DAA}
+.why.tag{padding:8px 16px;border-radius:999px}.why.tag b.price{font-family:Jost,sans-serif;font-size:23px;font-weight:600}
+.why.disc{text-align:center;min-width:220px}.why.disc .pct{font-family:BodoniTitle,serif;font-weight:700;font-size:46px;color:var(--dorado);opacity:1;margin-top:2px}

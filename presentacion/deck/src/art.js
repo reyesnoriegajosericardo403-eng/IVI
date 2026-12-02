@@ -54,7 +54,7 @@ export function jar({ id, c1, c2, accent, es, ru, fruit, w = 300 }) {
     <rect x="38" y="150" width="224" height="236" rx="10" fill="${C.papel}"/>
     <rect x="38" y="150" width="224" height="48" rx="10" fill="${accent}"/>
     <rect x="38" y="178" width="224" height="20" fill="${accent}"/>
-    <text x="150" y="184" text-anchor="middle" font-family="Bodoni, serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">TONALLI</text>
+    <text x="150" y="184" text-anchor="middle" font-family="BodoniTitle, serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">TONALLI</text>
     <g transform="translate(100 206)">${fr}</g>
     <text x="150" y="335" text-anchor="middle" font-family="Bodoni, serif" font-weight="700" font-size="${es.length > 19 ? 17 : es.length > 16 ? 19 : 21}" fill="${accent}">${es}</text>
     <text x="150" y="362" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="17" fill="${C.cafe}">${ru}</text>
@@ -96,7 +96,7 @@ export function seal(id, top, mid, bottom, color) {
   <circle cx="150" cy="150" r="130" fill="none" stroke="${color}" stroke-width="6"/>
   <circle cx="150" cy="150" r="96" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
   <text font-family="Jost,sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="${color}"><textPath href="#arc-${id}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
-  <text x="150" y="${bottom ? 160 : 172}" text-anchor="middle" font-family="Bodoni,serif" font-weight="700" font-size="${mid.length >= 7 ? 40 : 52}" fill="${color}">${mid}</text>
+  <text x="150" y="${bottom ? 160 : 172}" text-anchor="middle" font-family="BodoniTitle,serif" font-weight="700" font-size="${mid.length >= 7 ? 40 : 52}" fill="${color}">${mid}</text>
   ${bottom ? `<text x="150" y="210" text-anchor="middle" font-family="Jost,sans-serif" font-weight="600" font-size="21" letter-spacing="2" fill="${color}">${bottom}</text>` : ''}
 </svg>`;
 }

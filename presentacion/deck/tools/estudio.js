@@ -119,6 +119,8 @@ export const EXTRA = {
     ],
     qa: [
       ['¿Ya tienen clientes en Rusia?', 'No: son destinatarios a prospectar, no clientes confirmados.'],
+      ['¿Por qué un importador exclusivo?', 'Porque solo un residente de la Unión puede declarar la mercancía y tramitar la EAC, y porque uno solo evita que dos distribuidores compitan por el mismo cliente.'],
+      ['¿Por qué esos tres canales?', 'Retail por volumen y presencia en anaquel; gourmet y HoReCa por margen y relato de comercio justo; comercio electrónico por cobertura nacional.'],
       ['¿Cómo evitan que una tienda en línea venda por debajo de la tienda física?', 'Con contrato, territorios definidos y un precio mínimo sugerido por canal.'],
     ],
   },
@@ -130,11 +132,18 @@ export const EXTRA = {
       ['Contenedor seco de 20 pies', 'Contenedor estándar sin refrigeración; interior de unos 5.9 × 2.35 m.'],
       ['Precinto', 'Sello numerado en la puerta; si se rompe, hubo apertura.'],
       ['Las cuentas', '12 frascos por caja · 120 cajas por tarima (10 capas) · 1 440 frascos por tarima · 11 tarimas · 15 840 frascos · unos 4 750 kg de producto.'],
+      ['Unitización', 'Asegurar cada tarima como una sola unidad: esquineros, película estirable y flejes, más la etiqueta de tarima con lote y destino.'],
+      ['Esquineros', 'Ángulos de cartón en las cuatro esquinas de la tarima; reparten la presión de los flejes y protegen las cajas.'],
+      ['Película estirable', 'Plástico que envuelve la tarima para que las cajas no se desplacen y queden protegidas del polvo.'],
+      ['Flejes', 'Cintas que amarran la carga a la tarima.'],
+      ['Calzado de la carga', 'Rellenar los huecos (bolsas de aire) y trabar la carga en la puerta (travesaño de madera) para que nada se mueva en el viaje.'],
+      ['Desecantes', 'Bolsas que absorben humedad; evitan la condensación sobre cajas y etiquetas en el invierno ruso.'],
     ],
     qa: [
       ['¿Cuántos frascos caben en el contenedor?', '15 840: 11 tarimas × 1 440 frascos (1 440 = 120 cajas × 12).'],
       ['¿Por qué un solo nivel de tarimas?', 'Para no apilar peso sobre el vidrio y reducir roturas.'],
       ['¿Cómo se acomodan las 11 tarimas?', 'Siete en una fila y cuatro giradas en la otra: cuatro de fresa, cuatro de mango y tres de guayaba.'],
+      ['¿Cómo protegen la carga dentro del contenedor?', 'Cada tarima va unitizada (esquineros, película y flejes, con etiqueta); dentro, bolsas de aire y un travesaño calzan la carga, y desecantes evitan la condensación. Se cierra con precinto numerado.'],
     ],
   },
   11: {

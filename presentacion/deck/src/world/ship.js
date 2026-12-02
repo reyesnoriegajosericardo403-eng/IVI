@@ -22,7 +22,7 @@ function containerTexture(label) {
   return canvasTexture(512, 256, (g, w, h) => {
     g.fillStyle = '#A3162C'; g.fillRect(0, 0, w, h);
     for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x, 0, 5, h); }
-    if (label) { g.fillStyle = '#FBF5EC'; g.font = '700 86px Bodoni, serif'; g.fillText('TONALLI', 40, 150); }
+    if (label) { g.fillStyle = '#FBF5EC'; g.font = '700 86px BodoniTitle, serif'; g.fillText('TONALLI', 40, 150); }
   });
 }
 
@@ -132,6 +132,16 @@ export function createShip(world, labelLayer) {
   const tonM = new THREE.MeshStandardMaterial({ map: ttex, roughness: 0.55, metalness: 0.3, emissive: '#3a0008', emissiveIntensity: 0.2 });
   const tonalli = new THREE.Mesh(new THREE.BoxGeometry(6.06, 2.59, 2.44), [plain, plain, plain, plain, tonM, tonM]);
   scene.add(tonalli);
+  // trincado: barras de amarre y tensores que aseguran el contenedor a la cubierta
+  const lash = new THREE.Group(); tonalli.add(lash);
+  const lashM = new THREE.MeshStandardMaterial({ color: '#CFAE6B', metalness: 1, roughness: 0.35 });
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.87, 8), lashM);
+    bar.position.set(sx * 3.08, -2.6, sz * 0.61); bar.rotation.x = sz * 0.44; lash.add(bar);
+    const tb = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.45, 10), lashM); tb.position.set(sx * 3.08, -3.3, sz * 0.28); tb.rotation.x = sz * 0.44; lash.add(tb);
+  }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const tl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.22), lashM); tl.position.set(sx * 2.9, -1.32, sz * 1.08); lash.add(tl); }
+  lash.visible = false;
   const glow = new THREE.Mesh(new THREE.BoxGeometry(6.5, 3.0, 2.9), new THREE.MeshBasicMaterial({ color: C.ambarClaro, transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false }));
   scene.add(glow);
   // camión en muelle
@@ -165,7 +175,7 @@ export function createShip(world, labelLayer) {
     return p;
   }
   function update(time, drag) {
-    view.az = drag.x * 0.2; view.el = Math.max(-10, Math.min(30, drag.y * 0.1));
+    view.az = -drag.x * 0.2; view.el = Math.max(-10, Math.min(30, drag.y * 0.1));
     sea.material.uniforms.uT.value = time; sea.material.uniforms.uMix.value = S.sky; sky.material.uniforms.uMix.value = S.sky;
     fogCol.set('#C9603A').lerp(new THREE.Color('#6E5A52'), S.sky); scene.fog.color.copy(fogCol);
     // buque
@@ -183,6 +193,7 @@ export function createShip(world, labelLayer) {
     else { p = slotW; const pt = ports[0]; pt.trolley.position.set(0, 27, 8); pt.spreader.position.set(0, 20, 8); const ps = pt.cable.geometry.attributes.position; ps.setXYZ(0, 0, 27, 8); ps.setXYZ(1, 0, 20, 8); ps.needsUpdate = true; }
     if (S.unload <= 0) craneMove(0, slotW, onTruck1, ports[1]);
     tonalli.position.copy(p); tonalli.rotation.set(ship.rotation.x * (S.lift >= 1 && S.unload <= 0 ? 1 : 0), 0, 0);
+    lash.visible = S.lift >= 0.999 && S.unload < 0.02;
     glow.position.copy(p); glow.material.opacity = S.glow * (0.35 + 0.25 * Math.sin(time * 4));
     truck.position.copy(S.unload > 0.5 ? truckPos.clone().setX(truckPos.x + ARRIVAL_X) : truckPos);
     // cámara

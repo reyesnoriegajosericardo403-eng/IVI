@@ -56,3 +56,37 @@ Entradas con ease-out fuerte, desplazamientos con ease-in-out; máquinas con cic
 
 ## 7. Criterios de aceptación
 Tipografía elegida aplicada en todo · paleta de lujo coherente · planta 3D con 11 máquinas animadas · aduana 3D con 11 documentos y dos garitas interactivas · 0 texto cortado · 0 menciones escolares · tiempos del guion sin cambios (13:30–14:30).
+
+
+---
+
+# Ajustes v5 — interacción natural, canales cinematográficos, protección de la carga y títulos más legibles
+
+## 1. Giro natural en todos los objetos 3D
+- Regla única: **el objeto sigue al dedo**. Arrastrar a la derecha gira la cara frontal del objeto a la derecha; arrastrar hacia abajo inclina su parte superior hacia el público.
+- Aplica a frascos, globo, planta, contenedor, buque, aduanas y la maqueta de canales. En frascos, globo, planta, aduanas y canales el objeto regresa suave a su encuadre al soltar; en el contenedor y el buque se queda en el ángulo elegido para poder explicarlo, y se reencuadra al cambiar de diapositiva.
+
+## 2. «Un importador, tres caminos» como escena de película
+- **Continuidad:** la escena anterior termina con el buque alimentador llegando a San Petersburgo en el globo. La cámara **se zambulle en el punto de San Petersburgo** y aterriza en una maqueta 3D del puerto, donde el mismo contenedor Tonalli baja del buque y entra al almacén del importador. Nada se corta.
+- **Lo que se ve, en orden y con una sola acción por clic:**
+  1. Contenedor → almacén del **importador exclusivo** (con letrero «Importador», sello EAC y aduana). Cartela del *por qué*: la ley de la Unión exige un importador residente que declare la mercancía y tramite la EAC; tener uno solo evita que dos distribuidores compitan por el mismo cliente.
+  2. Del almacén salen **tres caminos animados** con vehículos que llevan cajas Tonalli: supermercado (retail moderno), tienda gourmet y café (HoReCa, vía distribuidor especializado) y centro de pedidos en línea con camioneta de reparto (e-grocery). Cada destino trae su *por qué* en una línea: volumen y anaquel; margen y relato de comercio justo; cobertura nacional con el importador como vendedor registrado. Los tres caminos terminan en la **mesa de una familia rusa**.
+  3. **Conflictos**: dos camiones se dirigen al mismo supermercado (conflicto horizontal) y aparecen los **territorios** dibujados en el suelo; una etiqueta de precio en línea más baja que la de tienda se corrige con el **precio mínimo sugerido**.
+  4. **Descuentos**: en el muelle se apilan contenedores 1 → 2–3 → 4+ con su descuento (0 %, 3 %, 5 %) y la insignia +2 % por canal nuevo.
+- Legible para quien no sabe logística: cartelas de una línea, flechas que fluyen en el sentido del producto, cámara que acompaña al contenedor.
+
+## 3. Protección de la carga dentro del contenedor (según el documento)
+Nuevo clic en «Empaque y contenedor» que muestra **cómo se acomoda y protege** la carga:
+- Unitización de cada tarima: **esquineros**, **película estirable** y **flejes**; **etiqueta de tarima** con lote y destino.
+- Separadores individuales en cada caja (ya visibles) y **un solo nivel de tarimas**.
+- **Calzado de la carga**: bolsas de aire que se inflan en los huecos y travesaño de madera en las puertas para que nada se mueva.
+- **Contra la condensación** del invierno ruso: bolsas desecantes colgadas en las paredes.
+- **Precinto numerado** en la puerta.
+- En el buque (Incoterm CIF), el contenedor queda **trincado** con barras de amarre al apilarse.
+
+## 4. Títulos más anchos y legibles
+- Solo los **títulos grandes**: Bodoni con tamaño óptico de texto (opsz 11), trazo fino más grueso y +1.5 % de espaciado; mismo peso y tamaño. Subtítulos y cuerpo **no cambian**.
+- La misma fuente de títulos se usa en las etiquetas 3D (frascos, contenedor, sellos) para que «TONALLI» nunca pierda trazos.
+
+## 5. Verificación
+Capturas de cada clic y de las transiciones nuevas; prueba de arrastre en las seis escenas 3D; guion y PDF de estudio actualizados con el clic nuevo.

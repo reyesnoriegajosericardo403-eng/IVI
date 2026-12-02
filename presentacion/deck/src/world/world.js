@@ -53,12 +53,16 @@ export function toStage(v, camera) {
 }
 
 // Textura de canvas utilitaria
+// Las texturas con texto se vuelven a dibujar cuando terminan de cargar las fuentes.
+const REDRAW = [];
 export function canvasTexture(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (draw.length) REDRAW.push(() => { const g = c.getContext('2d'); g.clearRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true; });
   return t;
 }
+export const redrawTextures = () => REDRAW.forEach((f) => f());
 
 // Sombra suave radial (para objetos que flotan)
 export function blobShadow(size = 1, alpha = 0.45) {

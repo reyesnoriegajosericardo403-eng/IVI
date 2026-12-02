@@ -71,92 +71,112 @@ export const s08 = {
   },
 };
 
-const CH = [
-  ['Retail moderno', 'Cadenas como X5 Group, el mayor minorista de alimentos de Rusia', '#B2122F'],
-  ['Gourmet y HoReCa', 'Tiendas especializadas, hoteles, restaurantes y cafeterías', '#B84A66'],
-  ['Comercio electrónico', 'E-grocery, con el importador como vendedor registrado', '#CFAE6B'],
-];
 const DISC = [['1 contenedor por pedido', 0], ['2 o 3 contenedores por trimestre', 3], ['4 o más por trimestre', 5], ['Primer pedido de un canal nuevo', 2]];
+const CAPS = ['Un solo importador recibe el contenedor.', 'Tres caminos selectivos hasta la mesa rusa.', 'Más canales, más tensiones: así las prevenimos.', 'Descuentos que premian el volumen.'];
 
 export const s09 = {
   id: 's09',
   mount(el) {
     el.innerHTML = `
-    <style>.flowln{stroke-dasharray:10 16;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-26}}</style>
-    <div class="a on-dark" style="left:96px;top:84px;width:1700px">
-      <h2 class="disp" style="font-size:84px">${ml(['Un importador, tres caminos'])}</h2>
+    <div class="a" style="left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(22,5,10,.86),rgba(22,5,10,0))"></div>
+    <div class="a" style="left:0;top:0;width:1100px;height:1080px;background:linear-gradient(90deg,rgba(22,5,10,.9) 0%,rgba(22,5,10,.75) 45%,rgba(22,5,10,0) 100%)"></div>
+    <div class="a on-dark" style="left:96px;top:64px;width:1500px">
+      <h2 class="disp" style="font-size:80px">${ml(['Un importador, tres caminos'])}</h2>
+      <div style="position:relative;height:52px;margin-top:10px">${CAPS.map((c, i) => `<p class="lead c${i}" style="position:absolute;left:0;top:0;font-size:34px">${ml([c])}</p>`).join('')}</div>
     </div>
-    <div class="a dia" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 250px">
-      <svg class="a" width="1920" height="1080" style="left:0;top:0" fill="none" stroke-linecap="round">
-        ${[330, 510, 690].map((y, i) => `<g class="ln${i}"><path class="base" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="rgba(251,245,236,.22)" stroke-width="3"/><path class="flowln" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="#CFAE6B" stroke-width="3"/>
-          <path class="base" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="rgba(251,245,236,.22)" stroke-width="3"/><path class="flowln" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="#CFAE6B" stroke-width="3"/></g>`).join('')}
-      </svg>
-      <div class="a imp" style="left:96px;top:390px;width:464px;height:240px;border-radius:24px;background:#D8791B;padding:30px 34px;color:#FBF5EC">
-        <b class="disp" style="display:block;font-size:48px;font-weight:800">Importador exclusivo</b>
-        <span style="display:block;font-size:26px;margin-top:12px;line-height:1.35">Único consignatario. Tramita la conformidad EAC y la aduana.</span>
-      </div>
-      ${CH.map(([a, b, c], i) => `
-      <div class="a ch" style="left:760px;top:${[330, 510, 690][i] - 76}px;width:540px;height:152px;border-radius:18px;border:2px solid rgba(251,245,236,.35);padding:20px 28px;background:rgba(42,20,17,.55)">
-        <b style="display:flex;gap:14px;align-items:center;font-family:Bodoni;font-weight:700;font-size:40px;color:#FBF5EC"><i style="width:16px;height:16px;border-radius:50%;background:${c};flex:none"></i>${a}</b>
-        <span style="display:block;font-size:24px;line-height:1.3;margin-top:6px;color:rgba(251,245,236,.8)">${b}</span>
-      </div>`).join('')}
-      <div class="a con" style="left:1500px;top:410px;width:324px;height:200px;border-radius:24px;background:#4C7A34;padding:26px 30px;color:#FBF5EC;display:flex;align-items:flex-end">
-        <b class="disp" style="font-size:42px;line-height:1.05">Consumidor final ruso</b>
+    <div class="a on-dark k0" style="left:96px;top:300px;width:640px">
+      <h3 class="disp" style="font-size:50px">${ml(['¿Por qué un importador?'])}</h3>
+      <p class="body" style="margin-top:16px">${ml(['Solo un residente de la Unión puede', 'declarar la mercancía y tramitar la EAC.'])}</p>
+      <p class="body soft" style="margin-top:12px">${ml(['Uno solo evita que dos distribuidores', 'compitan por el mismo cliente.'])}</p>
+    </div>
+    <div class="a on-dark k1" style="left:96px;top:300px;width:640px">
+      <div class="rows" style="gap:22px">
+        ${[['#B2122F', 'Retail moderno', 'Volumen y anaquel: cadenas como X5 Group, el mayor minorista de alimentos.'], ['#D86A86', 'Gourmet y HoReCa', 'Margen y relato de comercio justo, vía distribuidor especializado.'], ['#CFAE6B', 'Comercio electrónico', 'Cobertura nacional; el importador es el vendedor registrado.']].map(([c, a, b]) => `<div class="chn" style="display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:baseline"><i style="width:18px;height:18px;border-radius:50%;background:${c};display:block"></i><div><b style="display:block;font-family:BodoniTitle,Bodoni,serif;font-weight:700;font-size:34px;color:${c === '#B2122F' ? '#F08A9C' : c === '#D86A86' ? '#F2A9BB' : '#E2C487'}">${a}</b><span style="display:block;font-size:25px;line-height:1.35;margin-top:4px">${b}</span></div></div>`).join('')}
+        <div class="chn" style="display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:baseline;margin-top:6px"><i style="width:18px;height:18px;border-radius:50%;background:#FBF5EC;display:block"></i><div><b style="display:block;font-family:BodoniTitle,Bodoni,serif;font-weight:700;font-size:34px">Consumidor final ruso</b><span style="display:block;font-size:25px;line-height:1.35;margin-top:4px">En tienda, en un café o desde su teléfono.</span></div></div>
       </div>
     </div>
-    <div class="a on-dark conf" style="left:96px;top:700px;width:860px">
-      <h3 class="disp" style="font-size:44px">${ml(['Conflictos y cómo los prevenimos'])}</h3>
-      <div class="rows" style="margin-top:22px;gap:16px">
+    <div class="a on-dark conf" style="left:96px;top:330px;width:700px">
+      <div class="rows" style="gap:16px">
         ${[['Vertical', 'retrasos, calidad o pagos', 'contrato con Incoterm, plazos y arbitraje'], ['Horizontal', 'dos distribuidores, un mismo cliente', 'territorios definidos e importador exclusivo'], ['Entre canales', 'precio en línea por debajo de tienda', 'precio mínimo sugerido por canal']].map(([a, b, c]) => `
-        <div class="cr" style="display:grid;grid-template-columns:240px 1fr;gap:18px"><b style="font-family:Bodoni;font-weight:700;font-size:32px;color:var(--ambar-c)">${a}</b><span style="font-size:25px;line-height:1.35">${b}. <span style="opacity:.8">Prevención: ${c}.</span></span></div>`).join('')}
+        <div class="cr" style="display:grid;grid-template-columns:1fr;gap:4px"><b style="font-family:Bodoni;font-weight:700;font-size:32px;color:var(--ambar-c)">${a}</b><span style="font-size:25px;line-height:1.35">${b}. <span style="opacity:.8">Prevención: ${c}.</span></span></div>`).join('')}
       </div>
     </div>
-    <div class="a on-dark disc" style="left:1060px;top:700px;width:764px">
-      <h3 class="disp" style="font-size:44px">${ml(['Descuentos por volumen'])}</h3>
-      <div style="margin-top:22px;display:flex;flex-direction:column;gap:16px">
-        ${DISC.map(([a, v], i) => `<div class="db" style="display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:center"><span style="font-size:25px">${a}</span><div style="position:relative;height:36px"><i class="bar" style="position:absolute;left:0;top:6px;height:24px;width:${Math.max(6, v * 44)}px;border-radius:4px;background:${i === 3 ? '#CFAE6B' : '#CFAE6B'};transform-origin:0 50%"></i><b class="data" style="position:absolute;left:${Math.max(6, v * 44) + 14}px;top:0;font-size:30px;white-space:nowrap">${v} %</b></div></div>`).join('')}
+    <div class="a on-dark disc" style="left:96px;top:330px;width:720px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${DISC.map(([a, v], i) => `<div class="db" style="display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:center"><span style="font-size:26px">${a}</span><div style="position:relative;height:36px"><i class="bar" style="position:absolute;left:0;top:6px;height:24px;width:${Math.max(6, v * 44)}px;border-radius:4px;background:${i === 3 ? '#E2C487' : '#CFAE6B'};transform-origin:0 50%"></i><b class="data" style="position:absolute;left:${Math.max(6, v * 44) + 14}px;top:0;font-size:30px;white-space:nowrap">${v} %</b></div></div>`).join('')}
       </div>
     </div>`;
   },
   build(ctx, t0) {
-    const { M, gsap } = ctx, el = this.el, s8 = ctx.scene('s08');
-    const imp = el.querySelector('.imp'), chs = [...el.querySelectorAll('.ch')], con = el.querySelector('.con');
-    const lns = [0, 1, 2].map((i) => el.querySelector('.ln' + i));
-    gsap.set([imp, ...chs, con], { autoAlpha: 0 }); gsap.set(lns, { autoAlpha: 0 });
+    const { M, gsap, G, GL, CH } = ctx, el = this.el, s8 = ctx.scene('s08');
+    const caps = [0, 1, 2, 3].map((i) => el.querySelector('.c' + i));
     gsap.set(el.querySelectorAll('.cr, .db'), { autoAlpha: 0, x: -16 }); gsap.set(el.querySelectorAll('.bar'), { scaleX: 0 });
-    // relevo: el eslabón 7 (importador) se convierte en la ficha del importador; el globo se apaga
-    const r7 = s8.querySelectorAll('.lk')[6];
+    const chn = [...el.querySelectorAll('.chn')]; gsap.set(chn, { autoAlpha: 0, x: -16 });
+    const on = (keys, tt, v = 1, d = 0.5) => M.to(CH, { ...Object.fromEntries(keys.map((k) => ['l_' + k, v])), duration: d }, tt);
+    const cam = (o, tt, d = 2) => M.to(CH, { ...o, duration: d, ease: 'inout' }, tt);
+    // relevo: la cámara del globo se zambulle en San Petersburgo y aterriza en la maqueta del puerto
     M.to(s8.querySelectorAll('.lk'), { autoAlpha: 0, x: -40, duration: 0.5, stagger: 0.03 }, t0);
     ctx.conceal(s8, t0);
-    M.to(ctx.G, { dist: 3.6, tilt: 0, duration: 1.4, ease: 'inout' }, t0);
-    ctx.on3d(ctx.globe, t0 + 1.3, 0);
-    ctx.palette(t0, 1.3, 'oceano', 'noche');
-    ctx.sceneOff(s8, t0 + 0.8); ctx.sceneOn(el, t0 + 0.4);
-    gsap.set(imp, { scale: 0.92, x: 0, y: 0 });
-    M.to(imp, { autoAlpha: 1, scale: 1, duration: 0.9, ease: 'out' }, t0 + 0.6);
-    ctx.reveal(el.querySelector('h2'), t0 + 0.7);
-    let t = t0 + 2.4; ctx.stop(t, 8, 0);
-    // tres caminos
+    M.to(GL, { spb: 0, finlandia: 0, baltico: 0, skagen: 0, rotterdam: 0, duration: 0.4 }, t0);
+    M.to(G, { follow: 0, lon: 30.2, lat: 59.93, dist: 1.035, tilt: 62, shift: 0, duration: 1.5, ease: 'power3.in' }, t0 + 0.1);
+    M.to('#curtain', { autoAlpha: 1, duration: 0.3, ease: 'power2.in' }, t0 + 1.25);
+    ctx.on3d(ctx.globe, t0 + 1.55, 0);
+    Object.assign(CH, { shift: 300, tx: -16, ty: 0, tz: 0, az: -8, el: 80, dist: 90, lift: 0, truck: 0, door: 0, retail: 0, horeca: 0, online: 0, home: 0, rival: 0, clash: 0, terr: 0, price: 0, fix: 0, stack: 0 });
+    Object.keys(CH).forEach((k) => { if (k.startsWith('l_')) CH[k] = 0; });
+    ctx.on3d(ctx.channels, t0 + 1.55);
+    ctx.palette(t0 + 1.3, 0.4, 'oceano', 'noche');
+    ctx.sceneOff(s8, t0 + 1.5); ctx.sceneOn(el, t0 + 1.5);
+    M.to('#curtain', { autoAlpha: 0, duration: 0.7, ease: 'power2.out' }, t0 + 1.6);
+    cam({ tx: -13, ty: 2.5, tz: 0, az: -14, el: 30, dist: 36 }, t0 + 1.6, 2.6);
+    ctx.reveal(el.querySelector('h2'), t0 + 2.0); ctx.reveal(caps[0], t0 + 2.3);
+    on(['port'], t0 + 2.6);
+    // la grúa baja el contenedor al camión y el camión entra al almacén del importador
+    M.to(CH, { lift: 1, duration: 2.4, ease: 'none' }, t0 + 2.4);
+    on(['port'], t0 + 4.6, 0, 0.3);
+    cam({ tx: -3, ty: 1.5, tz: 0, az: -22, el: 28, dist: 34 }, t0 + 4.6, 2.8);
+    M.to(CH, { truck: 0.62, duration: 2.0, ease: 'power2.inOut' }, t0 + 4.9);
+    M.to(CH, { door: 1, duration: 0.8 }, t0 + 6.3);
+    M.to(CH, { truck: 1, duration: 1.2, ease: 'power1.in' }, t0 + 6.9);
+    M.to(CH, { door: 0, duration: 0.8 }, t0 + 8.1);
+    ctx.reveal(el.querySelector('.k0'), t0 + 6.6, { stagger: 0.06 });
+    let t = t0 + 8.6; ctx.stop(t, 8, 0);
+    // tres caminos: el producto sale del almacén por rutas selectivas y llega a la mesa
     t += 0.06;
-    chs.forEach((c, i) => {
-      M.to(lns[i], { autoAlpha: 1, duration: 0.5 }, t + [0, 0.08, 0.14][i]);
-      gsap.set(c, { x: -40, scale: 0.96 });
-      M.to(c, { autoAlpha: 1, x: 0, scale: 1, duration: 0.8, ease: 'out' }, t + 0.15 + [0, 0.08, 0.14][i]);
+    ctx.conceal(caps[0], t); ctx.reveal(caps[1], t + 0.3);
+    ctx.conceal(el.querySelector('.k0'), t);
+    cam({ tx: 15, ty: 0, tz: 0.5, az: 0, el: 54, dist: 66 }, t, 2.4);
+    ['retail', 'horeca', 'online'].forEach((k, i) => {
+      M.to(CH, { [k]: 1, duration: 1.6, ease: 'power1.inOut' }, t + 1.0 + i * 0.9);
+      M.to(chn[i], { autoAlpha: 1, x: 0, duration: 0.6, ease: 'out' }, t + 1.3 + i * 0.9);
     });
-    gsap.set(con, { scale: 0.94 }); M.to(con, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'out' }, t + 0.7);
-    t += 2.2; ctx.stop(t, 8, 1);
-    // conflictos
+    M.to(CH, { home: 1, duration: 1.6, ease: 'power1.inOut' }, t + 4.4);
+    cam({ tx: 17, ty: 0, tz: 0.5, az: 0, el: 50, dist: 66 }, t + 4.2, 2.2);
+    M.to(chn[3], { autoAlpha: 1, x: 0, duration: 0.6, ease: 'out' }, t + 5.2); on(['home'], t + 5.6);
+    t += 6.8; ctx.stop(t, 8, 1);
+    // conflictos: rival, territorio exclusivo y precio mínimo
     t += 0.06;
-    M.to(el.querySelector('.dia'), { scale: 0.74, y: -60, duration: 1.1, ease: 'inout' }, t);
-    ctx.reveal(el.querySelector('.conf h3'), t + 0.5);
-    M.to(el.querySelectorAll('.cr'), { autoAlpha: 1, x: 0, duration: 0.6, ease: 'out', stagger: (i) => [0, 0.07, 0.12][i] }, t + 0.7);
-    t += 2.2; ctx.stop(t, 8, 2);
-    // descuentos
+    ctx.conceal(caps[1], t); ctx.reveal(caps[2], t + 0.3);
+    on(['home'], t, 0, 0.4); M.to(chn, { autoAlpha: 0, duration: 0.3 }, t);
+    cam({ tx: 10, ty: 0, tz: -3, az: -8, el: 50, dist: 58 }, t, 2.0);
+    M.to(el.querySelectorAll('.cr'), { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out', stagger: 0.08 }, t + 0.4);
+    on(['vert'], t + 0.8); on(['vert'], t + 3.6, 0, 0.3);
+    M.to(CH, { rival: 1, duration: 2.2, ease: 'power1.inOut' }, t + 1.0); on(['rival'], t + 1.4);
+    M.to(CH, { clash: 1, duration: 0.4 }, t + 3.1); on(['clash'], t + 3.2);
+    M.to(CH, { terr: 1, duration: 1.0, ease: 'power2.out' }, t + 4.4); on(['rival', 'clash'], t + 4.4, 0, 0.4); on(['terr'], t + 4.8);
+    on(['pStore', 'pOnline'], t + 5.6);
+    on(['pOnline'], t + 7.0, 0, 0.3); on(['pFix'], t + 7.1);
+    t += 8.4; ctx.stop(t, 8, 2);
+    // descuentos: pilas de contenedores en el muelle
     t += 0.06;
-    ctx.reveal(el.querySelector('.disc h3'), t);
-    M.to(el.querySelectorAll('.db'), { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out', stagger: 0.07 }, t + 0.2);
-    M.to(el.querySelectorAll('.bar'), { scaleX: 1, duration: 0.9, ease: 'out', stagger: 0.1 }, t + 0.4);
-    t += 2.0; ctx.stop(t, 8, 3);
+    ctx.conceal(caps[2], t); ctx.reveal(caps[3], t + 0.3);
+    on(['terr', 'pStore', 'pFix'], t, 0, 0.4); M.to(CH, { terr: 0, duration: 0.6 }, t);
+    M.to(el.querySelectorAll('.cr'), { autoAlpha: 0, duration: 0.3 }, t);
+    cam({ tx: -10, ty: 4.5, tz: -9, az: 128, el: 20, dist: 50 }, t, 2.2);
+    M.to(CH, { stack: 1, duration: 2.4, ease: 'none' }, t + 1.0);
+    on(['d0'], t + 1.6); on(['d1'], t + 2.4); on(['d2'], t + 3.2);
+    M.to(el.querySelectorAll('.db'), { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out', stagger: 0.07 }, t + 0.6);
+    M.to(el.querySelectorAll('.bar'), { scaleX: 1, duration: 0.9, ease: 'out', stagger: 0.1 }, t + 0.8);
+    t += 4.4; ctx.stop(t, 8, 3);
     return t;
   },
 };
@@ -171,6 +191,7 @@ export const s10 = {
     ${block('k1', 'La tarima', ['Tarima de 1 200 × 800 mm, de', 'madera tratada con marca', 'NOM-144. Diez capas, 120 cajas,', '1 440 frascos.'])}
     ${block('k2', 'El contenedor', ['Contenedor seco de 20 pies:', 'once tarimas, 15 840 frascos,', 'unos 4 750 kg de producto.', 'No necesita refrigeración.'])}
     ${block('k3', 'Vista desde arriba', ['Siete tarimas en una fila y cuatro', 'giradas en la otra, en un solo', 'nivel para proteger el vidrio.'])}
+    ${block('k5', 'Así viaja protegida', ['Película estirable, esquineros y flejes', 'en cada tarima, con su etiqueta de', 'lote y destino. Bolsas de aire y', 'travesaño: la carga no se mueve.', 'Desecantes contra la condensación.'])}
     ${block('k4', 'Listo para zarpar', ['Puertas cerradas y precinto', 'numerado. Carga calzada', 'para el viaje.'])}
     <div class="a on-light legend" style="left:96px;top:620px;display:flex;flex-direction:column;gap:12px;font-size:26px;font-weight:500">
       <span><i style="display:inline-block;width:18px;height:18px;border-radius:4px;background:#B2122F;margin-right:12px"></i>Fresa: T1 a T4</span>
@@ -184,12 +205,14 @@ export const s10 = {
   },
   build(ctx, t0) {
     const { M, gsap, CS } = ctx, el = this.el, s9 = ctx.scene('s09');
-    const ks = [0, 1, 2, 3, 4].map((i) => el.querySelector('.k' + i));
+    const ks = [0, 1, 2, 3, 4, 5].map((i) => el.querySelector('.k' + i));
     const cnt = el.querySelector('.cnt'), big = el.querySelector('.big'), legend = el.querySelector('.legend');
     gsap.set([big, legend], { autoAlpha: 0 });
-    Object.assign(CS, { az: 28, el: 40, dist: 1.05, tx: 0, ty: 0.05, tz: 0, shift: 320, walls: 0.15, roof: 0, door: 1, containerOn: 0, sealOn: 0, openOn: 1, jarsIn: 0, flaps: 0, demo: 0, stack: 0, load: 0, dims: 0, tags: 0, lblBox: 0, lblPal: 0 });
+    Object.assign(CS, { az: 28, el: 40, dist: 1.05, tx: 0, ty: 0.05, tz: 0, shift: 320, walls: 0.15, roof: 0, door: 1, containerOn: 0, sealOn: 0, openOn: 1, jarsIn: 0, flaps: 0, demo: 0, stack: 0, load: 0, dims: 0, tags: 0, lblBox: 0, lblPal: 0, film: 0, corner: 0, strap: 0, ptag: 0, bags: 0, brace: 0, dry: 0, lFilm: 0, lCorner: 0, lStrap: 0, lTag: 0, lBags: 0, lBrace: 0, lDry: 0 });
     // relevo: un frasco 3D cae y se vuelve el primero de la caja
-    ctx.conceal(s9, t0); M.to(s9.querySelectorAll('.imp,.ch,.con,.cr,.db,.dia svg'), { autoAlpha: 0, duration: 0.4, stagger: 0.02 }, t0);
+    ctx.conceal(s9, t0); M.to(s9.querySelectorAll('.db, .conf-scrim'), { autoAlpha: 0, duration: 0.4, stagger: 0.02 }, t0);
+    Object.keys(ctx.CH).forEach((k) => { if (k.startsWith('l_')) M.to(ctx.CH, { [k]: 0, duration: 0.3 }, t0); });
+    M.to(ctx.CH, { dist: 70, el: 70, duration: 1.0, ease: 'inout' }, t0); ctx.on3d(ctx.channels, t0 + 0.95, 0);
     ctx.sceneOff(s9, t0 + 0.7); ctx.sceneOn(el, t0 + 0.4);
     ctx.palette(t0, 1.3, 'noche', 'crema');
     ctx.on3d(ctx.jars, t0 + 0.2);
@@ -229,14 +252,28 @@ export const s10 = {
     M.to(CS, { tags: 1, dims: 1, duration: 0.6 }, t + 1.5);
     gsap.set(legend, { y: 16 }); M.to(legend, { autoAlpha: 1, y: 0, duration: 0.6 }, t + 1.2);
     t += 2.8; ctx.stop(t, 9, 3);
-    // exterior cerrado
-    t += 0.06; ctx.conceal(ks[3], t); ctx.reveal(ks[4], t + 0.4, { stagger: 0.05 }); M.to(legend, { autoAlpha: 0, duration: 0.3 }, t);
+    // protección de la carga: unitización de cada tarima y calzado dentro del contenedor
+    t += 0.06; ctx.conceal(ks[3], t); ctx.reveal(ks[5], t + 0.4, { stagger: 0.05 }); M.to(legend, { autoAlpha: 0, duration: 0.3 }, t);
     M.to(CS, { tags: 0, dims: 0, duration: 0.4 }, t);
-    M.to(CS, { az: 128, el: 16, dist: 11, tx: 0.6, ty: 1.0, duration: 2.2, ease: 'inout' }, t);
+    M.to(CS, { az: 58, el: 22, dist: 4.6, tx: 1.3, ty: 0.8, tz: 0.7, walls: 0.07, duration: 2.0, ease: 'inout' }, t);
+    M.to(CS, { film: 1, duration: 1.6, ease: 'power1.inOut' }, t + 0.8); M.to(CS, { lFilm: 1, duration: 0.4 }, t + 1.5);
+    M.to(CS, { corner: 1, duration: 1.0, ease: 'power2.out' }, t + 1.7); M.to(CS, { lCorner: 1, duration: 0.4 }, t + 2.1);
+    M.to(CS, { strap: 1, duration: 0.9, ease: 'power2.out' }, t + 2.5); M.to(CS, { lStrap: 1, duration: 0.4 }, t + 2.8);
+    M.to(CS, { ptag: 1, duration: 0.6, ease: 'back.out(1.6)' }, t + 3.1); M.to(CS, { lTag: 1, duration: 0.4 }, t + 3.3);
+    M.to(CS, { lFilm: 0, lCorner: 0, lStrap: 0, lTag: 0, duration: 0.4 }, t + 4.3);
+    M.to(CS, { az: 44, el: 52, dist: 10.5, tx: 0.3, ty: 0.6, tz: 0, walls: 0.07, duration: 2.0, ease: 'inout' }, t + 4.2);
+    M.to(CS, { bags: 1, duration: 1.5, ease: 'power1.out' }, t + 5.0); M.to(CS, { lBags: 1, duration: 0.4 }, t + 5.6);
+    M.to(CS, { brace: 1, duration: 0.9, ease: 'power2.out' }, t + 5.9); M.to(CS, { lBrace: 1, duration: 0.4 }, t + 6.3);
+    M.to(CS, { dry: 1, duration: 0.9, ease: 'power2.out' }, t + 6.6); M.to(CS, { lDry: 1, duration: 0.4 }, t + 7.0);
+    t += 8.0; ctx.stop(t, 9, 4);
+    // exterior cerrado
+    t += 0.06; ctx.conceal(ks[5], t); ctx.reveal(ks[4], t + 0.4, { stagger: 0.05 });
+    M.to(CS, { lBags: 0, lBrace: 0, lDry: 0, duration: 0.4 }, t);
+    M.to(CS, { az: 128, el: 16, dist: 11, tx: 0.6, ty: 1.0, tz: 0, duration: 2.2, ease: 'inout' }, t);
     M.to(CS, { walls: 1, roof: 1, duration: 0.8 }, t + 0.4);
     M.to(CS, { door: 0, duration: 1.4, ease: 'inout' }, t + 1.2);
     M.to(CS, { sealOn: 1, duration: 0.01 }, t + 2.6);
-    t += 3.2; ctx.stop(t, 9, 4);
+    t += 3.2; ctx.stop(t, 9, 5);
     return t;
   },
 };

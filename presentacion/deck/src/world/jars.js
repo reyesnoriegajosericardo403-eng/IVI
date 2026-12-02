@@ -19,12 +19,12 @@ async function drawFront(f, tex) {
   g.fillStyle = '#FBF5EC'; g.fillRect(0, 0, W, H);
   g.fillStyle = f.accent; g.fillRect(0, 0, W, 118); g.fillRect(0, H - 54, W, 54);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#FBF5EC'; g.font = '700 84px Bodoni, serif';
+  g.fillStyle = '#FBF5EC'; g.font = '700 84px BodoniTitle, serif';
   if ('letterSpacing' in g) g.letterSpacing = '8px';
   g.fillText('TONALLI', W / 2 + 4, 90);
   if ('letterSpacing' in g) g.letterSpacing = '0px';
   if (img) g.drawImage(img, W / 2 - 92, 132, 184, 184);
-  g.fillStyle = f.accent; g.font = 'italic 600 54px Bodoni, serif'; g.fillText(f.es, W / 2, 372);
+  g.fillStyle = f.accent; g.font = 'italic 600 54px BodoniTitle, serif'; g.fillText(f.es, W / 2, 372);
   g.fillStyle = '#7A5A4D'; g.font = '500 36px Jost, sans-serif'; g.fillText(f.ru, W / 2, 424);
   g.fillStyle = '#FBF5EC'; g.font = '600 27px Jost, sans-serif'; g.fillText('300 g    Hecho en México', W / 2, H - 17);
   tex.needsUpdate = true;

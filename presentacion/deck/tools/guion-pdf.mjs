@@ -13,6 +13,8 @@ let h = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion
 @font-face{font-family:Bodoni;src:url(${F}bodoni-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212}
 @font-face{font-family:Bodoni;src:url(${F}bodoni-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-024F}
 @font-face{font-family:Bodoni;font-style:italic;src:url(${F}bodoni-latin-italic.woff2);font-weight:400 900}
+@font-face{font-family:BodoniTitle;src:url(${F}bodoni-title-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212}
+@font-face{font-family:BodoniTitle;src:url(${F}bodoni-title-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-024F}
 @font-face{font-family:Jost;src:url(${F}jost-latin.woff2);font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212,U+2264-2265}
 @font-face{font-family:Jost;src:url(${F}jost-latin-ext.woff2);font-weight:300 800;unicode-range:U+0100-024F}
 @font-face{font-family:Jost;src:url(${F}jost-cyr.woff2);font-weight:300 800;unicode-range:U+0400-045F}
@@ -21,6 +23,7 @@ let h = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Jost,sans-serif;color:#1A060B;font-size:10.4pt;line-height:1.5;background:#FBF5EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 h1,h2,h3,.serif{font-family:Bodoni,Didot,serif;font-weight:700}
+h1,h2,.who h2,.slide>header h3{font-family:BodoniTitle,Bodoni,serif;letter-spacing:.01em}
 .cover{height:279.4mm;background:radial-gradient(ellipse at 75% 25%,#5C0F22 0%,#2B0A12 60%,#1A060B 100%);color:#FFF7EC;padding:34mm 26mm;page-break-after:always;position:relative}
 .cover h1{font-size:46pt;color:#FBF5EC;line-height:1;letter-spacing:-.01em;margin-top:44mm}
 .cover p.s{font-family:Bodoni;font-size:19pt;margin-top:10mm;opacity:.92;max-width:130mm;line-height:1.3}

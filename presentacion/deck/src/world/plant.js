@@ -81,7 +81,7 @@ export function createPlant(world, labelLayer) {
   const wallTex = canvasTexture(1024, 256, (g, w, h) => { g.fillStyle = '#26080F'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x, 0, 6, h); g.fillStyle = 'rgba(207,174,107,.05)'; g.fillRect(x + 6, 0, 2, h); } });
   wallTex.wrapS = THREE.RepeatWrapping; wallTex.repeat.set(10, 1);
   add(new THREE.PlaneGeometry(160, 9), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.8 }), 31, 4.5, -6, scene, false);
-  const sign = canvasTexture(2048, 256, (g, w, h) => { g.fillStyle = '#CFAE6B'; g.font = '700 170px Bodoni, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 175); g.font = '400 46px Jost, sans-serif'; g.fillText('Planta Zamora, Michoacán', w / 2, 240); });
+  const sign = canvasTexture(2048, 256, (g, w, h) => { g.fillStyle = '#CFAE6B'; g.font = '700 170px BodoniTitle, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 175); g.font = '400 46px Jost, sans-serif'; g.fillText('Planta Zamora, Michoacán', w / 2, 240); });
   add(new THREE.PlaneGeometry(12, 1.5), new THREE.MeshBasicMaterial({ map: sign, transparent: true, toneMapped: false }), 30, 5.2, -5.95, scene, false);
   // lámparas colgantes
   for (let x = -2; x <= 66; x += 6) {
@@ -427,7 +427,7 @@ export function createPlant(world, labelLayer) {
     return { fill, cap, lab, flip, y, z };
   }
   function update(time, drag) {
-    view.az += ((drag.active ? drag.x * 0.12 : 0) - view.az) * 0.12; view.el += ((drag.active ? drag.y * 0.06 : 0) - view.el) * 0.12;
+    view.az += ((drag.active ? -drag.x * 0.12 : 0) - view.az) * 0.12; view.el += ((drag.active ? drag.y * 0.06 : 0) - view.el) * 0.12;
     upd.forEach((f) => f(time));
     pipes.forEach((m) => (m.uniforms.uT.value = time));
     jBeltTex.offset.x = -time * SPEED * 4 / 1;

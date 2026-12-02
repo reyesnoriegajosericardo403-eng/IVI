@@ -57,16 +57,17 @@ export const SLIDES = [
     'Por mar: el tránsito hasta San Petersburgo, el puerto de destino y el importador. La ley de la Unión Económica Euroasiática exige un importador residente que presente la documentación, así que no vendemos directo.',
   ] },
   { n: 9, id: 's09', who: 'tania', title: 'Canales', sec: 55, steps: [
-    'Proponemos un canal indirecto largo y multicanal, con distribución selectiva a través de un importador exclusivo.',
-    'Tres caminos: retail moderno, como X5 Group, el mayor minorista de alimentos del país; tiendas gourmet y HoReCa; y comercio electrónico, con el importador como vendedor registrado.',
+    'El contenedor llega a San Petersburgo y entra al almacén de un importador exclusivo. Proponemos un canal indirecto largo y multicanal, con distribución selectiva. Uno solo evita que dos distribuidores compitan por el mismo cliente.',
+    'De ahí salen tres caminos, cada uno por una razón: retail moderno, como X5 Group, el mayor minorista de alimentos del país, por volumen; tiendas gourmet y HoReCa, por margen y relato de comercio justo; y comercio electrónico, por cobertura, con el importador como vendedor registrado.',
     'Más canales traen tensiones: conflictos verticales, horizontales o de precio entre canales. Los prevenimos con contrato, territorios definidos y un precio mínimo sugerido.',
     'Y los descuentos premian volumen: cero con un contenedor, 3 % con dos o tres por trimestre, 5 % con cuatro o más, y 2 % por abrir un canal nuevo.',
   ] },
-  { n: 10, id: 's10', who: 'tania', title: 'Empaque y contenedor', sec: 60, steps: [
+  { n: 10, id: 's10', who: 'tania', title: 'Empaque y contenedor', sec: 75, steps: [
     'El empaque tiene tres niveles. El primario es el frasco; el secundario, la caja de doce, con separadores para que el vidrio no choque.',
     'El terciario es la tarima de 1 200 por 800 mm, de madera tratada con marca NOM-144: diez capas, 120 cajas, 1 440 frascos.',
     'Un contenedor seco de 20 pies carga once tarimas: 15 840 frascos, unos 4 750 kilos de producto.',
     'Vista desde arriba: siete tarimas en una fila y cuatro giradas en la otra. Cuatro de fresa, cuatro de mango y tres de guayaba, en un solo nivel para proteger el vidrio.',
+    'Así viaja protegida: cada tarima lleva esquineros, película estirable, flejes y su etiqueta de lote y destino. Dentro, bolsas de aire y un travesaño calzan la carga, y los desecantes evitan la condensación del invierno ruso.',
     'Puertas cerradas y precinto numerado. No necesita refrigeración. José Ricardo nos dice qué exige Rusia para dejarlo entrar.',
   ] },
   { n: 11, id: 's11', who: 'jose', title: 'Etiqueta y normas', sec: 60, steps: [

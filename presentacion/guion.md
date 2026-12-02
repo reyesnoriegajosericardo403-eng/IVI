@@ -12,8 +12,8 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 | 6 | Producción | Daniel | 5 | 103 | 0:52 |
 | 7 | Inocuidad | Daniel | 2 | 57 | 0:29 |
 | 8 | La cadena | Tania | 2 | 81 | 0:41 |
-| 9 | Canales | Tania | 3 | 97 | 0:49 |
-| 10 | Empaque y contenedor | Tania | 4 | 116 | 0:58 |
+| 9 | Canales | Tania | 3 | 135 | 1:08 |
+| 10 | Empaque y contenedor | Tania | 5 | 152 | 1:16 |
 | 11 | Etiqueta y normas | José | 2 | 84 | 0:42 |
 | 12 | Aranceles | José | 2 | 106 | 0:53 |
 | 13 | Incoterm CIF | José | 3 | 89 | 0:45 |
@@ -23,11 +23,11 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 | 17 | Riesgos | Natalia | 1 | 44 | 0:22 |
 | 18 | Dictamen | Natalia | 3 | 49 | 0:25 |
 
-**Total:** 1466 palabras, ≈ 12:18 de voz, más unos 60 s de animación sin voz en los relevos → 13:30–14:30.
+**Total:** 1540 palabras, ≈ 12:55 de voz, más unos 60 s de animación sin voz en los relevos → 13:30–14:30.
 
 - Diego Arriaga Rodríguez: 2:35
 - Daniel Herrera Hernández: 2:19
-- Tania Mendoza Hurtado: 2:28
+- Tania Mendoza Hurtado: 3:05
 - José Ricardo Reyes Noriega: 2:20
 - Natalia Ximena Romero Rivera: 2:36
 
@@ -117,9 +117,9 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 
 ## 9. Canales — Tania Mendoza Hurtado
 
-**Al llegar:** Proponemos un canal indirecto largo y multicanal, con distribución selectiva a través de un importador exclusivo.
+**Al llegar:** El contenedor llega a San Petersburgo y entra al almacén de un importador exclusivo. Proponemos un canal indirecto largo y multicanal, con distribución selectiva. Uno solo evita que dos distribuidores compitan por el mismo cliente.
 
-**Clic 1:** Tres caminos: retail moderno, como X5 Group, el mayor minorista de alimentos del país; tiendas gourmet y HoReCa; y comercio electrónico, con el importador como vendedor registrado.
+**Clic 1:** De ahí salen tres caminos, cada uno por una razón: retail moderno, como X5 Group, el mayor minorista de alimentos del país, por volumen; tiendas gourmet y HoReCa, por margen y relato de comercio justo; y comercio electrónico, por cobertura, con el importador como vendedor registrado.
 
 **Clic 2:** Más canales traen tensiones: conflictos verticales, horizontales o de precio entre canales. Los prevenimos con contrato, territorios definidos y un precio mínimo sugerido.
 
@@ -136,7 +136,9 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 
 **Clic 3:** Vista desde arriba: siete tarimas en una fila y cuatro giradas en la otra. Cuatro de fresa, cuatro de mango y tres de guayaba, en un solo nivel para proteger el vidrio.
 
-**Clic 4:** Puertas cerradas y precinto numerado. No necesita refrigeración. José Ricardo nos dice qué exige Rusia para dejarlo entrar.
+**Clic 4:** Así viaja protegida: cada tarima lleva esquineros, película estirable, flejes y su etiqueta de lote y destino. Dentro, bolsas de aire y un travesaño calzan la carga, y los desecantes evitan la condensación del invierno ruso.
+
+**Clic 5:** Puertas cerradas y precinto numerado. No necesita refrigeración. José Ricardo nos dice qué exige Rusia para dejarlo entrar.
 
 
 ## 11. Etiqueta y normas — José Ricardo Reyes Noriega

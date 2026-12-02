@@ -52,7 +52,7 @@ function boxTextures() {
   const side = canvasTexture(512, 256, (g, w, h) => {
     g.fillStyle = '#C9A06A'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(120,80,40,${0.04 + (i % 5) * 0.01})`; g.fillRect((i * 37) % w, 0, 2, h); }
-    g.fillStyle = '#5C0F22'; g.font = '700 64px Bodoni, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 120);
+    g.fillStyle = '#5C0F22'; g.font = '700 64px BodoniTitle, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 120);
     g.font = '600 34px Jost, sans-serif'; g.fillText('12 × 300 g', w / 2, 176);
     g.strokeStyle = '#5C0F22'; g.lineWidth = 3; g.strokeRect(10, 10, w - 20, h - 20);
   });
@@ -117,7 +117,7 @@ export function createContainer(world, labelLayer) {
   // logotipo
   const logo = canvasTexture(1024, 256, (g, w, h) => {
     g.clearRect(0, 0, w, h); g.fillStyle = '#FBF5EC'; g.textAlign = 'left';
-    g.font = '700 150px Bodoni, serif'; g.fillText('TONALLI', 20, 150);
+    g.font = '700 150px BodoniTitle, serif'; g.fillText('TONALLI', 20, 150);
     g.font = '500 44px Jost, sans-serif'; g.fillText('Conservas sustentables, Zamora, Michoacán', 26, 220);
   });
   const logoM = new THREE.MeshBasicMaterial({ map: logo, transparent: true, depthWrite: false });
@@ -130,6 +130,9 @@ export function createContainer(world, labelLayer) {
 
   // ---- tarimas y cajas ----
   const palGeo = palletGeometry();
+  const filmM = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.12, transparent: true, opacity: 0, depthWrite: false, clearcoat: 1, envMapIntensity: 1.5, side: THREE.DoubleSide });
+  const cornerM = new THREE.MeshStandardMaterial({ color: '#8E6A42', roughness: 0.9 });
+  const strapM = new THREE.MeshStandardMaterial({ color: '#F2EEE6', roughness: 0.5 });
   const wood = new THREE.MeshStandardMaterial({ color: '#C08F5E', roughness: 0.85 });
   const { side: sideTex, top: topTex } = boxTextures();
   const boxMats = [sideTex, sideTex, topTex, topTex, sideTex, sideTex].map((m) => new THREE.MeshStandardMaterial({ map: m, roughness: 0.92 }));
@@ -147,7 +150,50 @@ export function createContainer(world, labelLayer) {
       im.setMatrixAt(k, m4); im.setColorAt(k, tint); k++;
     }
     im.count = 120; grp.add(im);
-    pallets.push({ grp, im, pm, slot: SLOTS.find((s) => s.i === p) });
+    // unitización: película estirable, esquineros, flejes y etiqueta de tarima
+    const prot = new THREE.Group(); grp.add(prot);
+    const TOP = PH + 10 * BH;
+    const film = new THREE.Mesh(new THREE.BoxGeometry(1.215, 1, 0.815), filmM); film.position.y = PH; film.geometry.translate(0, 0.5, 0); prot.add(film);
+    const corners = new THREE.Group(); prot.add(corners);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const a = new THREE.Mesh(new THREE.BoxGeometry(0.06, 10 * BH, 0.012), cornerM); a.position.set(sx * (0.6 - 0.024), PH + 5 * BH, sz * 0.41); corners.add(a);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.012, 10 * BH, 0.06), cornerM); b.position.set(sx * 0.61, PH + 5 * BH, sz * (0.4 - 0.024)); corners.add(b);
+    }
+    const straps = new THREE.Group(); prot.add(straps);
+    for (const sx of [-0.3, 0.3]) {
+      const top = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.006, 0.84), strapM); top.position.set(sx, TOP + 0.004, 0); straps.add(top);
+      for (const sz of [-0.421, 0.421]) { const side = new THREE.Mesh(new THREE.BoxGeometry(0.03, TOP + 0.01, 0.006), strapM); side.position.set(sx, (TOP + 0.01) / 2, sz); straps.add(side); }
+    }
+    const tagTex = canvasTexture(512, 360, (g, w, h) => {
+      g.fillStyle = '#FBF5EC'; g.fillRect(0, 0, w, h); g.fillStyle = '#5C0F22'; g.fillRect(0, 0, w, 70);
+      g.fillStyle = '#FBF5EC'; g.font = '700 48px BodoniTitle, serif'; g.fillText(`T${p + 1} · ${FLAVOR_OF[p][0].toUpperCase() + FLAVOR_OF[p].slice(1)}`, 24, 52);
+      g.fillStyle = '#1A060B'; g.font = '500 34px Jost, sans-serif'; g.fillText('Lote TZ-0412', 24, 128); g.fillText('Destino: San Petersburgo', 24, 178); g.fillText('Санкт-Петербург', 24, 228);
+      for (let i = 0; i < 60; i++) g.fillRect(24 + i * 7.6, 262, (i * 7) % 3 + 1.5, 70);
+    });
+    const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.21), new THREE.MeshBasicMaterial({ map: tagTex })); tag.position.set(0, PH + 6 * BH, 0.43); prot.add(tag);
+    pallets.push({ grp, im, pm, slot: SLOTS.find((s) => s.i === p), film, corners, straps, tag });
+  }
+
+  // ---- calzado de la carga y desecantes ----
+  const bagM = new THREE.MeshStandardMaterial({ color: '#E3D3B2', roughness: 0.75 });
+  const bags = [];
+  const pillow = (() => { const g = new THREE.BoxGeometry(1, 1, 1, 10, 10, 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = (1 - 3.2 * x * x) * (1 - 3.2 * y * y); p.setZ(i, z * Math.max(0.18, k) * 1.0); p.setX(i, x * (1 - 0.06 * Math.abs(z))); } g.computeVertexNormals(); return g; })();
+  const bag = (len, h, th, x, y, z, ry = 0) => { const m = new THREE.Mesh(pillow, bagM); m.position.set(x, y, z); m.rotation.y = ry; m.userData.s = [len, h, th]; m.castShadow = true; scene.add(m); bags.push(m); return m; };
+  // hueco largo entre las dos filas de tarimas (z ≈ 0.04 … 0.36)
+  for (const x of [-2.3, -1.15, 0.0, 1.15]) bag(1.05, 1.25, 0.3, x, 0.72, 0.2);
+  // hueco entre la última tarima y la puerta, fila A
+  bag(1.1, 1.25, 0.24, 2.83, 0.72, -0.56, Math.PI / 2);
+  const timber = new THREE.MeshStandardMaterial({ color: '#B88957', roughness: 0.85 });
+  const brace = new THREE.Group(); scene.add(brace);
+  for (const y of [0.35, 1.1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, IW - 0.04), timber); b.position.set(L / 2 - 0.2, y, 0); b.castShadow = true; brace.add(b); }
+  for (const y of [0.35, 1.1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.1, 0.1), timber); b.position.set(2.37, y, 0.76); b.castShadow = true; brace.add(b); }
+  const dryM = new THREE.MeshStandardMaterial({ color: '#F4F1EA', roughness: 0.8 }), dryL = new THREE.MeshStandardMaterial({ color: '#5C0F22', roughness: 0.7 });
+  const dry = new THREE.Group(); scene.add(dry);
+  for (let i = 0; i < 6; i++) for (const sz of [-1, 1]) {
+    const g = new THREE.Group(); g.position.set(-2.5 + i * 1.0, H - 0.4, sz * (IW / 2 - 0.05)); dry.add(g);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.62, 0.04), dryM); b.position.y = -0.36; g.add(b);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.08, 0.042), dryL); l.position.y = -0.2; g.add(l);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.06, 6), timber); c.position.y = -0.03; g.add(c);
   }
 
   // ---- caja abierta con 12 frascos (primer acercamiento) ----
@@ -187,6 +233,13 @@ export function createContainer(world, labelLayer) {
   addLabel('dimH', V(-L / 2 - 0.3, H / 2, W / 2 + 0.3), '2.39 m', 'dim');
   addLabel('box12', V(0, BH + 0.05, 0), '12 frascos', 'big');
   addLabel('pal', V(0, PH + 10 * BH + 0.12, 0), '120 cajas en 10 capas', 'big');
+  addLabel('pFilm', V(1.29, 1.55, 1.2), 'Película estirable', 'pr');
+  addLabel('pCorner', V(1.88, 0.9, 1.16), 'Esquineros', 'pr');
+  addLabel('pStrap', V(1.59, 1.65, 0.76), 'Flejes', 'pr');
+  addLabel('pTag', V(1.29, 1.0, 1.25), 'Etiqueta de tarima: lote y destino', 'pr');
+  addLabel('pBags', V(-0.6, 1.45, 0.2), 'Bolsas de aire', 'pr');
+  addLabel('pBrace', V(2.75, 1.3, 0.1), 'Travesaño de madera', 'pr');
+  addLabel('pDry', V(-1.5, H - 0.45, -1.1), 'Desecantes contra la condensación', 'pr');
   pallets.forEach((p, i) => addLabel('t' + i, V(p.slot.x, PH + 10 * BH + 0.15, p.slot.z), `T${i + 1}`, 'tag ' + FLAVOR_OF[i]));
 
   // ---- parámetros ----
@@ -195,14 +248,15 @@ export function createContainer(world, labelLayer) {
     walls: 1, roof: 1, door: 0, containerOn: 0, sealOn: 0,
     openOn: 1, jarsIn: 0, flaps: 0, openY: 0,
     demo: 0, stack: 0, load: 0, dims: 0, tags: 0, lblBox: 0, lblPal: 0,
+    film: 0, corner: 0, strap: 0, ptag: 0, bags: 0, brace: 0, dry: 0, lFilm: 0, lCorner: 0, lStrap: 0, lTag: 0, lBags: 0, lBrace: 0, lDry: 0,
   };
-  const LB = { dimL: 'dims', dimW: 'dims', dimH: 'dims', box12: 'lblBox', pal: 'lblPal' };
+  const LB = { dimL: 'dims', dimW: 'dims', dimH: 'dims', box12: 'lblBox', pal: 'lblPal', pFilm: 'lFilm', pCorner: 'lCorner', pStrap: 'lStrap', pTag: 'lTag', pBags: 'lBags', pBrace: 'lBrace', pDry: 'lDry' };
   const P = { on: 0 };
   const DEMO = { x: 0, z: 0, rot: Math.PI / 2 };
   const DOOR_OUT = { x: L / 2 + 2.2, z: 0 };
   const view = { az: 0, el: 0 };
   function update(time, drag) {
-    view.az = drag.x * 0.25; view.el = Math.max(-20, Math.min(40, drag.y * 0.15));
+    view.az = -drag.x * 0.25; view.el = Math.max(-20, Math.min(40, drag.y * 0.15));
     // contenedor
     box.visible = S.containerOn > 0.01;
     const wo = S.walls;
@@ -233,9 +287,20 @@ export function createContainer(world, labelLayer) {
         if (i === 0) { x = sl.x; z = sl.z; vis = true; y = 0; }
       }
       p.grp.visible = vis; p.grp.position.set(x, y, z); p.grp.rotation.y = rot;
+      // la protección se aplica en cascada, tarima por tarima
+      const k = (v) => Math.max(0, Math.min(1, v * 1.6 - (10 - i) * 0.055));
+      const f = k(S.film), c = k(S.corner), st = k(S.strap);
+      p.film.visible = f > 0.001; p.film.scale.y = Math.max(0.001, f * 10 * BH + 0.01); filmM.opacity = 0.26;
+      p.corners.visible = c > 0.001; p.corners.scale.y = Math.max(0.001, c); p.corners.position.y = (1 - c) * (PH + 5 * BH) * 0;
+      p.straps.visible = st > 0.001; p.straps.scale.set(1, Math.max(0.001, st), 1);
+      p.tag.visible = S.ptag > 0.01; p.tag.scale.setScalar(Math.max(0.001, k(S.ptag)));
       const n = i === 0 ? Math.min(120, Math.ceil(S.stack)) : 120;
       p.im.count = n;
     });
+    // calzado y desecantes
+    bags.forEach((b, j) => { const t = Math.max(0, Math.min(1, S.bags * 1.5 - j * 0.1)); b.visible = t > 0.001; const [l, h, th] = b.userData.s; b.scale.set(l, h * (0.5 + 0.5 * t), th * Math.max(0.08, t * t * (3 - 2 * t)) * (1 + Math.sin(time * 2 + j) * 0.015)); });
+    brace.visible = S.brace > 0.001; brace.children.forEach((b, j) => { const t = Math.max(0, Math.min(1, S.brace * 2 - j * 0.25)); b.position.y = [0.35, 1.1, 0.35, 1.1][j] + (1 - t) * 1.4; b.visible = t > 0.001; });
+    dry.visible = S.dry > 0.001; dry.children.forEach((g, j) => { const t = Math.max(0, Math.min(1, S.dry * 2 - (j % 6) * 0.12)); g.scale.setScalar(Math.max(0.001, t)); g.rotation.z = Math.sin(time * 1.6 + j) * 0.05; });
     // cámara orbital
     const az = THREE.MathUtils.degToRad(S.az + view.az + Math.sin(time * 0.25) * 1.2), el = THREE.MathUtils.degToRad(Math.max(2, Math.min(88, S.el + view.el)));
     const T = new THREE.Vector3(S.tx, S.ty, S.tz);

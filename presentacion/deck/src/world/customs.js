@@ -39,11 +39,11 @@ function docTextures(d, i) {
     g.fillStyle = '#5C0F22'; g.fillRect(0, 0, W, 86);
     g.fillStyle = '#CFAE6B'; g.font = '500 32px Jost'; g.fillText(String(i + 1).padStart(2, '0'), 36, 56);
     g.textAlign = 'right'; g.fillText(ru ? 'Санкт-Петербург' : 'Zamora · Veracruz', W - 36, 56); g.textAlign = 'left';
-    g.fillStyle = '#5C0F22'; g.font = '700 56px Bodoni'; const yy = wrap(g, d.n, 36, 170, W - 72, 62);
+    g.fillStyle = '#5C0F22'; g.font = '700 52px BodoniTitle'; const yy = wrap(g, d.n, 36, 170, W - 72, 62);
     g.fillStyle = '#7A5A4D'; g.font = 'italic 500 32px Bodoni'; g.fillText(d.by, 36, yy + 52);
     g.fillStyle = 'rgba(26,6,11,.14)'; for (let k = 0; k < 9; k++) g.fillRect(36, yy + 100 + k * 34, (W - 72) * (k % 3 === 2 ? 0.6 : 0.95), 12);
     g.strokeStyle = '#CFAE6B'; g.lineWidth = 4; g.beginPath(); g.arc(W - 120, H - 120, 70, 0, 7); g.stroke();
-    g.fillStyle = '#CFAE6B'; g.font = '700 28px Bodoni'; g.textAlign = 'center'; g.fillText(ru && i === 9 ? 'EAC' : 'TONALLI', W - 120, H - 110); g.textAlign = 'left';
+    g.fillStyle = '#CFAE6B'; g.font = '700 28px BodoniTitle'; g.textAlign = 'center'; g.fillText(ru && i === 9 ? 'EAC' : 'TONALLI', W - 120, H - 110); g.textAlign = 'left';
     g.fillStyle = 'rgba(26,6,11,.5)'; g.fillRect(36, H - 96, 220, 3); g.font = '400 22px Jost'; g.fillText('Firma', 36, H - 62);
   });
   const back = canvasTexture(600, 840, (g, W, H) => {
@@ -94,7 +94,7 @@ export function createCustoms(world, labelLayer) {
   box(0.36, 0.012, 0.5, MT.leather, 0, 0, 0, folder);
   const lid = new THREE.Group(); lid.position.set(-0.18, 0.012, 0); folder.add(lid);
   const lidM = box(0.36, 0.012, 0.5, MT.leather, -0.18, 0, 0, lid); // abierta hacia la izquierda
-  const flTex = canvasTexture(512, 256, (g, W, H) => { g.fillStyle = '#CFAE6B'; g.font = '700 70px Bodoni'; g.textAlign = 'center'; g.fillText('EXPEDIENTE', W / 2, 110); g.font = '400 40px Jost'; g.fillText('Embarque Tonalli · TZ-0412', W / 2, 180); });
+  const flTex = canvasTexture(512, 256, (g, W, H) => { g.fillStyle = '#CFAE6B'; g.font = '700 70px BodoniTitle'; g.textAlign = 'center'; g.fillText('EXPEDIENTE', W / 2, 110); g.font = '400 40px Jost'; g.fillText('Embarque Tonalli · TZ-0412', W / 2, 180); });
   const flLbl = add(new THREE.PlaneGeometry(0.3, 0.15), new THREE.MeshBasicMaterial({ map: flTex, transparent: true, toneMapped: false }), -0.18, -0.008, 0, lid, false); flLbl.rotation.x = Math.PI / 2;
   // documentos
   const DW = 0.3, DH = 0.42;
@@ -110,7 +110,7 @@ export function createCustoms(world, labelLayer) {
   });
 
   // ===== camión y contenedor =====
-  const ctex = canvasTexture(1024, 440, (g, W, H) => { g.fillStyle = '#8E1530'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 22) { g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, 0, 7, H); } g.fillStyle = '#CFAE6B'; g.font = '700 150px Bodoni'; g.fillText('TONALLI', 60, 250); g.font = '400 42px Jost'; g.fillText('Conservas de origen · Zamora, Michoacán', 66, 330); });
+  const ctex = canvasTexture(1024, 440, (g, W, H) => { g.fillStyle = '#8E1530'; g.fillRect(0, 0, W, H); for (let x = 0; x < W; x += 22) { g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(x, 0, 7, H); } g.fillStyle = '#CFAE6B'; g.font = '700 150px BodoniTitle'; g.fillText('TONALLI', 60, 250); g.font = '400 42px Jost'; g.fillText('Conservas de origen · Zamora, Michoacán', 66, 330); });
   const cPlain = std('#8E1530', 0.55, 0.3), cSide = std('#ffffff', 0.55, 0.3, { map: ctex });
   const truck = () => {
     const t = new THREE.Group(); scene.add(t);
@@ -128,7 +128,7 @@ export function createCustoms(world, labelLayer) {
     for (const sx of [-1.6, 1.6]) for (const sz of [-3.2, 3.2]) box(0.3, 4.6, 0.3, MT.ivory, sx, 2.3, sz, g);
     box(4.0, 0.35, 7.4, MT.paint, 0, 4.75, 0, g); box(4.06, 0.06, 7.46, MT.gold, 0, 4.55, 0, g, false);
     for (let k = -1; k <= 1; k++) { const b = add(new THREE.CircleGeometry(0.25, 20), MT.lampG, k * 1.1, 4.54, 0, g, false); b.rotation.x = Math.PI / 2; }
-    label(4.0, 0.8, (c, W, H) => { c.fillStyle = '#5C0F22'; c.fillRect(0, 0, W, H); c.fillStyle = '#CFAE6B'; c.font = '700 200px Bodoni'; c.textAlign = 'center'; c.fillText(title, W / 2, 230); c.font = '400 120px Jost'; c.fillText(sub, W / 2, 400); }, 0, 4.75, 3.72, g);
+    label(4.0, 0.8, (c, W, H) => { c.fillStyle = '#5C0F22'; c.fillRect(0, 0, W, H); c.fillStyle = '#CFAE6B'; c.font = '700 200px BodoniTitle'; c.textAlign = 'center'; c.fillText(title, W / 2, 230); c.font = '400 120px Jost'; c.fillText(sub, W / 2, 400); }, 0, 4.75, 3.72, g);
     // caseta
     box(2.2, 2.6, 2.0, MT.ivory, -0.2, 1.3, -5.0, g); box(2.22, 0.9, 2.02, MT.glassD, -0.2, 1.75, -5.0, g, false); box(2.4, 0.15, 2.2, MT.paint, -0.2, 2.68, -5.0, g);
     // semáforo
@@ -153,7 +153,7 @@ export function createCustoms(world, labelLayer) {
   const stampDoc = (gx, txt, color) => {
     const g = new THREE.Group(); g.position.set(gx - 0.2, 1.55, -3.5); scene.add(g);
     const paper = add(new THREE.PlaneGeometry(0.8, 1.1), std('#FBF5EC', 0.8), 0, 0, 0, g, false); paper.rotation.x = -0.25;
-    const ink = canvasTexture(512, 512, (c, W, H) => { c.strokeStyle = color; c.lineWidth = 22; c.beginPath(); c.arc(W / 2, H / 2, 200, 0, 7); c.stroke(); c.lineWidth = 8; c.beginPath(); c.arc(W / 2, H / 2, 160, 0, 7); c.stroke(); c.fillStyle = color; c.font = '700 96px Bodoni'; c.textAlign = 'center'; c.fillText(txt[0], W / 2, H / 2 + 10); c.font = '600 44px Jost'; c.fillText(txt[1], W / 2, H / 2 + 80); });
+    const ink = canvasTexture(512, 512, (c, W, H) => { c.strokeStyle = color; c.lineWidth = 22; c.beginPath(); c.arc(W / 2, H / 2, 200, 0, 7); c.stroke(); c.lineWidth = 8; c.beginPath(); c.arc(W / 2, H / 2, 160, 0, 7); c.stroke(); c.fillStyle = color; c.font = '700 96px BodoniTitle'; c.textAlign = 'center'; c.fillText(txt[0], W / 2, H / 2 + 10); c.font = '600 44px Jost'; c.fillText(txt[1], W / 2, H / 2 + 80); });
     const mark = add(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshBasicMaterial({ map: ink, transparent: true, toneMapped: false, depthWrite: false }), 0, 0.02, 0.06, g, false); mark.rotation.x = -0.25;
     const st = new THREE.Group(); g.add(st); cyl(0.05, 0.06, 0.3, MT.walnut, 0, 0.35, 0, st); cyl(0.2, 0.2, 0.08, MT.gold, 0, 0.16, 0, st);
     return { g, mark, st };
@@ -176,7 +176,7 @@ export function createCustoms(world, labelLayer) {
   const ware = new THREE.Group(); ware.position.set(WARE + 4, 0, -2); scene.add(ware);
   box(9, 6, 10, MT.ivory, 0, 3, 0, ware); box(9.2, 0.5, 10.2, MT.paint, 0, 6.2, 0, ware);
   const door = box(3.4, 3.4, 0.1, std('#7A5A4D', 0.6, 0.3), -4.56, 1.7, 0, ware); door.rotation.y = Math.PI / 2;
-  label(5, 1.0, (c, W, H) => { c.fillStyle = '#5C0F22'; c.font = '700 200px Bodoni'; c.textAlign = 'center'; c.fillText('Almacén', W / 2, 220); c.font = '400 110px Jost'; c.fillText('del importador', W / 2, 400); }, -4.58, 4.6, 0, ware, -Math.PI / 2);
+  label(5, 1.0, (c, W, H) => { c.fillStyle = '#5C0F22'; c.font = '700 200px BodoniTitle'; c.textAlign = 'center'; c.fillText('Almacén', W / 2, 220); c.font = '400 110px Jost'; c.fillText('del importador', W / 2, 400); }, -4.58, 4.6, 0, ware, -Math.PI / 2);
 
   // ---- etiquetas interactivas ----
   const hot = [];
@@ -207,7 +207,7 @@ export function createCustoms(world, labelLayer) {
   const deskW = (p) => p.clone().add(DESK);
   function drawScreen(G, key, fn) { if (G.last === key) return; G.last = key; const c = G.scrTex.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); fn(g, c.width, c.height); G.scrTex.needsUpdate = true; }
   function update(time, drag) {
-    view.az += ((drag.active ? drag.x * 0.1 : 0) - view.az) * 0.12; view.el += ((drag.active ? drag.y * 0.05 : 0) - view.el) * 0.12;
+    view.az += ((drag.active ? -drag.x * 0.1 : 0) - view.az) * 0.12; view.el += ((drag.active ? drag.y * 0.05 : 0) - view.el) * 0.12;
     // documentos: oleada de aparición (sube y gira) y vuelo a la carpeta
     const fpos = folder.position.clone();
     docs.forEach((d, i) => {

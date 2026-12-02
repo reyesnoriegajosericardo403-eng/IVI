@@ -287,7 +287,7 @@ export function createGlobe(world, labelLayer) {
   bigShip.userData.s0 = 0.075; feeder.userData.s0 = 0.045;
 
   function update(time, drag) {
-    dragLon += ((drag.active ? drag.x : 0) * 0.08 - dragLon) * 0.12;
+    dragLon += ((drag.active ? -drag.x : 0) * 0.08 - dragLon) * 0.12;
     for (const [k, ln] of Object.entries(lines)) {
       const p = G[k];
       ln.core.visible = p > 0.0005; if (ln.halo) ln.halo.visible = p > 0.0005;
