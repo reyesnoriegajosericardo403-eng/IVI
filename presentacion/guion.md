@@ -20,16 +20,16 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 | 14 | Documentos y aduana | Natalia | 2 | 82 | 0:41 |
 | 15 | Ruta marítima | Natalia | 3 | 73 | 0:37 |
 | 16 | Costos | Natalia | 2 | 62 | 0:31 |
-| 17 | Riesgos | Natalia | 1 | 44 | 0:22 |
+| 17 | Riesgos | Natalia | 2 | 80 | 0:40 |
 | 18 | Dictamen | Natalia | 3 | 49 | 0:25 |
 
-**Total:** 1540 palabras, ≈ 12:55 de voz, más unos 60 s de animación sin voz en los relevos → 13:30–14:30.
+**Total:** 1576 palabras, ≈ 13:13 de voz, más unos 60 s de animación sin voz en los relevos → 13:30–14:30.
 
 - Diego Arriaga Rodríguez: 2:35
 - Daniel Herrera Hernández: 2:19
 - Tania Mendoza Hurtado: 3:05
 - José Ricardo Reyes Noriega: 2:20
-- Natalia Ximena Romero Rivera: 2:36
+- Natalia Ximena Romero Rivera: 2:54
 
 ---
 
@@ -201,9 +201,11 @@ Generado desde `deck/src/content.js` (no editar a mano). Ritmo de referencia: 12
 
 ## 17. Riesgos — Natalia Ximena Romero Rivera
 
-**Al llegar:** Los mayores riesgos no son regulatorios sino logísticos y financieros: perder la naviera o el transbordo, y no poder cobrar o asegurar.
+**Al llegar:** Ubicamos seis riesgos según su probabilidad y su impacto. Los mayores no son regulatorios sino logísticos y financieros: perder la naviera o el transbordo, y no poder cobrar o asegurar.
 
-**Clic 1:** Los medimos con cinco indicadores: entregas a tiempo y completas, ciclo de pedido, frascos dañados, rechazos documentales y pago puntual a productores.
+**Clic 1:** Cada uno tiene su plan: varios agentes de carga y ruta alterna, revisión legal y bancaria con anticipo parcial, y un embarque piloto para empezar con poco riesgo.
+
+**Clic 2:** Los medimos con cinco indicadores: entregas a tiempo y completas, ciclo de pedido, frascos dañados, rechazos documentales y pago puntual a productores.
 
 
 ## 18. Dictamen — Natalia Ximena Romero Rivera

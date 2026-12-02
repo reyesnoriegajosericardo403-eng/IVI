@@ -230,54 +230,108 @@ export const s16 = {
   },
 };
 
-const RISKS = [
-  ['R1', 'Sin naviera confiable o se pierde el transbordo', 2, 2], ['R2', 'No poder cobrar ni asegurar por restricciones financieras', 2, 2],
-  ['R3', 'Cambios en reglamentos o aranceles', 1, 2], ['R4', 'Rotura de frascos en tránsito', 1, 1], ['R5', 'Estacionalidad de la fruta', 0, 1], ['R6', 'Errores de documentación', 1, 0],
+const RLIST = [
+  ['R1', 'Sin naviera confiable o se pierde el transbordo', 'Varios agentes de carga, reserva anticipada y ruta alterna.'],
+  ['R2', 'No poder cobrar ni asegurar por restricciones financieras', 'Revisión legal y bancaria, anticipo parcial y embarque piloto.'],
+  ['R3', 'Cambios en reglamentos o aranceles', 'Monitoreo con el importador y cláusula de ajuste.'],
+  ['R4', 'Rotura de frascos en tránsito', 'Separadores, un solo nivel de tarimas y seguro amplio.'],
+  ['R5', 'Estacionalidad de la fruta', 'Pulpa congelada y contratos de abasto por temporada.'],
+  ['R6', 'Errores de documentación', 'Lista de verificación y revisión del agente aduanal.'],
 ];
-const KPI = [['≥ 90 %', 'Entregas a tiempo y completas'], ['≤ 28 días', 'Ciclo del pedido a la salida'], ['≤ 1 %', 'Frascos dañados por embarque'], ['0', 'Rechazos documentales'], ['100 %', 'Pagos a productores a tiempo']];
-const CELL = 190, MX0 = 150, MY0 = 300;
-const TONE = [['#4C7A34', '#9C8A3A', '#D8791B'], ['#9C8A3A', '#D8791B', '#B2122F'], ['#D8791B', '#B2122F', '#5C0F22']];
+const KPIS = [
+  { icon: 'clock', from: 0, to: 90, fmt: (v) => `≥ ${Math.round(v)} %`, l: 'Entregas a tiempo y completas' },
+  { icon: 'ship', from: 45, to: 28, fmt: (v) => `≤ ${Math.round(v)} días`, l: 'Del pedido a la salida' },
+  { icon: 'shield', from: 6, to: 1, fmt: (v) => `≤ ${Math.round(v)} %`, l: 'Frascos dañados por embarque' },
+  { icon: 'doc', from: 4, to: 0, fmt: (v) => `${Math.round(v)}`, l: 'Rechazos documentales' },
+  { icon: 'hand', from: 0, to: 100, fmt: (v) => `${Math.round(v)} %`, l: 'Pagos a productores a tiempo' },
+];
 
 export const s17 = {
   id: 's17',
   mount(el) {
     el.innerHTML = `
-    <div class="a on-dark" style="left:96px;top:96px;width:1700px"><h2 class="disp" style="font-size:84px">${ml(['Riesgos que medimos'])}</h2></div>
-    <div class="a mat" style="left:0;top:0;width:900px;height:1080px">
-      ${[0, 1, 2].map((imp) => [0, 1, 2].map((pr) => `<div class="a cell" style="left:${MX0 + pr * (CELL + 8)}px;top:${MY0 + (2 - imp) * (CELL + 8)}px;width:${CELL}px;height:${CELL}px;border-radius:10px;background:${TONE[imp][pr]};opacity:.32"></div>`).join('')).join('')}
-      <span class="a" style="left:${MX0}px;top:${MY0 + 3 * (CELL + 8) + 6}px;width:${3 * CELL + 16}px;text-align:center;font-size:23px;opacity:.8">Probabilidad: baja, media, alta</span>
-      <span class="a" style="left:${MX0 - 110}px;top:${MY0 + 1.5 * (CELL + 8)}px;font-size:23px;opacity:.8;transform:rotate(-90deg);transform-origin:50% 50%;white-space:nowrap">Impacto</span>
-      ${RISKS.map(([k, , pr, imp], i) => `<b class="a rk data" style="left:${MX0 + pr * (CELL + 8) + (i % 2 ? 104 : 24)}px;top:${MY0 + (2 - imp) * (CELL + 8) + (i % 2 ? 104 : 24)}px;width:64px;height:64px;border-radius:50%;background:#FBF5EC;color:#1A060B;display:flex;align-items:center;justify-content:center;font-size:24px">${k}</b>`).join('')}
+    <div class="a" style="left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(22,5,10,.86),rgba(22,5,10,0))"></div>
+    <div class="a scrimL" style="left:0;top:0;width:1150px;height:1080px;background:linear-gradient(90deg,rgba(22,5,10,.92) 0%,rgba(22,5,10,.78) 50%,rgba(22,5,10,0) 100%)"></div>
+    <div class="a scrimB" style="left:0;top:380px;width:1920px;height:700px;background:linear-gradient(0deg,rgba(22,5,10,.95) 45%,rgba(22,5,10,0))"></div>
+    <div class="a on-dark" style="left:96px;top:64px;width:1600px">
+      <h2 class="disp" style="font-size:80px">${ml(['Riesgos que medimos'])}</h2>
+      <div style="position:relative;height:52px;margin-top:10px">${['Seis riesgos, según su probabilidad y su impacto.', 'Cada riesgo tiene su plan.', 'Cinco indicadores para saber si funciona.'].map((c, i) => `<p class="lead c${i}" style="position:absolute;left:0;top:0;font-size:34px">${ml([c])}</p>`).join('')}</div>
     </div>
-    <div class="a on-dark list" style="left:960px;top:300px;width:860px">
-      ${RISKS.map(([k, d], i) => `<div class="ri" style="display:grid;grid-template-columns:70px 1fr;gap:12px;margin-bottom:20px;${i < 2 ? '' : 'opacity:.7'}"><b class="data" style="font-size:28px;color:${i < 2 ? '#CFAE6B' : '#FBF5EC'}">${k}</b><span style="font-size:27px;line-height:1.3">${d}</span></div>`).join('')}
-      <p class="body soft" style="margin-top:14px;font-size:26px">Mitigación: varias cotizaciones, revisión legal y bancaria, anticipo parcial y un embarque piloto.</p>
+    <div class="a on-dark rl" style="left:96px;top:292px;width:740px;display:flex;flex-direction:column;gap:14px">
+      ${RLIST.map(([k, n, m], i) => `<div class="rr" style="display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:baseline">
+        <b class="data" style="font-size:28px;color:${i < 2 ? '#FF9DAA' : '#E2C487'}">${k}</b>
+        <div><span class="n" style="display:block;font-size:26px;line-height:1.28">${n}</span><span class="m" style="display:block;font-size:23px;line-height:1.3;color:#E2C487;margin-top:3px">${icon('shield', 22)} ${m}</span></div></div>`).join('')}
     </div>
-    <div class="a on-dark kpi" style="left:960px;top:290px;width:860px">
-      ${KPI.map(([n, d]) => `<div class="kp" style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:baseline;margin-bottom:26px"><b class="disp data" style="font-size:58px;color:var(--ambar-c);white-space:nowrap">${n}</b><span style="font-size:28px;line-height:1.25">${d}</span></div>`).join('')}
+    <div class="a on-dark kpis" style="left:96px;top:560px;width:1728px;display:grid;grid-template-columns:repeat(5,1fr);gap:28px">
+      ${KPIS.map((k, i) => `<div class="kc" style="border-top:2px solid rgba(207,174,107,.5);padding-top:20px">
+        <span style="color:var(--dorado)">${icon(k.icon, 40)}</span>
+        <span style="display:block;font-size:23px;opacity:.75;margin-top:12px">Meta</span>
+        <b class="disp data kv" style="display:block;font-size:66px;color:var(--dorado);white-space:nowrap">${k.fmt(k.from)}</b>
+        <span style="display:block;font-size:25px;line-height:1.3;margin-top:8px">${k.l}</span>
+        <i class="kb" style="display:block;height:4px;margin-top:18px;border-radius:2px;background:var(--dorado);transform-origin:0 50%"></i></div>`).join('')}
     </div>`;
   },
   build(ctx, t0) {
-    const { M, gsap } = ctx, el = this.el, s16 = ctx.scene('s16');
-    const cells = [...el.querySelectorAll('.cell')], rks = [...el.querySelectorAll('.rk')], ris = [...el.querySelectorAll('.ri')], kps = [...el.querySelectorAll('.kp')];
-    gsap.set(cells, { scale: 0.9, autoAlpha: 0 }); gsap.set(rks, { autoAlpha: 0, y: -40, scale: 0.9 }); gsap.set([...ris, el.querySelector('.list p')], { autoAlpha: 0, x: -12 }); gsap.set(kps, { autoAlpha: 0, y: 16 });
+    const { M, gsap, RS } = ctx, el = this.el, s16 = ctx.scene('s16');
+    const rows = [...el.querySelectorAll('.rr')], ms = [...el.querySelectorAll('.rr .m')], kcs = [...el.querySelectorAll('.kc')], kvs = [...el.querySelectorAll('.kv')], kbs = [...el.querySelectorAll('.kb')];
+    const caps = [0, 1, 2].map((i) => el.querySelector('.c' + i));
+    gsap.set(rows, { autoAlpha: 0, x: -16 }); gsap.set(ms, { autoAlpha: 0, height: 0 }); gsap.set(kcs, { autoAlpha: 0, y: 24 }); gsap.set(kbs, { scaleX: 0 });
+    gsap.set(el.querySelector('.scrimB'), { autoAlpha: 0 });
+    const cam = (o, tt, d = 2) => M.to(RS, { ...o, duration: d, ease: 'inout' }, tt);
+    // relevo: la gráfica de costos se apaga y el tablero de riesgos se levanta en la oscuridad
     ctx.conceal(s16, t0); M.to(s16.querySelector('.chart'), { autoAlpha: 0, duration: 0.5 }, t0); M.to(s16.querySelectorAll('.k,.note'), { autoAlpha: 0, duration: 0.3 }, t0);
     ctx.sceneOff(s16, t0 + 0.7); ctx.sceneOn(el, t0 + 0.4);
     ctx.palette(t0, 1.2, 'crema', 'noche');
-    ctx.reveal(el.querySelector('h2'), t0 + 0.6);
-    M.to(cells, { autoAlpha: 0.32, scale: 1, duration: 0.6, ease: 'out', stagger: 0.03 }, t0 + 0.8);
-    M.to(rks, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.6)', stagger: (i) => [0, 0.08, 0.2, 0.28, 0.34, 0.4][i] }, t0 + 1.3);
-    M.to(cells.filter((_, i) => i === 8), { autoAlpha: 0.85, duration: 0.5, yoyo: true, repeat: 3 }, t0 + 2.2);
-    M.to(ris, { autoAlpha: (i) => (i < 2 ? 1 : 0.7), x: 0, duration: 0.5, ease: 'out', stagger: 0.07 }, t0 + 1.4);
-    M.to(el.querySelector('.list p'), { autoAlpha: 1, x: 0, duration: 0.5 }, t0 + 2.0);
-    let t = t0 + 3.2; ctx.stop(t, 16, 0);
+    Object.assign(RS, { tx: 0, ty: 0, tz: 0, az: -8, el: 84, dist: 46, shift: 420, board: 0, axis: 0, glow: -1 });
+    Object.keys(RS).forEach((k) => { if (/^(drop|shield|lbl)\d$/.test(k)) RS[k] = 0; });
+    ctx.on3d(ctx.risks, t0 + 0.4);
+    cam({ tx: 0, ty: 1.8, tz: 0.6, az: -24, el: 42, dist: 33 }, t0 + 0.5, 3.0);
+    M.to(RS, { board: 1, duration: 2.0, ease: 'power1.out' }, t0 + 0.8);
+    M.to(RS, { axis: 1, duration: 0.6 }, t0 + 2.2);
+    ctx.reveal(el.querySelector('h2'), t0 + 0.7); ctx.reveal(caps[0], t0 + 1.0);
+    // cada riesgo cae en su casilla; los más graves primero
+    [0, 1, 2, 3, 4, 5].forEach((i, j) => {
+      const tt = t0 + 2.4 + j * 0.62;
+      M.to(RS, { ['drop' + i]: 1, duration: 0.9, ease: 'none' }, tt);
+      M.to(RS, { ['lbl' + i]: 1, duration: 0.3 }, tt + 0.7);
+      M.set(RS, { glow: i }, tt + 0.5);
+      M.to(rows[i], { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out' }, tt + 0.5);
+    });
+    M.set(RS, { glow: -1 }, t0 + 6.6);
+    M.to(rows.slice(2), { opacity: 0.62, duration: 0.5 }, t0 + 6.6);
+    let t = t0 + 7.2; ctx.stop(t, 16, 0);
+    // mitigación: un escudo por riesgo, con su plan
     t += 0.06;
-    M.to([...ris, el.querySelector('.list p')], { autoAlpha: 0, x: 12, duration: 0.3, stagger: 0.02 }, t);
-    M.to(kps, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'out', stagger: (i) => [0, 0.07, 0.12, 0.16, 0.19][i] }, t + 0.4);
-    t += 2.0; ctx.stop(t, 16, 1);
+    ctx.conceal(caps[0], t); ctx.reveal(caps[1], t + 0.3);
+    M.to(rows, { opacity: 1, duration: 0.4 }, t);
+    cam({ tx: 0.5, ty: 1.8, tz: 0.4, az: 14, el: 38, dist: 33 }, t, 5.2);
+    [0, 1, 2, 3, 4, 5].forEach((i, j) => {
+      const tt = t + 0.4 + j * 0.75;
+      M.set(RS, { glow: i }, tt);
+      M.to(RS, { ['shield' + i]: 1, duration: 0.8, ease: 'back.out(1.5)' }, tt);
+      M.to(ms[i], { autoAlpha: 1, height: 'auto', duration: 0.5, ease: 'out' }, tt + 0.1);
+    });
+    M.set(RS, { glow: -1 }, t + 5.2);
+    t += 5.8; ctx.stop(t, 16, 1);
+    // indicadores: la cámara sube y el tablero queda como fondo del tablero de control
+    t += 0.06;
+    ctx.conceal(caps[1], t); ctx.reveal(caps[2], t + 0.3);
+    M.to(el.querySelector('.rl'), { autoAlpha: 0, x: -20, duration: 0.5 }, t);
+    M.to(RS, { axis: 0, duration: 0.4 }, t); RISKS_LBL(M, RS, t);
+    M.to(el.querySelector('.scrimL'), { autoAlpha: 0.4, duration: 0.6 }, t);
+    M.to(el.querySelector('.scrimB'), { autoAlpha: 1, duration: 0.8 }, t + 0.3);
+    cam({ tx: 0, ty: -8, tz: 0, az: -10, el: 56, dist: 66, shift: 560 }, t, 2.0);
+    kcs.forEach((c, i) => {
+      const tt = t + 0.7 + i * 0.12, k = KPIS[i], o = { v: k.from };
+      M.to(c, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'out' }, tt);
+      M.fromTo(o, { v: k.from }, { v: k.to, duration: 1.4, ease: 'power2.out', immediateRender: false, onUpdate: () => (kvs[i].textContent = k.fmt(o.v)) }, tt + 0.2);
+      M.to(kbs[i], { scaleX: 1, duration: 1.4, ease: 'power2.out' }, tt + 0.2);
+    });
+    t += 3.0; ctx.stop(t, 16, 2);
     return t;
   },
 };
+const RISKS_LBL = (M, RS, t) => M.to(RS, { lbl0: 0, lbl1: 0, lbl2: 0, lbl3: 0, lbl4: 0, lbl5: 0, duration: 0.4 }, t);
 
 const CONDS = [['Importador verificado', 'que tramite la conformidad EAC'], ['Servicio marítimo y pago confiables', 'naviera con transbordo y banco que acepte la operación'], ['Opinión legal favorable', 'sobre sanciones, antes de firmar']];
 const TEAM = ['Diego Arriaga Rodríguez', 'Daniel Herrera Hernández', 'Tania Mendoza Hurtado', 'José Ricardo Reyes Noriega', 'Natalia Ximena Romero Rivera'];
@@ -303,7 +357,8 @@ export const s18 = {
     const { M, gsap, J } = ctx, el = this.el, s17 = ctx.scene('s17');
     const cds = [...el.querySelectorAll('.cd')], nms = [...el.querySelectorAll('.nm')];
     gsap.set(cds, { autoAlpha: 0, x: -14 }); gsap.set(nms, { autoAlpha: 0, y: 12 });
-    ctx.conceal(s17, t0); M.to(s17.querySelectorAll('.cell,.rk,.kp'), { autoAlpha: 0, duration: 0.4, stagger: 0.01 }, t0);
+    ctx.conceal(s17, t0); M.to(s17.querySelectorAll('.kc'), { autoAlpha: 0, y: 20, duration: 0.4, stagger: 0.04 }, t0);
+    M.to(ctx.RS, { dist: 70, el: 80, duration: 1.0, ease: 'inout' }, t0); ctx.on3d(ctx.risks, t0 + 0.9, 0);
     ctx.sceneOff(s17, t0 + 0.7); ctx.sceneOn(el, t0 + 0.4);
     ctx.palette(t0, 1.4, 'noche', 'guinda');
     // los tres frascos vuelven a escena: el viaje terminó en una mesa rusa

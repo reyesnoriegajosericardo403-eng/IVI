@@ -102,8 +102,9 @@ export const SLIDES = [
     'Con transporte, despacho, flete y seguro, el valor CIF es de 39 403 dólares: unos 2.49 por frasco.',
     'Con arancel promedio de 11.3 % e IVA de 22 %, el costo de importación llega a 53 520 dólares; 9 651 son IVA acreditable. Son estimaciones, no cotizaciones.',
   ] },
-  { n: 17, id: 's17', who: 'natalia', title: 'Riesgos', sec: 30, steps: [
-    'Los mayores riesgos no son regulatorios sino logísticos y financieros: perder la naviera o el transbordo, y no poder cobrar o asegurar.',
+  { n: 17, id: 's17', who: 'natalia', title: 'Riesgos', sec: 45, steps: [
+    'Ubicamos seis riesgos según su probabilidad y su impacto. Los mayores no son regulatorios sino logísticos y financieros: perder la naviera o el transbordo, y no poder cobrar o asegurar.',
+    'Cada uno tiene su plan: varios agentes de carga y ruta alterna, revisión legal y bancaria con anticipo parcial, y un embarque piloto para empezar con poco riesgo.',
     'Los medimos con cinco indicadores: entregas a tiempo y completas, ciclo de pedido, frascos dañados, rechazos documentales y pago puntual a productores.',
   ] },
   { n: 18, id: 's18', who: 'natalia', title: 'Dictamen', sec: 25, steps: [

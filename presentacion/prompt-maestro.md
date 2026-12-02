@@ -90,3 +90,9 @@ Nuevo clic en «Empaque y contenedor» que muestra **cómo se acomoda y protege*
 
 ## 5. Verificación
 Capturas de cada clic y de las transiciones nuevas; prueba de arrastre en las seis escenas 3D; guion y PDF de estudio actualizados con el clic nuevo.
+
+## 6. «Riesgos que medimos» como escena
+- **Tablero 3D** de probabilidad × impacto: las casillas se levantan según su gravedad (verde → burdeos) y llevan ejes rotulados.
+- **Cada riesgo es un objeto** que cae en su casilla, del más grave al menor: buque (R1), monedas con candado (R2), reglamento sellado (R3), frasco con grieta (R4), fresa de temporada (R5) y documentos con error (R6). La lista de la izquierda se enciende al mismo tiempo.
+- **Mitigación:** un escudo dorado cubre cada objeto mientras aparece su plan (Tabla 21 del documento).
+- **Indicadores:** la cámara se aleja y cinco metas cuentan hasta su valor (≥ 90 %, ≤ 28 días, ≤ 1 %, 0, 100 %).

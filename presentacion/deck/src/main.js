@@ -9,6 +9,7 @@ import { createShip } from './world/ship.js';
 import { createPlant } from './world/plant.js';
 import { createCustoms } from './world/customs.js';
 import { createChannels } from './world/channels.js';
+import { createRisks } from './world/risks.js';
 import { SLIDES, TEAM } from './content.js';
 import * as A from './slides/a.js';
 import * as B from './slides/b.js';
@@ -35,7 +36,7 @@ function fit() {
 let bg;
 try { bg = createBg($('#bg')); } catch (e) { $('#bg').style.background = 'linear-gradient(135deg,#5E0618,#B2122F 55%,#D8791B)'; bg = { mix() {} }; }
 const stub = (extra) => ({ P: { on: 0 }, update() {}, ...extra });
-let jars, globe, cont, ship, plant, customs, channels;
+let jars, globe, cont, ship, plant, customs, channels, risks;
 try {
   world = createWorld($('#world'));
   world.renderer.shadowMap.enabled = true; world.renderer.shadowMap.type = world.THREE.PCFSoftShadowMap;
@@ -45,11 +46,12 @@ try {
   plant = world.add(createPlant(world, $('#lbl-plant')));
   customs = world.add(createCustoms(world, $('#lbl-customs')));
   channels = world.add(createChannels(world, $('#lbl-channels')));
+  risks = world.add(createRisks(world, $('#lbl-risks')));
   jars = world.add(createJars(world));
 } catch (e) {
   console.warn('Sin WebGL: escenas 3D desactivadas', e);
   world = null;
-  jars = stub({ J: { fresa: {}, mango: {}, guayaba: {} } }); globe = stub({ G: {}, L: {} }); cont = stub({ S: {} }); ship = stub({ S: {} }); plant = stub({ S: {} }); customs = stub({ S: {} }); channels = stub({ S: {} });
+  jars = stub({ J: { fresa: {}, mango: {}, guayaba: {} } }); globe = stub({ G: {}, L: {} }); cont = stub({ S: {} }); ship = stub({ S: {} }); plant = stub({ S: {} }); customs = stub({ S: {} }); channels = stub({ S: {} }); risks = stub({ S: {} });
 }
 addEventListener('resize', fit); fit();
 document.fonts && document.fonts.ready.then(() => jars.redraw && jars.redraw());
@@ -60,7 +62,7 @@ const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
 const stops = [], meta = [];
 const lines = (t) => gsap.utils.toArray(t).flatMap((e) => (e.classList && e.classList.contains('ln') ? [e] : [...e.querySelectorAll('.ln')]));
 const ctx = {
-  M, gsap, bg, palette: (t, d, a, b) => palette(M, t, d, a, b, bg), world, jars, J: jars.J, globe, G: globe.G, GL: globe.L, cont, CS: cont.S, ship, SS: ship.S, plant, PS: plant.S, customs, CU: customs.S, channels, CH: channels.S, reduced,
+  M, gsap, bg, palette: (t, d, a, b) => palette(M, t, d, a, b, bg), world, jars, J: jars.J, globe, G: globe.G, GL: globe.L, cont, CS: cont.S, ship, SS: ship.S, plant, PS: plant.S, customs, CU: customs.S, channels, CH: channels.S, risks, RS: risks.S, reduced,
   stop(t, slide, step) { stops.push(t); meta.push({ slide, step }); },
   pad(t) { M.set({}, {}, t); },
   // texto revelado desde una máscara, con desenfoque que se disuelve; cascada no uniforme
@@ -118,7 +120,7 @@ window.__M = M; window.__stops = stops; window.__world = world;
 
 // ---- render y ambiente ----
 const t0 = performance.now();
-const lblLayers = { globe: $('#lbl-globe'), container: $('#lbl-container'), ship: $('#lbl-ship'), plant: $('#lbl-plant'), customs: $('#lbl-customs'), channels: $('#lbl-channels') };
+const lblLayers = { globe: $('#lbl-globe'), container: $('#lbl-container'), ship: $('#lbl-ship'), plant: $('#lbl-plant'), customs: $('#lbl-customs'), channels: $('#lbl-channels'), risks: $('#lbl-risks') };
 gsap.ticker.add(() => {
   const time = (performance.now() - t0) / 1000;
   if (reduced) jars.J && Object.values(jars.J).forEach((j) => (j.float = 0));
