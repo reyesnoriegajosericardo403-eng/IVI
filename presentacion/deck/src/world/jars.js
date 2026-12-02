@@ -16,25 +16,25 @@ const R = 0.333, LABEL_R = 0.3348, FRONT = Math.PI * 1.15, BACK = Math.PI * 0.75
 async function drawFront(f, tex) {
   const img = await svgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">${f.fruit(1)}</svg>`);
   const c = tex.image, g = c.getContext('2d'), W = c.width, H = c.height;
-  g.fillStyle = '#FEF6EB'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#FBF5EC'; g.fillRect(0, 0, W, H);
   g.fillStyle = f.accent; g.fillRect(0, 0, W, 118); g.fillRect(0, H - 54, W, 54);
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#FFF7EC'; g.font = '800 82px Alegreya, serif';
+  g.fillStyle = '#FBF5EC'; g.font = '700 84px Bodoni, serif';
   if ('letterSpacing' in g) g.letterSpacing = '8px';
   g.fillText('TONALLI', W / 2 + 4, 90);
   if ('letterSpacing' in g) g.letterSpacing = '0px';
   if (img) g.drawImage(img, W / 2 - 92, 132, 184, 184);
-  g.fillStyle = f.accent; g.font = '700 52px Alegreya, serif'; g.fillText(f.es, W / 2, 372);
-  g.fillStyle = '#7A5A4D'; g.font = '500 36px "Golos Text", sans-serif'; g.fillText(f.ru, W / 2, 424);
-  g.fillStyle = '#FFF7EC'; g.font = '600 27px "Golos Text", sans-serif'; g.fillText('300 g    Hecho en México', W / 2, H - 17);
+  g.fillStyle = f.accent; g.font = 'italic 600 54px Bodoni, serif'; g.fillText(f.es, W / 2, 372);
+  g.fillStyle = '#7A5A4D'; g.font = '500 36px Jost, sans-serif'; g.fillText(f.ru, W / 2, 424);
+  g.fillStyle = '#FBF5EC'; g.font = '600 27px Jost, sans-serif'; g.fillText('300 g    Hecho en México', W / 2, H - 17);
   tex.needsUpdate = true;
 }
 
 function drawBack(f, tex) {
   const c = tex.image, g = c.getContext('2d'), W = c.width, H = c.height;
-  g.fillStyle = '#FEF6EB'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#FBF5EC'; g.fillRect(0, 0, W, H);
   g.fillStyle = f.accent; g.fillRect(0, 0, W, 60);
-  g.fillStyle = '#FFF7EC'; g.font = '700 30px "Golos Text", sans-serif'; g.textAlign = 'left'; g.fillText(f.ru, 74, 42);
+  g.fillStyle = '#FBF5EC'; g.font = '700 30px Jost, sans-serif'; g.textAlign = 'left'; g.fillText(f.ru, 74, 42);
   const rows = [
     `Состав: ${f.ruFruit}, сахар, пектин, лимонная кислота`,
     'Масса нетто: 300 г',
@@ -45,13 +45,13 @@ function drawBack(f, tex) {
     'Импортёр: ООО «…», Санкт-Петербург, Россия',
     'Пищевая ценность на 100 г: углеводы 62 г, 250 ккал',
   ];
-  const num = (n, x, y) => { g.fillStyle = f.accent; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 19px "Golos Text"'; g.textAlign = 'center'; g.fillText(n, x, y + 7); g.textAlign = 'left'; };
+  const num = (n, x, y) => { g.fillStyle = f.accent; g.beginPath(); g.arc(x, y, 16, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 19px Jost'; g.textAlign = 'center'; g.fillText(n, x, y + 7); g.textAlign = 'left'; };
   num(1, 40, 31);
-  rows.forEach((r, i) => { const y = 102 + i * 44; num(i + 2, 40, y - 8); g.fillStyle = '#3A1F1A'; g.font = '500 23px "Golos Text", sans-serif'; g.fillText(r, 74, y); });
+  rows.forEach((r, i) => { const y = 102 + i * 44; num(i + 2, 40, y - 8); g.fillStyle = '#1A060B'; g.font = '500 23px Jost, sans-serif'; g.fillText(r, 74, y); });
   // EAC + código de barras
   const y0 = H - 92; num(10, 40, y0 + 30);
-  g.strokeStyle = '#3A1F1A'; g.lineWidth = 4; g.strokeRect(74, y0, 150, 62);
-  g.fillStyle = '#3A1F1A'; g.font = '800 46px "Golos Text"'; g.fillText('EAC', 92, y0 + 48);
+  g.strokeStyle = '#1A060B'; g.lineWidth = 4; g.strokeRect(74, y0, 150, 62);
+  g.fillStyle = '#1A060B'; g.font = '800 46px Jost'; g.fillText('EAC', 92, y0 + 48);
   for (let i = 0; i < 70; i++) { const w = (i * 7) % 3 + 1; g.fillRect(W - 360 + i * 4.6, y0, w, 62); }
   tex.needsUpdate = true;
 }
@@ -106,10 +106,10 @@ function buildJar(f, env) {
 export function createJars(world) {
   const scene = new THREE.Scene();
   const { cam, k, toWorld } = stageCamera(26, 14);
-  scene.add(new THREE.HemisphereLight('#FFF1DC', '#3A1F1A', 0.9));
+  scene.add(new THREE.HemisphereLight('#FFF1DC', '#1A060B', 0.9));
   const key = new THREE.DirectionalLight('#FFE3BD', 2.4); key.position.set(-4, 6, 7); scene.add(key);
   const rim = new THREE.DirectionalLight('#FFD08A', 2.2); rim.position.set(6, 3, -5); scene.add(rim);
-  const fill = new THREE.DirectionalLight('#FFF7EC', 0.6); fill.position.set(3, -2, 6); scene.add(fill);
+  const fill = new THREE.DirectionalLight('#FBF5EC', 0.6); fill.position.set(3, -2, 6); scene.add(fill);
 
   const shadowTex = canvasTexture(256, 128, (g) => {
     const r = g.createRadialGradient(128, 64, 0, 128, 64, 128); r.addColorStop(0, 'rgba(25,6,8,.55)'); r.addColorStop(1, 'rgba(25,6,8,0)');

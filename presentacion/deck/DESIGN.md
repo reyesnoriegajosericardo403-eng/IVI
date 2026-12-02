@@ -1,23 +1,19 @@
 # DESIGN — sistema visual del deck
 
-## Color (marca, cerrada)
+## Color — «Confitería de autor»
 | Token | Hex | Uso |
 |---|---|---|
-| guinda | #7E0C20 | títulos sobre claro, base de escenas oscuras |
-| fresa | #B2122F | acento principal, alerta (con rayado) |
-| ambar | #D8791B | mango, líneas de ruta terrestre |
-| dorado | #D6A430 | tapas, ruta marítima |
-| ambar-claro | #F2A33A | señal activa, progreso |
-| guayaba | #B84A66 | tercer sabor |
-| hoja | #4C7A34 | estados «listo», México en exportación |
-| cafe | #7A5A4D | empaque, comprador |
-| cafe-oscuro | #3A1F1A | océanos, fondos nocturnos |
-| crema | #FFF7EC | texto sobre oscuro, papel |
+| noche | #1A060B | fondos oscuros, texto sobre claro |
+| burdeos | #5C0F22 | títulos sobre claro, estructura, máquinas |
+| fresa | #B2122F | acento, quién paga (Tonalli) |
+| oro champaña | #CFAE6B | filetes, cifras, señal activa, riesgo del comprador |
+| marfil | #FBF5EC | texto sobre oscuro, papel |
+| hoja fresca | #8FB36B | estados aprobados, fase de recepción |
+| mango / guayaba | #D8791B / #B84A66 | sabores |
 
 ## Tipografía
-- Voz: **Alegreya** 500–800 (+ itálica para citas). Títulos 76–112 px, interlínea 1.02, tracking −0.01em, `text-wrap: balance`.
-- Datos: **Golos Text** 400–700, `font-variant-numeric: tabular-nums`. Etiquetas 26–30 px en minúscula de oración.
-- Escala: 112 / 88 / 64 / 40 / 32 / 28.
+- Voz y títulos: **Bodoni Moda** 600–700 (alto contraste; itálica para sabores y frases). Títulos 70–104 px, nunca por debajo de 40 px.
+- Texto, datos y cirílico: **Jost** 400–600, cifras tabulares.
 
 ## Composición
 - Margen seguro 96 px. Columna de lectura izquierda 96–816 px. Tercio inferior para el nombre del expositor (cintillo documental).

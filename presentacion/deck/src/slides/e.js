@@ -1,69 +1,104 @@
 // Bloque 5 · Natalia: documentos y aduana, ruta marítima, costos, riesgos y dictamen.
 import { ml, lt, icon } from '../ui.js';
 
-const DOCS = [
-  ['Contrato de compraventa', 'Tonalli e importador'], ['Factura comercial y CFDI', 'Tonalli'], ['Lista de empaque', 'Tonalli'], ['Carta de instrucciones', 'Tonalli'],
-  ['Pedimento de exportación A1', 'Agente aduanal'], ['Conocimiento de embarque', 'Naviera'], ['Póliza de seguro', 'Aseguradora'], ['Certificado de origen', 'Si se solicita'],
-  ['Certificado de libre venta', 'COFEPRIS, si se solicita'], ['Declaración de conformidad EAC', 'Importador'], ['Declaración de importación', 'Importador o agente ruso'],
-];
 const MX = ['Contrato y factura con CFDI de comercio exterior', 'Agente aduanal y ventanilla única (VUCTE)', 'Pedimento A1 y documentos electrónicos', 'Presentación en aduana y selección automatizada', 'Ingreso al recinto, carga a bordo y conocimiento de embarque', 'Seguro y envío de documentos al importador'];
 const RU = ['Arribo y descarga en San Petersburgo', 'Declaración aduanera electrónica', 'Conformidad EAC y etiqueta en ruso', 'Pago de arancel e IVA', 'Revisión documental o física', 'Liberación y entrega al almacén'];
 
 export const s14 = {
   id: 's14',
   mount(el) {
-    const col = (cls, title, color, items, start) => `<div class="a on-light ${cls}" style="left:${cls === 'mx' ? 96 : 1000}px;top:250px;width:820px">
-      <h3 class="disp" style="font-size:52px;color:${color}">${ml([title])}</h3>
-      <div style="margin-top:24px;position:relative">
-        <i class="line" style="position:absolute;left:21px;top:20px;bottom:20px;width:3px;background:${color};opacity:.35;transform-origin:50% 0"></i>
-        ${items.map((s, i) => `<div class="st" style="display:flex;gap:22px;align-items:center;margin-bottom:22px;position:relative"><b class="data" style="flex:none;width:44px;height:44px;border-radius:50%;background:${color};color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px">${start + i}</b><span style="font-size:28px;line-height:1.25">${s}</span></div>`).join('')}
-      </div></div>`;
+    const steps = (cls, items, start, color) => `<div class="a on-dark capbox ${cls}">${items.map((s, i) => `<div class="st"><b class="data" style="color:${color}">${start + i}</b><span>${s}</span></div>`).join('')}</div>`;
     el.innerHTML = `
-    <div class="a on-light" style="left:96px;top:96px;width:1500px"><h2 class="disp" style="font-size:84px">${ml(['Once documentos, dos aduanas'])}</h2></div>
-    <div class="a docs" style="left:0;top:0;width:1920px;height:1080px">
-      ${DOCS.map(([a, b], i) => `<div class="a doc" style="left:${150 + (i % 4) * 420}px;top:${250 + Math.floor(i / 4) * 212}px;width:380px;height:176px;background:#FFFDF8;border:1px solid rgba(58,31,26,.14);box-shadow:0 22px 34px -24px rgba(58,31,26,.55);padding:22px 26px;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)">
-        <span style="color:var(--fresa)">${icon('doc', 34)}</span>
-        <b style="display:block;font-family:Alegreya;font-weight:700;font-size:29px;line-height:1.1;color:var(--cafe-o);margin-top:8px">${a}</b>
-        <span style="display:block;font-size:22px;color:#6A4A3E;margin-top:6px">${b}</span></div>`).join('')}
+    <div class="a" style="left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(22,5,10,.86),rgba(22,5,10,0))"></div>
+    <div class="a" style="left:0;top:380px;width:1400px;height:700px;background:radial-gradient(ellipse 1150px 620px at 0% 100%,rgba(22,5,10,.9) 0%,rgba(22,5,10,.7) 45%,rgba(22,5,10,0) 100%)"></div>
+    <div class="a on-dark" style="left:96px;top:64px;width:1600px">
+      <h2 class="disp" style="font-size:80px">${ml(['Once documentos, dos aduanas'])}</h2>
+      <div style="position:relative;height:52px;margin-top:10px">
+        ${['El expediente del embarque. Toca cada hoja para ver para qué sirve.', 'Exportación en Veracruz', 'Importación en San Petersburgo'].map((c, i) => `<p class="lead c${i}" style="position:absolute;left:0;top:0;font-size:34px">${ml([c])}</p>`).join('')}
+      </div>
     </div>
-    ${col('mx', 'Exportación en México', '#4C7A34', MX, 1)}
-    ${col('ru', 'Importación en Rusia', '#7E0C20', RU, 7)}
-    <p class="a on-light body soft foot" style="left:96px;top:960px;width:1700px;font-size:26px">${ml(['La exportación paga IVA 0 %. Con la documentación completa, la liberación en Rusia toma alrededor de un día hábil.'])}</p>
-    ${lt('natalia', 'on-light')}`;
+    ${steps('mx', MX, 1, '#8FB36B')}
+    ${steps('ru', RU, 7, '#E0546C')}
+    <p class="a on-dark body soft foot" style="left:96px;bottom:60px;width:1100px;font-size:25px">${ml(['La exportación paga IVA 0 %. Con la documentación completa, la liberación en Rusia toma alrededor de un día hábil.'])}</p>
+    ${lt('natalia')}`;
   },
   build(ctx, t0) {
-    const { M, gsap, SS } = ctx, el = this.el, s13 = ctx.scene('s13');
-    const docs = [...el.querySelectorAll('.doc')];
-    const mx = el.querySelector('.mx'), ru = el.querySelector('.ru');
-    gsap.set(docs, { autoAlpha: 0, y: 60, rotation: (i) => [-4, 3, -2, 5, -3, 2, -5, 4, -1, 3, -4][i] });
-    gsap.set([...mx.querySelectorAll('.st'), ...ru.querySelectorAll('.st')], { autoAlpha: 0, x: -14 });
-    gsap.set(el.querySelectorAll('.line'), { scaleY: 0 });
-    // relevo: la cámara se aleja del muelle; los documentos del embarque caen sobre la mesa
-    ctx.conceal(s13, t0); M.to(s13.querySelectorAll('.inc .bar, .inc .nd'), { autoAlpha: 0, duration: 0.4, stagger: 0.02 }, t0);
-    M.to(SS, { el: 60, dist: 160, duration: 1.4, ease: 'inout' }, t0);
-    ctx.on3d(ctx.ship, t0 + 1.2, 0);
-    ctx.sceneOff(s13, t0 + 0.9); ctx.sceneOn(el, t0 + 0.6);
-    ctx.palette(t0 + 0.2, 1.2, 'noche', 'crema');
-    ctx.reveal(el.querySelector('h2'), t0 + 0.9);
-    M.to(docs, { autoAlpha: 1, y: 0, rotation: (i) => [-1.5, 1, -0.5, 1.5, -1, 0.5, -1.5, 1, -0.5, 1, -1][i], duration: 0.8, ease: 'out', stagger: (i) => 0.06 * i * (1 - i * 0.03) }, t0 + 1.1);
-    ctx.lowerThird(el, t0 + 1.8);
-    let t = t0 + 3.4; ctx.stop(t, 13, 0);
-    // México: los documentos se apilan y aparece el procedimiento
-    t += 0.06; ctx.hideLT(el, t);
-    M.to(docs, { x: (i) => 1500 - (150 + (i % 4) * 420) + i * 6, y: (i) => -(250 + Math.floor(i / 4) * 212) + 40 + i * 5, scale: 0.42, rotation: (i) => (i % 2 ? 4 : -4), duration: 1.1, ease: 'inout', stagger: 0.025 }, t);
-    M.to(el.querySelector('.docs'), { autoAlpha: 0, duration: 0.5 }, t + 1.0);
-    ctx.reveal(mx.querySelector('h3'), t + 0.6);
-    M.to(mx.querySelector('.line'), { scaleY: 1, duration: 1.4, ease: 'inout' }, t + 0.7);
-    M.to(mx.querySelectorAll('.st'), { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out', stagger: 0.09 }, t + 0.8);
-    t += 2.4; ctx.stop(t, 13, 1);
-    // Rusia
+    const { M, gsap, SS, CU } = ctx, el = this.el, s13 = ctx.scene('s13');
+    const P = ctx.customs.POS || { DESK: { x: -8, z: 9 }, GMX: 14, PORT: 30, GRU: 70, WARE: 84 };
+    const mx = el.querySelector('.mx'), ru = el.querySelector('.ru'), mxs = [...mx.querySelectorAll('.st')], rus = [...ru.querySelectorAll('.st')];
+    gsap.set([mx, ru], { autoAlpha: 0 }); gsap.set([...mxs, ...rus], { opacity: 0.3 });
+    // cámara: el sujeto queda a la derecha del texto
+    const cam = (x, y, z, az, elv, dist, tt, dur = 2, off = 0.2) => { const a = (az * Math.PI) / 180, o = dist * off; M.to(CU, { tx: x - Math.cos(a) * o, ty: y, tz: z + Math.sin(a) * o, az, el: elv, dist, duration: dur, ease: 'inout' }, tt); };
+    const light = (s, tt) => M.to(s, { opacity: 1, duration: 0.4 }, tt);
+    // relevo: la cámara deja el muelle del CIF y baja sobre la mesa del expediente
+    ctx.conceal(s13, t0); M.to(s13.querySelectorAll('.inc'), { autoAlpha: 0, duration: 0.4 }, t0);
+    M.to(SS, { el: 60, dist: 160, duration: 1.2, ease: 'inout' }, t0);
+    ctx.on3d(ctx.ship, t0 + 1.1, 0);
+    Object.assign(CU, { tx: P.DESK.x - 0.7, ty: 0.95, tz: P.DESK.z + 0.1, az: 0, el: 84, dist: 7, docsUp: 0, docsIn: 0, lid: 0, docHot: 0, gateHot: 0, t1: -14, semMX: 0, stampMX: 0, barMX: 0, lift: 0, sail: 0, cold: 0, t2: 56, semRU: 0, stampRU: 0, pay: 0, barRU: 0, door: 0 });
+    ctx.on3d(ctx.customs, t0 + 0.8);
+    ctx.sceneOff(s13, t0 + 1.0); ctx.sceneOn(el, t0 + 0.6);
+    M.to(CU, { el: 58, dist: 3.4, tx: P.DESK.x - 1.0, tz: P.DESK.z - 0.22, duration: 2.6, ease: 'inout' }, t0 + 0.8);
+    M.to(CU, { docsUp: 1, duration: 2.6, ease: 'none' }, t0 + 1.2);
+    ctx.reveal(el.querySelector('h2'), t0 + 1.0);
+    ctx.reveal(el.querySelector('.c0'), t0 + 1.4);
+    ctx.lowerThird(el, t0 + 2.0);
+    M.to(CU, { docHot: 1, duration: 0.5 }, t0 + 3.6);
+    let t = t0 + 4.2; ctx.stop(t, 13, 0);
+
+    // ===== México: el expediente se cierra, el camión llega a la garita y sube al buque =====
     t += 0.06;
-    M.to(mx, { opacity: 0.55, duration: 0.5 }, t);
-    ctx.reveal(ru.querySelector('h3'), t + 0.1);
-    M.to(ru.querySelector('.line'), { scaleY: 1, duration: 1.4, ease: 'inout' }, t + 0.2);
-    M.to(ru.querySelectorAll('.st'), { autoAlpha: 1, x: 0, duration: 0.5, ease: 'out', stagger: 0.09 }, t + 0.3);
-    ctx.reveal(el.querySelector('.foot'), t + 1.0);
-    t += 2.2; ctx.stop(t, 13, 2);
+    ctx.conceal(el.querySelector('.c0'), t); ctx.hideLT(el, t); M.to(CU, { docHot: 0, duration: 0.3 }, t);
+    M.to(CU, { docsIn: 11, duration: 3.0, ease: 'power1.inOut' }, t + 0.2);
+    cam(P.DESK.x + 0.4, 0.95, P.DESK.z, 18, 50, 2.8, t + 0.2, 2.6, 0.1);
+    M.to(CU, { lid: 1, duration: 0.6 }, t + 3.2);
+    gsap.set(mx, { y: 20 }); M.to(mx, { autoAlpha: 1, y: 0, duration: 0.6 }, t + 3.4);
+    ctx.reveal(el.querySelector('.c1'), t + 3.6);
+    light(mxs[0], t + 3.6);
+    // viaje a la garita: el camión entra
+    cam(P.GMX - 1, 1.8, 0, 38, 14, 24, t + 3.8, 2.6);
+    M.to(CU, { t1: 9.7, duration: 3.2, ease: 'power2.out' }, t + 3.8);
+    light(mxs[1], t + 4.6); light(mxs[2], t + 5.4);
+    // selección automatizada y sello del pedimento
+    light(mxs[3], t + 7.0);
+    M.to(CU, { semMX: 0.99, duration: 1.2, ease: 'none' }, t + 6.8); M.set(CU, { semMX: 1 }, t + 8.0);
+    cam(P.GMX - 0.2, 1.6, -3.5, 14, 14, 4.4, t + 7.2, 1.4, 0.14);
+    M.to(CU, { stampMX: 1, duration: 1.0, ease: 'none' }, t + 8.2);
+    M.to(CU, { stampMX: 2, duration: 0.5 }, t + 9.6);
+    // pluma arriba y carga a bordo
+    cam(P.PORT - 4, 4, -2, 40, 18, 32, t + 9.6, 2.6);
+    M.to(CU, { barMX: 1, duration: 0.8 }, t + 9.8);
+    M.to(CU, { t1: 30.9, duration: 2.6, ease: 'power2.inOut' }, t + 10.2);
+    light(mxs[4], t + 12.4);
+    M.to(CU, { lift: 1, duration: 2.2, ease: 'none' }, t + 12.6);
+    light(mxs[5], t + 14.4);
+    M.set(CU, { gateHot: 1 }, t + 14.8);
+    t += 15.4; ctx.stop(t, 13, 1);
+
+    // ===== Rusia: el buque zarpa, la garita revisa, cobra y libera =====
+    t += 0.06;
+    M.set(CU, { gateHot: 0 }, t);
+    M.to(mx, { autoAlpha: 0, duration: 0.4 }, t); ctx.conceal(el.querySelector('.c1'), t);
+    M.to(CU, { sail: 1, duration: 3.4, ease: 'power1.in' }, t);
+    M.to(CU, { cold: 1, duration: 2.4 }, t + 0.8);
+    cam(P.PORT + 8, 6, -6, 60, 26, 44, t, 1.8);
+    cam(P.GRU - 1, 1.8, 0, 36, 14, 24, t + 1.8, 2.2);
+    gsap.set(ru, { y: 20 }); M.to(ru, { autoAlpha: 1, y: 0, duration: 0.6 }, t + 2.0);
+    ctx.reveal(el.querySelector('.c2'), t + 2.1);
+    M.to(CU, { t2: 65.7, duration: 2.4, ease: 'power2.out' }, t + 2.2);
+    light(rus[0], t + 2.4); light(rus[1], t + 3.4);
+    cam(P.GRU - 0.2, 1.6, -3.5, 14, 14, 4.4, t + 4.2, 1.4, 0.14);
+    light(rus[2], t + 4.8); M.to(CU, { stampRU: 1, duration: 1.0, ease: 'none' }, t + 4.8); M.to(CU, { stampRU: 2, duration: 0.5 }, t + 6.0);
+    cam(P.GRU - 0.2, 3.2, -3.9, 4, 8, 5.4, t + 5.8, 1.2, 0.16);
+    light(rus[3], t + 6.6); M.to(CU, { pay: 1, duration: 1.4, ease: 'power1.out' }, t + 6.6);
+    cam(P.GRU + 2, 1.8, 0, 34, 14, 24, t + 8.0, 1.4);
+    light(rus[4], t + 8.2); M.to(CU, { semRU: 0.99, duration: 0.8, ease: 'none' }, t + 8.2); M.set(CU, { semRU: 1 }, t + 9.0);
+    light(rus[5], t + 9.0); M.to(CU, { barRU: 1, duration: 0.8 }, t + 9.1);
+    M.to(CU, { door: 1, duration: 1.0 }, t + 9.4);
+    cam(P.WARE - 2, 2, 0, 30, 14, 26, t + 9.4, 2.4);
+    M.to(CU, { t2: 86, duration: 2.4, ease: 'power2.inOut' }, t + 9.6);
+    ctx.reveal(el.querySelector('.foot'), t + 10.6);
+    M.set(CU, { gateHot: 2 }, t + 11.4);
+    t += 12.2; ctx.stop(t, 13, 2);
     return t;
   },
 };
@@ -77,7 +112,7 @@ export const s15 = {
       <h2 class="disp" style="font-size:84px">${ml(['La ruta'])}</h2>
       <div class="rows" style="margin-top:40px">
         <div class="row q0">${icon('ship')}<div>${ml(['<b>Veracruz y el Atlántico</b>', '<span>Camión a Veracruz y buque</span>', '<span>hacia el norte de Europa.</span>'])}</div></div>
-        <div class="row q1"><svg class="ic" viewBox="0 0 24 24" width="48" height="48"><rect x="3" y="3" width="18" height="18" fill="none" stroke="#F2A33A" stroke-width="1.6"/><path d="M3 9l6-6M3 15L15 3M3 21L21 3M9 21l12-12M15 21l6-6" stroke="#B2122F" stroke-width="2"/></svg><div>${ml(['<b>Zonas que evitamos</b>', '<span>Mar Negro, en guerra; Mar Rojo</span>', '<span>y Golfo de Adén, con ataques a buques.</span>', '<span>Descartamos Novorossiysk.</span>'])}</div></div>
+        <div class="row q1"><svg class="ic" viewBox="0 0 24 24" width="48" height="48"><rect x="3" y="3" width="18" height="18" fill="none" stroke="#CFAE6B" stroke-width="1.6"/><path d="M3 9l6-6M3 15L15 3M3 21L21 3M9 21l12-12M15 21l6-6" stroke="#B2122F" stroke-width="2"/></svg><div>${ml(['<b>Zonas que evitamos</b>', '<span>Mar Negro, en guerra; Mar Rojo</span>', '<span>y Golfo de Adén, con ataques a buques.</span>', '<span>Descartamos Novorossiysk.</span>'])}</div></div>
         <div class="row q2">${icon('arrows')}<div>${ml(['<b>Transbordo en Róterdam</b>', '<span>Un buque alimentador cruza los</span>', '<span>estrechos daneses y el Báltico.</span>'])}</div></div>
       </div>
       <div class="days" style="margin-top:40px"><b class="disp data" style="font-size:104px;color:var(--ambar-c)">35–45</b><span class="body" style="display:block">días puerta a puerta, estimados</span></div>
@@ -86,9 +121,10 @@ export const s15 = {
   build(ctx, t0) {
     const { M, gsap, G, GL } = ctx, el = this.el, s14 = ctx.scene('s14');
     const days = el.querySelector('.days'); gsap.set(days, { autoAlpha: 0 });
-    ctx.conceal(s14, t0); M.to(s14.querySelectorAll('.st'), { autoAlpha: 0, duration: 0.3 }, t0);
+    ctx.conceal(s14, t0); M.to(s14.querySelectorAll('.capbox'), { autoAlpha: 0, duration: 0.3 }, t0);
     ctx.sceneOff(s14, t0 + 0.8); ctx.sceneOn(el, t0 + 0.5);
-    ctx.palette(t0, 1.3, 'crema', 'oceano');
+    ctx.palette(t0, 1.3, 'noche', 'oceano');
+    M.to(ctx.CU, { dist: 60, el: 40, duration: 1.0, ease: 'inout' }, t0); ctx.on3d(ctx.customs, t0 + 0.9, 0);
     // el globo vuelve con la ruta en blanco para contarla con detalle
     M.set(G, { sea: 0, feeder: 0, alt: 0, conflict: 0, bigShip: 0, feederShip: 0, follow: 0, lon: -85, lat: 26, dist: 3.6, tilt: 0, shift: 330, mx: 0.6, mxLines: 0.4 }, t0 + 0.3);
     M.set(GL, { zamora: 0, spb: 0, veracruz: 1 }, t0 + 0.3);
@@ -139,8 +175,8 @@ export const s15 = {
 // cascada de costos por contenedor (USD)
 const WF = [
   ['Planta', 31680, 0, '#B2122F', 's'], ['Traslado', 2100, 31680, '#D8791B', 's'], ['Despacho', 450, 33780, '#D8791B', 's'],
-  ['Flete', 5000, 34230, '#D6A430', 's'], ['Seguro', 173, 39230, '#D6A430', 's'], ['Valor CIF', 39403, 0, '#7E0C20', 't'],
-  ['Arancel', 4466, 39403, '#7A5A4D', 'b'], ['IVA', 9651, 43869, '#A88270', 'b'], ['Total', 53520, 0, '#3A1F1A', 't'],
+  ['Flete', 5000, 34230, '#CFAE6B', 's'], ['Seguro', 173, 39230, '#CFAE6B', 's'], ['Valor CIF', 39403, 0, '#5C0F22', 't'],
+  ['Arancel', 4466, 39403, '#7A5A4D', 'b'], ['IVA', 9651, 43869, '#A88270', 'b'], ['Total', 53520, 0, '#1A060B', 't'],
 ];
 const CH_X = 770, CH_W = 1070, CH_Y0 = 900, CH_H = 600, SC = CH_H / 56000;
 const f = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -200,7 +236,7 @@ const RISKS = [
 ];
 const KPI = [['≥ 90 %', 'Entregas a tiempo y completas'], ['≤ 28 días', 'Ciclo del pedido a la salida'], ['≤ 1 %', 'Frascos dañados por embarque'], ['0', 'Rechazos documentales'], ['100 %', 'Pagos a productores a tiempo']];
 const CELL = 190, MX0 = 150, MY0 = 300;
-const TONE = [['#4C7A34', '#9C8A3A', '#D8791B'], ['#9C8A3A', '#D8791B', '#B2122F'], ['#D8791B', '#B2122F', '#7E0C20']];
+const TONE = [['#4C7A34', '#9C8A3A', '#D8791B'], ['#9C8A3A', '#D8791B', '#B2122F'], ['#D8791B', '#B2122F', '#5C0F22']];
 
 export const s17 = {
   id: 's17',
@@ -211,14 +247,14 @@ export const s17 = {
       ${[0, 1, 2].map((imp) => [0, 1, 2].map((pr) => `<div class="a cell" style="left:${MX0 + pr * (CELL + 8)}px;top:${MY0 + (2 - imp) * (CELL + 8)}px;width:${CELL}px;height:${CELL}px;border-radius:10px;background:${TONE[imp][pr]};opacity:.32"></div>`).join('')).join('')}
       <span class="a" style="left:${MX0}px;top:${MY0 + 3 * (CELL + 8) + 6}px;width:${3 * CELL + 16}px;text-align:center;font-size:23px;opacity:.8">Probabilidad: baja, media, alta</span>
       <span class="a" style="left:${MX0 - 110}px;top:${MY0 + 1.5 * (CELL + 8)}px;font-size:23px;opacity:.8;transform:rotate(-90deg);transform-origin:50% 50%;white-space:nowrap">Impacto</span>
-      ${RISKS.map(([k, , pr, imp], i) => `<b class="a rk data" style="left:${MX0 + pr * (CELL + 8) + (i % 2 ? 104 : 24)}px;top:${MY0 + (2 - imp) * (CELL + 8) + (i % 2 ? 104 : 24)}px;width:64px;height:64px;border-radius:50%;background:#FFF7EC;color:#3A1F1A;display:flex;align-items:center;justify-content:center;font-size:24px">${k}</b>`).join('')}
+      ${RISKS.map(([k, , pr, imp], i) => `<b class="a rk data" style="left:${MX0 + pr * (CELL + 8) + (i % 2 ? 104 : 24)}px;top:${MY0 + (2 - imp) * (CELL + 8) + (i % 2 ? 104 : 24)}px;width:64px;height:64px;border-radius:50%;background:#FBF5EC;color:#1A060B;display:flex;align-items:center;justify-content:center;font-size:24px">${k}</b>`).join('')}
     </div>
     <div class="a on-dark list" style="left:960px;top:300px;width:860px">
-      ${RISKS.map(([k, d], i) => `<div class="ri" style="display:grid;grid-template-columns:70px 1fr;gap:12px;margin-bottom:20px;${i < 2 ? '' : 'opacity:.7'}"><b class="data" style="font-size:28px;color:${i < 2 ? '#F2A33A' : '#FFF7EC'}">${k}</b><span style="font-size:27px;line-height:1.3">${d}</span></div>`).join('')}
+      ${RISKS.map(([k, d], i) => `<div class="ri" style="display:grid;grid-template-columns:70px 1fr;gap:12px;margin-bottom:20px;${i < 2 ? '' : 'opacity:.7'}"><b class="data" style="font-size:28px;color:${i < 2 ? '#CFAE6B' : '#FBF5EC'}">${k}</b><span style="font-size:27px;line-height:1.3">${d}</span></div>`).join('')}
       <p class="body soft" style="margin-top:14px;font-size:26px">Mitigación: varias cotizaciones, revisión legal y bancaria, anticipo parcial y un embarque piloto.</p>
     </div>
     <div class="a on-dark kpi" style="left:960px;top:290px;width:860px">
-      ${KPI.map(([n, d]) => `<div class="kp" style="display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:baseline;margin-bottom:26px"><b class="disp data" style="font-size:66px;color:var(--ambar-c)">${n}</b><span style="font-size:28px;line-height:1.25">${d}</span></div>`).join('')}
+      ${KPI.map(([n, d]) => `<div class="kp" style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:baseline;margin-bottom:26px"><b class="disp data" style="font-size:58px;color:var(--ambar-c);white-space:nowrap">${n}</b><span style="font-size:28px;line-height:1.25">${d}</span></div>`).join('')}
     </div>`;
   },
   build(ctx, t0) {
@@ -253,7 +289,7 @@ export const s18 = {
     <div class="a on-dark top" style="left:96px;top:96px;width:1000px">
       <h2 class="disp" style="font-size:100px">${ml(['Viable', 'con condiciones'])}</h2>
       <div style="margin-top:46px;display:flex;flex-direction:column;gap:26px">
-        ${CONDS.map(([a, b], i) => `<div class="cd" style="display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center"><span class="lk" style="position:relative;width:56px;height:56px;color:rgba(255,247,236,.65)"><span class="a l0" style="left:0;top:0">${icon('lock', 56)}</span><span class="a l1" style="left:0;top:0;opacity:0;color:#F2A33A">${icon('unlock', 56)}</span></span><div><b style="display:block;font-family:Alegreya;font-weight:700;font-size:38px;line-height:1.1">${a}</b><span style="display:block;font-size:26px;opacity:.8;margin-top:4px">${b}</span></div></div>`).join('')}
+        ${CONDS.map(([a, b], i) => `<div class="cd" style="display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center"><span class="lk" style="position:relative;width:56px;height:56px;color:rgba(251,245,236,.65)"><span class="a l0" style="left:0;top:0">${icon('lock', 56)}</span><span class="a l1" style="left:0;top:0;opacity:0;color:#CFAE6B">${icon('unlock', 56)}</span></span><div><b style="display:block;font-family:Bodoni;font-weight:700;font-size:38px;line-height:1.1">${a}</b><span style="display:block;font-size:26px;opacity:.8;margin-top:4px">${b}</span></div></div>`).join('')}
       </div>
       <p class="lead soft rule" style="margin-top:34px;font-size:34px">${ml(['Si falta una, no se embarca.'])}</p>
     </div>

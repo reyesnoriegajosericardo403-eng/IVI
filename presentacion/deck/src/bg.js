@@ -2,10 +2,10 @@
 import { ShaderMount, meshGradientFragmentShader, getShaderColorFromString } from '@paper-design/shaders';
 
 export const PALETTES = {
-  guinda: ['#7E0C20', '#B2122F', '#D8791B', '#940E2D'],
-  crema:  ['#FFF7EC', '#FBE0BC', '#F2A33A', '#FFF7EC'],
-  noche:  ['#2A1411', '#3A1F1A', '#7E0C20', '#3A1F1A'],
-  oceano: ['#1E0F0D', '#3A1F1A', '#5E0618', '#2A1411'],
+  guinda: ['#1A060B', '#5C0F22', '#8A1430', '#2B0A12'],
+  crema:  ['#FBF5EC', '#F2E4CB', '#E5CC9B', '#FBF5EC'],
+  noche:  ['#14040A', '#1A060B', '#4A0D1C', '#1A060B'],
+  oceano: ['#0E0307', '#1A060B', '#36091A', '#120409'],
 };
 
 const hex2 = (h) => getShaderColorFromString(h);

@@ -52,9 +52,9 @@ function boxTextures() {
   const side = canvasTexture(512, 256, (g, w, h) => {
     g.fillStyle = '#C9A06A'; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(120,80,40,${0.04 + (i % 5) * 0.01})`; g.fillRect((i * 37) % w, 0, 2, h); }
-    g.fillStyle = '#5A3B2A'; g.font = '800 64px Alegreya, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 120);
-    g.font = '600 34px "Golos Text", sans-serif'; g.fillText('12 × 300 g', w / 2, 176);
-    g.strokeStyle = '#5A3B2A'; g.lineWidth = 3; g.strokeRect(10, 10, w - 20, h - 20);
+    g.fillStyle = '#5C0F22'; g.font = '700 64px Bodoni, serif'; g.textAlign = 'center'; g.fillText('TONALLI', w / 2, 120);
+    g.font = '600 34px Jost, sans-serif'; g.fillText('12 × 300 g', w / 2, 176);
+    g.strokeStyle = '#5C0F22'; g.lineWidth = 3; g.strokeRect(10, 10, w - 20, h - 20);
   });
   const top = canvasTexture(256, 256, (g, w, h) => {
     g.fillStyle = '#C9A06A'; g.fillRect(0, 0, w, h);
@@ -67,7 +67,7 @@ function miniJar(flavor) {
   const g = new THREE.Group();
   const jam = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.085, 20), new THREE.MeshStandardMaterial({ color: JAM[flavor], roughness: 0.35 }));
   jam.position.y = 0.0435;
-  const lbl = new THREE.Mesh(new THREE.CylinderGeometry(0.0346, 0.0346, 0.04, 20, 1, true), new THREE.MeshStandardMaterial({ color: '#FEF6EB', roughness: 0.9 }));
+  const lbl = new THREE.Mesh(new THREE.CylinderGeometry(0.0346, 0.0346, 0.04, 20, 1, true), new THREE.MeshStandardMaterial({ color: '#FBF5EC', roughness: 0.9 }));
   lbl.position.y = 0.042;
   const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.02, 20), new THREE.MeshStandardMaterial({ color: '#D9A83A', metalness: 1, roughness: 0.3 }));
   lid.position.y = 0.096;
@@ -78,7 +78,7 @@ function miniJar(flavor) {
 export function createContainer(world, labelLayer) {
   const scene = new THREE.Scene(); scene.environment = world.env;
   const cam = new THREE.PerspectiveCamera(34, 16 / 9, 0.02, 200);
-  scene.add(new THREE.HemisphereLight('#FFF1DC', '#3A1F1A', 1.0));
+  scene.add(new THREE.HemisphereLight('#FFF1DC', '#1A060B', 1.0));
   const sun = new THREE.DirectionalLight('#FFE6C4', 2.4); sun.position.set(-6, 9, 7);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 30 }); sun.shadow.bias = -0.0008;
@@ -116,9 +116,9 @@ export function createContainer(world, labelLayer) {
   }
   // logotipo
   const logo = canvasTexture(1024, 256, (g, w, h) => {
-    g.clearRect(0, 0, w, h); g.fillStyle = '#FFF7EC'; g.textAlign = 'left';
-    g.font = '800 150px Alegreya, serif'; g.fillText('TONALLI', 20, 150);
-    g.font = '500 44px "Golos Text", sans-serif'; g.fillText('Conservas sustentables, Zamora, Michoacán', 26, 220);
+    g.clearRect(0, 0, w, h); g.fillStyle = '#FBF5EC'; g.textAlign = 'left';
+    g.font = '700 150px Bodoni, serif'; g.fillText('TONALLI', 20, 150);
+    g.font = '500 44px Jost, sans-serif'; g.fillText('Conservas sustentables, Zamora, Michoacán', 26, 220);
   });
   const logoM = new THREE.MeshBasicMaterial({ map: logo, transparent: true, depthWrite: false });
   for (const sgn of [-1, 1]) {
@@ -173,7 +173,7 @@ export function createContainer(world, labelLayer) {
   }
 
   // ---- cotas y etiquetas ----
-  const dimM = new THREE.LineBasicMaterial({ color: '#FFF7EC', transparent: true, opacity: 0 });
+  const dimM = new THREE.LineBasicMaterial({ color: '#FBF5EC', transparent: true, opacity: 0 });
   const dimLines = new THREE.Group(); scene.add(dimLines);
   const seg = (a, b) => { const g = new THREE.BufferGeometry().setFromPoints([a, b]); dimLines.add(new THREE.Line(g, dimM)); };
   const V = (x, y, z) => new THREE.Vector3(x, y, z);

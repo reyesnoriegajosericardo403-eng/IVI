@@ -22,7 +22,7 @@ function containerTexture(label) {
   return canvasTexture(512, 256, (g, w, h) => {
     g.fillStyle = '#A3162C'; g.fillRect(0, 0, w, h);
     for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x, 0, 5, h); }
-    if (label) { g.fillStyle = '#FFF7EC'; g.font = '800 86px Alegreya, serif'; g.fillText('TONALLI', 40, 150); }
+    if (label) { g.fillStyle = '#FBF5EC'; g.font = '700 86px Bodoni, serif'; g.fillText('TONALLI', 40, 150); }
   });
 }
 
@@ -68,14 +68,14 @@ export function createShip(world, labelLayer) {
       }`.replace(/#include <fog_pars_fragment>/, '\n#include <fog_pars_fragment>\n').replace(/#include <fog_fragment>/, '\n#include <fog_fragment>\n'),
   }));
   scene.add(sea);
-  scene.add(new THREE.HemisphereLight('#FFD9A8', '#3A1F1A', 1.1));
+  scene.add(new THREE.HemisphereLight('#FFD9A8', '#1A060B', 1.1));
   const sun = new THREE.DirectionalLight('#FFC27A', 2.2); sun.position.set(-60, 40, -160); scene.add(sun);
   const fill = new THREE.DirectionalLight('#FFF0DD', 0.7); fill.position.set(40, 30, 80); scene.add(fill);
 
   // muelles (Veracruz en x = 0, San Petersburgo en x = ARRIVAL_X)
   const concrete = new THREE.MeshStandardMaterial({ color: '#9C8476', roughness: 0.95 });
   const craneM = new THREE.MeshStandardMaterial({ color: '#E7A43A', roughness: 0.6, metalness: 0.2 });
-  const darkM = new THREE.MeshStandardMaterial({ color: '#3A1F1A', roughness: 0.7 });
+  const darkM = new THREE.MeshStandardMaterial({ color: '#1A060B', roughness: 0.7 });
   const ports = [];
   for (const px of [0, ARRIVAL_X]) {
     const g = new THREE.Group(); g.position.x = px; scene.add(g);
@@ -89,7 +89,7 @@ export function createShip(world, labelLayer) {
     const trolley = new THREE.Mesh(new THREE.BoxGeometry(3, 1.2, 3), darkM); crane.add(trolley);
     const spreader = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.4, 2.6), craneM); crane.add(spreader);
     const cableGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -1, 0)]);
-    const cable = new THREE.Line(cableGeo, new THREE.LineBasicMaterial({ color: '#3A1F1A' })); crane.add(cable);
+    const cable = new THREE.Line(cableGeo, new THREE.LineBasicMaterial({ color: '#1A060B' })); crane.add(cable);
     // contenedores apilados en patio (ambiente)
     const yard = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 2.6, 2.4), new THREE.MeshStandardMaterial({ roughness: 0.8 }), 60);
     const pal = [C.cafe, '#8C3A2E', C.ambar, '#5E6B3A', C.guayaba, '#6B4A3A', C.dorado];
@@ -101,7 +101,7 @@ export function createShip(world, labelLayer) {
 
   // buque
   const ship = new THREE.Group(); scene.add(ship);
-  const hull = new THREE.Mesh(hullGeometry(), new THREE.MeshStandardMaterial({ color: '#3A1F1A', roughness: 0.6, metalness: 0.2 }));
+  const hull = new THREE.Mesh(hullGeometry(), new THREE.MeshStandardMaterial({ color: '#1A060B', roughness: 0.6, metalness: 0.2 }));
   ship.add(hull);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(SHIP_L + 2, 0.7, SHIP_B + 0.7), new THREE.MeshStandardMaterial({ color: C.fresa, roughness: 0.6 }));
   stripe.position.y = -1.6; ship.add(stripe);
@@ -109,7 +109,7 @@ export function createShip(world, labelLayer) {
   deck.position.set(1, 3.85, 0); ship.add(deck);
   const bridge = new THREE.Group(); bridge.position.set(-SHIP_L / 2 + 5, 4, 0); ship.add(bridge);
   const crema = new THREE.MeshStandardMaterial({ color: '#F4E6D2', roughness: 0.7 });
-  const winTex = canvasTexture(256, 64, (g, w, h) => { g.fillStyle = '#F4E6D2'; g.fillRect(0, 0, w, h); g.fillStyle = '#3A1F1A'; for (let x = 8; x < w; x += 22) g.fillRect(x, 22, 14, 18); });
+  const winTex = canvasTexture(256, 64, (g, w, h) => { g.fillStyle = '#F4E6D2'; g.fillRect(0, 0, w, h); g.fillStyle = '#1A060B'; for (let x = 8; x < w; x += 22) g.fillRect(x, 22, 14, 18); });
   const winM = new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 });
   for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(7 - i * 0.6, 2.4, SHIP_B - 1 - i * 0.4), [winM, winM, crema, crema, winM, winM]); b.position.y = 1.2 + i * 2.4; bridge.add(b); }
   const funnel = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 4, 16), new THREE.MeshStandardMaterial({ color: C.ambar, roughness: 0.6 })); funnel.position.set(-2, 11, 0); bridge.add(funnel);

@@ -85,7 +85,7 @@ function drawTexture() {
   const W = 4096, H = 2048;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d');
-  const sea = g.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#33191A'); sea.addColorStop(0.5, '#45201F'); sea.addColorStop(1, '#2A1411');
+  const sea = g.createLinearGradient(0, 0, 0, H); sea.addColorStop(0, '#24070F'); sea.addColorStop(0.5, '#33091A'); sea.addColorStop(1, '#14040A');
   g.fillStyle = sea; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(255,230,200,.055)'; g.lineWidth = 1.5;
   for (let lon = -180; lon <= 180; lon += 10) { const x = (lon + 180) / 360 * W; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
@@ -93,7 +93,7 @@ function drawTexture() {
   const fx = (lon) => (lon + 180) / 360 * W, fy = (lat) => (90 - lat) / 180 * H;
   for (const f of feature(topo, topo.objects.countries).features) {
     const id = +f.id;
-    g.fillStyle = id === 484 ? '#E09A55' : id === 643 ? C.fresa : '#F1E2CA';
+    g.fillStyle = id === 484 ? '#D9B26A' : id === 643 ? C.fresa : '#F3E8D6';
     const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
     for (const off of [0, -W, W]) {
       g.beginPath();
@@ -111,7 +111,7 @@ function drawConflict() {
   const fx = (lon) => (lon + 180) / 360 * W, fy = (lat) => (90 - lat) / 180 * H;
   const hatch = document.createElement('canvas'); hatch.width = hatch.height = 24;
   const hg = hatch.getContext('2d'); hg.fillStyle = 'rgba(178,18,47,.28)'; hg.fillRect(0, 0, 24, 24);
-  hg.strokeStyle = 'rgba(242,163,58,.95)'; hg.lineWidth = 4; hg.beginPath(); hg.moveTo(-6, 30); hg.lineTo(30, -6); hg.moveTo(-18, 18); hg.lineTo(18, -18); hg.moveTo(6, 42); hg.lineTo(42, 6); hg.stroke();
+  hg.strokeStyle = 'rgba(207,174,107,.95)'; hg.lineWidth = 4; hg.beginPath(); hg.moveTo(-6, 30); hg.lineTo(30, -6); hg.moveTo(-18, 18); hg.lineTo(18, -18); hg.moveTo(6, 42); hg.lineTo(42, 6); hg.stroke();
   const pat = g.createPattern(hatch, 'repeat');
   const poly = (pts) => { g.beginPath(); pts.forEach(([lo, la], i) => (i ? g.lineTo(fx(lo), fy(la)) : g.moveTo(fx(lo), fy(la)))); g.closePath(); };
   g.fillStyle = pat; poly(BLACK_SEA); g.fill(); poly(RED_SEA); g.fill();
@@ -140,9 +140,9 @@ function lineSegmentsFromRings(rings, r, color, opacity) {
 
 function mexicoFill() {
   const pos = [], col = [], c = new THREE.Color();
-  const tone = { 'Michoacán': C.fresa, 'Chiapas': C.ambar, 'Guanajuato': '#E08F79', 'Baja California': '#E08F79' };
+  const tone = { 'Michoacán': C.fresa, 'Chiapas': C.ambar, 'Guanajuato': '#D98C8F', 'Baja California': '#D98C8F' };
   for (const st of mxStates) {
-    c.set(tone[st.name] || '#EDBB8A');
+    c.set(tone[st.name] || '#E6CB94');
     for (const ring of st.rings) {
       const pts = ring.slice(0, -1).map(([x, y]) => new THREE.Vector2(x, y));
       if (pts.length < 3) continue;
@@ -191,12 +191,12 @@ export function createGlobe(world, labelLayer) {
   scene.add(atmo);
   // fronteras nítidas
   const borders = mesh(topo, topo.objects.countries, (a, b) => a !== b);
-  scene.add(lineSegmentsFromRings(borders.coordinates, 1.0008, '#5A2A22', 0.7));
+  scene.add(lineSegmentsFromRings(borders.coordinates, 1.0008, '#5C0F22', 0.7));
   const coast = mesh(topo, topo.objects.countries, (a, b) => a === b);
-  scene.add(lineSegmentsFromRings(coast.coordinates, 1.0008, '#5A2A22', 0.55));
+  scene.add(lineSegmentsFromRings(coast.coordinates, 1.0008, '#5C0F22', 0.55));
   // México por estados
   const mxFill = mexicoFill(); scene.add(mxFill);
-  const mxLines = lineSegmentsFromRings(mxStates.flatMap((s) => s.rings), 1.0018, '#7E0C20', 0); scene.add(mxLines);
+  const mxLines = lineSegmentsFromRings(mxStates.flatMap((s) => s.rings), 1.0018, '#5C0F22', 0); scene.add(mxLines);
   // conflicto
   const conflict = new THREE.Mesh(new THREE.SphereGeometry(1.0025, 128, 96), new THREE.MeshBasicMaterial({ map: drawConflict(), transparent: true, opacity: 0, depthWrite: false }));
   scene.add(conflict);
@@ -248,7 +248,7 @@ export function createGlobe(world, labelLayer) {
   addNode('losReyes', PLACES.losReyes, 'Fresa<small>Zamora y Los Reyes</small>', 'left');
   addNode('zitacuaro', PLACES.zitacuaro, 'Guayaba<small>oriente de Michoacán</small>', 'right');
   addNode('soconusco', PLACES.soconusco, 'Mango Ataulfo<small>Soconusco, Chiapas</small>', 'right');
-  addNode('irapuato', PLACES.irapuato, 'Fresa, alternativa<small>Guanajuato</small>', 'above alt');
+  addNode('irapuato', PLACES.irapuato, 'Fresa, alternativa<small>Guanajuato</small>', 'right alt');
   addNode('sanQuintin', PLACES.sanQuintin, 'Fresa, alternativa<small>Baja California</small>', 'right alt');
   addNode('veracruz', PLACES.veracruz, 'Veracruz<small>puerto de salida</small>', 'right');
   addNode('rotterdam', PLACES.rotterdam, 'Róterdam<small>transbordo a buque alimentador</small>', 'left');

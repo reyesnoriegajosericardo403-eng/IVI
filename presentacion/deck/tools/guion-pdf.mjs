@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { SLIDES, TEAM } from '../src/content.js';
 import { EXTRA, CIFRAS, GENERALES } from './estudio.js';
-const COL = { diego: '#B2122F', daniel: '#4C7A34', tania: '#D8791B', jose: '#7E0C20', natalia: '#B84A66' };
+const COL = { diego: '#B2122F', daniel: '#5E8A45', tania: '#C77418', jose: '#5C0F22', natalia: '#B84A66' };
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
 const per = {}; let tot = 0;
@@ -10,40 +10,41 @@ const rows = SLIDES.map((s) => { const w = s.steps.reduce((a, b) => a + words(b)
 const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const F = '../deck/dist/fonts/';
 let h = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guion y guía de estudio · Tonalli</title><style>
-@font-face{font-family:Alegreya;src:url(${F}alegreya-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212}
-@font-face{font-family:Alegreya;src:url(${F}alegreya-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-024F}
-@font-face{font-family:Alegreya;font-style:italic;src:url(${F}alegreya-latin-italic.woff2);font-weight:400 900}
-@font-face{font-family:'Golos Text';src:url(${F}golos-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212}
-@font-face{font-family:'Golos Text';src:url(${F}golos-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-024F}
+@font-face{font-family:Bodoni;src:url(${F}bodoni-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212}
+@font-face{font-family:Bodoni;src:url(${F}bodoni-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-024F}
+@font-face{font-family:Bodoni;font-style:italic;src:url(${F}bodoni-latin-italic.woff2);font-weight:400 900}
+@font-face{font-family:Jost;src:url(${F}jost-latin.woff2);font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199,U+2212,U+2264-2265}
+@font-face{font-family:Jost;src:url(${F}jost-latin-ext.woff2);font-weight:300 800;unicode-range:U+0100-024F}
+@font-face{font-family:Jost;src:url(${F}jost-cyr.woff2);font-weight:300 800;unicode-range:U+0400-045F}
 @page{size:Letter;margin:16mm 15mm 18mm 15mm}
 @page :first{margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Golos Text',sans-serif;color:#3A1F1A;font-size:10.4pt;line-height:1.5;background:#FFF7EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-h1,h2,h3,.serif{font-family:Alegreya,Georgia,serif;font-weight:800}
-.cover{height:279.4mm;background:linear-gradient(150deg,#5E0618 0%,#7E0C20 40%,#B2122F 78%,#D8791B 130%);color:#FFF7EC;padding:34mm 26mm;page-break-after:always;position:relative}
-.cover h1{font-size:50pt;line-height:1;letter-spacing:-.01em;margin-top:44mm}
-.cover p.s{font-family:Alegreya;font-size:19pt;margin-top:10mm;opacity:.92;max-width:130mm;line-height:1.3}
+body{font-family:Jost,sans-serif;color:#1A060B;font-size:10.4pt;line-height:1.5;background:#FBF5EC;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,.serif{font-family:Bodoni,Didot,serif;font-weight:700}
+.cover{height:279.4mm;background:radial-gradient(ellipse at 75% 25%,#5C0F22 0%,#2B0A12 60%,#1A060B 100%);color:#FFF7EC;padding:34mm 26mm;page-break-after:always;position:relative}
+.cover h1{font-size:46pt;color:#FBF5EC;line-height:1;letter-spacing:-.01em;margin-top:44mm}
+.cover p.s{font-family:Bodoni;font-size:19pt;margin-top:10mm;opacity:.92;max-width:130mm;line-height:1.3}
 .cover .team{position:absolute;left:26mm;bottom:30mm;font-size:10.5pt;line-height:1.9}
-.cover .rule{width:22mm;height:1.2mm;background:#F2A33A;margin:9mm 0}
-h2.sec{font-size:22pt;color:#7E0C20;margin:0 0 4mm}
-.lead{font-family:Alegreya;font-size:12.5pt;line-height:1.4;color:#6A4A3E;margin-bottom:5mm}
+.cover .rule{width:22mm;height:1.2mm;background:#CFAE6B;margin:9mm 0}
+h2.sec{font-size:22pt;color:#5C0F22;margin:0 0 4mm}
+.lead{font-family:Bodoni;font-size:12.5pt;line-height:1.4;color:#6A4A3E;margin-bottom:5mm}
 table{width:100%;border-collapse:collapse;font-size:9.6pt}
-th{background:#7E0C20;color:#FFF7EC;text-align:left;padding:2mm 3mm;font-weight:600}
+th{background:#5C0F22;color:#FFF7EC;text-align:left;padding:2mm 3mm;font-weight:600}
 td{padding:2mm 3mm;border-bottom:.3mm solid rgba(58,31,26,.18);vertical-align:top}
-tr:nth-child(even) td{background:rgba(242,163,58,.1)}
+tr:nth-child(even) td{background:rgba(207,174,107,.12)}
 .num{font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:3mm;height:3mm;border-radius:50%;margin-right:2mm;vertical-align:-.3mm}
 .slide{margin:0 0 7mm;border-radius:2.5mm;overflow:hidden;background:#FFFDF8;border:.3mm solid rgba(58,31,26,.15)}
 .slide>header{break-after:avoid;padding:3.4mm 5mm;color:#FFF7EC;display:flex;justify-content:space-between;align-items:baseline}
 .slide>header h3{font-size:15pt}.slide>header span{font-size:9pt;opacity:.92}
 .slide .body{padding:4mm 5mm 4mm}
-.step{margin-bottom:2.6mm;break-inside:avoid}.terms dt,.terms dd,.qa p{break-inside:avoid}.qa p.q{break-after:avoid}.step b{font-family:Alegreya;font-weight:800;font-size:10.5pt;margin-right:1.6mm}
-.step p{display:inline;font-family:Alegreya;font-size:11.2pt;line-height:1.38}
-.nota{font-size:9pt;background:rgba(216,121,27,.14);padding:2mm 3mm;border-radius:1.5mm;margin:1mm 0 3mm}
-h4{break-after:avoid;font-family:Alegreya;font-size:12pt;margin:3.4mm 0 1.4mm;color:#7E0C20}
+.step{margin-bottom:2.6mm;break-inside:avoid}.terms dt,.terms dd,.qa p{break-inside:avoid}.qa p.q{break-after:avoid}.step b{font-family:Bodoni;font-weight:800;font-size:10.5pt;margin-right:1.6mm}
+.step p{display:inline;font-family:Bodoni;font-size:11.2pt;line-height:1.38}
+.nota{font-size:9pt;background:rgba(207,174,107,.18);padding:2mm 3mm;border-radius:1.5mm;margin:1mm 0 3mm}
+h4{break-after:avoid;font-family:Bodoni;font-size:12pt;margin:3.4mm 0 1.4mm;color:#5C0F22}
 .terms{display:grid;grid-template-columns:42mm 1fr;gap:1.2mm 4mm;font-size:9.4pt;line-height:1.38}
-.terms dt{font-weight:700;color:#3A1F1A}.terms dd{color:#5a3b32}
-.qa p.q{font-weight:700;font-size:9.6pt;margin-top:1.8mm}.qa p.a{font-size:9.4pt;color:#5a3b32;padding-left:3mm;border-left:.6mm solid #F2A33A;margin-left:.6mm}
+.terms dt{font-weight:700;color:#1A060B}.terms dd{color:#5a3b32}
+.qa p.q{font-weight:700;font-size:9.6pt;margin-top:1.8mm}.qa p.a{font-size:9.4pt;color:#5a3b32;padding-left:3mm;border-left:.6mm solid #CFAE6B;margin-left:.6mm}
 .who{break-before:page;margin:0 0 4mm;padding:5mm 6mm;border-radius:2.5mm;color:#FFF7EC;display:flex;justify-content:space-between;align-items:center}
 .who h2{font-size:20pt}.who span{font-size:9.6pt;opacity:.92;text-align:right}
 .nobreak{break-inside:avoid}

@@ -8,11 +8,11 @@ export const s01 = {
   id: 's01',
   mount(el) {
     el.innerHTML = `
-    <div class="a on-dark" style="left:96px;top:250px;width:1000px">
-      <h1 class="disp" style="font-size:116px">${ml(['De Michoacán', 'a San Petersburgo'])}</h1>
+    <div class="a on-dark" style="left:96px;top:240px;width:1200px">
+      <h1 class="disp" style="font-size:104px">${ml(['De Michoacán', 'a San Petersburgo'])}</h1>
       <p class="lead soft" style="margin-top:40px;width:780px">${ml(['Plan de exportación de mermelada Tonalli:', 'cadena de suministro sustentable', 'y logística internacional'])}</p>
     </div>
-    <div class="a on-dark team" style="left:96px;top:790px;width:1200px;display:grid;grid-template-columns:repeat(3,max-content);gap:12px 48px;white-space:nowrap">
+    <div class="a on-dark team" style="left:96px;top:790px;width:1200px;display:grid;grid-template-columns:repeat(2,max-content);gap:12px 48px;white-space:nowrap">
       ${NAMES.map((n) => `<span class="nm" style="font-size:28px;font-weight:500">${n}</span>`).join('')}
     </div>`;
   },
@@ -60,7 +60,7 @@ export const s02 = {
     ${ORDER.map((k) => { const f = FLAV[k]; return `
     <div class="a on-light fl fl-${k}" style="left:96px;top:250px;width:760px">
       <h2 class="disp" style="font-size:${f.name.length > 8 ? 104 : 132}px;color:${f.c}">${ml([f.name])}</h2>
-      <div class="lead" style="margin-top:30px;line-height:1.35">${ml([f.l[0], `<span class="soft">${f.l[1]}</span>`, `<span style="font-family:Alegreya">${f.l[2]}</span>`])}</div>
+      <div class="lead" style="margin-top:30px;line-height:1.35">${ml([f.l[0], `<span class="soft">${f.l[1]}</span>`, `<span style="font-family:Jost">${f.l[2]}</span>`])}</div>
       <p class="body soft" style="margin-top:34px;width:640px">${ml([f.fact])}</p>
     </div>`; }).join('')}`;
   },
@@ -96,8 +96,8 @@ export const s03 = {
   mount(el) {
     el.innerHTML = `
     <svg class="a sun" viewBox="-100 -100 200 200" width="1100" height="1100" style="left:1080px;top:-330px;opacity:.13">
-      ${Array.from({ length: 36 }, (_, i) => `<line x1="0" y1="-38" x2="0" y2="${i % 2 ? -78 : -96}" stroke="#F2A33A" stroke-width="${i % 2 ? 1.2 : 2.2}" stroke-linecap="round" transform="rotate(${i * 10})"/>`).join('')}
-      <circle r="30" fill="none" stroke="#F2A33A" stroke-width="2.4"/>
+      ${Array.from({ length: 36 }, (_, i) => `<line x1="0" y1="-38" x2="0" y2="${i % 2 ? -78 : -96}" stroke="#CFAE6B" stroke-width="${i % 2 ? 1.2 : 2.2}" stroke-linecap="round" transform="rotate(${i * 10})"/>`).join('')}
+      <circle r="30" fill="none" stroke="#CFAE6B" stroke-width="2.4"/>
     </svg>
     <div class="a on-dark mis" style="left:96px;top:120px;width:780px">
       <h2 class="disp" style="font-size:84px">${ml(['Misión'])}</h2>
@@ -150,7 +150,7 @@ const HEX = [
   { k: 'Transparencia', c: '#7A5A4D', d: 'Trazabilidad por lote y comunicación abierta.' },
   { k: 'Sustentabilidad', c: '#D8791B', d: 'Agua y energía eficientes, vidrio reciclable.' },
   { k: 'Respeto e igualdad', c: '#B84A66', d: 'Empleo digno, seguridad laboral y equidad de género.' },
-  { k: 'Legalidad', c: '#7E0C20', d: 'Cumplimiento en México y en cada destino.' },
+  { k: 'Legalidad', c: '#5C0F22', d: 'Cumplimiento en México y en cada destino.' },
 ];
 const HW = 300, HH = HW * 1.1547, CX = 540, CY = 560;
 const HPOS = [[0.5, -0.75], [1, 0], [0.5, 0.75], [-0.5, 0.75], [-1, 0], [-0.5, -0.75]];
@@ -158,16 +158,16 @@ const HPOS = [[0.5, -0.75], [1, 0], [0.5, 0.75], [-0.5, 0.75], [-1, 0], [-0.5, -
 export const s04 = {
   id: 's04',
   mount(el) {
-    const hex = (x, y, c, txt, cls) => `<div class="a hx ${cls}" style="left:${x - HW / 2}px;top:${y - HH / 2}px;width:${HW}px;height:${HH}px;background:${c};clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 34px"><b class="disp" style="color:#FFF7EC;font-weight:700;font-size:${txt.length > 14 ? 34 : 40}px;line-height:1.05">${txt}</b></div>`;
+    const hex = (x, y, c, txt, cls) => `<div class="a hx ${cls}" style="left:${x - HW / 2}px;top:${y - HH / 2}px;width:${HW}px;height:${HH}px;background:${c};clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 34px"><b class="disp" style="color:#FBF5EC;font-weight:700;font-size:${txt.length > 14 ? 34 : 40}px;line-height:1.05">${txt}</b></div>`;
     el.innerHTML = `
     <div class="a comb" style="left:0;top:0;width:1100px;height:1080px">
-      ${hex(CX, CY, '#3A1F1A', 'Tonalli', 'hc')}
+      ${hex(CX, CY, '#1A060B', 'Tonalli', 'hc')}
       ${HEX.map((h, i) => hex(CX + HPOS[i][0] * (HW + 12), CY + HPOS[i][1] * (HH + 14), h.c, h.k, 'hv hv' + i)).join('')}
     </div>
     <div class="a on-light" style="left:1100px;top:130px;width:740px">
-      <h2 class="disp" style="font-size:84px">${ml(['Una red de personas'])}</h2>
-      <div class="rows vals" style="margin-top:44px">
-        ${HEX.map((h, i) => `<div class="v v${i}" style="display:grid;grid-template-columns:22px 1fr;gap:18px;align-items:baseline"><i style="width:16px;height:16px;border-radius:50%;background:${h.c};display:block"></i><div><b style="font-family:Alegreya;font-weight:700;font-size:34px;color:${h.c}">${h.k}</b><span class="body soft" style="display:block;font-size:27px;line-height:1.35">${h.d}</span></div></div>`).join('')}
+      <h2 class="disp" style="font-size:70px">${ml(['Una red de personas'])}</h2>
+      <div class="rows vals" style="margin-top:34px;gap:16px">
+        ${HEX.map((h, i) => `<div class="v v${i}" style="display:grid;grid-template-columns:22px 1fr;gap:18px;align-items:baseline"><i style="width:16px;height:16px;border-radius:50%;background:${h.c};display:block"></i><div><b style="font-family:Bodoni;font-weight:700;font-size:34px;color:${h.c}">${h.k}</b><span class="body soft" style="display:block;font-size:25px;line-height:1.32">${h.d}</span></div></div>`).join('')}
       </div>
     </div>
     <div class="a on-light q" style="left:860px;top:250px;width:960px">

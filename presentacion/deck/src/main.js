@@ -6,6 +6,8 @@ import { createJars } from './world/jars.js';
 import { createGlobe } from './world/globe.js';
 import { createContainer } from './world/container.js';
 import { createShip } from './world/ship.js';
+import { createPlant } from './world/plant.js';
+import { createCustoms } from './world/customs.js';
 import { SLIDES, TEAM } from './content.js';
 import * as A from './slides/a.js';
 import * as B from './slides/b.js';
@@ -32,29 +34,31 @@ function fit() {
 let bg;
 try { bg = createBg($('#bg')); } catch (e) { $('#bg').style.background = 'linear-gradient(135deg,#5E0618,#B2122F 55%,#D8791B)'; bg = { mix() {} }; }
 const stub = (extra) => ({ P: { on: 0 }, update() {}, ...extra });
-let jars, globe, cont, ship;
+let jars, globe, cont, ship, plant, customs;
 try {
   world = createWorld($('#world'));
   world.renderer.shadowMap.enabled = true; world.renderer.shadowMap.type = world.THREE.PCFSoftShadowMap;
   globe = world.add(createGlobe(world, $('#lbl-globe')));
   cont = world.add(createContainer(world, $('#lbl-container')));
   ship = world.add(createShip(world, $('#lbl-ship')));
+  plant = world.add(createPlant(world, $('#lbl-plant')));
+  customs = world.add(createCustoms(world, $('#lbl-customs')));
   jars = world.add(createJars(world));
 } catch (e) {
   console.warn('Sin WebGL: escenas 3D desactivadas', e);
   world = null;
-  jars = stub({ J: { fresa: {}, mango: {}, guayaba: {} } }); globe = stub({ G: {}, L: {} }); cont = stub({ S: {} }); ship = stub({ S: {} });
+  jars = stub({ J: { fresa: {}, mango: {}, guayaba: {} } }); globe = stub({ G: {}, L: {} }); cont = stub({ S: {} }); ship = stub({ S: {} }); plant = stub({ S: {} }); customs = stub({ S: {} });
 }
 addEventListener('resize', fit); fit();
 document.fonts && document.fonts.ready.then(() => jars.redraw && jars.redraw());
-Promise.all(['800 60px Alegreya', '500 30px "Golos Text"', '500 30px "Golos Text"'].map((f) => document.fonts.load(f, 'Джем ábc'))).then(() => jars.redraw && jars.redraw());
+Promise.all(['700 60px Bodoni', 'italic 600 54px Bodoni', '500 30px Jost'].map((f) => document.fonts.load(f, 'Джем ábc'))).then(() => jars.redraw && jars.redraw());
 
 // ---- línea de tiempo maestra ----
 const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
 const stops = [], meta = [];
 const lines = (t) => gsap.utils.toArray(t).flatMap((e) => (e.classList && e.classList.contains('ln') ? [e] : [...e.querySelectorAll('.ln')]));
 const ctx = {
-  M, gsap, bg, palette: (t, d, a, b) => palette(M, t, d, a, b, bg), world, jars, J: jars.J, globe, G: globe.G, GL: globe.L, cont, CS: cont.S, ship, SS: ship.S, reduced,
+  M, gsap, bg, palette: (t, d, a, b) => palette(M, t, d, a, b, bg), world, jars, J: jars.J, globe, G: globe.G, GL: globe.L, cont, CS: cont.S, ship, SS: ship.S, plant, PS: plant.S, customs, CU: customs.S, reduced,
   stop(t, slide, step) { stops.push(t); meta.push({ slide, step }); },
   pad(t) { M.set({}, {}, t); },
   // texto revelado desde una máscara, con desenfoque que se disuelve; cascada no uniforme
@@ -112,7 +116,7 @@ window.__M = M; window.__stops = stops; window.__world = world;
 
 // ---- render y ambiente ----
 const t0 = performance.now();
-const lblLayers = { globe: $('#lbl-globe'), container: $('#lbl-container'), ship: $('#lbl-ship') };
+const lblLayers = { globe: $('#lbl-globe'), container: $('#lbl-container'), ship: $('#lbl-ship'), plant: $('#lbl-plant'), customs: $('#lbl-customs') };
 gsap.ticker.add(() => {
   const time = (performance.now() - t0) / 1000;
   if (reduced) jars.J && Object.values(jars.J).forEach((j) => (j.float = 0));
@@ -142,6 +146,7 @@ function go(i, fast) {
   if (meta[i] && meta[idx] && meta[i].slide !== meta[idx].slide && world) { world.drag.x = 0; world.drag.y = 0; }
   const target = stops[i], from = M.time();
   idx = i; hud();
+  [plant, customs].forEach((s) => s.closeFicha && s.closeFicha());
   if (fast) { M.time(target); return; }
   const dist = Math.abs(target - from);
   tw = gsap.to(M, { time: target, duration: target >= from ? dist : Math.min(dist * 0.5, 2), ease: 'none', onComplete: () => { tw = null; } });
@@ -149,7 +154,7 @@ function go(i, fast) {
 function next() { if (tw && tw.isActive()) { go(idx, true); return; } go(idx + 1); }
 function prev() { if (tw && tw.isActive()) { go(idx, true); return; } go(idx - 1); }
 let down = null;
-addEventListener('pointerdown', (e) => { if (e.button !== 0) return; down = { x: e.clientX, y: e.clientY, bx: world ? world.drag.x : 0, by: world ? world.drag.y : 0, moved: false }; });
+addEventListener('pointerdown', (e) => { if (e.button !== 0) return; if (e.target.closest && e.target.closest('[data-hot], .ficha')) { down = null; return; } down = { x: e.clientX, y: e.clientY, bx: world ? world.drag.x : 0, by: world ? world.drag.y : 0, moved: false }; });
 addEventListener('pointermove', (e) => {
   document.body.style.cursor = 'default'; clearTimeout(hideCursor); hideCursor = setTimeout(() => (document.body.style.cursor = 'none'), 1800);
   if (!down || !world) return;

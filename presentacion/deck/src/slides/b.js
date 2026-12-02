@@ -1,7 +1,7 @@
 // Bloque 2 · Daniel: el origen (globo con México por estados), producción en 12 etapas, inocuidad.
 import { ml, lt, icon } from '../ui.js';
-import { forms, seal } from '../art.js';
-import { ICON } from '../stations.js';
+import { seal } from '../art.js';
+import { STATIONS } from '../world/plant.js';
 
 export const s05 = {
   id: 's05',
@@ -69,126 +69,91 @@ export const s05 = {
   },
 };
 
-// ---- producción: 12 estaciones ----
-const PH = { 1: ['#4C7A34', 'recepción y preparación'], 2: ['#D8791B', 'formulación'], 3: ['#B2122F', 'cocción y envasado'], 4: ['#B84A66', 'cierre y control'], 5: ['#7A5A4D', 'empaque'] };
-const ST = [
-  ['Recepción y pesaje', 'Inspección y lote', 1], ['Selección y lavado', 'Agua potable', 1], ['Desinfección', 'Control de residuos', 1], ['Corte o despulpado', 'Fresa en corte; mango y guayaba en pulpa', 1],
-  ['Formulación', 'Fruta, azúcar, pectina y ácido cítrico', 2], ['Cocción', 'Hasta unos 65 °Brix', 3], ['Llenado en caliente', '300 g netos', 3], ['Cierre e inversión', 'Vacío y tapa estéril', 3],
-  ['Enfriamiento', 'Gradual, sin choque térmico', 4], ['Control de calidad', '°Brix, pH, vacío y sellado', 4], ['Etiquetado y encartonado', 'Etiqueta en ruso, 12 por caja', 5], ['Paletizado y almacén', 'Tarima NOM-144, rotación PEPS', 5],
+// ---- producción: planta 3D con once máquinas ----
+const PHASES = [
+  { name: 'recepción y preparación', c: '#8FB36B', m: [0, 1, 2] },
+  { name: 'formulación', c: '#E9A23B', m: [3] },
+  { name: 'cocción y envasado', c: '#E0546C', m: [4, 5, 6] },
+  { name: 'cierre y control', c: '#D88AA0', m: [7, 8] },
+  { name: 'empaque', c: '#CFAE6B', m: [9, 10] },
 ];
-const X0 = 300, DX = 360, DISC = 190, DY = 380, BELT = 856, TRAV = 170;
-const sx = (i) => X0 + i * DX; // centro de la estación i (en la cinta)
-const camFor = (i) => Math.max(0, sx(i) - 960);
+const CAP = [
+  'Cada entrega recibe su número de lote.', 'Inmersión, aspersión y agua potable.', 'Fresa en corte; mango y guayaba en pulpa.',
+  'Mínimo 45 % de fruta en fresa; 40 % en mango y guayaba.', 'Marmita de vapor hasta cerca de 65 °Brix.', '300 g netos por frasco, llenado en caliente.',
+  'Cierre al vacío; el frasco se voltea para esterilizar la tapa.', 'De 85 °C a cerca de 40 °C, sin choque térmico.', '°Brix, pH, vacío y sellado: el lote se libera.',
+  'Etiqueta en ruso y 12 frascos por caja.', '120 cajas por tarima, emplayada para el viaje.',
+];
+// encuadre de cada máquina: [azimut, elevación, distancia, altura del objetivo]
+const CAMS = [[30, 22, 5.4, 1.0], [24, 20, 7.6, 1.3], [32, 18, 6.2, 1.5], [26, 18, 7.4, 2.0], [30, 16, 7.0, 1.7], [34, 14, 5.6, 1.5], [26, 16, 6.2, 1.2], [24, 18, 6.8, 1.3], [32, 16, 6.0, 1.4], [28, 16, 7.0, 1.1], [36, 20, 7.4, 1.2]];
 
 export const s06 = {
   id: 's06',
   mount(el) {
-    const W = sx(11) + 600;
     el.innerHTML = `
-    <div class="a on-light head" style="left:96px;top:56px;width:1500px">
-      <h2 class="disp" style="font-size:80px">${ml(['De la fruta al frasco'])}</h2>
-      <p class="body phase" style="margin-top:10px;font-weight:600;height:44px;position:relative">${[1, 2, 3, 4, 5].map((k) => `<span class="mask pz pz${k}" style="position:absolute;left:0;top:0"><span class="ln" style="color:${PH[k][0]}">Fase ${k} de 5: ${PH[k][1]}</span></span>`).join('')}</p>
+    <div class="a" style="left:0;top:0;width:1920px;height:300px;background:linear-gradient(180deg,rgba(22,5,10,.85),rgba(22,5,10,0))"></div>
+    <div class="a" style="left:0;top:480px;width:1400px;height:600px;background:radial-gradient(ellipse 1150px 620px at 0% 100%,rgba(22,5,10,.9) 0%,rgba(22,5,10,.7) 45%,rgba(22,5,10,0) 100%)"></div>
+    <div class="a on-dark head" style="left:96px;top:64px;width:1500px">
+      <h2 class="disp" style="font-size:84px">${ml(['De la fruta al frasco'])}</h2>
+      <p class="lead intro" style="margin-top:10px;font-size:34px">${ml(['Doce etapas, cinco fases y un punto de control en cada una.'])}</p>
+      <div class="phase" style="position:relative;height:50px;margin-top:4px">${PHASES.map((p, k) => `<p class="mask pz pz${k}" style="position:absolute;left:0;top:0;font-size:32px;font-weight:500"><span class="ln" style="color:${p.c}">Fase ${k + 1} de 5: ${p.name}</span></p>`).join('')}</div>
     </div>
-    <div class="a cam" style="left:0;top:0;width:${W}px;height:1080px">
-      ${ST.map((s, i) => `<div class="a seg" style="left:${sx(i) - DX / 2}px;top:${BELT}px;width:${DX}px;height:30px;background:${PH[s[2]][0]};${i === 0 ? 'border-radius:15px 0 0 15px;' : ''}${i === 11 ? 'border-radius:0 15px 15px 0;' : ''}"></div>`).join('')}
-      <div class="a" style="left:0;top:${BELT + 11}px;width:${W}px;height:8px;opacity:.35;background:repeating-linear-gradient(90deg,#FFF7EC 0 26px,transparent 26px 58px)"></div>
-      ${ST.map((s, i) => `
-      <div class="a st on-light" data-i="${i}" style="left:${sx(i) - 160}px;top:${DY - DISC / 2 - 46}px;width:320px;text-align:center">
-        <span class="data" style="font-size:24px;color:${PH[s[2]][0]}">${String(i + 1).padStart(2, '0')}</span>
-        <div class="disc" style="margin:8px auto 0;width:${DISC}px;height:${DISC}px;border-radius:50%;background:${PH[s[2]][0]};display:flex;align-items:center;justify-content:center;box-shadow:0 18px 30px -18px rgba(58,31,26,.6)">${ICON[i].replace('<svg ', '<svg style="width:170px;height:92px;display:block" ')}</div>
-        <b style="display:block;font-family:Alegreya;font-weight:700;font-size:32px;line-height:1.08;margin-top:18px;color:var(--cafe-o)">${s[0]}</b>
-        <span style="display:block;font-size:24px;line-height:1.3;margin-top:8px;color:#6A4A3E;padding:0 8px">${s[1]}</span>
-      </div>`).join('')}
-      <div class="a trav" style="left:0;top:${BELT - TRAV + 8}px;width:${TRAV}px;height:${TRAV}px">
-        ${['crate', 'pulp', 'pot', 'jar', 'box', 'pallet'].map((k) => `<div class="a f f-${k}" style="left:0;top:0;width:${TRAV}px;height:${TRAV}px">${forms[k]}</div>`).join('')}
-        <div class="a ring" style="left:35px;top:35px;width:100px;height:100px;border-radius:50%;border:6px solid var(--ambar-c);opacity:0"></div>
-      </div>
-      <div class="notes"></div>
-    </div>`;
+    ${CAP.map((c, i) => `<div class="a on-dark cap cap${i}" style="left:96px;top:800px;width:900px">
+      <p class="disp" style="font-size:56px;font-weight:600">${ml([`<span class="data" style="font-family:Jost;font-size:30px;color:var(--dorado);vertical-align:12px;margin-right:16px">${String(i + 1).padStart(2, '0')}</span>${STATIONS[i].name}`])}</p>
+      <p class="body soft" style="margin-top:8px">${ml([c])}</p></div>`).join('')}
+    <p class="a on-dark soft tip" style="right:96px;bottom:74px;font-size:24px;text-align:right">Toca la <i class="serif" style="font-style:italic;color:var(--dorado)">i</i> de cada máquina para ver su punto de control</p>`;
   },
   build(ctx, t0) {
-    const { M, gsap, G } = ctx, el = this.el, s5 = ctx.scene('s05');
-    const cam = el.querySelector('.cam'), trav = el.querySelector('.trav'), ring = el.querySelector('.ring');
-    const sts = [...el.querySelectorAll('.st')], segs = [...el.querySelectorAll('.seg')];
-    const form = (k) => el.querySelector('.f-' + k);
-    gsap.set(el.querySelectorAll('.f'), { autoAlpha: 0, scale: 0.9 }); gsap.set(form('crate'), { autoAlpha: 1, scale: 1 });
-    gsap.set(trav, { x: sx(0) - TRAV / 2 - 500, autoAlpha: 0 });
-    gsap.set(sts, { autoAlpha: 0, y: 30 }); gsap.set(segs, { scaleX: 0, transformOrigin: '0 50%' });
-    // relevo: el globo se aleja; la línea de Michoacán se vuelve la cinta de producción
+    const { M, gsap, PS } = ctx, el = this.el, s5 = ctx.scene('s05');
+    const caps = CAP.map((_, i) => el.querySelector('.cap' + i)), pz = [...el.querySelectorAll('.pz')];
+    gsap.set(el.querySelector('.tip'), { autoAlpha: 0 });
+    // relevo: el globo se aleja y la cámara baja sobre la nave de producción
     ctx.conceal(s5, t0);
-    M.to(ctx.G, { dist: 3.2, tilt: 0, duration: 1.3, ease: 'inout' }, t0);
-    ctx.on3d(ctx.globe, t0 + 1.2, 0);
-    ctx.palette(t0 + 0.2, 1.2, 'oceano', 'crema');
+    M.to(ctx.G, { dist: 3.4, tilt: 0, duration: 1.2, ease: 'inout' }, t0);
+    ctx.on3d(ctx.globe, t0 + 1.1, 0);
+    ctx.palette(t0 + 0.2, 1.2, 'oceano', 'noche');
+    Object.assign(PS, { tx: 34, ty: 2, tz: 0, az: -40, el: 40, dist: 52, hi: -1, hiK: 0, labels: 0, weigh: 0, dose: 0, brix: 0, cool: 0, qc: 0, pal: 0, wrap: 0 });
+    ctx.on3d(ctx.plant, t0 + 0.6);
+    M.to(PS, { tx: 22, ty: 0.6, tz: 2, az: -58, el: 17, dist: 21, duration: 2.6, ease: 'inout' }, t0 + 0.6);
     ctx.sceneOff(s5, t0 + 1.0); ctx.sceneOn(el, t0 + 0.6);
-    M.to(segs, { scaleX: 1, duration: 0.5, ease: 'none', stagger: 0.07 }, t0 + 0.7);
-    M.to(sts.slice(0, 4), { autoAlpha: 1, y: 0, duration: 0.8, ease: 'out', stagger: (i) => [0, 0.07, 0.12, 0.16][i] }, t0 + 1.0);
-    M.to(sts.slice(4), { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.04 }, t0 + 1.4);
-    ctx.reveal(el.querySelector('.head h2'), t0 + 0.9);
-    M.to(trav, { autoAlpha: 1, x: sx(0) - TRAV / 2, duration: 1.4, ease: 'out' }, t0 + 1.5);
-    let t = t0 + 3.2; ctx.stop(t, 5, 0);
-
-    const swap = (a, b, tt) => {
-      M.to(form(a), { scale: 0.9, autoAlpha: 0, filter: 'blur(6px)', duration: 0.3, ease: 'power2.out' }, tt);
-      M.fromTo(form(b), { scale: 0.9, autoAlpha: 0, filter: 'blur(6px)' }, { scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.55, ease: 'back.out(1.8)', immediateRender: false }, tt + 0.18);
-      M.fromTo(ring, { scale: 0.9, autoAlpha: 0.9 }, { scale: 2.4, autoAlpha: 0, duration: 0.7, ease: 'out', immediateRender: false }, tt + 0.15);
+    ctx.reveal(el.querySelector('h2'), t0 + 1.0);
+    ctx.reveal(el.querySelector('.intro'), t0 + 1.3);
+    M.to(PS, { labels: 1, duration: 0.6 }, t0 + 2.6);
+    M.to(el.querySelector('.tip'), { autoAlpha: 0.85, duration: 0.6 }, t0 + 2.8);
+    let t = t0 + 3.4; ctx.stop(t, 5, 0);
+    // la cámara recorre cada máquina; cada clic es una fase
+    const camTo = (i, tt, dur = 1.3) => {
+      const [az, elv, dist, ty] = CAMS[i], a = (az * Math.PI) / 180, off = dist * 0.2;
+      M.to(PS, { tx: STATIONS[i].x - Math.cos(a) * off, tz: Math.sin(a) * off, ty, az, el: elv, dist, duration: dur, ease: 'inout' }, tt);
     };
-    const act = (i, tt) => {
-      const c = sts[i], q = (s) => [...c.querySelectorAll(s)], disc = c.querySelector('.disc');
-      M.to(disc, { scale: 1.08, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' }, tt);
-      switch (i) {
-        case 0: M.to(q('.b'), { rotation: 70, duration: 0.5, ease: 'back.out(3)' }, tt).to(q('.b'), { rotation: 50, duration: 0.4 }, tt + 0.5); break;
-        case 1: M.fromTo(q('.a'), { y: 20, autoAlpha: 0 }, { y: -26, autoAlpha: 0.9, duration: 0.8, stagger: 0.1, ease: 'sine.out', immediateRender: false }, tt); break;
-        case 2: M.fromTo(q('.d'), { y: -34, autoAlpha: 0 }, { y: 28, autoAlpha: 1, duration: 0.55, stagger: 0.12, immediateRender: false }, tt).fromTo(q('.b'), { scale: 0.9, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: 'back.out(3)', transformOrigin: '50% 50%', immediateRender: false }, tt + 0.5); break;
-        case 3: M.to(q('.b'), { rotation: 28, y: 36, duration: 0.35, yoyo: true, repeat: 1 }, tt).to(q('.a'), { scaleX: 1.35, scaleY: 0.6, duration: 0.3 }, tt + 0.35); break;
-        case 4: M.fromTo(q('.a'), { y: -30, autoAlpha: 0 }, { y: 80, autoAlpha: 1, duration: 0.6, stagger: 0.12, ease: 'power2.in', immediateRender: false }, tt); break;
-        case 5: M.fromTo(q('.a'), { y: 6, scale: 0.9 }, { y: -14, scale: 1.3, duration: 0.55, stagger: 0.14, yoyo: true, repeat: 1, transformOrigin: '50% 50%', immediateRender: false }, tt).fromTo(q('.b'), { autoAlpha: 0, y: 14 }, { autoAlpha: 0.7, y: -8, duration: 0.7, stagger: 0.12, immediateRender: false }, tt + 0.1); break;
-        case 6: M.to(q('.a'), { attr: { y: 40 }, duration: 0.95, ease: 'power1.inOut' }, tt); break;
-        case 7: M.to(q('.a'), { y: 28, duration: 0.45, ease: 'bounce.out' }, tt).to(q('.b'), { autoAlpha: 0.9, scale: 1.25, transformOrigin: '50% 50%', duration: 0.45 }, tt + 0.35); break;
-        case 8: M.to(q('.a'), { rotation: 180, duration: 0.9, ease: 'inout', transformOrigin: '50% 50%' }, tt); break;
-        case 9: M.to(q('.a'), { x: 24, duration: 0.4, yoyo: true, repeat: 1 }, tt).to(q('.b'), { autoAlpha: 1, duration: 0.4 }, tt + 0.5); break;
-        case 10: M.fromTo(q('.a'), { x: 70, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, immediateRender: false }, tt).to(q('.b'), { autoAlpha: 1, y: -6, duration: 0.5, ease: 'back.out(2)' }, tt + 0.5); break;
-        case 11: M.fromTo(q('.a'), { y: -90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.08, ease: 'bounce.out', immediateRender: false }, tt); break;
-      }
-    };
-    // anotaciones a mano alzada sobre la estación
-    const note = (txt, i, tt) => {
-      const d = document.createElement('div');
-      d.className = 'a';
-      d.style.cssText = `left:${sx(i) + 40}px;top:${BELT - 250}px;font-family:Alegreya;font-style:italic;font-weight:700;font-size:34px;color:var(--fresa);white-space:nowrap;opacity:0;visibility:hidden`;
-      d.innerHTML = `<svg width="60" height="40" viewBox="0 0 60 40" style="position:absolute;left:-58px;top:22px"><path d="M56 6 C 30 4, 14 14, 6 34" fill="none" stroke="#B2122F" stroke-width="2.5" stroke-linecap="round"/><path d="M2 26 L6 35 L14 29" fill="none" stroke="#B2122F" stroke-width="2.5" stroke-linecap="round"/></svg>${txt}`;
-      el.querySelector('.notes').appendChild(d);
-      M.fromTo(d, { autoAlpha: 0, y: 10, rotation: -2 }, { autoAlpha: 1, y: 0, rotation: -2, duration: 0.6, ease: 'out', immediateRender: false }, tt);
-      M.to(d, { autoAlpha: 0, duration: 0.4 }, tt + 2.6);
-    };
-    const phases = [[0, 3], [4, 4], [5, 7], [8, 9], [10, 11]];
-    const swaps = { 3: ['crate', 'pulp'], 5: ['pulp', 'pot'], 6: ['pot', 'jar'], 10: ['jar', 'box'], 11: ['box', 'pallet'] };
-    const pz = [...el.querySelectorAll('.pz')];
-    phases.forEach(([a, b], pi) => {
+    let prevCap = null;
+    PHASES.forEach((ph, k) => {
       t += 0.06;
-      if (pi > 0) ctx.conceal(pz[pi - 1], t, { dur: 0.3 });
-      ctx.reveal(pz[pi], t + 0.15, { blur: 3 });
-      for (let i = a; i <= b; i++) {
-        if (i > 0) {
-          M.to(trav, { x: sx(i) - TRAV / 2, duration: 0.9, ease: 'inout' }, t);
-          M.to(cam, { x: -camFor(i), duration: 1.0, ease: 'inout' }, t);
-          t += 0.85;
-        }
-        act(i, t);
-        if (swaps[i]) swap(swaps[i][0], swaps[i][1], t + 0.3);
-        if (i === 4) note('≥ 45 % de fruta en fresa', 4, t + 0.5);
-        if (i === 5) note('≈ 65 °Brix', 5, t + 0.3);
-        if (i === 10) note('12 frascos por caja', 10, t + 0.4);
-        t += 1.0;
-      }
-      t += 0.4; ctx.stop(t, 5, pi + 1);
+      if (k === 0) { ctx.conceal(el.querySelector('.intro'), t); M.to(el.querySelector('.tip'), { autoAlpha: 0, duration: 0.3 }, t); }
+      if (k > 0) ctx.conceal(pz[k - 1], t, { dur: 0.3 });
+      ctx.reveal(pz[k], t + 0.15, { blur: 3 });
+      ph.m.forEach((i, j) => {
+        if (prevCap) ctx.conceal(prevCap, t, { dur: 0.35 });
+        camTo(i, t);
+        M.to(PS, { hi: i, duration: 0.01 }, t + 0.6); M.fromTo(PS, { hiK: 0 }, { hiK: 1, duration: 0.6, immediateRender: false }, t + 0.6);
+        ctx.reveal(caps[i], t + 0.8, { stagger: 0.08 });
+        let dwell = 1.9;
+        if (i === 0) { M.fromTo(PS, { weigh: 0 }, { weigh: 1, duration: 2.4, ease: 'none', immediateRender: false }, t + 0.9); dwell = 2.6; }
+        if (i === 3) { M.fromTo(PS, { dose: 0 }, { dose: 3, duration: 3.0, ease: 'none', immediateRender: false }, t + 0.9); dwell = 3.1; }
+        if (i === 4) { M.fromTo(PS, { brix: 0 }, { brix: 1, duration: 2.4, ease: 'power1.inOut', immediateRender: false }, t + 0.9); dwell = 2.6; }
+        if (i === 7) { M.fromTo(PS, { cool: 0 }, { cool: 1, duration: 2.0, ease: 'power1.out', immediateRender: false }, t + 0.9); dwell = 2.2; }
+        if (i === 8) { M.fromTo(PS, { qc: 0 }, { qc: 1, duration: 2.0, ease: 'none', immediateRender: false }, t + 0.9); dwell = 2.3; }
+        if (i === 10) { M.fromTo(PS, { pal: 0 }, { pal: 1, duration: 2.4, ease: 'none', immediateRender: false }, t + 0.9); M.fromTo(PS, { wrap: 0 }, { wrap: 1, duration: 2.0, ease: 'power1.inOut', immediateRender: false }, t + 3.2); dwell = 4.4; }
+        prevCap = caps[i];
+        t += 0.9 + dwell;
+      });
+      ctx.stop(t, 5, k + 1);
     });
-    this.discX = sx(11) - camFor(11); this.discY = DY;
     return t;
   },
 };
 
 const SEALS = [
-  { id: 'cof', top: 'AVISO SANITARIO', mid: 'COFEPRIS', bot: '', c: '#7E0C20', x: 1370, y: 330, r: -8 },
+  { id: 'cof', top: 'AVISO SANITARIO', mid: 'COFEPRIS', bot: '', c: '#5C0F22', x: 1370, y: 330, r: -8 },
   { id: 'n251', top: 'HIGIENE ALIMENTARIA', mid: 'NOM-251', bot: 'SSA1-2009', c: '#B2122F', x: 1690, y: 360, r: 6 },
   { id: 'n130', top: 'ENVASE HERMÉTICO', mid: 'NOM-130', bot: 'SSA1-1995', c: '#4C7A34', x: 1370, y: 700, r: 5 },
   { id: 'haccp', top: 'CONTROL DE RIESGOS', mid: 'HACCP', bot: 'PUNTOS CRÍTICOS', c: '#D8791B', x: 1690, y: 720, r: -6 },
@@ -213,15 +178,19 @@ export const s07 = {
     const seals = [...el.querySelectorAll('.sl')], rows = el.querySelectorAll('.row');
     gsap.set(seals, { autoAlpha: 0 });
     // relevo: el disco de la última estación crece hasta cubrir la pantalla y se vuelve la noche
+    // relevo: la cámara entra en la tarima emplayada y un iris dorado cierra la planta
     const fx = document.querySelector('#fx');
     const ficha = document.createElement('div'); ficha.className = 'a';
-    ficha.style.cssText = 'left:0;top:0;width:190px;height:190px;border-radius:50%;background:#7A5A4D;visibility:hidden;opacity:0';
+    ficha.style.cssText = 'left:0;top:0;width:190px;height:190px;border-radius:50%;background:#CFAE6B;visibility:hidden;opacity:0';
     fx.appendChild(ficha);
-    const cx = 960, cy = 380;
-    M.set(ficha, { autoAlpha: 1, x: cx - 95, y: cy - 95, scale: 1 }, t0);
-    M.to(ficha, { scale: 24, backgroundColor: '#2A1411', duration: 1.2, ease: 'inout' }, t0 + 0.1);
+    const cx = 1180, cy = 560;
+    ctx.conceal(s6, t0); M.to(ctx.PS, { labels: 0, hiK: 0, duration: 0.3 }, t0);
+    M.to(ctx.PS, { dist: 2.6, el: 12, ty: 1.0, duration: 1.0, ease: 'inout' }, t0);
+    M.set(ficha, { autoAlpha: 1, x: cx - 95, y: cy - 95, scale: 0.9 }, t0 + 0.5);
+    M.to(ficha, { scale: 24, backgroundColor: '#16050A', duration: 1.1, ease: 'inout' }, t0 + 0.5);
+    ctx.on3d(ctx.plant, t0 + 1.2, 0);
     ctx.sceneOff(s6, t0 + 0.8);
-    ctx.palette(t0 + 0.3, 0.9, 'crema', 'noche');
+    ctx.palette(t0 + 0.3, 0.9, 'noche', 'noche');
     ctx.sceneOn(el, t0 + 1.0);
     M.to(ficha, { autoAlpha: 0, duration: 0.8 }, t0 + 1.2);
     // el frasco de fresa reaparece en 3D, ya con su etiqueta en ruso

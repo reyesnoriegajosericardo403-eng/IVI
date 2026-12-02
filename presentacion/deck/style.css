@@ -1,20 +1,21 @@
-/* Tipografía: Alegreya (Huerta Tipográfica, Argentina) para la voz; Golos Text (ParaType, Rusia) para datos. */
-@font-face{font-family:Alegreya;src:url(dist/fonts/alegreya-latin.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
-@font-face{font-family:Alegreya;src:url(dist/fonts/alegreya-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Alegreya;src:url(dist/fonts/alegreya-cyr.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Alegreya;font-style:italic;src:url(dist/fonts/alegreya-latin-italic.woff2) format('woff2');font-weight:400 900;font-display:block}
-@font-face{font-family:'Golos Text';src:url(dist/fonts/golos-latin.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
-@font-face{font-family:'Golos Text';src:url(dist/fonts/golos-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:'Golos Text';src:url(dist/fonts/golos-cyr.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* Tipografía: Bodoni Moda para la voz y los títulos (contraste de confitería); Jost para texto, datos y cirílico. */
+@font-face{font-family:Bodoni;src:url(dist/fonts/bodoni-latin.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+@font-face{font-family:Bodoni;src:url(dist/fonts/bodoni-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Bodoni;font-style:italic;src:url(dist/fonts/bodoni-latin-italic.woff2) format('woff2');font-weight:400 900;font-display:block}
+@font-face{font-family:Jost;src:url(dist/fonts/jost-latin.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212,U+2264-2265}
+@font-face{font-family:Jost;src:url(dist/fonts/jost-latin-ext.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:Jost;src:url(dist/fonts/jost-cyr.woff2) format('woff2');font-weight:300 800;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Jost;font-style:italic;src:url(dist/fonts/jost-latin-italic.woff2) format('woff2');font-weight:300 800;font-display:block}
 
 :root{
-  --guinda:#7E0C20;--fondo:#940E2D;--fresa:#B2122F;--ambar:#D8791B;--dorado:#D6A430;--ambar-c:#F2A33A;
-  --guayaba:#B84A66;--hoja:#4C7A34;--cafe:#7A5A4D;--cafe-o:#3A1F1A;--crema:#FFF7EC;--papel:#FEF6EB;
+  /* Paleta «Confitería de autor» */
+  --guinda:#5C0F22;--fondo:#2B0A12;--fresa:#B2122F;--ambar:#D8791B;--dorado:#CFAE6B;--ambar-c:#CFAE6B;
+  --guayaba:#B84A66;--hoja:#5E8A45;--hoja-c:#8FB36B;--cafe:#7A5A4D;--cafe-o:#1A060B;--crema:#FBF5EC;--papel:#FBF5EC;
   --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
   --m:96px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:'Golos Text',system-ui,sans-serif;color:var(--crema);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:Jost,system-ui,sans-serif;color:var(--crema);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 ::selection{background:var(--ambar-c);color:var(--cafe-o)}
 #viewport{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--cafe-o)}
@@ -28,22 +29,23 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .scene .a{position:absolute}
 
 /* ---- tipografía ---- */
-.disp{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1;letter-spacing:-.012em;text-wrap:balance}
-.lead{font-family:Alegreya,Georgia,serif;font-weight:500;font-size:40px;line-height:1.28;text-wrap:pretty}
+.disp{font-family:Bodoni,Didot,serif;font-weight:700;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;font-optical-sizing:auto}
+.lead{font-family:Jost,sans-serif;font-weight:400;font-size:38px;line-height:1.34;text-wrap:pretty}
 .body{font-size:31px;line-height:1.4;font-weight:400;text-wrap:pretty}
 .data{font-variant-numeric:tabular-nums lining-nums;font-weight:600}
 .lbl{font-size:26px;line-height:1.3;font-weight:500}
 .it{font-style:italic}
-.on-dark{color:var(--crema)} .on-dark .soft{color:rgba(255,247,236,.78)}
+.serif{font-family:Bodoni,Didot,serif}
+.on-dark{color:var(--crema)} .on-dark .soft{color:rgba(251,245,236,.78)}
 .on-light{color:var(--cafe-o)} .on-light .soft{color:#6A4A3E} .on-light .disp{color:var(--guinda)}
 .mask{display:block;overflow:hidden;padding:.05em 0 .14em;margin:-.05em 0 -.14em}
 .ln{display:block;will-change:transform}
-.scrim-l{position:absolute;left:0;top:0;width:1100px;height:1080px;background:linear-gradient(90deg,rgba(26,10,9,.9) 0%,rgba(26,10,9,.72) 48%,rgba(26,10,9,0) 100%)}
+.scrim-l{position:absolute;left:0;top:0;width:1100px;height:1080px;background:linear-gradient(90deg,rgba(22,5,10,.9) 0%,rgba(22,5,10,.72) 48%,rgba(22,5,10,0) 100%)}
 
 /* cintillo documental del expositor */
 .lt{position:absolute;left:var(--m);bottom:74px}
 .lt .rule{display:block;width:56px;height:3px;background:var(--ambar-c);margin-bottom:14px;transform-origin:0 50%}
-.lt .who{font-family:Alegreya,serif;font-style:italic;font-weight:600;font-size:36px;line-height:1.1}
+.lt .who{font-family:Bodoni,serif;font-style:italic;font-weight:500;font-size:38px;line-height:1.1}
 .lt .role{font-size:23px;font-weight:500;opacity:.8;margin-top:4px}
 
 /* listas sin tarjetas */
@@ -51,7 +53,7 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .row{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start}
 .row .ic{width:48px;height:48px;color:var(--ambar-c)}
 .on-light .row .ic{color:var(--fresa)}
-.row b{display:block;font-family:Alegreya,serif;font-weight:700;font-size:34px;line-height:1.15}
+.row b{display:block;font-family:Bodoni,serif;font-weight:600;font-size:35px;line-height:1.15}
 .row span{display:block;font-size:26px;line-height:1.35;opacity:.86;margin-top:4px}
 .hair{height:2px;background:currentColor;opacity:.22}
 
@@ -63,26 +65,50 @@ html,body{width:100%;height:100%;background:#120505;overflow:hidden;font-family:
 .glabel.left{padding-right:26px;translate:-100% -50%;text-align:right}
 .glabel.above{translate:-50% calc(-100% - 22px);text-align:center}
 .glabel.below{translate:-50% 22px;text-align:center}
-.glabel.plain{font-family:Alegreya,serif;font-style:italic;font-weight:600;font-size:30px;opacity:.9}
+.glabel.plain{font-family:Bodoni,serif;font-style:italic;font-weight:600;font-size:30px;opacity:.9}
 .glabel.alt{color:#F7D9C4}
 .glabel.alert{color:#FFE2C6}
 .glabel.alert::before{content:'';display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-3px;border:2px solid var(--ambar-c);background:repeating-linear-gradient(135deg,var(--fresa) 0 4px,var(--ambar-c) 4px 7px)}
-.glabel .x{display:inline-block;font-family:'Golos Text';font-size:46px;line-height:0;color:var(--fresa);margin-right:10px;vertical-align:-6px;text-shadow:none}
+.glabel .x{display:inline-block;font-family:Jost;font-size:46px;line-height:0;color:var(--fresa);margin-right:10px;vertical-align:-6px;text-shadow:none}
 /* etiquetas de contenedor y buque */
 .clabel{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;translate:-50% -50%;font-weight:600;font-size:28px;color:var(--crema);text-shadow:0 1px 2px rgba(20,6,6,.9),0 0 14px rgba(20,6,6,.8)}
-.clabel.big{font-family:Alegreya,serif;font-weight:700;font-size:36px}
+.clabel.big{font-family:Bodoni,serif;font-weight:700;font-size:36px}
 .clabel.dim{font-size:24px;font-weight:500}
-.clabel.tag{font-size:22px;font-weight:700;padding:4px 10px;border-radius:6px;text-shadow:none;color:#fff;border:2px solid rgba(255,247,236,.85)}
+.clabel.tag{font-size:22px;font-weight:700;padding:4px 10px;border-radius:6px;text-shadow:none;color:#fff;border:2px solid rgba(251,245,236,.85)}
 .clabel.tag.fresa{background:var(--fresa)} .clabel.tag.mango{background:var(--ambar)} .clabel.tag.guayaba{background:var(--guayaba)}
-.on-light-labels .clabel{color:var(--cafe-o);text-shadow:0 0 10px rgba(255,247,236,.9),0 0 3px rgba(255,247,236,.9)}
+.on-light-labels .clabel{color:var(--cafe-o);text-shadow:0 0 10px rgba(251,245,236,.9),0 0 3px rgba(251,245,236,.9)}
 .on-light-labels .clabel.tag{color:#fff;text-shadow:none}
 
 /* progreso: el viaje en cinco tramos */
 #journey{position:absolute;left:var(--m);right:var(--m);bottom:30px;height:16px;top:auto;width:auto;display:flex;gap:10px;align-items:center}
-#journey i{flex:1;height:3px;border-radius:2px;background:rgba(255,247,236,.2);position:relative;overflow:hidden}
+#journey i{flex:1;height:3px;border-radius:2px;background:rgba(251,245,236,.2);position:relative;overflow:hidden}
 #journey i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ambar-c)}
 #journey.light i{background:rgba(58,31,26,.18)}
 #hint{position:absolute;right:var(--m);bottom:66px;top:auto;left:auto;width:auto;height:auto;font-size:22px;font-weight:500;opacity:0;display:flex;gap:10px;align-items:center}
-#notes{position:fixed;right:16px;bottom:16px;width:520px;max-width:44vw;background:rgba(26,10,9,.94);color:#fff;border:1px solid rgba(242,163,58,.6);border-radius:14px;padding:16px 20px;font:17px/1.45 'Golos Text',sans-serif;z-index:9}
-#notes h4{font:600 15px 'Golos Text';color:var(--ambar-c);margin-bottom:6px}
+#notes{position:fixed;right:16px;bottom:16px;width:520px;max-width:44vw;background:rgba(22,5,10,.94);color:#fff;border:1px solid rgba(207,174,107,.6);border-radius:14px;padding:16px 20px;font:17px/1.45 Jost,sans-serif;z-index:9}
+#notes h4{font:600 15px Jost;color:var(--ambar-c);margin-bottom:6px}
 @media (prefers-reduced-motion: reduce){#grain{animation:none}}
+
+/* planta y aduana: etiquetas 3D con ficha */
+.plabel{position:absolute;left:0;top:0;opacity:0;translate:-50% -100%;display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 10px 8px 14px;border-radius:999px;background:rgba(22,5,10,.78);border:1px solid rgba(207,174,107,.45);color:var(--crema);font-size:23px;font-weight:500;will-change:transform,opacity}
+.plabel b{color:var(--dorado);font-size:20px}
+.plabel.on{background:var(--guinda);border-color:var(--dorado);font-size:26px}
+.hot{pointer-events:auto;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--dorado);background:transparent;color:var(--dorado);font:italic 600 22px Bodoni,serif;display:inline-flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease-out),background 160ms var(--ease-out)}
+.hot:active{transform:scale(.94)}
+.hot:hover{background:rgba(207,174,107,.18)}
+.ficha{position:absolute;right:96px;top:150px;left:auto;width:560px;padding:34px 36px 30px;border-radius:22px;background:#FBF5EC;color:var(--cafe-o);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);pointer-events:auto;opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);transform-origin:100% 0;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out),visibility 0s 220ms}
+.ficha.open{opacity:1;visibility:visible;transform:none;transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+.ficha .x{position:absolute;right:18px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(92,15,34,.08);color:var(--guinda);font:500 28px Jost;cursor:pointer}
+.ficha .n{display:block;color:var(--dorado);font-size:22px}
+.ficha h3{font-family:Bodoni,serif;font-weight:700;font-size:42px;line-height:1.05;color:var(--guinda);margin:6px 0 14px;padding-right:40px}
+.ficha p{font-size:25px;line-height:1.4}
+.ficha dl{margin-top:18px;display:grid;gap:4px}
+.ficha dt{font-family:Bodoni,serif;font-style:italic;font-weight:600;font-size:24px;color:var(--fresa);margin-top:8px}
+.ficha dd{font-size:24px;line-height:1.38}
+.ficha .miss{margin-top:18px;border:1.5px solid var(--fresa);border-radius:999px;background:transparent;color:var(--fresa);font:500 22px Jost;padding:10px 20px;cursor:pointer}
+.ficha .missTxt{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(178,18,47,.08);font-size:23px;line-height:1.38}
+.ficha.showMiss .missTxt{display:block}
+.capbox{position:absolute;left:96px;bottom:150px;width:700px}
+.capbox .st{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;margin-top:12px;opacity:.34}
+.capbox .st b{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid currentColor}
+.capbox .st span{font-size:26px;line-height:1.25}

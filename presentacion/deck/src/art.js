@@ -1,8 +1,8 @@
 // Arte vectorial de Tonalli (SVG animable). Paleta del proyecto.
 export const C = {
-  guinda: '#7E0C20', fondo: '#940E2D', fresa: '#B2122F', ambar: '#D8791B',
-  dorado: '#D6A430', ambarClaro: '#F2A33A', guayaba: '#B84A66', hoja: '#4C7A34',
-  cafe: '#7A5A4D', cafeOscuro: '#3A1F1A', crema: '#FFF7EC', papel: '#FEF6EB',
+  guinda: '#5C0F22', fondo: '#2B0A12', fresa: '#B2122F', ambar: '#D8791B',
+  dorado: '#CFAE6B', ambarClaro: '#E2C487', guayaba: '#B84A66', hoja: '#5E8A45',
+  cafe: '#7A5A4D', cafeOscuro: '#1A060B', crema: '#FBF5EC', papel: '#FBF5EC',
 };
 
 export const strawberry = (s = 1) => `
@@ -54,16 +54,16 @@ export function jar({ id, c1, c2, accent, es, ru, fruit, w = 300 }) {
     <rect x="38" y="150" width="224" height="236" rx="10" fill="${C.papel}"/>
     <rect x="38" y="150" width="224" height="48" rx="10" fill="${accent}"/>
     <rect x="38" y="178" width="224" height="20" fill="${accent}"/>
-    <text x="150" y="184" text-anchor="middle" font-family="Alegreya, serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">TONALLI</text>
+    <text x="150" y="184" text-anchor="middle" font-family="Bodoni, serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">TONALLI</text>
     <g transform="translate(100 206)">${fr}</g>
-    <text x="150" y="335" text-anchor="middle" font-family="Alegreya, serif" font-weight="700" font-size="${es.length > 19 ? 17 : es.length > 16 ? 19 : 21}" fill="${accent}">${es}</text>
-    <text x="150" y="362" text-anchor="middle" font-family="Golos Text, sans-serif" font-weight="500" font-size="17" fill="${C.cafe}">${ru}</text>
+    <text x="150" y="335" text-anchor="middle" font-family="Bodoni, serif" font-weight="700" font-size="${es.length > 19 ? 17 : es.length > 16 ? 19 : 21}" fill="${accent}">${es}</text>
+    <text x="150" y="362" text-anchor="middle" font-family="Jost, sans-serif" font-weight="500" font-size="17" fill="${C.cafe}">${ru}</text>
   </g>
 </svg>`;
 }
 
 export const JARS = {
-  fresa: { id: 'fresa', c1: '#D8203F', c2: '#7E0C20', accent: C.fresa, es: 'Mermelada de Fresa', ru: 'Джем клубничный', fruit: 'fresa' },
+  fresa: { id: 'fresa', c1: '#D8203F', c2: '#5C0F22', accent: C.fresa, es: 'Mermelada de Fresa', ru: 'Джем клубничный', fruit: 'fresa' },
   mango: { id: 'mango', c1: '#F28A1E', c2: '#A5560E', accent: C.ambar, es: 'Mermelada de Mango', ru: 'Джем из манго', fruit: 'mango' },
   guayaba: { id: 'guayaba', c1: '#D8647F', c2: '#7E2C44', accent: C.guayaba, es: 'Mermelada de Guayaba', ru: 'Джем из гуявы', fruit: 'guayaba' },
 };
@@ -82,7 +82,7 @@ export const forms = {
     <rect x="52" y="104" width="96" height="62" rx="5" fill="${C.papel}"/><rect x="52" y="104" width="96" height="16" fill="${C.fresa}"/><g transform="translate(86 124) scale(.28)">${strawberry(1)}</g></svg>`,
   box: `<svg viewBox="0 0 200 200"><path d="M24 70 L100 40 L176 70 V150 L100 182 L24 150Z" fill="#C9A06A"/><path d="M24 70 L100 100 L176 70" fill="none" stroke="#a37c48" stroke-width="3"/>
     <path d="M100 100 V182" stroke="#a37c48" stroke-width="3"/><path d="M24 70 L100 100 V182 L24 150Z" fill="#b88c55"/><rect x="62" y="116" width="34" height="22" rx="3" fill="${C.papel}" transform="skewY(14)"/>
-    <text x="132" y="140" font-family="Alegreya,serif" font-weight="800" font-size="26" fill="${C.guinda}">12×</text></svg>`,
+    <text x="132" y="140" font-family="Bodoni,serif" font-weight="800" font-size="26" fill="${C.guinda}">12×</text></svg>`,
   pallet: `<svg viewBox="0 0 200 200"><rect x="14" y="160" width="172" height="12" fill="#8a6a45"/><rect x="22" y="172" width="22" height="14" fill="#8a6a45"/><rect x="89" y="172" width="22" height="14" fill="#8a6a45"/><rect x="156" y="172" width="22" height="14" fill="#8a6a45"/>
     ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${22+c*52}" y="${110-r*48+0}" width="48" height="44" rx="3" fill="${r%2?'#b88c55':'#C9A06A'}" stroke="#a37c48" stroke-width="2"/>`).join('')).join('')}
     <path d="M18 60 H182" stroke="${C.crema}" stroke-width="3" opacity=".5"/></svg>`,
@@ -95,8 +95,8 @@ export function seal(id, top, mid, bottom, color) {
   <circle cx="150" cy="150" r="140" fill="${C.crema}"/>
   <circle cx="150" cy="150" r="130" fill="none" stroke="${color}" stroke-width="6"/>
   <circle cx="150" cy="150" r="96" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
-  <text font-family="Golos Text,sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="${color}"><textPath href="#arc-${id}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
-  <text x="150" y="${bottom ? 160 : 172}" text-anchor="middle" font-family="Alegreya,serif" font-weight="800" font-size="${mid.length >= 7 ? 48 : 60}" fill="${color}">${mid}</text>
-  ${bottom ? `<text x="150" y="210" text-anchor="middle" font-family="Golos Text,sans-serif" font-weight="600" font-size="21" letter-spacing="2" fill="${color}">${bottom}</text>` : ''}
+  <text font-family="Jost,sans-serif" font-weight="700" font-size="21" letter-spacing="2.5" fill="${color}"><textPath href="#arc-${id}" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+  <text x="150" y="${bottom ? 160 : 172}" text-anchor="middle" font-family="Bodoni,serif" font-weight="700" font-size="${mid.length >= 7 ? 40 : 52}" fill="${color}">${mid}</text>
+  ${bottom ? `<text x="150" y="210" text-anchor="middle" font-family="Jost,sans-serif" font-weight="600" font-size="21" letter-spacing="2" fill="${color}">${bottom}</text>` : ''}
 </svg>`;
 }

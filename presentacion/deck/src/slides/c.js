@@ -5,7 +5,7 @@ const LINKS = [
   ['Productores y cooperativas', 'Fresa, guayaba y mango'], ['Planta Tonalli, Zamora', 'Recepción y proceso'], ['Transporte terrestre', 'Zamora a Veracruz'],
   ['Puerto de Veracruz', 'Despacho y carga'], ['Tránsito marítimo', 'Atlántico y mar Báltico'], ['Puerto de San Petersburgo', 'Importación y aduana'], ['Importador y distribución', 'Retail, HoReCa y en línea'],
 ];
-const LC = ['#4C7A34', '#B2122F', '#7A5A4D', '#D8791B', '#D6A430', '#7E0C20', '#4C7A34'];
+const LC = ['#4C7A34', '#B2122F', '#7A5A4D', '#D8791B', '#CFAE6B', '#5C0F22', '#4C7A34'];
 const R0 = 330, RH = 84;
 
 export const s08 = {
@@ -19,8 +19,8 @@ export const s08 = {
     </div>
     ${LINKS.map((l, i) => `
     <div class="a on-dark lk" style="left:96px;top:${R0 + i * RH}px;width:720px;display:flex;gap:22px;align-items:center;opacity:.3">
-      <span class="dot data" style="flex:none;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,247,236,.5);display:flex;align-items:center;justify-content:center;font-size:26px">${i + 1}</span>
-      <span><b style="display:block;font-family:Alegreya;font-weight:700;font-size:34px;line-height:1.1">${l[0]}</b><span style="display:block;font-size:24px;opacity:.78;margin-top:2px">${l[1]}</span></span>
+      <span class="dot data" style="flex:none;width:56px;height:56px;border-radius:50%;border:2px solid rgba(251,245,236,.5);display:flex;align-items:center;justify-content:center;font-size:26px">${i + 1}</span>
+      <span><b style="display:block;font-family:Bodoni;font-weight:700;font-size:34px;line-height:1.1">${l[0]}</b><span style="display:block;font-size:24px;opacity:.78;margin-top:2px">${l[1]}</span></span>
     </div>`).join('')}
     <p class="a on-dark flow body soft" style="left:96px;top:930px;width:900px;font-size:26px">${ml(['El producto viaja en un sentido; el pedido, la factura, el conocimiento', 'de embarque y el pago viajan en el sentido contrario.'])}</p>
     ${lt('tania')}`;
@@ -31,7 +31,7 @@ export const s08 = {
     gsap.set(rows, { x: -30 });
     const light = (i, t) => {
       M.to(rows[i], { opacity: 1, x: 0, duration: 0.6, ease: 'out' }, t);
-      M.to(rows[i].querySelector('.dot'), { backgroundColor: LC[i], borderColor: 'rgba(255,247,236,0)', duration: 0.5 }, t);
+      M.to(rows[i].querySelector('.dot'), { backgroundColor: LC[i], borderColor: 'rgba(251,245,236,0)', duration: 0.5 }, t);
     };
     // relevo: el frasco se hace pequeño y entra como el eslabón 1; el globo vuelve
     ctx.conceal(s7, t0); M.to(s7.querySelectorAll('.sl'), { autoAlpha: 0, scale: 0.9, duration: 0.4, stagger: 0.04 }, t0);
@@ -74,7 +74,7 @@ export const s08 = {
 const CH = [
   ['Retail moderno', 'Cadenas como X5 Group, el mayor minorista de alimentos de Rusia', '#B2122F'],
   ['Gourmet y HoReCa', 'Tiendas especializadas, hoteles, restaurantes y cafeterías', '#B84A66'],
-  ['Comercio electrónico', 'E-grocery, con el importador como vendedor registrado', '#D6A430'],
+  ['Comercio electrónico', 'E-grocery, con el importador como vendedor registrado', '#CFAE6B'],
 ];
 const DISC = [['1 contenedor por pedido', 0], ['2 o 3 contenedores por trimestre', 3], ['4 o más por trimestre', 5], ['Primer pedido de un canal nuevo', 2]];
 
@@ -88,19 +88,19 @@ export const s09 = {
     </div>
     <div class="a dia" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 250px">
       <svg class="a" width="1920" height="1080" style="left:0;top:0" fill="none" stroke-linecap="round">
-        ${[330, 510, 690].map((y, i) => `<g class="ln${i}"><path class="base" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="rgba(255,247,236,.22)" stroke-width="3"/><path class="flowln" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="#F2A33A" stroke-width="3"/>
-          <path class="base" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="rgba(255,247,236,.22)" stroke-width="3"/><path class="flowln" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="#F2A33A" stroke-width="3"/></g>`).join('')}
+        ${[330, 510, 690].map((y, i) => `<g class="ln${i}"><path class="base" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="rgba(251,245,236,.22)" stroke-width="3"/><path class="flowln" d="M560 510 C 660 510 660 ${y} 760 ${y}" stroke="#CFAE6B" stroke-width="3"/>
+          <path class="base" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="rgba(251,245,236,.22)" stroke-width="3"/><path class="flowln" d="M1300 ${y} C 1400 ${y} 1400 510 1500 510" stroke="#CFAE6B" stroke-width="3"/></g>`).join('')}
       </svg>
-      <div class="a imp" style="left:96px;top:390px;width:464px;height:240px;border-radius:24px;background:#D8791B;padding:30px 34px;color:#FFF7EC">
+      <div class="a imp" style="left:96px;top:390px;width:464px;height:240px;border-radius:24px;background:#D8791B;padding:30px 34px;color:#FBF5EC">
         <b class="disp" style="display:block;font-size:48px;font-weight:800">Importador exclusivo</b>
         <span style="display:block;font-size:26px;margin-top:12px;line-height:1.35">Único consignatario. Tramita la conformidad EAC y la aduana.</span>
       </div>
       ${CH.map(([a, b, c], i) => `
-      <div class="a ch" style="left:760px;top:${[330, 510, 690][i] - 76}px;width:540px;height:152px;border-radius:18px;border:2px solid rgba(255,247,236,.35);padding:20px 28px;background:rgba(42,20,17,.55)">
-        <b style="display:flex;gap:14px;align-items:center;font-family:Alegreya;font-weight:700;font-size:40px;color:#FFF7EC"><i style="width:16px;height:16px;border-radius:50%;background:${c};flex:none"></i>${a}</b>
-        <span style="display:block;font-size:24px;line-height:1.3;margin-top:6px;color:rgba(255,247,236,.8)">${b}</span>
+      <div class="a ch" style="left:760px;top:${[330, 510, 690][i] - 76}px;width:540px;height:152px;border-radius:18px;border:2px solid rgba(251,245,236,.35);padding:20px 28px;background:rgba(42,20,17,.55)">
+        <b style="display:flex;gap:14px;align-items:center;font-family:Bodoni;font-weight:700;font-size:40px;color:#FBF5EC"><i style="width:16px;height:16px;border-radius:50%;background:${c};flex:none"></i>${a}</b>
+        <span style="display:block;font-size:24px;line-height:1.3;margin-top:6px;color:rgba(251,245,236,.8)">${b}</span>
       </div>`).join('')}
-      <div class="a con" style="left:1500px;top:410px;width:324px;height:200px;border-radius:24px;background:#4C7A34;padding:26px 30px;color:#FFF7EC;display:flex;align-items:flex-end">
+      <div class="a con" style="left:1500px;top:410px;width:324px;height:200px;border-radius:24px;background:#4C7A34;padding:26px 30px;color:#FBF5EC;display:flex;align-items:flex-end">
         <b class="disp" style="font-size:42px;line-height:1.05">Consumidor final ruso</b>
       </div>
     </div>
@@ -108,13 +108,13 @@ export const s09 = {
       <h3 class="disp" style="font-size:44px">${ml(['Conflictos y cómo los prevenimos'])}</h3>
       <div class="rows" style="margin-top:22px;gap:16px">
         ${[['Vertical', 'retrasos, calidad o pagos', 'contrato con Incoterm, plazos y arbitraje'], ['Horizontal', 'dos distribuidores, un mismo cliente', 'territorios definidos e importador exclusivo'], ['Entre canales', 'precio en línea por debajo de tienda', 'precio mínimo sugerido por canal']].map(([a, b, c]) => `
-        <div class="cr" style="display:grid;grid-template-columns:200px 1fr;gap:18px"><b style="font-family:Alegreya;font-weight:700;font-size:32px;color:var(--ambar-c)">${a}</b><span style="font-size:25px;line-height:1.35">${b}. <span style="opacity:.8">Prevención: ${c}.</span></span></div>`).join('')}
+        <div class="cr" style="display:grid;grid-template-columns:240px 1fr;gap:18px"><b style="font-family:Bodoni;font-weight:700;font-size:32px;color:var(--ambar-c)">${a}</b><span style="font-size:25px;line-height:1.35">${b}. <span style="opacity:.8">Prevención: ${c}.</span></span></div>`).join('')}
       </div>
     </div>
     <div class="a on-dark disc" style="left:1060px;top:700px;width:764px">
       <h3 class="disp" style="font-size:44px">${ml(['Descuentos por volumen'])}</h3>
       <div style="margin-top:22px;display:flex;flex-direction:column;gap:16px">
-        ${DISC.map(([a, v], i) => `<div class="db" style="display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:center"><span style="font-size:25px">${a}</span><div style="position:relative;height:36px"><i class="bar" style="position:absolute;left:0;top:6px;height:24px;width:${Math.max(6, v * 44)}px;border-radius:4px;background:${i === 3 ? '#D6A430' : '#F2A33A'};transform-origin:0 50%"></i><b class="data" style="position:absolute;left:${Math.max(6, v * 44) + 14}px;top:0;font-size:30px;white-space:nowrap">${v} %</b></div></div>`).join('')}
+        ${DISC.map(([a, v], i) => `<div class="db" style="display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:center"><span style="font-size:25px">${a}</span><div style="position:relative;height:36px"><i class="bar" style="position:absolute;left:0;top:6px;height:24px;width:${Math.max(6, v * 44)}px;border-radius:4px;background:${i === 3 ? '#CFAE6B' : '#CFAE6B'};transform-origin:0 50%"></i><b class="data" style="position:absolute;left:${Math.max(6, v * 44) + 14}px;top:0;font-size:30px;white-space:nowrap">${v} %</b></div></div>`).join('')}
       </div>
     </div>`;
   },
@@ -166,7 +166,7 @@ export const s10 = {
   mount(el) {
     const block = (cls, title, lines) => `<div class="a on-light ${cls}" style="left:96px;top:300px;width:600px"><h3 class="disp" style="font-size:54px">${ml([title])}</h3><p class="body" style="margin-top:20px">${ml(lines)}</p></div>`;
     el.innerHTML = `
-    <div class="a on-light" style="left:96px;top:84px;width:900px"><h2 class="disp" style="font-size:84px">${ml(['Empaque y contenedor'])}</h2></div>
+    <div class="a on-light" style="left:96px;top:84px;width:1200px"><h2 class="disp" style="font-size:80px">${ml(['Empaque y contenedor'])}</h2></div>
     ${block('k0', 'Frasco y caja', ['El frasco de vidrio es el envase', 'primario. La caja de doce, con', 'separadores, es el secundario:', 'el vidrio nunca choca.'])}
     ${block('k1', 'La tarima', ['Tarima de 1 200 × 800 mm, de', 'madera tratada con marca', 'NOM-144. Diez capas, 120 cajas,', '1 440 frascos.'])}
     ${block('k2', 'El contenedor', ['Contenedor seco de 20 pies:', 'once tarimas, 15 840 frascos,', 'unos 4 750 kg de producto.', 'No necesita refrigeración.'])}
