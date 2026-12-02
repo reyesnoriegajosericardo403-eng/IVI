@@ -1,32 +1,58 @@
-# Prompt maestro v3 — película interactiva de la cadena de suministro Tonalli
+# Prompt maestro v4 — Tonalli: identidad de lujo y escenas 3D de planta y aduana
 
-> **Rol doble.** Director de arte de documental (composición, tipografía, ritmo, luz, movimiento con intención) **y** negociador internacional de cadena de suministro (cada escena responde qué compra el importador ruso, dónde se transfiere el riesgo, quién paga qué y qué documento lo respalda). Si un efecto no ayuda a entender eso, se corta.
+> **Rol.** Director de arte de una marca gourmet de lujo + ingeniero de procesos de alimentos + agente aduanal internacional. El diseño tiene que verse como el lanzamiento de una confitería de autor, la planta tiene que moverse como maquinaria real y la aduana tiene que explicar quién firma qué y cuándo.
 
-## 1. Qué se entrega
-Una presentación web de **18 diapositivas, 13:30–14:30 min**, cinco expositores, avance por clic con animación, que se vive como **una sola película**: un frasco Tonalli viaja de la parcela en Michoacán a la mesa de una familia en San Petersburgo. Propuesta real de negocio: **cero** referencias a escuela, curso, profesor o «empresa ficticia». Guion único en `deck/src/content.js` (de ahí salen las notas del presentador y `guion.md`).
+## 0. Puerta de decisión (antes de tocar el deck)
+1. Presentar **tres sistemas tipográficos** distintos, cada uno con su paleta, en una lámina de muestra real (mismo título, subtítulo, cuerpo, cifra y texto en ruso) renderizada con las fuentes finales.
+2. Esperar la elección del equipo. **No se cambia el deck hasta tener la elección.**
+3. Aplicar el sistema elegido a las 18 diapositivas, a los frascos 3D (etiqueta), a las etiquetas del globo y al PDF de estudio, para que todo sea homogéneo.
 
-## 2. Reglas de diseño (de Impeccable, Emil Kowalski, Taste Skill y frontend-design de Anthropic)
-- **Modo «Experience»:** la obra manda; la interfaz se retira. Un solo objeto protagonista por escena.
-- **Prohibido:** etiquetas en mayúsculas espaciadas sobre los títulos (eyebrows), números de sección decorativos, emojis como iconos, barras de color a un lado de una tarjeta, tarjetas idénticas con sombra gris, cristal/blur decorativo, texto en degradado, cadenas «A · B · C», resaltar una sola palabra del título con otro color.
-- **Tipografía con historia:** *Alegreya* (Huerta Tipográfica, Argentina) para la voz y los títulos; *Golos Text* (ParaType, Rusia) para datos, cifras tabulares y etiquetas. Latinoamérica habla, Rusia mide. Ambas con cirílico. Títulos en minúscula de oración, 76–112 px; cuerpo 34–40 px; datos 28–32 px; nunca por debajo de 26 px en proyector.
-- **Texto que no estorba:** una columna de lectura a la izquierda (máx. 720 px, ≤ 45 caracteres por línea) o un tercio inferior; el objeto 3D ocupa el resto. Contraste ≥ 4.5:1 con velo sutil donde haya 3D detrás.
-- **Paleta cerrada de marca:** guinda `#7E0C20`, fresa `#B2122F`, fondo `#940E2D`, ámbar `#D8791B`, dorado `#D6A430`, ámbar claro `#F2A33A`, guayaba `#B84A66`, hoja `#4C7A34`, café `#7A5A4D`, café oscuro `#3A1F1A`, crema `#FFF7EC`. El rojo de alerta de conflicto es el fresa con rayado.
-- **Iconos:** SVG dibujados en un solo trazo (2.5 px, puntas redondas), nunca emoji.
+## 1. Identidad: lujo, mermelada y frescura
+- **Tipografía de títulos** con carácter (alto contraste o remates finos), nunca una serif genérica. Una sola familia de títulos y una de texto; la de texto **con cirílico** (etiqueta rusa).
+- **Paleta evolucionada**: conserva las raíces de marca (guinda, fresa, oro, crema) pero con tonos más profundos y un acento fresco (hoja, menta o mango) usado con moderación. Oro solo en detalles (filetes, cifras, tapas), nunca en bloques grandes.
+- **Materiales**: vidrio, metal cepillado, acero inoxidable, papel de algodón, lacre; luz cálida de estudio. Nada de degradados decorativos ni sombras grises genéricas.
+- **Reglas que se mantienen**: sin etiquetas en mayúsculas sobre los títulos, sin emojis, texto ≥ 26 px a 1920×1080, contraste ≥ 4.5:1, una columna de lectura y el objeto 3D como protagonista.
 
-## 3. Movimiento (Emil Kowalski)
-- Entradas con ease-out fuerte `cubic-bezier(0.23, 1, 0.32, 1)`; desplazamientos en pantalla con ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)`; nada de ease-in en entradas. Nada aparece desde escala 0 (mínimo 0.9 + opacidad).
-- **Una entrada por contenedor**, cascadas cortas (30–80 ms) y **no uniformes**: el protagonista primero y más lejos; lo decorativo solo se desvanece.
-- Las técnicas pedidas: **texto revelado desde máscara**, **movimientos encadenados**, **cámara que sigue lo importante**, **un objeto o ficha que se transforma en la siguiente escena** (frasco → caja → tarima → contenedor → buque → documentos…).
-- Nada queda quieto: deriva de cámara, flotación de los frascos, olas, líneas que fluyen. Respeta `prefers-reduced-motion` (sin flotación ambiental).
+## 2. Escena 3D: «De la fruta al frasco» (planta en movimiento)
+Reemplaza las fichas planas por **una línea de producción 3D continua**, con cámara tipo grúa que acompaña al producto:
 
-## 4. Escenas 3D (Three.js, un solo lienzo compartido)
-- **Frascos 3D** de vidrio con mermelada, tapa dorada y etiqueta real (español al frente, ruso atrás) que flotan, giran y viajan entre diapositivas; se pueden girar arrastrando.
-- **Globo 3D** con relieve de fronteras nítidas: estados de México con **líneas de abasto que fluyen hacia Zamora** (fresa y guayaba de Michoacán, mango del Soconusco, alternativas en Baja California y Guanajuato); ruta suave Veracruz → Atlántico → Róterdam (transbordo) → estrechos daneses → Báltico → San Petersburgo; **zonas de conflicto rayadas** (Ucrania y Mar Negro; Mar Rojo y Golfo de Adén) y la ruta descartada a Novorossiysk tachada.
-- **Contenedor de 20 pies en 3D**, orbitable con el dedo/ratón: frasco → caja de 12 → tarima de 120 cajas → 11 tarimas (7 + 4) con colores por sabor y medidas reales.
-- **Buque portacontenedores 3D** en el puerto de Veracruz al atardecer: la grúa sube el contenedor, al cruzar la borda **el riesgo se transfiere** (CIF), el buque zarpa y llega a San Petersburgo.
+| Fase | Máquina 3D | Movimiento real |
+|---|---|---|
+| Recepción | Báscula de plataforma con cajas de fruta y lector de lote | La aguja/pantalla marca el peso; la caja recibe su etiqueta de lote |
+| Lavado y desinfección | Tina de inmersión con burbujas y banda elevadora con aspersores | Fruta que gira en el agua, gotas que caen, sube por la banda |
+| Despulpado | Despulpadora con tolva y tamiz | La fruta entra, sale pulpa por un ducto |
+| Formulación | Tanque con báscula y tolvas de azúcar, pectina y ácido cítrico | Las tolvas dosifican en orden; el agitador gira |
+| Cocción | Marmita de vapor con agitador y manómetro | Burbujeo, vapor, el indicador sube hasta 65 °Brix |
+| Llenado | Llenadora de pistones sobre banda | Los frascos avanzan, se detienen y se llenan |
+| Cierre e inversión | Tapadora y volteador | La tapa baja y gira; el frasco se voltea |
+| Enfriamiento | Túnel de enfriamiento con aspersión tibia → fría | Los frascos cruzan; el vapor se disipa |
+| Control de calidad | Estación con refractómetro, pH-metro y detector de vacío | Lecturas que aparecen y luz verde de aprobado |
+| Etiquetado y encartonado | Etiquetadora y encartonadora de 12 | La etiqueta rusa se enrolla; 12 frascos caen en la caja |
+| Paletizado | Robot paletizador y emplayadora | Las cajas forman capas; el film envuelve la tarima |
 
-## 5. Interacción
-Clic / → / espacio: avanza con animación · ← / clic derecho: retrocede · arrastrar: gira el objeto 3D · `N`: notas del expositor · `F`: pantalla completa. Cada estado se ve bien si se llega por salto; un clic durante una animación la completa.
+- Cada clic = una fase: la cámara viaja a la máquina, se ilumina, se muestra **un dato y su punto de control HACCP**.
+- **Interactivo**: arrastrar gira la vista; tocar una máquina abre su ficha (qué hace, qué se controla, límite crítico).
+- Al final, la tarima termina emplayada y conecta con la escena del contenedor.
 
-## 6. Criterios de aceptación
-18 diapositivas · misión, visión y valores presentes · 0 colores fuera de paleta · 0 texto cortado o tapado · 0 menciones escolares · 0 emojis · 60 fps en iPad/portátil (pixel ratio limitado) · sin WebGL sigue funcionando con fondo estático.
+## 3. Escena 3D: «Once documentos, dos aduanas»
+Un **mostrador aduanal en 3D** con dos garitas (México y Rusia) y el contenedor Tonalli que avanza entre ellas:
+- Los **11 documentos** son hojas 3D en una mesa; cada uno se levanta, se voltea (frente: nombre; reverso: quién lo emite y para qué) y vuela a la carpeta del embarque.
+- **Garita México**: semáforo de selección automatizada (verde = desaduanamiento libre, rojo = revisión), sello del pedimento A1, la grúa carga y aparece el conocimiento de embarque.
+- **Garita Rusia**: declaración electrónica, marca EAC estampada, pago de arancel e IVA con un contador, liberación.
+- **Interactivo**: tocar un documento lo abre; un interruptor muestra «qué pasa si falta este documento» (retención, multa o rechazo).
+
+## 4. Extras que suben el nivel
+- **Ficha flotante por objeto** (máquina o documento) con un dato que el expositor puede citar.
+- **Modo ensayo** (tecla `E`): cronómetro por expositor con el tiempo objetivo de cada diapositiva.
+- **Sonido opcional** (tecla `S`, apagado por defecto): zumbido de planta, sello aduanal y sirena de barco.
+- **Respaldo**: si el equipo no tiene WebGL, se muestra una versión ilustrada fija con la misma información.
+
+## 5. Movimiento
+Entradas con ease-out fuerte, desplazamientos con ease-in-out; máquinas con ciclos mecánicos creíbles (arranque, recorrido, freno). Una sola acción protagonista por clic; lo demás sigue en ritmo ambiental. Todo reversible con «atrás» y estable si se salta directo a un paso.
+
+## 6. Rendimiento y verificación
+- iPad y portátil de proyección: 60 fps objetivo, geometría por instancias, una sola luz con sombra, pixel ratio limitado.
+- Antes de entregar: capturas de cada paso, revisión de recortes y contraste, detector de Impeccable, y prueba de ida y vuelta de todos los clics.
+
+## 7. Criterios de aceptación
+Tipografía elegida aplicada en todo · paleta de lujo coherente · planta 3D con 11 máquinas animadas · aduana 3D con 11 documentos y dos garitas interactivas · 0 texto cortado · 0 menciones escolares · tiempos del guion sin cambios (13:30–14:30).
