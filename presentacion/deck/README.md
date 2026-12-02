@@ -19,6 +19,7 @@ Presentación web de 18 diapositivas para cinco expositores (13:30 a 14:30 min).
 ## Construir
 ```
 cd presentacion && npm install && node deck/build.mjs
+node deck/tools/standalone.mjs   # genera documentos/Presentacion-Tonalli.html, un solo archivo para abrir sin internet
 ```
 
 Datos geográficos: Natural Earth (dominio público) vía `world-atlas` y `ne_10m_admin_1_states_provinces`. Tipografías Bodoni Moda y Jost (SIL Open Font License). `bodoni-title-*.woff2` es una instancia de Bodoni Moda con tamaño óptico 11, generada con fontTools, para títulos.

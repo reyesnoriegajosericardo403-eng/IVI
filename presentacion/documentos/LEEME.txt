@@ -1,0 +1,22 @@
+TONALLI: DE MICHOACÁN A SAN PETERSBURGO
+Cómo presentar en cualquier computadora (sin internet y sin instalar nada)
+
+1. Copia la carpeta a la computadora (USB, correo o Drive).
+2. Haz doble clic en «Presentacion-Tonalli.html».
+   Si se abre con otro programa: clic derecho > Abrir con > Google Chrome o Microsoft Edge.
+3. Presiona F para pantalla completa.
+
+CONTROLES
+- Clic, flecha derecha, espacio o Enter: avanza un paso con su animación.
+- Flecha izquierda o clic derecho: regresa un paso.
+- Arrastrar con el ratón: gira el objeto 3D (frascos, globo, planta, contenedor, buque, aduanas, canales y riesgos).
+- En la planta y en las aduanas, el botón «i» abre la ficha de cada máquina o documento (no avanza la diapositiva).
+- N: muestra u oculta las notas del expositor (el texto del guion).
+- Inicio / Fin: saltan al principio o al final.
+
+ANTES DE EXPONER (5 minutos)
+- Ábrela una vez en la computadora de la sala y avanza dos o tres pasos para confirmar que el 3D se ve fluido.
+- Usa Chrome o Edge actualizados. Safari también sirve en Mac.
+- Si la computadora no tiene gráficos 3D, la presentación sigue funcionando con fondos fijos, pero sin escenas 3D: por eso conviene probarla antes.
+
+El guion completo y la guía de estudio están en «Guion-Tonalli.pdf».
