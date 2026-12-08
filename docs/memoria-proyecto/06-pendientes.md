@@ -11,6 +11,12 @@ cerrar un pendiente solo hay que cambiar `[ ]` por `[x]` y regenerar el mapa
 (`python3 scripts/graphify-explorer/build.py`). Etiquetas de `requiere` usadas: **Mac**, **iPhone**,
 **Android**, **Supabase web** (se hace desde el navegador/iPad), **Tu decisión**, **Claude**.
 
+### Curso de inversión — Módulo 1, presentación cinemática (2026-12-08)
+
+- [ ] **Revisar los datos marcados antes de la clase** — al final del PDF de guion viene la lista (Filadelfia 1790, Van der Burse siglo XIII, «3 meses» de viaje, moneda del certificado de la VOC, montos de participaciones, pantallas actuales de GBM). Dime qué cambiar y lo ajusto. · requiere: Tu decisión · archivos: curso-inversion/m1/deck/src/content.js, curso-inversion/m1/documentos/InValue-M1-Guion-y-estudio.pdf
+- [ ] **Ensayar la presentación en el iPad y en el proyector o pantalla de la clase** — abrir el enlace publicado, recorrer las 86 paradas, probar F (pantalla completa) y Q (calidad ligera) si va lenta. · requiere: iPad · archivos: curso-inversion/m1/documentos/InValue-M1-Introduccion.html
+- [ ] **Definir las dinámicas de clase** — ya hay temporizador de participación, notas editables por clase y fichas «i»; falta decidir qué dinámicas quieres (votaciones, preguntas, retos) para conectarlas. · requiere: Tu decisión, Claude · archivos: curso-inversion/m1/deck/src/slides/common.js, curso-inversion/m1/deck/src/main.js
+
 ### Agente de IA — activarlo (2026-10-05)
 
 - [ ] **Agregar el secreto `GEMINI_API_KEY` en Supabase** — Dashboard → Edge Functions → Secrets → Add new secret, con la clave de aistudio.google.com/apikey (empieza con `AIza`). Opcional: `AI_ALLOWED_EMAILS` con tu correo si cualquiera puede registrarse en tu app. · requiere: Supabase web · archivos: supabase/functions/_shared/aiAgentHandler.ts, docs/memoria-proyecto/13-agente-ia.md

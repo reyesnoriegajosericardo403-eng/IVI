@@ -1,0 +1,24 @@
+{
+  "name": "invalue-m1-deck",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "InValue · Módulo 1 · Presentación cinematográfica con VALU en 3D",
+  "scripts": {
+    "build": "node build.mjs",
+    "standalone": "node tools/standalone.mjs",
+    "guion": "node tools/guion.mjs",
+    "pdf": "node tools/guion-pdf.mjs",
+    "serve": "python3 -m http.server 8765"
+  },
+  "dependencies": {
+    "@fontsource-variable/comfortaa": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/open-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "three": "0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

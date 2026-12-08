@@ -1,0 +1,39 @@
+InValue · Módulo 1 · Introducción al mercado de valores
+========================================================
+
+QUÉ HAY AQUÍ
+- InValue-M1-Introduccion.html  → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M1-Guion-y-estudio.pdf → Guion del presentador (qué decir en cada clic), tabla de correspondencia
+                                    con las láminas originales, glosario, preguntas de repaso, datos para
+                                    revisar antes de la clase y referencias.
+- guion.md                       → El mismo guion en texto (para editarlo o copiarlo).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en InValue-M1-Introduccion.html. Recomendado: Chrome, Edge o Safari
+  actualizados. Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 86)
+  Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... VALU reacciona (no avanza)
+  N ................................. notas del presentador en pantalla
+  P ................................. ventana del presentador (notas, siguiente paso, reloj)
+  F ................................. pantalla completa
+  S ................................. sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  G ................................. menú de capítulos
+  Q ................................. calidad ligera (si la computadora va lenta)
+  ? ................................. ayuda
+
+PARA LAS DINÁMICAS DE CLASE
+- Escena 5 (Participaciones por dinero): las notas de cada clase son editables; da clic en «[Agregar notas]».
+- Escena 7: temporizador de participación de 1 minuto (clic para iniciar, pausar y reiniciar).
+- Escena 11: el certificado de la acción es editable (monto y nombre).
+- Botón «i» arriba a la derecha en varias escenas: ficha con los conceptos clave.
+  (Lo editado en pantalla no se guarda al cerrar el archivo.)
+
+ANTES DE LA CLASE
+Revisa la lista «Datos para revisar antes de la clase» al final del PDF.
