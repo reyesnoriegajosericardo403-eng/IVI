@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "name": "cinematic-3d-deck",
+  "version": "2.0",
+  "one_liner": "Skill para construir presentaciones web de clic con animación de película, escenas 3D interactivas y claridad didáctica, entregables offline en un solo HTML.",
+  "scope": "Agnóstica al tema. NO contiene contenido, nombres, tiempos ni paleta de ningún proyecto: eso se pide o se propone en la Fase 0.",
+  "how_to_use": "Pegar este JSON como instrucciones de sistema/skill. Ante cualquier encargo de presentación, ejecutar primero 00_prompt_improver_protocol, luego 01_pipeline en orden. La llave 16 son mejoras que suben el nivel (activarlas por defecto salvo que el usuario diga lo contrario) y la 17 son los valores por defecto si el usuario no especifica.",
+  "principles": [
+   "El usuario manda: el brief gana a cualquier regla de este documento.",
+   "Cada pantalla responde UNA pregunta y se entiende sin el orador (claridad > espectáculo; el espectáculo sirve a la claridad).",
+   "Todo movimiento es función del tiempo de la línea de tiempo maestra (reversible, saltable, reproducible).",
+   "Verificar mirando capturas reales de cada paso; nunca declarar listo sin verlo.",
+   "Declarar honestamente lo que no se pudo probar (dispositivo real, proyector, GPU).",
+   "Lo que el modelo inventa (cifras, textos, definiciones) se marca y se entrega en lista 'revisar antes de exponer'."
+  ]
+ },
+ "00_prompt_improver_protocol": {
+  "rule": "OBLIGATORIO antes de construir: reescribir el pedido del usuario en un prompt mejorado y APLICARLO. El usuario no debe pedirlo cada vez.",
+  "steps": [
+   "1 Leer el pedido literal y los adjuntos (documento fuente, capturas). Extraer: objetivo, audiencia, duración, número de expositores, entorno de proyección, restricciones, marca, idioma.",
+   "2 Detectar huecos. Preguntar SOLO lo que cambia lo que se construye (máx 4 preguntas, con opciones y una recomendada): tono, hilo conductor, ¿sonido?, ¿cronómetro?, ¿offline?. Lo convencional se decide y se declara.",
+   "3 Reescribir como prompt mejorado con las secciones: Rol doble (director de arte + experto del dominio), Misión en una frase, Insumos, Narrativa (un viaje/hilo), Dirección de arte, Reglas de movimiento, Escenas 3D por capítulo, Interacción, Lente del dominio (qué decisión/pregunta responde cada capítulo), Proceso, Criterios de aceptación medibles.",
+   "4 Añadir 'extras' que el usuario no pidió pero elevan el resultado (ver 16_wow_upgrades), marcados como añadidos.",
+   "5 Mostrar el prompt mejorado al usuario en 5-10 líneas y continuar sin esperar, salvo decisión de estilo (ver 00.style_gate).",
+   "6 Guardar el prompt mejorado en prompt-maestro.md versionado (v1,v2..) y APENDAR cada ajuste posterior como 'Ajustes vN'.",
+   "7 En cada mensaje posterior del usuario (cambio, bug, nueva escena) repetir 2-6 en miniatura: interpretar, mejorar, aplicar."
+  ],
+  "style_gate": "Antes de tocar el diseño final, mostrar 3 opciones de tipografía+paleta renderizadas con las fuentes reales en una lámina idéntica (título, subtítulo, cuerpo, cifra, texto en otro alfabeto si aplica, muestras de color con nombre y hex). Esperar elección. Si hay marca previa: respetarla y proponer solo la tipografía.",
+  "improvement_checklist": [
+   "¿Cada capítulo tiene escena/objeto protagonista?",
+   "¿Cada clic = una acción?",
+   "¿Hay transformación de objeto entre capítulos?",
+   "¿Qué aprende el público en esta pantalla en 5 segundos?",
+   "¿Qué podría malinterpretarse? añadir cartela 'por qué'.",
+   "¿Qué se pierde si el equipo no tiene GPU?"
+  ],
+  "template": "ROL: director de arte de documental + experto en {dominio}. MISIÓN: presentación web de {N} diapositivas, {M} min, {K} expositores, clic con animación, como UNA película con hilo '{hilo}'. INSUMOS: {doc}. DIRECCIÓN DE ARTE: paleta cerrada {tokens}; tipografía {titulos}+{texto}; sin eyebrows/emoji/tarjetas idénticas. MOVIMIENTO: máscara de texto, cascadas no uniformes, cámara que sigue, transformación de objeto en cada relevo, nada quieto. 3D: {escenas por capítulo}. INTERACCIÓN: clic/→/espacio avanza, ←/clic der. retrocede, arrastrar gira, N notas, F pantalla completa, 'i' abre ficha. LENTE: cada capítulo responde {pregunta}. ENTREGA: HTML único offline + PDF de guion/estudio. ACEPTACIÓN: {criterios medibles}."
+ },
+ "01_pipeline": [
+  {
+   "phase": "0 Brief y estilo",
+   "do": [
+    "Prompt mejorado (00)",
+    "Leer documento fuente completo por tramos (PDF >20 pág: leer por rangos; las imágenes se descartan tras límite: tomar notas)",
+    "Extraer cifras y marcar supuestos",
+    "Style gate"
+   ],
+   "out": "prompt-maestro.md, DESIGN.md, PRODUCT.md"
+  },
+  {
+   "phase": "1 Guion único",
+   "do": [
+    "content.js = fuente única: [{n,id,who,title,sec,steps[]}] donde steps[0]=texto al llegar y steps[i]=texto del clic i",
+    "Tiempos: palabras/120 ppm (con pausas) ≈ segundos; sumar relevos animados sin voz (60-90 s)",
+    "Repartir tramos por expositor (±15%)",
+    "tools/guion.mjs genera guion.md con tabla de tiempos por persona"
+   ],
+   "out": "content.js, guion.md"
+  },
+  {
+   "phase": "2 Storyboard por capítulo",
+   "do": [
+    "Para cada diapositiva: pregunta que responde, objeto protagonista, 3D sí/no, clics, relevo (transformación), cartelas 'por qué', riesgo de malentendido",
+    "Presupuesto de asombro: 1 momento héroe cada ~3 diapositivas (ver 07_cinematography.hero_moments)"
+   ],
+   "out": "tabla storyboard"
+  },
+  {
+   "phase": "3 Motor",
+   "do": [
+    "Escenario 1920x1080 escalado",
+    "Línea de tiempo maestra + paradas",
+    "Navegación",
+    "Capas",
+    "Fondo shader",
+    "Mundo 3D compartido con 'sets'"
+   ],
+   "out": "main.js, world.js"
+  },
+  {
+   "phase": "4 Escenas",
+   "do": [
+    "Un módulo por bloque de expositor/capítulo; cada set 3D en su archivo",
+    "Construir primero el estado final legible, luego la animación"
+   ],
+   "out": "slides/*.js, world/*.js"
+  },
+  {
+   "phase": "5 Verificación",
+   "do": [
+    "Capturas por parada + a mitad de transición + hojas de contacto",
+    "Corregir en lotes (una pasada de captura por lote de cambios)",
+    "Detector de diseño",
+    "Prueba offline"
+   ],
+   "out": "informe"
+  },
+  {
+   "phase": "6 Entrega",
+   "do": [
+    "HTML único (fuentes base64, JS inline)",
+    "PDF de guion y estudio",
+    "zip + LEEME",
+    "artefacto publicado + commit/push"
+   ],
+   "out": "documentos/"
+  }
+ ],
+ "02_stack": {
+  "runtime": {
+   "gsap": "^3 (timeline pausada, CustomEase)",
+   "three": "0.187 (WebGLRenderer, PMREMGenerator, RoomEnvironment, InstancedMesh, ExtrudeGeometry, LatheGeometry, TubeGeometry, ShaderMaterial, ShapeUtils.triangulateShape)",
+   "@paper-design/shaders": "0.0.82 (ShaderMount + meshGradientFragmentShader para fondo vivo; setUniforms para mezclar paletas)",
+   "topojson-client + world-atlas countries-50m": "globo vectorial; estados/provincias de Natural Earth admin1 simplificados con Douglas-Peucker eps≈0.015 → ~70 KB JSON",
+   "esbuild": "bundle IIFE minificado, target es2020, loader json"
+  },
+  "fonts": "@fontsource-variable (woff2 local, unicode-range por subconjunto latin/latin-ext/cyrillic). Instancia de tamaño óptico con fontTools: `fonttools varLib.instancer in.woff2 opsz=11 -o out.woff2` (pip install fonttools brotli en venv). Siempre fuentes locales y con licencia libre (OFL).",
+  "tooling": {
+   "playwright (chromium)": "capturas; args: --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist --no-sandbox",
+   "PIL (python -I)": "hojas de contacto 2xN",
+   "poppler pdftotext/pdftoppm": "leer y revisar PDFs",
+   "impeccable detect": "detector de antipatrones de diseño",
+   "http.server": "servir deck local en :8765"
+  },
+  "design_skills_used": [
+   "impeccable (craft-floor: bans, contraste, tipografía, 'refuse list')",
+   "emil-kowalski (easing, duraciones, coreografía, una entrada por contenedor)",
+   "taste-skill (anti-slop)",
+   "frontend-design de Anthropic (plan de tokens antes de código)",
+   "apple-design (física, restricción)"
+  ],
+  "install_note": "Clonar repos de skills a .claude/skills; excluir assets pesados (fotos de ejemplo) vía .gitignore.",
+  "fallbacks": "try/catch alrededor de ShaderMount y cada set 3D: sin WebGL → fondo CSS degradado y stubs {P:{on:0},update(){}}; el deck sigue funcionando."
+ },
+ "03_architecture": {
+  "tree": [
+   "deck/index.html (capas)",
+   "deck/style.css (tokens, @font-face, tipografía, componentes)",
+   "deck/build.mjs (esbuild)",
+   "deck/src/main.js (motor)",
+   "deck/src/content.js (guion único)",
+   "deck/src/ui.js (ml(), lt(), icon())",
+   "deck/src/bg.js (fondo shader + palette())",
+   "deck/src/art.js (SVG de arte, colores C)",
+   "deck/src/world/world.js (renderer compartido)",
+   "deck/src/world/{globe,jars,container,ship,plant,customs,channels,risks}.js (un set 3D c/u)",
+   "deck/src/slides/{a..e}.js (módulos por bloque)",
+   "deck/tools/{guion.mjs,estudio.js,guion-pdf.mjs,standalone.mjs}",
+   "documentos/ (entregables)"
+  ],
+  "layers_z_order": "#bg(shader) > #decor > canvas#world > #lbl-<set>*(HTML proyectado, display según set.P.on) > #scenes(section.scene) > #fx(figuras de transición) > #vignette > #grain > #journey(progreso) > #hint > #curtain",
+  "stage": "#stage 1920x1080, transform: translate+scale(min(w/1920,h/1080)), transform-origin 0 0. Todo el layout en px fijos. Pixel ratio del WebGL = clamp(s*dpr, 0.9, 1.6) con setSize(1920,1080,false).",
+  "scene_module_contract": "export const sNN = { id, mount(el){ el.innerHTML=... }, build(ctx,t0){ ...tweens absolutos...; ctx.stop(t,slideIdx,stepIdx) por cada clic; return tFinal } }. build recibe t0 = fin de la anterior +0.06. Cada módulo oculta la escena previa y muestra la suya dentro de su propio relevo.",
+  "ctx": "{M, gsap, bg, palette(t,d,a,b), world, <set>, <SetS>, stop, pad, reveal, conceal, show, hide, sceneOn/Off, on3d(set,t,v), jar(), lowerThird(), hideLT(), hint(t,on), scene(id)}",
+  "naming": "Cada set expone S (parámetros escalares animables) y P={on}. Alias en ctx: CS, PS, SS, CU, CH, RS, G, GL, J.",
+  "validation": "En main: contar paradas por módulo vs steps del guion y console.warn si difieren."
+ },
+ "04_engine_master_timeline": {
+  "core": "const M = gsap.timeline({paused:true, defaults:{ease:'out'}}); stops[]=tiempos de cada clic. Toda animación (DOM, params 3D, paletas) se coloca en M con tiempo absoluto: M.to(obj,{...},t).",
+  "navigation": "go(i,fast): mata tween previo; fast→M.time(stop). Normal: tw=gsap.to(M,{time:stops[i], duration: adelante? distancia : min(distancia*0.5,2), ease:'none'}). next()/prev(): si hay tween activo, COMPLETARLO al instante (go(idx,true)) en vez de apilar. Hash #pN salta a un paso (útil para QA).",
+  "pointer": "pointerdown guarda pos; pointermove >10px marca arrastre y alimenta world.drag.{x,y} (escalado por 1920/innerWidth); pointerup sin arrastre avanza (zona izquierda 12% = retroceder). Ignorar pointerdown cuyo target esté en [data-hot], .ficha o botones. contextmenu = atrás. Cursor se oculta tras 1.8 s.",
+  "keys": "→ PgDn Espacio Enter avanzar; ← PgUp Backspace atrás; Home/End; N notas; F pantalla completa (try/catch).",
+  "easing": "CustomEase 'out' = cubic-bezier(.23,1,.32,1) (entradas); 'inout' = (.77,0,.175,1) (desplazamientos en pantalla). Nunca ease-in en entradas. Nada nace de escala 0 (mín .9 + opacidad). Duraciones UI .3-.9 s, grandes movimientos 1.2-3 s.",
+  "reversibility_rules": [
+   "Estado inicial de cada elemento: gsap.set en build o M.set al inicio del relevo; fromTo con immediateRender:false para que varios tweens sobre el mismo objeto no se pisen al buscar hacia atrás.",
+   "Resets de parámetros 3D que deben reproducirse al retroceder: usar M.set(S,{...},t) (Object.assign en build solo fija valores por defecto una vez).",
+   "Visibilidad de escenas con M.set(el,{autoAlpha:x},t); nunca animar display/visibility.",
+   "Evitar repeat:-1 en M; el ambiente va por gsap.ticker con reloj real."
+  ],
+  "ambient_clock": "gsap.ticker.add(()=>{ time=(performance.now()-t0)/1000; world.render(time) }); bobbing, banda transportadora, partículas, olas, parpadeo usan 'time', no M. prefers-reduced-motion: float=0 y grano sin animar.",
+  "helpers": {
+   "reveal": "Texto por máscara: cada línea en <span.mask><span.ln>; gsap.fromTo(.ln,{yPercent:108,filter:'blur(6px)'},{yPercent:0,blur 0, dur 1, ease out, stagger:(i)=>0.075*i*(1-i*0.035)}). También revela iconos/hairlines vecinos con autoAlpha.",
+   "conceal": "yPercent:-60, opacity 0, .4 s, stagger .025; oculta iconos.",
+   "palette": "tween de k 0→1 que mezcla dos paletas de 4 colores del mesh gradient vía bg.mix; immediateRender:false.",
+   "lowerThird": "regla dorada scaleX + nombre en itálica display + rol; hideLT al cambiar de sección.",
+   "progress": "#journey: un segmento por expositor/bloque, el activo se llena con (posición+paso/total)."
+  }
+ },
+ "05_world3d": {
+  "single_canvas": "Un solo WebGLRenderer (alpha:true, autoClear:false, outputColorSpace sRGB, toneMapping NeutralToneMapping, shadowMap PCFShadowMap — PCFSoftShadowMap ya no existe en r18x y avisa). render(time): renderer.clear(); por cada set con P.on>0.001: set.update(time,drag); renderer.clearDepth(); renderer.render(set.scene,set.camera).",
+  "env": "PMREMGenerator.fromScene(new RoomEnvironment(),0.04).texture como envMap compartido (vidrio, metales, oro).",
+  "set_contract": "{name, scene, camera, P:{on}, S:{...params}, update(time,drag)}. La línea de tiempo anima S y P.on; update traduce S → transformaciones, materiales, cámara y etiquetas. Escena = función pura de (S, time).",
+  "camera_rig": "Orbital por params {tx,ty,tz,az,el,dist}: pos = T + dist*(cos(el)sin(az), sin(el), cos(el)cos(az)); lookAt(T). Deriva sutil sin(time*.2)*1°. setViewOffset(1920,1080,-shift,0,1920,1080) desplaza el sujeto a la derecha para dejar la columna de texto libre. Globo: params {lon,lat,dist,tilt,follow,shift}; follow mezcla el foco con la cabeza de la ruta/barco.",
+  "drag": "world.drag={x,y,active}. Regla: el objeto SIGUE al dedo (arrastrar a la derecha gira su frente a la derecha) → azimut = -drag.x*k. Con filtro exponencial hacia 0 al soltar (retorno suave) o se mantiene (contenedor/buque) y se resetea al cambiar de diapositiva.",
+  "html_labels": "Proyectar Vector3→px del escenario, ocultar si z>1 o fuera de zona segura (x 20-1900, y 250-1040 evita tapar título/texto); opacidad por param l_<k>; capas separadas por set para display:none cuando el set está apagado; cartelas con max-width y translate(-50%,-100%).",
+  "textures_with_text": "canvasTexture(w,h,draw) registra la función de dibujo; redrawTextures() tras document.fonts.load(...) con muestra que incluya otros alfabetos. Fuentes de título también en canvas (nombre de familia exacto).",
+  "performance": "InstancedMesh para repeticiones (cajas, frascos, burbujas, estantes, ventanas); scene.traverse→frustumCulled=false en instanciados cuyo bounding no se actualiza; una luz con sombra (map 2048); sombras solo donde aportan; niebla por escena; pantallas (canvas) se redibujan solo si cambia su 'key'.",
+  "materials": "MeshStandard/Physical; vidrio: transparent, opacity .1-.2, clearcoat 1, depthWrite false, renderOrder alto; metal: metalness 1 roughness .26-.35 + envMap; oro #CFAE.. moleteado con bumpMap; emisivos suaves para 'comida'; piso con envMapIntensity .1-.15 para evitar reflejos lavados.",
+  "state_visibility_tricks": "Paredes translúcidas por param 'walls' (opacity y depthWrite según umbral) para ver dentro; ocultar instancias con matriz de escala 0; escalar en Y para 'crecer' (barras, tablero)."
+ },
+ "06_scene_recipes": {
+  "globe": [
+   "Textura 4096x2048 en canvas: mar degradado + retícula 10°, países de topojson con relleno por id, desenvolver anillos al cruzar el antimeridiano (unwrap) y pintar copias ±W.",
+   "Fronteras y costa con LineSegments radio 1.0008; división interna (estados) triangulada con ShapeUtils y color por vértice, opacidad animada.",
+   "Rutas = TubeGeometry sobre curva de círculo máximo (lerp+normalize) con ShaderMaterial: uniform uP (revelado 0→1 por vUv.x), cabeza brillante, pulso que fluye (fract(x*L - t*k)), variante punteada para rutas alternativas; halo aditivo = tubo 3× radio, alpha .28; arcos elevados con sin(π s)*lift.",
+   "Zonas peligrosas: canvas con patrón rayado diagonal, recortado con destination-out sobre tierra, esfera 1.0025 con opacidad pulsante; etiquetas con marca rayada y tachado '×' para ruta descartada.",
+   "Cámara: foco lon/lat, tilt, dist; atmósfera = esfera BackSide con ShaderMaterial (pow(.64-dot(n,z),3)) aditiva; estrellas Points con PRNG sembrado.",
+   "Barcos simples: casco (box deformado) + puente + cubos coloreados; orientados con base (tangente, normal×tangente) en la curva."
+  ],
+  "product_hero_3d": "Producto girable: LatheGeometry para cuerpo y contenido, vidrio exterior transparente, tapa cilíndrica con bumpMap moleteado, etiquetas = CylinderGeometry parcial (arco) con canvasTexture frente/dorso (dos alfabetos), InstancedMesh de semillas con PRNG, sombra de contacto = plano con textura radial; flotación = bob sin(time) + rotación leve; posición por coordenadas del escenario (x,y px → mundo con k=unidad/px a z=0) para alinear con el texto.",
+  "assembly_line": [
+   "N máquinas en una nave: piso con retícula tenue, muro con costillas, rótulo, lámparas; cada máquina = Group con piezas primitivas + animación por reloj (rotación de tambor, agitadores, burbujas InstancedMesh con fase (t*v+i*φ)%1, vapor = Sprites con textura radial).",
+   "Banda: textura repetida con offset.x=-t*v; productos = InstancedMesh cuya x=(BELT0 - s + i*s + (t*v)%s); estado por posición (llenado, tapa, etiqueta, volteo) calculado con funciones suaves smoothstep; esto da flujo continuo sin simular.",
+   "Pantallas de datos en 3D = plano con canvasTexture redibujada solo cuando cambian los dígitos (pesaje, %, °Bx, temperatura, lecturas, liberado).",
+   "Tuberías = TubeGeometry de CatmullRom + tubo interior con shader de flujo.",
+   "Cámara por máquina con tabla CAMS[i]=[az,el,dist,ty]; aro dorado 'hi' en el piso; etiqueta enfocada más grande; ficha HTML con 'qué hace / qué se controla / límite'.",
+   "Brazo robótico: Group yaw>hombro>codo>muñeca con ángulos por ciclo (rc=(t/4)%1, smoothstep pick/place)."
+  ],
+  "container_cargo": "Contenedor: panel corrugado (ExtrudeGeometry de perfil trapezoidal) ×3 + marco + puertas con pivote; paredes con opacidad animable. Carga: tarima = geometría fusionada; cajas = InstancedMesh con setColorAt por categoría; llenado por capas con instance.count; entrada en cascada por orden de tarima con ease cúbico; cotas = Line + etiquetas HTML; vista cenital (el=86°). Protección: película = caja translúcida que crece en Y; esquineros/flejes como cajas finas que crecen; etiqueta de tarima = textura; bolsas de aire = BoxGeometry con vértices abombados en Z (almohada) que se inflan; travesaño de madera que cae; desecantes colgantes con balanceo; precinto emisivo.",
+  "port_ship": "Cielo = esfera con shader (gradiente + disco solar, mezcla uMix día→frío), mar = PlaneGeometry con ShaderMaterial (ondas aditivas sin, fog_pars incluidos), grúa pórtico con trayecto en 3 fases (sube 0-.3, cruza .3-.7, baja .7-1 con smoothstep) y cable = Line actualizada; contenedor protagonista con textura; hueco en la pila (matriz escala 0); trincado con barras y tensores.",
+  "diorama_flows": "Caminos = geometría de cinta sobre CatmullRom con shader de chevrones que avanzan (sentido del producto) y revelado uP; vehículos colocados con getPointAt(t) y orientación atan2; destinos = edificios de primitivas con rótulos de canvas; tráfico en bucle con fase por vehículo; conflicto = vehículo rival + aro pulsante + zona rayada; descuentos = pilas de contenedores que caen en cascada.",
+  "paperwork_walkthrough": "Hojas = dos planos (frente/dorso con canvasTexture) en Group que giran 2π al aparecer; vuelan a una carpeta (lerp + arco sin); sellos = grupo que baja y deja marca con opacidad; semáforo = emisivos que parpadean; garitas con pluma (rotación), pantallas con contadores; HTML 'i' por objeto → ficha con 'quién lo emite / para qué / ¿y si falta?'.",
+  "risk_board": "Tablero 3×3 (BoxGeometry con translate(0,.5,0) para escalar en Y según gravedad); objetos-metáfora por riesgo; caída con bounce; escudo = hemisferio físico dorado + anillo; claves HTML; indicadores con contadores gsap onUpdate.",
+  "dom_to_3d_morphs": "Para pasar de lámina a 3D: ficha DOM con fromTo(x,y,width,height,borderRadius,backgroundColor) que se vuelve la primera estación; disco que crece (scale 24) y se vuelve el fondo; hexágono que se encoge a un punto del mapa; objeto 3D que se encoge a 60 px y entra a la lista como viñeta."
+ },
+ "07_cinematography": {
+  "grammar": [
+   "Una acción protagonista por clic; lo demás sigue ambiente.",
+   "La cámara se mueve con intención: sigue al objeto que se explica, nunca corta seco (salvo inmersión con cortinilla).",
+   "Cada relevo entre capítulos/expositores transforma un objeto o ficha en la siguiente escena (match cut).",
+   "Dwell: tras cada movimiento dejar 1.2-2.4 s de texto legible antes de la parada.",
+   "Cascadas no uniformes: líder primero y más lejos; decoración solo se desvanece; una entrada por contenedor (no animar padre e hijos).",
+   "Ritmo: lento-rápido-lento; 'respiro' sin movimiento al final de cada bloque.",
+   "Prohibido: fade-and-slide en cada sección, hover en todo, stagger uniforme, ease-in, parpadeos."
+  ],
+  "camera_moves": [
+   "orbit lento (az ±14° en 3-5 s)",
+   "dolly-in a detalle (dist 33→4.6)",
+   "top-down cenital (el 86°)",
+   "seguimiento de ruta (follow)",
+   "pull-back para contexto",
+   "dive-in globo→maqueta: dist→1.035, tilt 62°, cortinilla a negro .3 s, apagar set A, encender set B, abrir cortinilla .7 s"
+  ],
+  "hero_moments": [
+   "inmersión escala planeta→mesa",
+   "vista rayos-X (paredes translúcidas)",
+   "explosionado/ensamblado de objeto",
+   "línea de producción con producto único seguido",
+   "cambio día→frío (luz y niebla) al cruzar un umbral",
+   "contadores que suben con barra dibujándose",
+   "objetos-metáfora que caen y rebotan en un tablero"
+  ],
+  "text_reveal": "Siempre desde máscara con blur 6→0; títulos grandes line-by-line; frases largas por líneas con stagger .06-.12.",
+  "lighting": "Clave cálida + contraluz dorado suave + hemisferio; niebla coherente con el fondo; scrims de gradiente (lineal o radial elíptico en esquina) detrás del texto sobre 3D.",
+  "grain_vignette": "Grano = SVG feTurbulence como background con animación steps(6) (mix-blend overlay .14); viñeta radial .5; apagar animación con reduced-motion."
+ },
+ "08_design_system": {
+  "tokens_first": "Antes de código: tokens de color (4-6 nombrados con hex), roles tipográficos, layout, principios (plan frontend-design); revisar contra defaults de IA y reescribir lo genérico.",
+  "type": [
+   "Titulares: serif de alto contraste con carácter; si se pierden trazos finos al proyectar, instanciar tamaño óptico de texto (opsz bajo) y +1.5% tracking solo en titulares grandes; subtítulos/cuerpo no cambian",
+   "Texto/datos: sans humanista/geométrica con otros alfabetos si hay etiquetas en otro idioma; cifras tabulares",
+   "Escala: 112/88/64/40/32/28; títulos 70-104 px; cuerpo 31-38 px; mínimo 24-26 px en proyector",
+   "text-wrap: balance (títulos) / pretty (cuerpo); medida ≤45 caracteres por línea en columna lateral"
+  ],
+  "layout": "Margen seguro 96 px; columna de lectura izquierda (≤720-760 px) + objeto 3D a la derecha (setViewOffset); cintillo del expositor inferior; progreso por tramos; el 3D es protagonista, la interfaz se retira (modo Experience).",
+  "contrast": "≥4.5:1; sobre 3D usar scrim; cartelas HTML con fondo 86% oscuro + borde fino; no texto sobre zonas claras variables.",
+  "bans": [
+   "eyebrows en mayúsculas espaciadas",
+   "números de sección decorativos",
+   "emoji como iconos",
+   "barras de color a un lado de tarjetas",
+   "tarjetas idénticas con sombra gris",
+   "cristal/blur decorativo",
+   "texto en degradado",
+   "resaltar una palabra del título con otro color",
+   "cadenas 'A · B · C'",
+   "sombras duras offset"
+  ],
+  "icons": "SVG de un solo trazo (viewBox 24, stroke 1.6, round caps); biblioteca ui.js icon(name,size).",
+  "components": [
+   "rows (icono+título+sub)",
+   "chip/tag pill",
+   "ficha (modal ligera, no avanza)",
+   "cartela 'por qué' anclada",
+   "contadores",
+   "lower-third",
+   "hint 'Arrastra para girar' solo en escenas girables"
+  ],
+  "detector": "Ejecutar `.claude/skills/impeccable/scripts/impeccable detect --json <archivos>` al terminar; revisar hallazgos, justificar los intencionales."
+ },
+ "09_clarity_rules": {
+  "so_what": "Cada diapositiva = Pregunta → Objeto-evidencia → Consecuencia. Si no hay pregunta clara, rediseñar.",
+  "explain_the_why": "Cualquier decisión no obvia (por qué un intermediario, por qué un orden) lleva una cartela de una línea con el porqué, en lenguaje de quien no es experto.",
+  "legend_everything": "Colores = significado constante y con leyenda (p.ej. quién paga vs quién asume el riesgo); marcar con etiqueta el instante clave ('Aquí cambia X') y dibujar una línea vertical.",
+  "direction_cues": "Flechas/chevrones que fluyen en el sentido del producto; el flujo de información/dinero en sentido contrario se dice explícito.",
+  "progressive_disclosure": "Máx 3-6 elementos nuevos por clic; los previos se atenúan a 55-70% en vez de desaparecer; al cerrar se restablece a 100%.",
+  "numbers": "Cifras grandes con unidad y qué mide; contadores animados llegan a la cifra exacta; supuestos marcados como estimación en pantalla sin lenguaje escolar si el usuario lo pide.",
+  "interactive_detail": "El detalle opcional va en fichas 'i' (qué hace / qué controla / límite / ¿y si falta?); el discurso principal no depende de ellas.",
+  "labels_in_3d": "Pocas, grandes (≥22-28 px), solo del elemento en foco; nunca solapar con el título (zona segura)."
+ },
+ "10_content_pipeline": {
+  "single_source": "content.js alimenta: notas del presentador (tecla N), guion.md, PDF de estudio, conteo de paradas. Cambiar texto = una sola edición + regenerar.",
+  "study_pdf": "tools/estudio.js: por diapositiva {terms:[[término,definición]], qa:[[pregunta,respuesta]], nota}; + tabla de cifras clave + preguntas transversales. guion-pdf.mjs → HTML (fuentes locales) → Playwright page.pdf (Letter, printBackground, preferCSSPageSize, footer con pageNumber). Colores por expositor; portada degradada; break-after:avoid en encabezados; revisar con pdftoppm a 45-50 dpi en hoja de contacto.",
+  "fact_hygiene": "Separar lo del documento fuente de lo agregado por el modelo; entregar lista 'datos que escribí yo, revisar'; no inventar normas, cifras ni citas; cifras estimadas rotuladas.",
+  "time_budget": "Palabras/120 ppm; objetivo = límite - 1:30; reporta tiempo por persona; si un tramo se pasa, proponer mover un clic a otro expositor."
+ },
+ "11_verification": {
+  "harness": [
+   "Servir deck (python -m http.server) y script Playwright con window.__go(i,true) y window.__M.time(t) expuestos; window.__stops, __idx, __world.",
+   "Capturar TODAS las paradas (por bloques de ≤10 si tarda; timeouts 200-300 s; comandos >120 s se van a segundo plano) y 4-8 fotogramas a mitad de cada transición nueva (t = parada±0.6 s).",
+   "Hojas de contacto 2 columnas con PIL (python -I) y mirarlas; leer cada hoja UNA vez (límite de imágenes por conversación: las anteriores se descartan, tomar notas).",
+   "Corregir en lote y volver a capturar solo lo cambiado; borrar capturas viejas antes (rm con ruta literal, no con variables)."
+  ],
+  "checks": [
+   "texto cortado/solapado (título vs cartelas vs 3D)",
+   "legibilidad sobre 3D (scrim)",
+   "objetos fuera de cuadro o tapados por el texto",
+   "estados intermedios feos (parpadeos, geometría atravesada)",
+   "transiciones: nada aparece de golpe",
+   "reversa: retroceder muestra el estado anterior correcto",
+   "consola sin errores; warnings conocidos filtrados (GL stall)",
+   "paradas == pasos del guion",
+   "tiempos del guion dentro del límite"
+  ],
+  "offline_test": "Contexto Playwright con offline:true sobre el HTML único: registrar requests no file/data/blob → debe ser 0; fuentes cargadas (document.fonts); stops==N; flecha derecha avanza con animación.",
+  "no_webgl_check": "Probar rama sin WebGL (el emulador no lo trae): la app no debe lanzar excepción; declarar que no se vio el 3D allí.",
+  "honesty": "Informar: 'capturas en Chromium con 3D por software; no probado en iPad/proyector real'. Pedir ensayo cronometrado y apertura previa en el equipo final."
+ },
+ "12_delivery": {
+  "standalone_html": "tools/standalone.mjs: leer index.html; reemplazar <link style.css> por <style> con url(dist/fonts/*.woff2) → data:font/woff2;base64; reemplazar <script src> por <script> con el bundle (escapar '</script'); fallar si quedan href/src externos; escribir documentos/<Nombre>.html (~2 MB).",
+  "package": "zip con HTML + PDF de guion + LEEME.txt (doble clic, Chrome/Edge, F pantalla completa, controles, probar 5 min antes, si no hay 3D funciona sin escenas).",
+  "publishing": "Si hay artefactos: publicar con publish_files (mode patch, base_version); verificar con emulador; informar que no se puede cambiar visibilidad. Subir código y entregables a la rama indicada con commits descriptivos; no crear PR sin pedirlo.",
+  "backup_plan": "Ofrecer MP4 de respaldo (captura determinista cuadro a cuadro vía ?render&t=) por si el equipo final no tiene GPU (ver 16).",
+  "docs": "README del deck (controles, estructura, build), DESIGN.md (tokens), PRODUCT.md (qué/para quién), prompt-maestro.md versionado."
+ },
+ "13_pitfalls_solved": [
+  "Dos tweens en el mismo objeto se pisan al retroceder → fromTo con immediateRender:false y M.set para resets.",
+  "Texto de la etiqueta 3D sale con fuente por defecto → document.fonts.load con muestra de todos los alfabetos y redrawTextures().",
+  "InstancedMesh desaparece por culling → frustumCulled=false.",
+  "Etiquetas HTML tapan el título → zona segura en y (>250) y filtrar por foco.",
+  "Fondo claro lava los reflejos → envMapIntensity bajo en suelos; scrim radial en esquina del texto.",
+  "Giro invertido → azimut = -drag.x*k; verificar con dedo, no solo con código.",
+  "Objeto tapado por columna de texto → cam.setViewOffset con shift 300-560 px.",
+  "Clic en 'i' avanza la diapositiva → ignorar pointerdown sobre [data-hot] y .ficha.",
+  "Clic durante animación apila tweens → completar al instante.",
+  "Cartelas muy largas → 1 línea título + 1-2 líneas; max-width 430 px.",
+  "Texto de barra que se deforma al animar scaleX → animar clip-path inset en la barra, no scale.",
+  "Fuente de títulos pierde trazos finos → instancia opsz bajo + tracking.",
+  "Globo: países que cruzan el antimeridiano se rellenan mal → unwrap + copias ±W.",
+  "Sombras PCFSoftShadowMap eliminadas → PCFShadowMap.",
+  "Mar/niebla con ShaderMaterial: incluir fog_pars_vertex/fragment y fog:true o la niebla no aplica.",
+  "Colisión de nombres (const wood duplicada) rompe esbuild → nombres únicos por set.",
+  "Objetos de otras escenas visibles → set.P.on=0 y display none de su capa de etiquetas; apagar un set DESPUÉS de la cortinilla/relevo.",
+  "Contador de tiempo: palabras/130 era optimista → usar 120 ppm.",
+  "Lectura de PDF largo: leer por rangos ≤20 pág; extraer texto con pdftotext -layout para búsquedas (grep) y verificar datos.",
+  "Sandbox: rm con variable en glob bloqueado → ruta literal; sleep en cadena bloqueado → usar condiciones/segundo plano; Chromium sin WebGL en emulador.",
+  "Imágenes: no releer capturas ya vistas; cada hoja una vez; si se pierden, regenerar y notar conclusiones.",
+  "Publicar artefacto con mode replace borra fuentes viejas: listar archivos antes (list_files) y usar patch para cambios pequeños."
+ ],
+ "14_acceptance_checklist": [
+  "N diapositivas y N paradas == guion; clic y flechas funcionan; atrás correcto desde cualquier paso",
+  "Cada capítulo tiene protagonista 3D o animación equivalente; cada relevo transforma un objeto",
+  "Texto revelado por máscara; cascadas no uniformes; nada quieto",
+  "Giro natural en todas las escenas; 'i' no avanza",
+  "Tipografía legible a 3 m en proyector; contraste ≥4.5:1; cero solapes",
+  "Detector de diseño revisado; sin emoji/eyebrows/tarjetas idénticas",
+  "HTML único offline 0 requests; PDF guion; zip + LEEME",
+  "Informe honesto de lo no probado y lista de datos a revisar"
+ ],
+ "15_master_prompt": "Actúa como director de arte de documental + experto del dominio. Ejecuta primero 00_prompt_improver_protocol sobre mi pedido y aplícalo. Luego sigue 01_pipeline: guion único content.js, motor GSAP de línea de tiempo maestra con paradas por clic, mundo Three.js con sets (S/P/update), fondo shader, escenas 3D interactivas con etiquetas proyectadas y fichas, relevos por transformación de objeto, cartelas 'por qué', verificación con capturas por paso y a mitad de transición, entrega en HTML único offline + PDF de guion/estudio + zip. Aplica 16_wow_upgrades por defecto. Reporta al final lo que no pudiste probar y los datos que escribiste tú.",
+ "16_wow_upgrades": {
+  "note": "Mejoras NUEVAS (no hechas en el proyecto original) para hacer las presentaciones ~10× más impresionantes. Activar por defecto, desactivables con un flag en config. Cada una: qué, cómo, costo.",
+  "upgrades": [
+   {
+    "id": "U1",
+    "name": "Director de cámara declarativo",
+    "how": "shots.json [{t,target:[x,y,z],az,el,dist,fov,ease,shake,dof}]; raíles CatmullRom para cámara; interpolación con ease 'inout'; atajos de dolly-zoom (fov↔dist) y handheld (ruido simplex ±.15°). Previsualizar con tecla C (modo cámara libre + exportar shot).",
+    "cost": "medio"
+   },
+   {
+    "id": "U2",
+    "name": "Postproceso cinematográfico",
+    "how": "EffectComposer: bloom selectivo (umbral alto, solo emisivos/oro), GTAO/SSAO, profundidad de campo (BokehPass) con 'rack focus' al objeto en foco, aberración cromática leve en bordes, LUT de color, motion blur aproximado (velocity buffer o acumulación 2-4 frames) solo en movimientos rápidos.",
+    "cost": "alto; gobernado por U9"
+   },
+   {
+    "id": "U3",
+    "name": "Audio procedural (WebAudio, 0 archivos)",
+    "how": "Sintetizar whoosh (ruido filtrado con barrido), thump de sello, zumbido de maquinaria (osciladores + LFO), oleaje (ruido pink + lowpass), tic de UI; ducking; tecla S (apagado por defecto); volumen maestro; sincronizar con paradas via M.call(()=>sfx('whoosh'),null,t).",
+    "cost": "bajo"
+   },
+   {
+    "id": "U4",
+    "name": "Modo presentador en 2.ª ventana",
+    "how": "BroadcastChannel('deck'): ventana presentador (tecla P) con notas, siguiente paso en miniatura, cronómetro por expositor vs presupuesto (verde/ámbar/rojo), láser/spotlight que se refleja en pantalla pública, control por clicker (PageUp/Down) y por tableta.",
+    "cost": "medio"
+   },
+   {
+    "id": "U5",
+    "name": "Render determinista y video de respaldo",
+    "how": "?render=1&t=<s> pone M.time(t), pausa el ticker y fija 'time' para el 3D; script Playwright captura a 30 fps → ffmpeg MP4 (con pista de audio sintetizada opcional). Garantiza plan B sin GPU y permite subir a redes.",
+    "cost": "medio"
+   },
+   {
+    "id": "U6",
+    "name": "Motor de morph DOM↔3D",
+    "how": "morph(fromEl|obj3D, toEl|obj3D): proyectar bbox a pantalla, animar un clon en #fx con fromTo(x,y,w,h,radius,color) y crossfade al destino; elimina cortes entre lámina y escena.",
+    "cost": "bajo-medio"
+   },
+   {
+    "id": "U7",
+    "name": "Activos reales comprimidos",
+    "how": "Cuando la escena lo merezca: GLTF con meshopt/Draco + texturas KTX2, HDRI para reflejos, decals; fallback procedural si falla la carga; presupuesto ≤8 MB totales.",
+    "cost": "medio"
+   },
+   {
+    "id": "U8",
+    "name": "Atmósfera volumétrica y partículas",
+    "how": "Rayos de luz (cono aditivo con ruido), motas de polvo (Points con deriva por shader), caustics en agua, humo/vapor con sprites alfa, fuegos de soldadura/chispas puntuales; todo función de time.",
+    "cost": "bajo-medio"
+   },
+   {
+    "id": "U9",
+    "name": "Gobernador de calidad adaptativo",
+    "how": "Medir 60 frames; si ms>20: bajar DPR → desactivar sombras → quitar postproceso → reducir instancias; si sobra margen subir. Indicador discreto (tecla Q) y registro en consola. Ejecutar al iniciar en 'ensayo de 3 s'.",
+    "cost": "bajo"
+   },
+   {
+    "id": "U10",
+    "name": "Modo Q&A / jurado",
+    "how": "Apéndice oculto de diapositivas 3D accesibles por menú G (tema) o teclas 1-9, botón 'volver' regresa al paso exacto; fichas con respuestas a preguntas probables; buscador de término (tecla /) que salta a la escena que lo explica.",
+    "cost": "medio"
+   },
+   {
+    "id": "U11",
+    "name": "QA automático de punta a punta",
+    "how": "Script que recorre todos los pasos adelante/atrás y en saltos aleatorios: falla si hay errores de consola, NaN en matrices, etiquetas fuera de zona segura, solapes texto-texto (bbox), contraste <4.5:1, FPS<45 (medido por ticker); compara capturas contra baseline y publica diff visual.",
+    "cost": "medio"
+   },
+   {
+    "id": "U12",
+    "name": "Narrativa de 3 actos y 'momento héroe' garantizado",
+    "how": "Plantilla: acto 1 gancho + mapa del viaje, acto 2 recorrido con 1 héroe cada 3 diapositivas (inmersión, rayos-X, explosionado, seguimiento, umbral día→frío), acto 3 veredicto con objeto que cierra el ciclo. Auditoría automática del 'presupuesto de asombro'.",
+    "cost": "bajo"
+   },
+   {
+    "id": "U13",
+    "name": "Datos reales en 3D",
+    "how": "Gráficas como geometría (barras que crecen con contadores, cascadas, flujos Sankey con cintas animadas, mapas de calor sobre globo, series temporales como terreno); entrada CSV/JSON; etiquetas SDF (troika-three-text) nítidas a cualquier zoom.",
+    "cost": "medio"
+   },
+   {
+    "id": "U14",
+    "name": "Anotación en vivo",
+    "how": "Lápiz (tecla D) dibuja en capa canvas con desvanecimiento; lupa (tecla Z) amplía región; foco/spotlight (tecla L) oscurece el resto; borrar con Esc; no avanzan la diapositiva.",
+    "cost": "bajo"
+   },
+   {
+    "id": "U15",
+    "name": "Accesibilidad y modos",
+    "how": "prefers-reduced-motion (sin flotación/grano, transiciones cortas), alto contraste (tecla H), subtítulos con las notas (tecla T), tamaño de texto +20% (tecla +), foco visible, mapa de teclado en ayuda (tecla ?), orden de lectura lógico en el DOM.",
+    "cost": "bajo"
+   },
+   {
+    "id": "U16",
+    "name": "Sistema de 'escenas plantilla' reutilizables",
+    "how": "Biblioteca parametrizable: globo con rutas, línea de producción, almacén/contenedor con cargas, puerto/buque, diorama de canales, mesa de documentos, tablero de riesgos, ciudad procedural, sala de laboratorio, línea de tiempo 3D, galería de producto, oficina/mesa; cada una con S documentado y 3 variantes de estilo; el modelo compone en vez de reescribir.",
+    "cost": "alto, se amortiza"
+   },
+   {
+    "id": "U17",
+    "name": "Generación de assets procedurales con semilla",
+    "how": "PRNG mulberry32 con semilla por escena para ciudades, multitudes (InstancedMesh con animación por shader), vegetación, nubes; resultados idénticos en cada ejecución.",
+    "cost": "medio"
+   },
+   {
+    "id": "U18",
+    "name": "Selector de estilo con vista previa viva",
+    "how": "En el style gate, no solo 3 láminas: renderizar una escena 3D real mínima con cada sistema (tipografía+paleta+luz) y mostrar capturas lado a lado antes de elegir.",
+    "cost": "bajo"
+   }
+  ],
+  "ten_x_checklist": [
+   "¿Hay un momento héroe por cada 3 diapositivas?",
+   "¿La cámara siempre acompaña lo importante?",
+   "¿El sonido y la luz cambian con el relato?",
+   "¿El presentador tiene su propia pantalla?",
+   "¿Hay plan B en video?",
+   "¿El QA automático pasa en verde?",
+   "¿Hay modo preguntas?"
+  ]
+ },
+ "17_defaults_when_user_is_silent": {
+  "resolution": "1920x1080, 30-60 fps; DPR 0.9-1.6.",
+  "interaction": "clic/→/espacio avanza; ←/clic derecho atrás; arrastrar gira; N notas; F pantalla completa; P presentador; S sonido; Q calidad; G menú; ? ayuda.",
+  "typography_floor": "Títulos ≥70 px, cuerpo ≥31 px, mínimo 24 px.",
+  "text_max": "≤12 palabras por línea de pantalla; el discurso va en notas.",
+  "assets": "Todo local y con licencia libre; 0 requests de red en ejecución.",
+  "ask_user_only_if": "cambia el contenido, el estilo de marca, el uso de sonido, o hay riesgo de datos sensibles."
+ }
+}
