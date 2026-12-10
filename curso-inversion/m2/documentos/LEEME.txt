@@ -1,0 +1,41 @@
+InValue · Módulo 2 · Plataforma y conceptos clave
+==================================================
+
+QUÉ HAY AQUÍ
+- InValue-M2-Plataforma-y-conceptos.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M2-Guion-y-estudio.pdf         → Guion del presentador (qué decir en cada clic), tabla de correspondencia
+                                           con las láminas originales, glosario, preguntas de repaso, datos para
+                                           revisar antes de la clase y referencias.
+- guion.md                               → El mismo guion en texto (para editarlo o copiarlo).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en InValue-M2-Plataforma-y-conceptos.html. Recomendado: Chrome, Edge
+  o Safari actualizados. Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 96)
+  Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... VALU reacciona (no avanza)
+  N ................................. notas del presentador en pantalla
+  P ................................. ventana del presentador (notas, siguiente paso, reloj)
+  F ................................. pantalla completa
+  S ................................. sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  G ................................. menú de capítulos
+  Q ................................. calidad ligera (si la computadora va lenta)
+  ? ................................. ayuda
+
+ESTRUCTURA (tres paradas)
+  1. Conceptos clave ......... los 10 conceptos: trading vs. inversión, ingresos activos/pasivos, renta fija/variable,
+                                perfil de inversionista, mercado/portafolio, rendimiento, liquidez y solvencia,
+                                precio vs. valor, apalancamiento y riesgo o volatilidad.
+  2. ¿Qué vamos a usar? ...... portales de noticias (Investing.com), TradingView y el bróker.
+  3. Uso de plataforma GBM ... seguridad, cuenta bancaria, comisiones, horarios, servicios y formas de comprar.
+
+ANTES DE LA CLASE
+Revisa la lista «Datos para revisar antes de la clase» al final del PDF (claves de fondos de GBM, horarios,
+comisiones y pantallas de la app, que cambian con frecuencia).
+Las pantallas de la app y del bróker son ilustrativas y genéricas: no reproducen la app real.

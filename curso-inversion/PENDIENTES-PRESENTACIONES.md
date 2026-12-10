@@ -61,7 +61,18 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Contenido
 
-- (sin pendientes)
+- [ ] **Verificar los datos de GBM antes de la clase** — claves de los fondos (GBMF2, GBMDIV2, GBMF3, GBMGUBL),
+  comisiones vigentes y servicios de la app; las pantallas del celular son genéricas e ilustrativas. · dónde: «Renta
+  fija vs. Renta variable» y «GBM: lo que debes revisar» · archivos: curso-inversion/m2/deck/src/content.js,
+  curso-inversion/m2/deck/src/world/phone.js · (agregado 2026-12-10)
+- [ ] **Confirmar horarios y la nota del IPAB** — BMV/BIVA 9:30–16:00 h de Nueva York (8:30–15:00 h o 7:30–14:00 h
+  del centro de México según el horario de verano de EUA) y que el IPAB protege depósitos bancarios, no inversiones en
+  casas de bolsa. · dónde: «GBM: lo que debes revisar» (horarios y seguridad) · archivos:
+  curso-inversion/m2/deck/src/content.js, curso-inversion/m2/deck/src/world/phone.js · (agregado 2026-12-10)
+- [ ] **Revisar los textos que se interpretaron o suavizaron** — círculo rojo sobre Investing.com («el que más
+  usaremos»), frase cortada de la lámina 13 y la frase suavizada de la lámina 7; solvencia y apalancamiento se
+  agregaron con datos del documento (no tenían lámina). · dónde: escenas 5, 11, 14, 17 y 20 · archivos:
+  curso-inversion/m2/deck/src/content.js · (agregado 2026-12-10)
 
 ### Edición
 
@@ -69,4 +80,6 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Otros
 
-- (sin pendientes)
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 96 paradas; probar F (pantalla completa) y Q (calidad
+  ligera) si va lenta. · dónde: toda la presentación · archivos:
+  curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html · (agregado 2026-12-10)
