@@ -1,4 +1,6 @@
 /* ===== Fuentes locales (OFL) ===== */
+/* Títulos: Comfortaa Bold estática + contorno redondeado = equivalente libre de Arista Pro Bold (redonda y esponjosa) */
+@font-face { font-family: 'InValue Titulos'; src: url(dist/fonts/titulos.woff2) format('woff2'); font-weight: 700; font-display: block; }
 @font-face { font-family: 'Comfortaa'; src: url(dist/fonts/comfortaa.woff2) format('woff2'); font-weight: 300 700; font-display: block; }
 @font-face { font-family: 'Fraunces'; src: url(dist/fonts/fraunces.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
 @font-face { font-family: 'Fraunces'; src: url(dist/fonts/fraunces-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; font-display: block; }
@@ -11,7 +13,8 @@
   --teal: #1E9FB0; --blue: #1A84C4; --royal: #1B5DB0; --deep: #133F8A;
   --gold: #D9A441; --gold-2: #B9832A; --alert: #B0185A; --green: #2E8B57;
   --ease: cubic-bezier(.23,1,.32,1);
-  --f-display: 'Comfortaa', 'Avenir Next Rounded', system-ui, sans-serif;
+  --f-display: 'InValue Titulos', 'Comfortaa', 'Avenir Next Rounded', system-ui, sans-serif;
+  --puff: .045em;
   --f-serif: 'Fraunces', Georgia, serif;
   --f-sans: 'Open Sans', system-ui, sans-serif;
 }
@@ -74,7 +77,7 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 
 .mask { display: block; overflow: hidden; padding: .06em 0 .12em; margin: -.06em 0 -.12em; }
 .mask > .ln { display: block; will-change: transform; }
-.t-display { font-family: var(--f-display); font-weight: 700; letter-spacing: -.005em; }
+.t-display { font-family: var(--f-display); font-weight: 700; letter-spacing: .03em; -webkit-text-stroke: var(--puff) currentColor; paint-order: stroke fill; }
 .t-serif { font-family: var(--f-serif); font-weight: 560; font-variation-settings: 'opsz' 60, 'SOFT' 50; letter-spacing: -.01em; }
 .t-sans { font-family: var(--f-sans); }
 .h1 { font-size: 100px; line-height: 1.02; text-wrap: balance; }
@@ -285,3 +288,29 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 .lpanel { position: absolute; border-radius: 30px; background: rgba(251,245,236,.93); border: 1px solid rgba(142,63,63,.18); box-shadow: 0 30px 70px -40px rgba(60,30,10,.5); }
 .post { width: 540px; font-size: 27px; }
 .refs { font-size: 23px; }
+
+/* ===== v2 · Títulos redondos y esponjosos en todo el deck ===== */
+.bigq, .pill, .tab .tn, .tab .tl, .cardb .k2, .morph, .ribbon, .scroll h3, .row h4, .card h4, .opt h4, .neg h4, .stepc .nn, .stepc h4,
+.tl-item .n, .stat .v, .fin, .cover h1, .cover .brand, .dcard h2, .h1, .h2, .h3, #help h2, #menu h2, .coins-col .cn, .rule-card b, .bpanel h4, .why b, .ficha h5, .scroll .it h4, .card .yr, .tl-item .y, .mods .m i, .stepper li i, .timer .tt, .lbl b {
+  font-family: var(--f-display) !important; font-weight: 700 !important; font-style: normal !important; letter-spacing: .03em;
+  -webkit-text-stroke: var(--puff) currentColor; paint-order: stroke fill; font-variation-settings: normal;
+}
+.row h4, .card h4, .opt h4, .neg h4, .scroll .it h4, .bpanel h4, .why b, .ficha h5, .stepc h4 { --puff: .035em; letter-spacing: .02em; }
+.morph { letter-spacing: .06em; }
+.morph .slot { width: .8em; }
+
+/* ===== v2 · Liquid Glass: etiquetas y cartelas que dejan ver el mapa ===== */
+.lbl.light, .scene .why.glass, .glass, .lpanel.glass, .scene .card.glass, .scene.hist .card.glass {
+  background: linear-gradient(140deg, rgba(255,255,255,.52), rgba(255,255,255,.22) 60%, rgba(255,255,255,.34));
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.75); color: #0B2236;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 14px 34px -18px rgba(8,30,60,.55);
+}
+.lbl.light { padding: 9px 16px; border-radius: 16px; font: 700 24px/1.1 var(--f-sans); }
+.lbl.light small { color: #23415a; }
+.scene .why.glass { max-width: 520px; }
+.scene .why.glass b { color: #0B4F8A; }
+.lbl.light::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.55), transparent 55%); }
+
+.lpanel.glass { border-radius: 30px; background: linear-gradient(140deg, rgba(255,255,255,.80), rgba(255,255,255,.62) 60%, rgba(255,255,255,.72)); }
+.lpanel.glass ~ .tl-item p { color: #1d3346; }

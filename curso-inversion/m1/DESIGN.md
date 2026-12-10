@@ -17,8 +17,8 @@
 Significado constante: **dorado = dinero**, **verde = ganancia**, **magenta = peligro**, **azul VALU = tú / el inversionista**.
 
 ## Tipografía (equivalentes libres del original)
-- **Comfortaa** (≈ Arista Pro): portadas de capítulo, cifras grandes, rótulos de marca. 700.
-- **Fraunces** (≈ The Seasons): títulos y citas del capítulo de historia. opsz 48–72, 500–600.
+- **Títulos (TODOS, regla fija para este y los siguientes módulos):** «InValue Titulos» = Comfortaa 700 estática + trazo `.045em` (≈ Arista Pro Bold, redonda y esponjosa). Ver `curso-inversion/ESTILO.md`.
+- **Fraunces** (≈ The Seasons): sólo citas y detalles de época del capítulo de historia (ya no títulos).
 - **Open Sans**: títulos de capítulos 3-4 (700) y todo el texto/datos (400–600, cifras tabulares).
 - Escala: 104 / 88 / 64 / 44 / 34 / 28 px. Cuerpo ≥ 30 px, mínimo absoluto 24 px.
 

@@ -16,3 +16,7 @@ Rules:
 - The living to-do list is the checklist at the top of `docs/memoria-proyecto/06-pendientes.md` (`- [ ]` / `- [x]`, each tagged `requiere: Mac | iPhone | Android | Supabase web | Tu decisión | Claude` and `archivos:`). The explorer's «Pendientes» tab reads it.
 - When the user says they now have a Mac (or asks "qué falta"), read that checklist and walk them step by step through the open `requiere: Mac` items. When something gets done, flip it to `[x]` and rebuild the explorer.
 - The user works mostly from an iPad (no terminal): prefer steps doable from the Supabase web UI and give any SQL/text inline in chat.
+
+## Presentaciones del curso InValue
+
+- Reglas fijas de estilo para todas las presentaciones del curso (títulos en letra redonda y esponjosa ≈ Arista Pro Bold, cartelas Liquid Glass sobre mapas/escenas, mapas azules con cámara que sigue el lugar): `curso-inversion/ESTILO.md`. Léelas antes de crear o modificar cualquier presentación.

@@ -72,7 +72,7 @@ function stairs() {
     const hgt = 0.5 + i * 0.42;
     const box = new THREE.Mesh(roundedBox(1.5, hgt, 1.6, 0.08, 3), phys(cols[i], { roughness: 0.38, clearcoat: 0.4 }));
     box.position.set(-4.5 + i * 1.5, hgt / 2, 0); box.castShadow = box.receiveShadow = true;
-    const lab = canvasTex(256, 256, (c, w, h) => { c.fillStyle = 'rgba(255,255,255,.95)'; c.font = '700 120px Comfortaa'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M' + (i + 1), w / 2, h / 2 + 6); });
+    const lab = canvasTex(256, 256, (c, w, h) => { c.fillStyle = 'rgba(255,255,255,.95)'; c.font = '700 120px "InValue Titulos", Comfortaa'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M' + (i + 1), w / 2, h / 2 + 6); });
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: lab, transparent: true, toneMapped: false }));
     plate.position.set(0, Math.min(hgt / 2 - 0.5, 0.1), 0.81); if (hgt < 1.1) plate.position.y = 0; box.add(plate);
     const s = new THREE.Group(); s.add(box); g.add(s);
@@ -118,17 +118,20 @@ function dotsGrid() {
 }
 
 function pie(colors, fracs, thick = 0.5) {
+  // cada rebanada es un sólido cerrado: tapa, base, borde curvo y las dos caras del corte
   const g = new THREE.Group(); let a0 = 0; const slices = [];
   fracs.forEach((f, i) => {
-    const a = f * Math.PI * 2;
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, thick, 64, 1, false, a0, a), phys(colors[i], { roughness: 0.38, clearcoat: 0.5 }));
-    const mid = a0 + a / 2; m.userData.dir = new THREE.Vector3(Math.sin(mid), 0, Math.cos(mid));
-    m.castShadow = true; g.add(m); slices.push(m); a0 += a;
+    const a = f * Math.PI * 2, bev = 0.035;
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.absarc(0, 0, 1 - bev, a0, a0 + a, false); sh.lineTo(0, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: thick - bev * 2, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: Math.max(12, Math.round(96 * f)) });
+    geo.rotateX(-Math.PI / 2); geo.translate(0, -thick / 2 + bev, 0);
+    const m = new THREE.Mesh(geo, phys(colors[i], { roughness: 0.36, clearcoat: 0.55, clearcoatRoughness: 0.25 }));
+    const mid = a0 + a / 2; m.userData.dir = new THREE.Vector3(Math.cos(mid), 0, -Math.sin(mid));
+    m.castShadow = m.receiveShadow = true; g.add(m); slices.push(m); a0 += a;
   });
   g.userData.slices = slices;
   return g;
 }
-
 function bulb() {
   const g = new THREE.Group();
   const pts = [[0.0, 1.9], [0.45, 1.86], [0.78, 1.62], [0.9, 1.25], [0.8, 0.85], [0.55, 0.55], [0.42, 0.25], [0.4, 0.0]].map(([x, y]) => new THREE.Vector2(x, y)).reverse();

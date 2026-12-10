@@ -15,7 +15,7 @@ CÓMO ABRIRLA
   muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
 
 CÓMO SE MANEJA
-  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 86)
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 89)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
   Clic en VALU ...................... VALU reacciona (no avanza)

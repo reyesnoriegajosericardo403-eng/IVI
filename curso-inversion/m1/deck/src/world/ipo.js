@@ -87,7 +87,7 @@ function ticker() {
   const tex = canvasTex(1024, 600, (c, w, h) => {
     c.fillStyle = '#071521'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#1E9FB0'; c.font = '700 54px "Open Sans"'; c.fillText('OFERTA PÚBLICA INICIAL', 60, 92);
-    c.fillStyle = '#ffffff'; c.font = '700 150px Comfortaa'; c.fillText('VALU', 60, 260);
+    c.fillStyle = '#ffffff'; c.font = '700 150px "InValue Titulos", Comfortaa'; c.fillText('VALU', 60, 260);
     c.fillStyle = '#7CE0A8'; c.font = '700 70px "Open Sans"'; c.fillText('▲ $20.00', 560, 250);
     c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '600 42px "Open Sans"';
     c.fillText('Precio inicial  $20.00 MXN', 60, 370); c.fillText('Símbolo  VALU', 60, 430); c.fillText('Fecha  día de la colocación', 60, 490); c.fillText('Hora  08:30', 60, 550);

@@ -1,8 +1,8 @@
 # Guion del presentador — InValue · Módulo 1 · Introducción al mercado de valores
 
-Duración estimada de la narración: **18:43 min** (a 120 palabras por minuto, más ~2.5 s de animación por clic). Sin contar participaciones ni dinámicas.
+Duración estimada de la narración: **19:35 min** (a 120 palabras por minuto, más ~2.5 s de animación por clic). Sin contar participaciones ni dinámicas.
 
-24 escenas · 86 paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.
+24 escenas · 89 paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.
 
 ## Correspondencia con la presentación original
 
@@ -17,8 +17,8 @@ Duración estimada de la narración: **18:43 min** (a 120 palabras por minuto, m
 | 7 | ¿Qué tiene que ver una bolsa con el dinero? | 10 | 2 | 0:27 |
 | 8 | Familia Van der Burse | 11 | 3 | 0:47 |
 | 9 | De Burse a Bolsa | 12 | 4 | 0:46 |
-| 10 | VOC · El viaje | 13 | 4 | 1:03 |
-| 11 | VOC · La idea: acciones | 13 | 5 | 1:11 |
+| 10 | VOC · El viaje | 13 | 5 | 1:18 |
+| 11 | VOC · La idea: acciones | 13 | 7 | 1:47 |
 | 12 | Primera bolsa | 14 | 5 | 1:09 |
 | 13 | Mercados globales: el pánico, el sicomoro y el pacto | 15 | 5 | 1:18 |
 | 14 | La Bolsa Mexicana: de la calle Plateros a Paseo de la Reforma | 16 | 5 | 1:17 |
@@ -92,20 +92,23 @@ Duración estimada de la narración: **18:43 min** (a 120 palabras por minuto, m
 - **Clic 2:** Y en español quedó «Bolsa». El nombre se quedó como referencia para el sitio donde se hacían negocios en Europa.
 - **Clic 3:** Por eso hasta hoy decimos «vamos a la bolsa»: originalmente era «vamos a la casa de los Burse».
 
-#### 10. VOC · El viaje  _(láminas 13 · 1:03)_
+#### 10. VOC · El viaje  _(láminas 13 · 1:18)_
 
 - **Al llegar:** Ahora, la empresa que le dio origen a la bolsa moderna: la VOC, Vereenigde Oostindische Compagnie, la Compañía Neerlandesa de las Indias Orientales, fundada el 20 de marzo de 1602.
 - **Clic 1:** Su negocio: salir de Europa en barco hacia las islas asiáticas por especias: pimienta, nuez moscada, clavo. En la lámina original lo marcamos como tres meses de viaje.
 - **Clic 2:** Y regresar a Europa a venderlas muy caras. Ese dinero se repartía entre los que participaban en el viaje.
-- **Clic 3:** El problema: todo esto costaba muchísimo. Puertos, flotas, guerras, expediciones… y también colonización y masacres, como la de Banda en 1621. Necesitaban dinero antes de zarpar: necesitaban liquidez.
+- **Clic 3:** El problema: todo esto costaba muchísimo. Puertos que construir y defender, flotas enteras de barcos, guerras con otras potencias, piratas, expediciones… y también colonización y masacres, como la de Banda en 1621.
+- **Clic 4:** Y la tripulación quería su paga: sin dinero por adelantado, nadie se subía al barco. Necesitaban dinero antes de zarpar: necesitaban liquidez.
 
-#### 11. VOC · La idea: acciones  _(láminas 13 · 1:11)_
+#### 11. VOC · La idea: acciones  _(láminas 13 · 1:47)_
 
-- **Al llegar:** La solución fue genial: pedirle dinero a cualquier ciudadano. El inversionista le entrega dinero a la VOC…
-- **Clic 1:** …y la VOC le entrega un título: un papel que dice que una parte de la compañía le pertenece. Eso es una acción: un pedazo de la empresa.
-- **Clic 2:** En agosto de 1602 hicieron la primera oferta pública de acciones de la historia: 1,143 inversionistas aportaron 6.4 millones de florines.
-- **Clic 3:** Primera forma de ganar: dividendos. Cuando el viaje salía bien, la ganancia se repartía entre los socios según cuántos pedazos tenían.
-- **Clic 4:** Segunda forma: plusvalía. Si la empresa pasa de valer 100 millones a valer 500, tu pedazo es el mismo porcentaje… pero vale mucho más. Los pedazos se hacen más grandes.
+- **Al llegar:** La solución fue genial: pedirle dinero a cualquier ciudadano. Miren: un comerciante de la época le entrega su oro a la VOC…
+- **Clic 1:** …firman un contrato que deja el trato por escrito: eso es un título valor. Firma el inversionista, firma la VOC y se sella.
+- **Clic 2:** …y la VOC le entrega su título de propiedad: un papel que dice que una parte de la compañía le pertenece. Eso es una acción: un pedazo de la empresa.
+- **Clic 3:** En agosto de 1602 hicieron la primera oferta pública de acciones de la historia: 1,143 inversionistas aportaron 6.4 millones de florines.
+- **Clic 4:** ¿Y los marineros enojados de hace rato? Con ese dinero la VOC pudo pagar barcos, puertos y tripulaciones antes de zarpar. Ahora sí: todos con su paga, y la flota en marcha.
+- **Clic 5:** Primera forma de ganar: dividendos. Cuando el viaje salía bien, la ganancia se repartía entre los socios según cuántos pedazos tenían.
+- **Clic 6:** Segunda forma: plusvalía. Si la empresa pasa de valer 100 millones a valer 500, tu pedazo es el mismo porcentaje… pero vale mucho más. Los pedazos se hacen más grandes.
 
 #### 12. Primera bolsa  _(láminas 14 · 1:09)_
 

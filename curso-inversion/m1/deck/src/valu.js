@@ -15,27 +15,36 @@ export function createValu(canvas) {
   const scene = new THREE.Scene();
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  const FOV = 18, D = 540 / Math.tan((FOV / 2) * D2R);
-  const camera = new THREE.PerspectiveCamera(FOV, 16 / 9, 10, D * 3);
-  camera.position.set(960, -540, D); camera.lookAt(960, -540, 0);
+  // Cámara de cine: a la altura del pecho de VALU (ligero contrapicado) con lente desplazada,
+  // así el plano z = 0 sigue en px del escenario 1:1 pero lo vemos de frente, no desde arriba.
+  const camera = new THREE.PerspectiveCamera(30, 16 / 9, 10, 20000);
+  const CAM = { h: 0.36, d: 4.2 };
+  function aimCamera() {
+    const camY = S.y - S.h * CAM.h, D = Math.max(700, S.h * CAM.d);
+    camera.position.set(S.x, -camY, D); camera.rotation.set(0, 0, 0);
+    camera.fov = 2 * Math.atan(1080 / D) / D2R; camera.near = D * 0.2; camera.far = D * 3;
+    camera.setViewOffset(3840, 2160, 1920 - S.x, 1080 - camY, 1920, 1080);
+    camera.updateProjectionMatrix();
+  }
 
-  const hemi = new THREE.HemisphereLight('#e8f7ff', '#10203f', 0.55);
-  const key = new THREE.DirectionalLight('#fff4e6', 1.7); key.position.set(-0.6, 0.9, 1);
-  const rim = new THREE.DirectionalLight('#8fe6ff', 1.5); rim.position.set(0.9, 0.5, -0.8);
-  const fill = new THREE.DirectionalLight('#cfe3ff', 0.25); fill.position.set(1, -0.2, 0.8);
-  scene.add(hemi, key, rim, fill);
+  const hemi = new THREE.HemisphereLight('#eaf8ff', '#0c1f3f', 0.35);
+  const key = new THREE.DirectionalLight('#fff3e4', 1.15); key.position.set(-0.7, 0.75, 1);
+  const rim = new THREE.DirectionalLight('#7fe6ff', 1.25); rim.position.set(0.95, 0.45, -0.75);
+  const rim2 = new THREE.DirectionalLight('#a9c8ff', 0.6); rim2.position.set(-1, 0.3, -0.7);
+  const fill = new THREE.DirectionalLight('#d6e8ff', 0.25); fill.position.set(1, -0.1, 0.9);
+  scene.add(hemi, key, rim, rim2, fill);
 
   const P = buildValu({ seg: 64 });
   const holder = new THREE.Group(); holder.add(P.root); scene.add(holder);
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: radialTex('rgba(5,20,40,.55)'), transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2 + 0.35; scene.add(shadow);
+  scene.add(shadow);
 
   // Parámetros de la línea de tiempo
   const S = {
     on: 0, x: 1500, y: 980, h: 360, yaw: 0, roll: 0, lookX: 0, lookY: 0,
     wave: 1, hop: 1, spin: 1, cheer: 1, nod: 1, shake: 1, bounce: 1,
     think: 0, point: 0, pointAng: 30, brow: 0, eyeS: 1, talk: 0, follow: 1,
-    chef: 0, tie: 0, captain: 0, lupa: 0, wink: 0,
+    chef: 0, tie: 0, captain: 0, lupa: 0, merchant: 0, wink: 0, angry: 0,
   };
   const st = { lastX: S.x, lastT: 0, walk: 0, dragYaw: 0, dragging: false, react: null, mx: 960, my: 540, blinkAt: 2, blinkT: -1, rnd: prng(7) };
 
@@ -115,6 +124,8 @@ export function createValu(canvas) {
     if (wv < 1) { const e = env(wv, 0.15, 0.8); rz = lerp(rz, 2.6 + Math.sin(wv * Math.PI * 7) * 0.35, e); }
     // celebrar
     if (cheerP < 1) { const e = env(cheerP, 0.12, 0.85); rz = lerp(rz, 2.75, e); lz = lerp(lz, -2.75, e); }
+    // enojo: aletas arriba, sacudiéndose
+    if (S.angry > 0.001) { const a = S.angry; rz = lerp(rz, 2.3 + Math.sin(time * 13) * 0.35, a); lz = lerp(lz, -2.3 - Math.sin(time * 13 + 1.2) * 0.35, a); P.root.rotation.z += Math.sin(time * 31) * 0.025 * a; }
     // lupa: sostener al frente
     if (S.lupa > 0.001) { rz = lerp(rz, 1.25, S.lupa); rx = lerp(rx, -0.55, S.lupa); }
     P.armR.rotation.z = lerp(P.armR.rotation.z, rz, Math.min(1, dt * 12));
@@ -133,11 +144,13 @@ export function createValu(canvas) {
 
     // accesorios
     setAcc(P, 'chef', S.chef); setAcc(P, 'tie', S.tie); setAcc(P, 'captain', S.captain); setAcc(P, 'lupa', S.lupa);
+    setAcc(P, 'merchant', S.merchant); setAcc(P, 'cape', S.merchant); setAcc(P, 'bag', S.merchant);
 
     // sombra
     const sh = 1 - clamp(lift / (S.h * 0.3)) * 0.6;
-    shadow.position.set(S.x, -S.y - 2, -10);
-    shadow.scale.set(S.h * 0.62 * sh * pop, S.h * 0.2 * sh * pop, 1);
+    shadow.position.set(S.x, -S.y + S.h * 0.012, -S.h * 0.22);
+    shadow.scale.set(S.h * 0.78 * sh * pop, S.h * 0.11 * sh * pop, 1);
+    aimCamera();
     shadow.visible = holder.visible;
     shadow.material.opacity = sh;
   }

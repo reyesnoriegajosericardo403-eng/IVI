@@ -192,15 +192,15 @@ const s18 = {
     ];
     el.innerHTML = titleHTML(['¿Cómo sé que una casa', 'de bolsa es segura?'], { kick: 'Cuatro revisiones' }) + `
       <div class="rows abs" style="left:96px;top:380px;width:640px">${rows.map(([ic, h, p]) => `<div class="row"><div class="ic">${icon(ic, 34)}</div><div><h4>${h}</h4><p>${p}</p></div></div>`).join('')}</div>
-      <div class="bpanel" style="left:1300px;top:300px;width:540px"><h4>Verifícalo tú mismo</h4><ol>
+      <div class="bpanel" style="left:1300px;top:440px;width:540px"><h4>Verifícalo tú mismo</h4><ol>
         <li>Busca en internet: «CNBV casas de bolsa autorizadas».</li><li>Da clic en Portafolio de Información (página de gobierno).</li><li>Selecciona «Casa de bolsa» y descarga la información del último periodo.</li></ol></div>
-      <div class="url" style="left:1370px;top:880px;width:480px">portafolioinfo.cnbv.gob.mx/PUBLICACIONES/<br>Boletines/Paginas/CB.aspx</div>
+      <div class="url" style="left:1370px;top:935px;width:480px">portafolioinfo.cnbv.gob.mx/PUBLICACIONES/<br>Boletines/Paginas/CB.aspx</div>
       ${fichaHTML('s18', 'Conceptos', terms('s18'))}`;
     ctx.valu.unsay(t);
     ctx.enter(el, t, 0.5);
     useSets(ctx, t + 0.1, ['props'], 0.8);
     setS(ctx, 'props', t, { shield: 0, chest: 0, bars: 0, lid: 0, dots: 0, dotsOn: 0, pie: 0, pieOut: 0, pieGrow: 0, l_pie: 0, l_slice: 0, coin: 0, stairs: 0, badge: 0, trio: 0 }, 0.01);
-    cam(ctx, 'props', t, { az: 0, el: 6, dist: 18.5, ty: 0.15, tx: 0, shift: 170 }, 0.01);
+    cam(ctx, 'props', t, { az: 0, el: 6, dist: 21.5, ty: 0.15, tx: 0, shift: 330 }, 0.01);
     let tt = showTitle(ctx, el, t + 0.3);
     setS(ctx, 'props', t + 0.9, { badge: 1 }, 1.0);
     const rs = [...el.querySelectorAll('.rows .row')], panel = el.querySelector('.bpanel'), url = el.querySelector('.url');
@@ -292,7 +292,7 @@ const s20 = {
     ];
     const flags = ['Ganancias enormes en muy poco tiempo', '«Sin riesgo»', '«100% garantizado»', '«No necesitas experiencia»', '«Escríbele por WhatsApp»'];
     el.innerHTML = pillHTML('También se ve así', { cls: 'crimson', style: 'left:96px;top:48px' }) + `
-      <p class="body abs sub" style="left:640px;top:66px;width:1180px">Comentarios en Instagram, X, YouTube, Facebook… <span class="small">(nombres inventados; el patrón es real)</span></p>
+      <p class="body abs sub" style="left:720px;top:66px;width:1100px">Comentarios en Instagram, X, YouTube, Facebook… <span class="small">(nombres inventados; el patrón es real)</span></p>
       ${posts.map((p, i) => `<div class="post" style="left:${96 + i * 584}px;top:${190 + (i % 2) * 40}px"><div class="hd"><i style="background:${p.c}"></i><div>${p.u}<small>hace 2 h</small></div><span class="net">${p.n}</span></div>${p.txt}</div>`).join('')}
       <div class="abs flags" style="left:96px;top:640px;width:1500px;display:flex;flex-wrap:wrap;gap:14px">${flags.map((f) => `<span class="flag" style="position:relative">${icon('alert', 22)} ${f}</span>`).join('')}</div>
       <div class="rule-card" style="left:96px;top:790px"><b>Regla de oro de VALU</b><p>Ninguna casa de bolsa o banco regulado opera así. Si te prometen ganancia garantizada, es estafa.</p></div>`;

@@ -327,7 +327,7 @@ function boot() {
 
   addEventListener('resize', fit);
   fit();
-  if (document.fonts) document.fonts.load('700 40px Comfortaa').then(() => Promise.all(['600 40px Fraunces', 'italic 500 40px Fraunces', '700 40px "Open Sans"', '400 40px "Open Sans"'].map((f) => document.fonts.load(f)))).then(() => redrawTextures()).catch(() => {});
+  if (document.fonts) document.fonts.load('700 40px "InValue Titulos"').then(() => document.fonts.load('700 40px Comfortaa')).then(() => Promise.all(['600 40px Fraunces', 'italic 500 40px Fraunces', '700 40px "Open Sans"', '400 40px "Open Sans"'].map((f) => document.fonts.load(f)))).then(() => redrawTextures()).catch(() => {});
 
   // ---------- QA / depuración ----------
   Object.assign(window, { __M: M, __stops: stops, __go: go, __world: world, __valu: valu, __slideStart: slideStart, __sets: sets });

@@ -18,7 +18,8 @@ manos a la obra (abrir cuenta en GBM) + lo que viene + cierre con VALU.
 
 **DIRECCIÓN DE ARTE.** Marca previa respetada: 4 colores de capítulo del original (azul marino, ladrillo, azul acero,
 carbón) + paleta de VALU (turquesa → azul profundo). Tipografía equivalente libre (OFL) a la del original:
-Comfortaa ≈ Arista Pro (portadas, rótulos), Fraunces ≈ The Seasons (capítulo de historia), Open Sans (texto y datos).
+TODOS los títulos en letra redonda y esponjosa ≈ Arista Pro Bold (Comfortaa 700 estática + trazo, ver
+`curso-inversion/ESTILO.md`, regla fija para todas las presentaciones), Fraunces sólo en citas de época, Open Sans (texto y datos).
 Sin eyebrows, sin emoji como iconos, sin tarjetas idénticas, sin texto en degradado.
 
 **VALU (personaje vivo).** Modelo 3D procedural fiel a la hoja 360°: cabeza esférica con rostro «ō» blanco en relieve,

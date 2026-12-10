@@ -3,6 +3,7 @@ import { build } from 'esbuild';
 import { mkdirSync, copyFileSync } from 'node:fs';
 const fonts = {
   'comfortaa.woff2': '@fontsource-variable/comfortaa/files/comfortaa-latin-wght-normal.woff2',
+  'titulos.woff2': '@fontsource/comfortaa/files/comfortaa-latin-700-normal.woff2',
   'fraunces.woff2': '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2',
   'fraunces-italic.woff2': '@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2',
   'opensans.woff2': '@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2',

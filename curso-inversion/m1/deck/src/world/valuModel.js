@@ -1,141 +1,147 @@
-// VALU: modelo procedural fiel a la hoja de giro 360°.
-// Unidades: radio de la cabeza = 1. Pies en y = 0. Altura total ≈ 4.82. Mira hacia +z.
-import { THREE, roundedRectShape } from './kit.js';
+// VALU: modelo procedural fiel al script de Blender (VALU_blender.py) y a la hoja de giro 360°.
+// El script mide la cabeza con radio 0.55; aquí todo se multiplica por 1/0.55 para que la cabeza tenga radio 1.
+// Pies en y = 0, mira hacia +z (el frente del script es −Y de Blender).
+import { THREE } from './kit.js';
 
-export const VALU_H = 4.82;
-export const VALU_COLORS = { teal: '#1E9FB0', blue: '#1A84C4', royal: '#1B5DB0', deep: '#133F8A', light: '#3CC3DC' };
+const K = 1 / 0.55, Z0 = 0.10; // escala y suelo del script
+const by = (z) => (z - Z0) * K; // altura de Blender → altura local
 
-const C = (h) => new THREE.Color(h);
-const HEAD_Y = 3.82;
+export const HEAD_Y = by(2.64); // 4.618
+export const VALU_H = HEAD_Y + 1; // 5.618
+export const VALU_COLORS = { teal: '#24C5CB', blue: '#1689CE', royal: '#1255AD', deep: '#0B2C7E', light: '#36CBCA' };
+const DEPTH = 0.84; // el cuerpo es un poco menos profundo que ancho
 
-// Perfil del cuerpo (huevo con base plana)
-const PROFILE = [[0, 0], [0.5, 0], [0.74, 0.06], [0.93, 0.3], [1.02, 0.72], [1.01, 1.2], [0.93, 1.72], [0.79, 2.2], [0.6, 2.62], [0.36, 2.9], [0.001, 3.0]];
+// Perfil del cuerpo (z, radio) del script, interpolado con Catmull-Rom igual que en Blender
+const PROFILE = [[0.10, 0.09], [0.14, 0.27], [0.23, 0.39], [0.40, 0.49], [0.65, 0.535], [0.95, 0.555],
+  [1.23, 0.565], [1.50, 0.555], [1.75, 0.49], [1.97, 0.39], [2.15, 0.255], [2.20, 0.06]];
+const cr = (p0, p1, p2, p3, t) => 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+const SAMPLES = (() => {
+  const out = [];
+  for (let i = 0; i < PROFILE.length - 1; i++) {
+    const a = PROFILE[Math.max(i - 1, 0)], b = PROFILE[i], c = PROFILE[i + 1], d = PROFILE[Math.min(i + 2, PROFILE.length - 1)];
+    for (let k = 0; k < 8; k++) { const t = k / 8; out.push([cr(a[0], b[0], c[0], d[0], t), Math.max(0.015, cr(a[1], b[1], c[1], d[1], t))]); }
+  }
+  out.push(PROFILE[PROFILE.length - 1]);
+  return out.map(([z, r]) => [r * K, by(z)]); // [radio, y]
+})();
 export function bodyRadiusAt(y) {
-  for (let i = 1; i < PROFILE.length; i++) {
-    const [r1, y1] = PROFILE[i - 1], [r2, y2] = PROFILE[i];
-    if (y <= y2) { const k = (y - y1) / Math.max(1e-6, y2 - y1); return r1 + (r2 - r1) * k; }
+  if (y <= SAMPLES[0][1]) return SAMPLES[0][0];
+  for (let i = 1; i < SAMPLES.length; i++) {
+    const [r1, y1] = SAMPLES[i - 1], [r2, y2] = SAMPLES[i];
+    if (y <= y2) return r1 + (r2 - r1) * ((y - y1) / Math.max(1e-6, y2 - y1));
   }
   return 0;
 }
+// punto de la superficie del cuerpo a cierta altura y ángulo (0 = frente)
+export function bodySurface(y, ang = 0, out = new THREE.Vector3(), lift = 0) {
+  const r = bodyRadiusAt(y) + lift;
+  return out.set(r * Math.sin(ang), y, DEPTH * r * Math.cos(ang));
+}
 
-// Degradado por vértice: luz arriba-izquierda, profundo abajo-derecha
-function paint(geo, light, mid, dark, bias = 0) {
-  geo.computeVertexNormals();
-  const n = geo.attributes.normal, p = geo.attributes.position, col = new Float32Array(p.count * 3);
-  geo.computeBoundingBox();
-  const bb = geo.boundingBox, hgt = bb.max.y - bb.min.y || 1;
-  const L = C(light), M = C(mid), D = C(dark), out = new THREE.Color();
+// Degradados del script (rampas por altura, como «Generated Z» en Blender)
+const RAMP = {
+  head: [[0, '#0B2C7E'], [0.27, '#1255AD'], [0.72, '#1689CE'], [1, '#24C5CB']],
+  body: [[0, '#0D2C7F'], [0.33, '#1550A8'], [0.72, '#1673C2'], [1, '#22A6CB']],
+  arm: [[0, '#174AAB'], [0.42, '#1A7CC6'], [1, '#30B6C9']],
+};
+const _ca = new THREE.Color(), _cb = new THREE.Color();
+function ramp(stops, t, out) {
+  t = Math.min(1, Math.max(0, t));
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i][0]) { const k = (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]); return out.copy(_ca.set(stops[i - 1][1])).lerp(_cb.set(stops[i][1]), k); }
+  }
+  return out.set(stops[stops.length - 1][1]);
+}
+// pinta por altura; «lift» aclara un poco para compensar la luz del escenario (el render de la hoja es de estudio)
+function paint(geo, stops, lift = 0) {
+  geo.computeVertexNormals(); geo.computeBoundingBox();
+  const p = geo.attributes.position, n = geo.attributes.normal, bb = geo.boundingBox, h = bb.max.y - bb.min.y || 1;
+  const col = new Float32Array(p.count * 3), c = new THREE.Color(), white = new THREE.Color('#ffffff');
   for (let i = 0; i < p.count; i++) {
-    const ny = n.getY(i), nx = n.getX(i), yy = (p.getY(i) - bb.min.y) / hgt;
-    let g = 0.5 + 0.38 * ny - 0.22 * nx + 0.35 * (yy - 0.5) + bias;
-    g = Math.min(1, Math.max(0, g));
-    if (g < 0.5) out.copy(D).lerp(M, g / 0.5); else out.copy(M).lerp(L, (g - 0.5) / 0.5);
-    col[i * 3] = out.r; col[i * 3 + 1] = out.g; col[i * 3 + 2] = out.b;
+    ramp(stops, (p.getY(i) - bb.min.y) / h, c);
+    c.lerp(white, lift * (0.4 + 0.6 * Math.max(0, n.getY(i) * 0.5 + n.getZ(i) * 0.3)));
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return geo;
 }
 
-// Punto sobre la esfera de la cabeza (radio R) a partir de coordenadas del plano del rostro (u,v)
-function onSphere(u, v, R, out = new THREE.Vector3()) {
-  const z = Math.sqrt(Math.max(0.0001, R * R - u * u - v * v));
-  return out.set(u, v, z).normalize();
-}
-
-// Tubo redondeado que sigue un camino 2D sobre la cara (relieve)
-function embossTube(path, R, r, flat, closed, tubSeg = 14) {
+// ---- Logo facial «ō»: tubos que siguen la superficie de la esfera ----
+function onSphere(u, v, R = 1, out = new THREE.Vector3()) { const z = Math.sqrt(Math.max(0.0001, R * R - u * u - v * v)); return out.set(u, v, z).normalize(); }
+function embossTube(path, r, flat, closed, lift = 0.02, tubSeg = 16) {
   const N = path.length, pos = [], nor = [], idx = [];
-  const rows = closed ? N : N;
-  for (let i = 0; i < rows; i++) {
+  for (let i = 0; i < N; i++) {
     const [u, v] = path[i];
-    const [u0, v0] = path[(i - 1 + N) % N], [u1, v1] = path[(i + 1) % N];
-    let tu = (closed || (i > 0 && i < N - 1)) ? u1 - u0 : (i === 0 ? path[1][0] - u : u - path[N - 2][0]);
-    let tv = (closed || (i > 0 && i < N - 1)) ? v1 - v0 : (i === 0 ? path[1][1] - v : v - path[N - 2][1]);
-    const tl = Math.hypot(tu, tv) || 1; tu /= tl; tv /= tl;
-    const sn = onSphere(u, v, R); // normal de la superficie
-    const base = sn.clone().multiplyScalar(R);
-    // normal en el plano (perpendicular al camino) proyectada a la superficie
+    const prev = closed ? path[(i - 1 + N) % N] : path[Math.max(0, i - 1)], next = closed ? path[(i + 1) % N] : path[Math.min(N - 1, i + 1)];
+    let tu = next[0] - prev[0], tv = next[1] - prev[1]; const tl = Math.hypot(tu, tv) || 1; tu /= tl; tv /= tl;
+    const sn = onSphere(u, v), base = sn.clone().multiplyScalar(1 + lift);
     const side = new THREE.Vector3(tv, -tu, 0); side.sub(sn.clone().multiplyScalar(side.dot(sn))).normalize();
     for (let j = 0; j <= tubSeg; j++) {
-      const a = (j / tubSeg) * Math.PI * 2;
-      const ca = Math.cos(a), sa = Math.sin(a);
-      const off = side.clone().multiplyScalar(ca * r).add(sn.clone().multiplyScalar(Math.max(sa, -0.35) * r * flat));
+      const a = (j / tubSeg) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      const off = side.clone().multiplyScalar(ca * r).add(sn.clone().multiplyScalar(Math.max(sa, -0.5) * r * flat));
       pos.push(base.x + off.x, base.y + off.y, base.z + off.z);
-      const nn = side.clone().multiplyScalar(ca).add(sn.clone().multiplyScalar(sa)).normalize();
-      nor.push(nn.x, nn.y, nn.z);
+      const nn = side.clone().multiplyScalar(ca).add(sn.clone().multiplyScalar(sa)).normalize(); nor.push(nn.x, nn.y, nn.z);
     }
   }
   const segs = closed ? N : N - 1;
-  for (let i = 0; i < segs; i++) {
-    const a = i * (tubSeg + 1), b = ((i + 1) % rows) * (tubSeg + 1);
-    for (let j = 0; j < tubSeg; j++) { idx.push(a + j, b + j, a + j + 1, b + j, b + j + 1, a + j + 1); }
-  }
+  for (let i = 0; i < segs; i++) { const a = i * (tubSeg + 1), b = ((i + 1) % N) * (tubSeg + 1); for (let j = 0; j < tubSeg; j++) idx.push(a + j, b + j, a + j + 1, b + j, b + j + 1, a + j + 1); }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setIndex(idx);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
   return g;
 }
-
-function stadiumPath(w, h, n = 72, cy = 0) {
-  const r = h / 2, L = w - h, pts = [];
-  const per = 2 * L + 2 * Math.PI * r;
-  for (let i = 0; i < n; i++) {
-    let s = (i / n) * per, u, v;
-    if (s < L) { u = -L / 2 + s; v = -r; }
-    else if ((s -= L) < Math.PI * r) { const a = -Math.PI / 2 + s / r; u = L / 2 + Math.cos(a) * r; v = Math.sin(a) * r; }
-    else if ((s -= Math.PI * r) < L) { u = L / 2 - s; v = r; }
-    else { s -= L; const a = Math.PI / 2 + s / r; u = -L / 2 + Math.cos(a) * r; v = Math.sin(a) * r; }
-    pts.push([u, v + cy]);
-  }
+// barra: x ±0.285 en z 2.89 del script; óvalo: 0.225 × 0.160 centrado en z 2.595 (aquí con esquinas un poco más cuadradas, como el detalle del rostro)
+const BAR_V = (2.89 - 2.64) / 0.55, BAR_U = 0.235 / 0.55, BAR_R = 0.044 / 0.55;
+const RING_V = (2.595 - 2.64) / 0.55, RING_A = 0.225 / 0.55, RING_B = 0.160 / 0.55, RING_R = 0.055 / 0.55;
+function ringPath(n = 140, e = 2.7) {
+  const pts = [];
+  for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); pts.push([RING_A * Math.sign(c) * Math.pow(Math.abs(c), 2 / e), RING_V + RING_B * Math.sign(s) * Math.pow(Math.abs(s), 2 / e)]); }
   return pts;
 }
 
+// ---- Geometrías (en caché por resolución) ----
+const CACHE = {};
+function geos(seg) {
+  if (CACHE[seg]) return CACHE[seg];
+  const lathe = [new THREE.Vector2(0.0001, SAMPLES[0][1]), ...SAMPLES.map(([r, y]) => new THREE.Vector2(r, y)), new THREE.Vector2(0.0001, SAMPLES[SAMPLES.length - 1][1])];
+  const body = new THREE.LatheGeometry(lathe, seg); body.scale(1, 1, DEPTH); paint(body, RAMP.body);
+  const head = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.6)); paint(head, RAMP.head);
+  const arm = new THREE.SphereGeometry(1, Math.round(seg * 0.6), Math.round(seg * 0.4)); arm.scale(0.215 * K, 0.678 * K, 0.245 * K); paint(arm, RAMP.arm);
+  const barPts = []; for (let i = 0; i <= 40; i++) barPts.push([-BAR_U + (2 * BAR_U * i) / 40, BAR_V]);
+  const bar = embossTube(barPts, BAR_R, 0.75, false);
+  const cap = new THREE.SphereGeometry(BAR_R, 16, 12);
+  const ringC = onSphere(0, RING_V);
+  const ring = embossTube(ringPath(), RING_R, 0.75, true); ring.translate(-ringC.x, -ringC.y, -ringC.z);
+  return (CACHE[seg] = { body, head, arm, bar, cap, ring, ringC });
+}
+
+// brazo: pivote cerca del hombro; centro de reposo en (±0.622, 1.49) del script, punta inferior hacia afuera 9°
+const ARM_C = [0.622 * K, by(1.49), 0.025 * K], ARM_L = 0.95, ARM_TILT = 9 * Math.PI / 180;
+
 export function buildValu(o = {}) {
-  const seg = o.seg || 56;
+  const seg = o.seg || 64, G = geos(seg);
   const root = new THREE.Group(); root.name = 'valu';
-  const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.45 });
-  const white = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: 0.28, clearcoat: 0.6, clearcoatRoughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.12, envMapIntensity: 0.6 });
+  const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.3 });
+  const white = new THREE.MeshPhysicalMaterial({ color: '#fbfdff', roughness: 0.33, clearcoat: 0.5, clearcoatRoughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.1, envMapIntensity: 0.6 });
 
-  // Cuerpo
-  const lathePts = PROFILE.map(([r, y]) => new THREE.Vector2(r, y));
-  const curve = new THREE.SplineCurve(lathePts);
-  const bodyGeo = paint(new THREE.LatheGeometry(curve.getPoints(48), seg), '#1f8fd0', '#1a5fb5', '#123a88', -0.04);
-  const body = new THREE.Mesh(bodyGeo, mat); body.name = 'body';
-  const bodyPivot = new THREE.Group(); bodyPivot.add(body);
-  root.add(bodyPivot);
+  const bodyPivot = new THREE.Group(); root.add(bodyPivot);
+  const body = new THREE.Mesh(G.body, mat); body.name = 'body'; bodyPivot.add(body);
 
-  // Cabeza
-  const headPivot = new THREE.Group(); headPivot.position.y = 3.0; bodyPivot.add(headPivot);
-  const head = new THREE.Group(); head.position.y = HEAD_Y - 3.0; headPivot.add(head);
-  const headGeo = paint(new THREE.SphereGeometry(1, seg, Math.round(seg * 0.75)), '#2fb6d6', '#1a7cc6', '#154c9f', 0.0);
-  const headMesh = new THREE.Mesh(headGeo, mat); head.add(headMesh);
-
-  // Rostro «ō»: barra (ceja) + anillo (ojo)
-  const R = 1.0;
+  // cabeza: pivote en la unión con el cuerpo
+  const headPivot = new THREE.Group(); headPivot.position.y = by(2.2) - 0.1; bodyPivot.add(headPivot);
+  const head = new THREE.Group(); head.position.y = HEAD_Y - headPivot.position.y; headPivot.add(head);
+  head.add(new THREE.Mesh(G.head, mat));
   const brow = new THREE.Group(); brow.name = 'brow'; head.add(brow);
-  const barPath = []; for (let i = 0; i <= 24; i++) barPath.push([-0.39 + (0.78 * i) / 24, 0.42]);
-  const barGeo = embossTube(barPath, R, 0.095, 0.62, false);
-  const bar = new THREE.Mesh(barGeo, white); brow.add(bar);
-  const capGeo = new THREE.SphereGeometry(0.095, 16, 12);
-  [-0.39, 0.39].forEach((u) => { const c = new THREE.Mesh(capGeo, white); const p = onSphere(u, 0.42, R).multiplyScalar(R); c.position.copy(p); c.lookAt(p.clone().multiplyScalar(2)); c.scale.set(1, 1, 0.62); brow.add(c); });
-  const browC = onSphere(0, 0.42, R);
-  brow.userData.center = browC.clone();
-  const eye = new THREE.Group(); eye.name = 'eye';
-  const eyeC = onSphere(0, -0.14, R).multiplyScalar(R);
-  eye.position.copy(eyeC); head.add(eye);
-  const ringGeo = embossTube(stadiumPath(0.95, 0.49, 84, -0.14), R, 0.085, 0.62, true);
-  ringGeo.translate(-eyeC.x, -eyeC.y, -eyeC.z);
-  const ring = new THREE.Mesh(ringGeo, white); eye.add(ring);
+  brow.add(new THREE.Mesh(G.bar, white));
+  [-BAR_U, BAR_U].forEach((u) => { const c = new THREE.Mesh(G.cap, white); const p = onSphere(u, BAR_V).multiplyScalar(1.02); c.position.copy(p); c.lookAt(p.clone().multiplyScalar(2)); c.scale.set(1, 1, 0.75); brow.add(c); });
+  const eye = new THREE.Group(); eye.name = 'eye'; eye.position.copy(G.ringC); head.add(eye);
+  eye.add(new THREE.Mesh(G.ring, white));
 
-  // Brazos (aletas)
-  const armGeo = paint(new THREE.SphereGeometry(1, 36, 24), '#28b0cf', '#1a86c6', '#175aab', 0.04);
-  armGeo.scale(0.34, 0.95, 0.4);
-  armGeo.translate(0, -0.86, 0);
+  // aletas
   const mkArm = (side) => {
-    const piv = new THREE.Group(); piv.position.set(side * 0.86, 2.34, 0.06);
-    const m = new THREE.Mesh(armGeo, mat); piv.add(m);
-    piv.rotation.z = side * 0.2; piv.userData.rest = side * 0.2;
+    const piv = new THREE.Group();
+    piv.position.set(side * (ARM_C[0] - ARM_L * Math.sin(ARM_TILT)), ARM_C[1] + ARM_L * Math.cos(ARM_TILT), ARM_C[2]);
+    const m = new THREE.Mesh(G.arm, mat); m.position.y = -ARM_L; piv.add(m);
+    piv.rotation.z = side * ARM_TILT; piv.userData.rest = side * ARM_TILT;
     bodyPivot.add(piv); return piv;
   };
   const armL = mkArm(-1), armR = mkArm(1);
@@ -144,24 +150,28 @@ export function buildValu(o = {}) {
   parts.acc = {};
   if (o.accessories !== false) buildAccessories(parts);
   if (o.hat) wearHat(parts, o.hat, o.hatColor);
-  root.traverse((m) => { if (m.isMesh) { m.castShadow = !!o.shadows; } });
+  if (o.outfit) wearOutfit(parts, o.outfit, o);
+  root.traverse((m) => { if (m.isMesh) m.castShadow = !!o.shadows; });
   return parts;
 }
 
 // ---- Accesorios ----
+const C = (h) => new THREE.Color(h);
+const cloth = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.85, sheen: 0.35, sheenColor: C('#ffe9e0'), sheenRoughness: 0.7, ...o });
+const leather = (color = '#6b3f22') => new THREE.MeshPhysicalMaterial({ color, roughness: 0.55, clearcoat: 0.2 });
+const metal = (color = '#D9A441') => new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: 0.3 });
+
 function chefHat() {
-  const g = new THREE.Group(), w = new THREE.MeshPhysicalMaterial({ color: '#fbfbf7', roughness: 0.75, sheen: 0.5, sheenColor: C('#ffffff') });
+  const g = new THREE.Group(), w = cloth('#fbfbf7', { roughness: 0.75 });
   const band = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.42, 40, 1, true), w); band.position.y = 0.21; g.add(band);
-  const puffs = [[0, 0.72, 0, 0.5], [0.34, 0.62, 0.12, 0.36], [-0.34, 0.62, 0.12, 0.36], [0.2, 0.66, -0.3, 0.36], [-0.2, 0.66, -0.3, 0.36], [0, 0.6, 0.34, 0.34]];
-  puffs.forEach(([x, y, z, r]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), w); s.position.set(x, y, z); g.add(s); });
+  [[0, 0.72, 0, 0.5], [0.34, 0.62, 0.12, 0.36], [-0.34, 0.62, 0.12, 0.36], [0.2, 0.66, -0.3, 0.36], [-0.2, 0.66, -0.3, 0.36], [0, 0.6, 0.34, 0.34]]
+    .forEach(([x, y, z, r]) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), w); s.position.set(x, y, z); g.add(s); });
   g.position.y = 0.72; g.rotation.z = -0.12; g.rotation.x = -0.08;
   return g;
 }
 function tricorn(color = '#1b1b22', trim = '#D9A441') {
-  const g = new THREE.Group();
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.8 });
+  const g = new THREE.Group(), m = cloth(color, { roughness: 0.7 });
   const crown = new THREE.Mesh(new THREE.SphereGeometry(0.66, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2), m); crown.scale.y = 0.75; g.add(crown);
-  // ala triangular redondeada, curvada hacia arriba
   const s = new THREE.Shape(); const n = 3, R0 = 1.18, rr = 0.34;
   for (let i = 0; i < n; i++) {
     const a = Math.PI / 2 + (i * 2 * Math.PI) / n, a2 = a + (2 * Math.PI) / n;
@@ -174,85 +184,178 @@ function tricorn(color = '#1b1b22', trim = '#D9A441') {
   const bg = new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2, curveSegments: 16 });
   bg.rotateX(-Math.PI / 2);
   const p = bg.attributes.position;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, p.getY(i) + Math.max(0, d - 0.55) * Math.max(0, d - 0.55) * 1.05); }
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, p.getY(i) + Math.max(0, d - 0.55) ** 2 * 1.05); }
   bg.computeVertexNormals();
-  const brim = new THREE.Mesh(bg, m); g.add(brim);
-  if (trim) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.67, 0.035, 8, 48), new THREE.MeshStandardMaterial({ color: trim, metalness: 0.9, roughness: 0.35 })); t.rotation.x = Math.PI / 2; t.position.y = 0.04; g.add(t); }
-  g.position.y = 0.66; g.rotation.y = 0; g.rotation.x = -0.1;
+  g.add(new THREE.Mesh(bg, m));
+  if (trim) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.67, 0.035, 8, 48), metal(trim)); t.rotation.x = Math.PI / 2; t.position.y = 0.04; g.add(t); }
+  g.position.y = 0.66; g.rotation.x = -0.1;
   return g;
 }
-function beret(color) {
-  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color, roughness: 0.85 });
-  const b = new THREE.Mesh(new THREE.SphereGeometry(0.86, 32, 16), m); b.scale.set(1, 0.36, 1); g.add(b);
+function feather(color = '#f3ead8') {
+  const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.2, 0.5, 0.07, 1.25); s.quadraticCurveTo(-0.14, 0.6, 0, 0);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2, curveSegments: 14 });
+  const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setZ(i, p.getZ(i) - y * y * 0.35); p.setX(i, p.getX(i) - y * y * 0.18); }
+  geo.computeVertexNormals();
+  const f = new THREE.Mesh(geo, cloth(color, { side: THREE.DoubleSide, roughness: 0.9 }));
+  const quill = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 1.2, 6), cloth('#cdbb98')); quill.position.y = 0.6; quill.rotation.x = -0.3;
+  const g = new THREE.Group(); g.add(f, quill); return g;
+}
+function beret(color = '#7A1F2B', withFeather = false) {
+  const g = new THREE.Group(), m = cloth(color);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.92, 36, 18), m); b.scale.set(1, 0.34, 1); g.add(b);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.07, 10, 40), cloth('#4a1018')); band.rotation.x = Math.PI / 2; band.position.y = -0.12; g.add(band);
   const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.16, 10), m); st.position.y = 0.32; g.add(st);
-  g.position.set(0.12, 0.8, -0.05); g.rotation.z = -0.25;
+  if (withFeather) { const f = feather(); f.position.set(-0.62, 0.1, -0.1); f.rotation.set(-0.35, 0.2, 0.75); f.scale.setScalar(1.35); g.add(f); }
+  g.position.set(0.16, 0.7, -0.05); g.rotation.z = -0.3; g.rotation.x = -0.08;
   return g;
 }
 function topHat() {
-  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: '#16161b', roughness: 0.55 });
+  const g = new THREE.Group(), m = cloth('#16161b', { roughness: 0.55 });
   const c = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.52, 0.9, 32), m); c.position.y = 0.45; g.add(c);
-  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.05, 40), m); g.add(b);
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.53, 0.14, 32), new THREE.MeshStandardMaterial({ color: '#8E3F3F' })); band.position.y = 0.12; g.add(band);
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.05, 40), m));
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.525, 0.53, 0.14, 32), cloth('#8E3F3F')); band.position.y = 0.12; g.add(band);
   g.position.y = 0.78; g.rotation.z = 0.1;
+  return g;
+}
+// sombrero de ala ancha neerlandés (funcionario de la VOC)
+function dutchHat() {
+  const g = new THREE.Group(), m = cloth('#17161a', { roughness: 0.6 });
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 0.8, 32), m); crown.position.y = 0.4; g.add(crown);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.05, 48), m); g.add(brim);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.2, 0.05), metal('#C9A44A')); buckle.position.set(0, 0.12, 0.58); g.add(buckle);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.585, 0.6, 0.16, 32), cloth('#2a2622')); band.position.y = 0.09; g.add(band);
+  g.position.y = 0.74; g.rotation.x = -0.12;
+  return g;
+}
+// gorro de marinero (lana)
+function sailorCap(color = '#B33A2E') {
+  const g = new THREE.Group(), m = cloth(color, { roughness: 0.95 });
+  const c = new THREE.Mesh(new THREE.SphereGeometry(0.82, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), m); c.scale.y = 0.9; g.add(c);
+  const roll = new THREE.Mesh(new THREE.TorusGeometry(0.83, 0.13, 10, 36), cloth('#f1e6d2')); roll.rotation.x = Math.PI / 2; g.add(roll);
+  const pom = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), cloth('#f1e6d2')); pom.position.y = 0.78; g.add(pom);
+  g.position.y = 0.42; g.rotation.z = 0.15;
   return g;
 }
 function tie() {
   const g = new THREE.Group();
   const m = new THREE.MeshPhysicalMaterial({ color: '#A8393A', roughness: 0.45, clearcoat: 0.3 });
-  const collarM = new THREE.MeshStandardMaterial({ color: '#f7f7f4', roughness: 0.6 });
-  const s = new THREE.Shape(); s.moveTo(-0.1, 0); s.lineTo(0.1, 0); s.lineTo(0.2, -0.86); s.lineTo(0, -1.08); s.lineTo(-0.2, -0.86); s.closePath();
+  const s = new THREE.Shape(); s.moveTo(-0.11, 0); s.lineTo(0.11, 0); s.lineTo(0.22, -0.95); s.lineTo(0, -1.2); s.lineTo(-0.22, -0.95); s.closePath();
   const geo = new THREE.ExtrudeGeometry(s, { depth: 0.03, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
-  // doblar sobre el cuerpo
-  const p = geo.attributes.position;
-  for (let i = 0; i < p.count; i++) { const y = 2.55 + p.getY(i); const r = bodyRadiusAt(y); p.setZ(i, r * Math.cos(Math.asin(Math.min(0.99, p.getX(i) / r))) + 0.02 + p.getZ(i)); p.setY(i, y); }
+  const top = 3.38, p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = top + p.getY(i), r = bodyRadiusAt(y), x = p.getX(i); p.setZ(i, DEPTH * Math.sqrt(Math.max(0, r * r - x * x)) + 0.03 + p.getZ(i)); p.setY(i, y); }
   geo.computeVertexNormals();
   g.add(new THREE.Mesh(geo, m));
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), m); knot.scale.set(1.1, 0.9, 0.7); knot.position.set(0, 2.57, bodyRadiusAt(2.57) + 0.06); g.add(knot);
-  [-1, 1].forEach((sd) => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.34, 3), collarM); c.position.set(sd * 0.17, 2.66, bodyRadiusAt(2.66) + 0.02); c.rotation.set(0.3, 0, sd * 2.4); c.scale.z = 0.35; g.add(c); });
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), m); knot.scale.set(1.1, 0.9, 0.7); knot.position.copy(bodySurface(top + 0.02, 0, new THREE.Vector3(), 0.05)); g.add(knot);
+  const collarM = cloth('#f7f7f4', { roughness: 0.6 });
+  [-1, 1].forEach((sd) => { const c = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.36, 3), collarM); c.position.copy(bodySurface(top + 0.1, sd * 0.3, new THREE.Vector3(), 0.02)); c.rotation.set(0.3, 0, sd * 2.4); c.scale.z = 0.35; g.add(c); });
+  return g;
+}
+// golilla blanca plisada (cuello de gorguera)
+function ruff() {
+  const geo = new THREE.TorusGeometry(0.62, 0.2, 14, 72); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), a = Math.atan2(y, x), w = 1 + 0.18 * Math.sin(a * 22); p.setX(i, x * w); p.setY(i, y * w); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, cloth('#fbf8ef', { roughness: 0.7 })); m.rotation.x = Math.PI / 2; m.scale.set(1, 1, 0.55); m.position.y = by(2.17);
+  return m;
+}
+function neckerchief(color = '#C8452E') {
+  const s = new THREE.Shape(); s.moveTo(-0.42, 0); s.lineTo(0.42, 0); s.lineTo(0, -0.55); s.closePath();
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.03, bevelSegments: 2 });
+  const top = 3.5, p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = top + p.getY(i), r = bodyRadiusAt(y), x = p.getX(i); p.setZ(i, DEPTH * Math.sqrt(Math.max(0, r * r - x * x)) + 0.03 + p.getZ(i)); p.setY(i, y); }
+  geo.computeVertexNormals();
+  const g = new THREE.Group(); g.add(new THREE.Mesh(geo, cloth(color)));
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 48), cloth(color)); band.rotation.x = Math.PI / 2; band.scale.set(bodyRadiusAt(top) + 0.03, (bodyRadiusAt(top) + 0.03) * DEPTH, 1); band.position.y = top; g.add(band);
   return g;
 }
 function magnifier() {
-  const g = new THREE.Group();
-  const gm = new THREE.MeshPhysicalMaterial({ color: '#D9A441', metalness: 1, roughness: 0.3 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.075, 14, 48), gm); g.add(ring);
-  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.47, 40), new THREE.MeshPhysicalMaterial({ color: '#cfefff', transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, depthWrite: false }));
-  g.add(glass);
-  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 16), new THREE.MeshStandardMaterial({ color: '#5b3320', roughness: 0.6 }));
-  h.position.y = -0.92; g.add(h);
+  const g = new THREE.Group(), gm = metal('#D9A441');
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.075, 14, 48), gm));
+  g.add(new THREE.Mesh(new THREE.CircleGeometry(0.47, 40), new THREE.MeshPhysicalMaterial({ color: '#cfefff', transparent: true, opacity: 0.25, roughness: 0.05, clearcoat: 1, depthWrite: false })));
+  const h = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.8, 16), leather('#5b3320')); h.position.y = -0.92; g.add(h);
   const nk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.14, 16), gm); nk.position.y = -0.55; g.add(nk);
+  return g;
+}
+// Capa del comerciante: cae por la espalda, por detrás de las aletas
+function cape(color = '#6E1F2A') {
+  const pos = [], idx = [], rows = 26, cols = 40, a0 = Math.PI * 0.52, a1 = Math.PI * 1.48;
+  const yTop = 3.72, yBot = 0.55;
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows, y = yTop + (yBot - yTop) * t;
+    for (let j = 0; j <= cols; j++) {
+      const a = a0 + (a1 - a0) * (j / cols);
+      const r = Math.max(bodyRadiusAt(y), 0.6) + 0.16 + Math.pow(t, 0.8) * 0.42 + 0.06 * Math.sin(j * 1.3) * t;
+      pos.push(r * Math.sin(a), y, DEPTH * r * Math.cos(a) - 0.05);
+      if (i < rows && j < cols) { const k = i * (cols + 1) + j; idx.push(k, k + cols + 1, k + 1, k + 1, k + cols + 1, k + cols + 2); }
+    }
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geo, cloth(color, { side: THREE.DoubleSide })));
+  const cR = bodyRadiusAt(3.58) + 0.1;
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(1, 0.11, 10, 48), cloth('#4a1018')); collar.rotation.x = Math.PI / 2; collar.scale.set(cR, cR * DEPTH, 1); collar.position.y = 3.58; g.add(collar);
+  const clasp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 10), metal()); clasp.position.copy(bodySurface(3.55, 0, new THREE.Vector3(), 0.08)); g.add(clasp);
+  return g;
+}
+// cinturón con hebilla + bolsa al costado (comerciante)
+function beltBag() {
+  const g = new THREE.Group(), y = 1.95, r = bodyRadiusAt(y) + 0.035;
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(1, 0.085, 8, 64), leather('#3e2414')); belt.rotation.x = Math.PI / 2; belt.scale.set(r, r * DEPTH, 1.6); belt.position.y = y; g.add(belt);
+  const bk = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 8, 4), metal()); bk.rotation.z = Math.PI / 4; bk.position.copy(bodySurface(y, 0, new THREE.Vector3(), 0.1)); g.add(bk);
+  const bag = new THREE.Group(); bag.position.copy(bodySurface(1.55, 0.95, new THREE.Vector3(), 0.22)); bag.rotation.y = 0.95; g.add(bag);
+  const pts = [[0, -0.32], [0.3, -0.3], [0.38, -0.05], [0.34, 0.25], [0.12, 0.33], [0, 0.34]].map(([x, yy]) => new THREE.Vector2(x, yy));
+  const sack = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), leather('#7a4a26')); sack.scale.set(1, 1, 0.6); bag.add(sack);
+  const flap = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), leather('#5e3519')); flap.scale.set(1, 0.4, 0.62); flap.position.y = 0.26; bag.add(flap);
+  // pergamino enrollado
+  const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.7, 14), cloth('#efe2c4')); scroll.position.set(0.15, 0.45, -0.05); scroll.rotation.z = 0.5; bag.add(scroll);
+  // correa cruzada
+  const strapPts = []; for (let i = 0; i <= 24; i++) { const t = i / 24, yy = 3.45 + (1.75 - 3.45) * t, a = -0.55 + 1.5 * t; strapPts.push(bodySurface(yy, a, new THREE.Vector3(), 0.04)); }
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strapPts), 40, 0.05, 6), leather('#3e2414')));
   return g;
 }
 
 function buildAccessories(P) {
-  const hatSlot = new THREE.Group(); hatSlot.position.y = 0; P.head.add(hatSlot);
+  const hatSlot = new THREE.Group(); P.head.add(hatSlot);
   const mk = (name, obj, parent) => { obj.userData.base = obj.scale.clone(); obj.visible = false; parent.add(obj); P.acc[name] = obj; };
   mk('chef', chefHat(), hatSlot);
   mk('captain', tricorn('#15151c', '#D9A441'), hatSlot);
+  mk('merchant', beret('#7A1F2B', true), hatSlot);
   mk('tie', tie(), P.bodyPivot);
-  const lupa = magnifier(); lupa.position.set(0.05, -1.55, 0.35); lupa.rotation.set(0, 0, -0.2); mk('lupa', lupa, P.armR);
+  mk('cape', cape(), P.bodyPivot);
+  mk('bag', beltBag(), P.bodyPivot);
+  const lupa = magnifier(); lupa.position.set(0.05, -2.0, 0.4); lupa.rotation.set(0, 0, -0.2); mk('lupa', lupa, P.armR);
 }
 
 // Accesorio con escala animable 0..1 (con rebote)
 export function setAcc(P, name, v) {
   const o = P.acc[name]; if (!o) return;
   const on = v > 0.001; o.visible = on;
-  if (on) { const k = v < 1 ? 1 + Math.sin(v * Math.PI) * 0.18 * (1 - v) : 1; const s = Math.max(0.001, v) * k; o.scale.copy(o.userData.base).multiplyScalar(s); }
+  if (on) { const k = v < 1 ? 1 + Math.sin(v * Math.PI) * 0.18 * (1 - v) : 1; o.scale.copy(o.userData.base).multiplyScalar(Math.max(0.001, v) * k); }
 }
 
 export function wearHat(P, kind, color) {
   let o;
-  if (kind === 'beret') o = beret(color || '#8E3F3F');
+  if (kind === 'beret') o = beret(color || '#8E3F3F', false);
+  else if (kind === 'merchant') o = beret(color || '#7A1F2B', true);
   else if (kind === 'tricorn') o = tricorn(color || '#1b1b22', null);
   else if (kind === 'captain') o = tricorn('#15151c', '#D9A441');
   else if (kind === 'top') o = topHat();
   else if (kind === 'chef') o = chefHat();
+  else if (kind === 'dutch') o = dutchHat();
+  else if (kind === 'sailor') o = sailorCap(color);
   if (o) P.head.add(o);
   if (kind === 'tie') P.bodyPivot.add(tie());
   return o;
 }
+export function wearOutfit(P, kind, o = {}) {
+  if (kind === 'clerk') { wearHat(P, 'dutch'); P.bodyPivot.add(ruff()); }
+  if (kind === 'sailor') { wearHat(P, 'sailor', o.capColor); P.bodyPivot.add(neckerchief(o.scarf || '#f1e6d2')); }
+  if (kind === 'merchant') { wearHat(P, 'merchant'); P.bodyPivot.add(cape(o.capeColor), beltBag()); }
+}
 
-// Mini VALU para multitudes (menos polígonos, sin accesorios por defecto)
+// Mini VALU para multitudes: misma forma, menos polígonos; escala interna para conservar la talla anterior (4.82)
 export function miniValu(opts = {}) {
-  const P = buildValu({ seg: 28, accessories: false, hat: opts.hat, hatColor: opts.hatColor, shadows: opts.shadows });
+  const P = buildValu({ seg: opts.seg || 30, accessories: false, hat: opts.hat, hatColor: opts.hatColor, outfit: opts.outfit, capColor: opts.capColor, scarf: opts.scarf, shadows: opts.shadows });
+  const outer = new THREE.Group(); outer.add(P.root); P.root.scale.setScalar(4.82 / VALU_H); P.inner = P.root; P.root = outer;
   return P;
 }

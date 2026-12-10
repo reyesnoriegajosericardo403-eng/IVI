@@ -1,7 +1,8 @@
 // Bloque B: Historia y datos (s06–s14).
 import { ml, icon } from '../ui.js';
 import { STUDY } from '../content.js';
-import { PAL, divider, useSets, cam, setS, titleHTML, showTitle, timerHTML, wireTimer, fichaHTML } from './common.js';
+import { PAL, divider, useSets, cam, setS, titleHTML, showTitle, timerHTML, wireTimer, fichaHTML, proj } from './common.js';
+import { VOC_SPOTS } from '../world/vocoffice.js';
 import { MILES } from '../world/avenue.js';
 
 const terms = (id) => (STUDY[id] && (STUDY[id].terms || STUDY[id].qa)) || [];
@@ -29,7 +30,7 @@ const s07 = {
     const { M } = ctx;
     const el = ctx.scene('s07', 'hist');
     el.innerHTML = `<div class="abs" style="left:0;right:0;top:120px;text-align:center"><span class="chip q-chip">${icon('chat', 22)} Pregunta para el grupo</span></div>
-      <h2 class="bigq t-serif" style="left:160px;width:1600px;top:196px">${ml(['¿Qué tiene que ver una', '«bolsa» con el dinero?'])}</h2>
+      <h2 class="bigq t-display" style="left:160px;width:1600px;top:196px">${ml(['¿Qué tiene que ver una', '«bolsa» con el dinero?'])}</h2>
       ${timerHTML(60, 'Participación')}
       <div class="abs pista" style="left:96px;top:868px;width:640px"><span class="chip solid">${icon('search', 22)} Pista</span><p class="body" style="margin-top:14px">Fíjate en el escudo: tiene dibujadas <b class="strong">tres bolsas de dinero</b>.</p></div>`;
     const tm = el.querySelector('.timer'); tm.style.left = '770px'; tm.style.top = '560px'; wireTimer(tm);
@@ -64,7 +65,7 @@ const s08 = {
     const { M } = ctx;
     const el = ctx.scene('s08', 'hist');
     el.innerHTML = `<div class="cardb frame" style="left:96px;top:140px;width:520px;height:800px"><div class="k1">Familia</div><div class="k2">VAN DER<br>BURSE</div><div class="k3">siglo XIII</div></div>
-      <div class="why" style="left:1060px;top:770px;width:560px"><b>Brujas, Bélgica</b>Una de las plazas comerciales más importantes de Europa: llegaban mercaderes venecianos, genoveses y florentinos.</div>
+      <div class="why glass" style="left:700px;top:772px;width:540px"><b>Brujas, Bélgica</b>Una de las plazas comerciales más importantes de Europa: llegaban mercaderes venecianos, genoveses y florentinos.</div>
       <div class="why w2" style="left:96px;top:700px;width:620px"><b>Ter Beurse</b>No había un lugar oficial para hacer tratos: los comerciantes se reunían en la hospedería de los Van der Burse. Sobre la puerta, su escudo… con tres bolsas de dinero.</div>`;
     const card = el.querySelector('.cardb');
     ctx.valu.unsay(t);
@@ -74,15 +75,16 @@ const s08 = {
     cam(ctx, 'props', t, { dist: 17, ty: 3.35, shift: -604, el: 4 }, 1.4);
     useSets(ctx, t, ['props', 'globe'], 1.0);
     setS(ctx, 'props', t, { layer: 1 }, 0.01);
-    cam(ctx, 'globe', t, { lon: 8, lat: 46, dist: 3.0, shift: 330, az: 0, el: 0 }, 0.01);
+    cam(ctx, 'globe', t, { lon: 8, lat: 46, dist: 2.6, shift: 330, az: 0, el: 0, ty: 0 }, 0.01);
     setS(ctx, 'globe', t, { r1: 0, r2: 0, ship: 0 }, 0.01);
     ctx.show(card.querySelectorAll('div'), t + 0.6, { y: 20, st: 0.12 });
     ctx.valu.set(t, { point: 0 }, 0.3);
     ctx.valu.to(t + 0.2, { x: 1780, y: 1010, h: 260, yaw: -20 }, 1.2);
     t = ctx.stop(t + 2.2);
     // clic 1: Brujas
-    cam(ctx, 'globe', t, { lon: 3.2, lat: 51.2, dist: 2.35 }, 1.8);
+    cam(ctx, 'globe', t, { lon: 3.22, lat: 50.4, dist: 1.36, shift: 260 }, 2.2);
     setS(ctx, 'globe', t + 1.2, { pin_brujas: 1 }, 0.8);
+    setS(ctx, 'globe', t + 1.5, { hl_brujas: 1 }, 1.0);
     setS(ctx, 'globe', t + 1.6, { l_brujas: 1 }, 0.5);
     ctx.show(el.querySelector('.why'), t + 1.5, { y: 20 });
     ctx.sfx(t + 1.2, 'pop');
@@ -90,8 +92,8 @@ const s08 = {
     t = ctx.stop(t + 2.6);
     // clic 2: zambullida a Ter Beurse
     ctx.valu.set(t, { point: 0 }, 0.3);
-    setS(ctx, 'globe', t, { l_brujas: 0 }, 0.3);
-    cam(ctx, 'globe', t, { dist: 1.15 }, 0.9, 'power2.in');
+    setS(ctx, 'globe', t, { l_brujas: 0, hl_brujas: 0 }, 0.3);
+    cam(ctx, 'globe', t, { dist: 1.06, lat: 51.21 }, 0.9, 'power2.in');
     ctx.hide(el.querySelector('.why'), t, 0.3);
     M.to(card, { x: -680, duration: 0.8, ease: 'inout' }, t);
     const sw = ctx.curtain(t + 0.6, '#F4EADB', 0.3, 0.15, 0.8);
@@ -118,7 +120,7 @@ const s09 = {
       <div class="morph" style="left:90px;top:130px">${slots}</div>
       <div class="morph-cap c0" style="left:100px;top:320px">Apellido <b>Van der Burse</b> + su escudo de bolsas</div>
       <div class="morph-cap c1" style="left:100px;top:320px">Los franceses lo dijeron <b>«Bourse»</b></div>
-      <div class="morph-cap c2" style="left:100px;top:320px">Y en español quedó <b>«Bolsa»</b>: el sitio donde se hacen negocios</div>
+      <div class="morph-cap c2" style="left:100px;top:320px;width:700px">Y en español quedó <b>«Bolsa»</b>:<br>el sitio donde se hacen negocios</div>
       <div class="quote" style="left:96px;top:620px;width:760px">“Vamos a la bolsa”<small>Originalmente: «vamos a la casa de los Burse».</small></div>`;
     ctx.enter(el, t, 0.4);
     ctx.hide(document.querySelector('#sc-s08 .w2'), t, 0.3);
@@ -167,35 +169,37 @@ const s10 = {
     el.innerHTML = `<div class="abs" style="left:96px;top:84px;width:760px">
         <div class="t-display" style="font-size:150px;line-height:1;color:var(--brick)">${ml('VOC')}</div>
         <p class="small v-name" style="margin-top:12px;font-style:italic">Vereenigde Oostindische Compagnie</p>
-        <p class="h3 t-serif v-what" style="margin-top:14px;color:var(--ink)">${ml(['La Compañía Neerlandesa de las Indias', 'Orientales: le dio origen a la bolsa'])}</p>
+        <p class="h3 t-display v-what" style="margin-top:14px;color:var(--ink)">${ml(['La Compañía Neerlandesa de las Indias', 'Orientales: le dio origen a la bolsa'])}</p>
         <span class="chip v-date" style="margin-top:22px">${icon('flag', 22)} 20 de marzo de 1602</span></div>
       <div class="abs rows r1" style="left:96px;top:560px;width:720px">
         <div class="row"><div class="ic">${icon('arrow', 34)}</div><div><h4>Ida: Europa → Asia</h4><p>En barco, por especias: pimienta, nuez moscada y clavo.</p></div></div>
         <div class="row r2"><div class="ic">${icon('coins', 34)}</div><div><h4>Regreso: a vender muy caro</h4><p>La ganancia se repartía entre los que participaban en el viaje.</p></div></div></div>
-      <div class="card prob" style="left:96px;top:520px;width:720px"><h4>El problema: todo costaba muchísimo</h4>
-        <div class="ticket" style="position:relative;margin-top:16px">${['Puertos', 'Flotas', 'Guerras', 'Expediciones', 'Colonización y masacres (Banda, 1621)'].map((x) => `<span class="chip pp">${x}</span>`).join('')}</div></div>
+      <div class="card prob glass" style="left:96px;top:520px;width:720px"><h4>El problema: todo costaba muchísimo</h4>
+        <div class="ticket" style="position:relative;margin-top:16px">${['Puertos', 'Flotas', 'Guerras', 'Piratas', 'Expediciones', 'Colonización y masacres (Banda, 1621)'].map((x) => `<span class="chip pp">${x}</span>`).join('')}</div></div>
+      <div class="card crew glass" style="left:96px;top:520px;width:720px"><h4>Y la tripulación quería su paga</h4><p>Sin dinero por adelantado, nadie se subía al barco.</p></div>
       <div class="abs liq" style="left:96px;top:880px;display:flex;align-items:center;gap:18px"><span class="body">Necesitaban dinero <b class="strong">antes de zarpar</b></span><span class="chip solid" style="background:var(--green);font-size:30px;padding:14px 26px">${icon('coins', 26)} LIQUIDEZ</span></div>
       ${fichaHTML('s10', 'Conceptos', terms('s10'))}`;
     ctx.enter(el, t, 0.5);
     ctx.hide(document.querySelector('#sc-s09 .quote'), t, 0.3);
     const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.1, 0.8);
     useSets(ctx, sw, ['globe'], 0.05);
-    setS(ctx, 'globe', sw, { pin_brujas: 0, l_brujas: 0, pin_amsterdam: 1, l_ams2: 0, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0 }, 0.01);
-    cam(ctx, 'globe', sw, { lon: -10, lat: 40, dist: 4.6, shift: 420, az: 0, el: 0 }, 0.01);
-    cam(ctx, 'globe', sw, { lon: 6, lat: 42, dist: 4.1 }, 2.2, 'out');
-    setS(ctx, 'globe', sw + 1.2, { l_ams2: 1 }, 0.5);
+    setS(ctx, 'globe', sw, { pin_brujas: 0, l_brujas: 0, hl_brujas: 0, pin_amsterdam: 1, hl_amsterdam: 0, l_ams2: 0, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0 }, 0.01);
+    cam(ctx, 'globe', sw, { lon: -6, lat: 44, dist: 3.4, shift: 420, az: 0, el: 0, ty: 0 }, 0.01);
+    cam(ctx, 'globe', sw, { lon: 4.9, lat: 51.4, dist: 1.6 }, 2.4, 'out');
+    setS(ctx, 'globe', sw + 1.2, { l_ams2: 1, hl_amsterdam: 1 }, 0.6);
     let tt = ctx.reveal(el.querySelector('.t-display'), t + 0.4, { d: 1.1 });
     ctx.show(el.querySelector('.v-name'), t + 0.8, { y: 10 });
     ctx.reveal(el.querySelector('.v-what'), t + 1.0);
     ctx.show(el.querySelector('.v-date'), t + 1.6, { y: 14 });
-    const r1 = el.querySelector('.r1'), rr = r1.querySelectorAll('.row'), prob = el.querySelector('.prob'), liq = el.querySelector('.liq');
-    ctx.gsap.set([...rr, prob, liq], { autoAlpha: 0 });
+    const r1 = el.querySelector('.r1'), rr = r1.querySelectorAll('.row'), prob = el.querySelector('.prob'), liq = el.querySelector('.liq'), crew = el.querySelector('.crew');
+    const chips = [...prob.querySelectorAll('.pp')];
+    ctx.gsap.set([...rr, prob, liq, crew], { autoAlpha: 0 });
     // VALU de capitán
-    ctx.valu.to(t + 0.2, { x: 1800, y: 1010, h: 270, yaw: -25, captain: 1 }, 1.2);
+    ctx.valu.to(t + 0.2, { x: 1800, y: 1012, h: 270, yaw: -25, captain: 1 }, 1.2);
     ctx.valu.act(t + 1.4, 'nod', 0.8);
     t = ctx.stop(Math.max(tt, t + 2.6));
     // clic 1: la ida (3 meses)
-    setS(ctx, 'globe', t, { l_ams2: 0 }, 0.3);
+    setS(ctx, 'globe', t, { l_ams2: 0, hl_amsterdam: 0 }, 0.4);
     cam(ctx, 'globe', t, { lon: 84, lat: 4, dist: 4.6 }, 2.6);
     setS(ctx, 'globe', t + 0.3, { r1: 1 }, 2.6, 'inout');
     setS(ctx, 'globe', t + 0.3, { ship: 1 }, 0.5);
@@ -215,17 +219,44 @@ const s10 = {
     ctx.valu.act(t + 2.4, 'cheer', 1.2);
     ctx.sfx(t + 2.6, 'clink');
     t = ctx.stop(t + 3.3);
-    // clic 3: el problema → liquidez
+    // clic 3: el problema — recorrido por puertos, flotas, guerras y piratas
     ctx.hide(r1, t, 0.4);
-    setS(ctx, 'globe', t, { l_ida: 0, l_vuelta: 0, l_banda: 0 }, 0.4);
-    cam(ctx, 'globe', t, { dist: 5.2, shift: 520 }, 1.6);
-    ctx.show(prob, t + 0.4, { y: 24 });
-    ctx.show([...prob.querySelectorAll('.pp')], t + 0.8, { y: 14, s: 0.9, st: 0.18 });
-    ctx.show(liq, t + 2.0, { y: 20 });
+    setS(ctx, 'globe', t, { l_ida: 0, l_vuelta: 0, l_banda: 0, ship: 0 }, 0.4);
+    setS(ctx, 'globe', t, { voc: 1 }, 0.6);
+    ctx.show(prob, t + 0.3, { y: 24 });
+    ctx.show(prob.querySelector('h4'), t + 0.3, { y: 10 });
+    cam(ctx, 'globe', t, { lon: 22, lat: -27, dist: 2.25, shift: 520 }, 1.6);
+    setS(ctx, 'globe', t + 0.6, { ports: 1 }, 0.9);
+    setS(ctx, 'globe', t + 1.0, { l_ports: 1 }, 0.4);
+    ctx.show(chips[0], t + 0.8, { y: 14, s: 0.9 });
+    cam(ctx, 'globe', t + 2.0, { lon: 52, lat: -14, dist: 2.6 }, 1.8);
+    setS(ctx, 'globe', t + 2.0, { l_ports: 0 }, 0.3);
+    setS(ctx, 'globe', t + 2.4, { fleet: 1, l_fleet: 1 }, 0.9);
+    setS(ctx, 'globe', t + 2.9, { pirates: 1, l_pirates: 1 }, 0.9);
+    ctx.show(chips[1], t + 2.6, { y: 14, s: 0.9 });
+    ctx.show(chips[3], t + 3.1, { y: 14, s: 0.9 });
+    cam(ctx, 'globe', t + 4.0, { lon: 84, lat: -4, dist: 2.3 }, 1.6);
+    setS(ctx, 'globe', t + 4.0, { l_fleet: 0, l_pirates: 0 }, 0.3);
+    setS(ctx, 'globe', t + 4.4, { war: 1, l_war: 1 }, 0.8);
+    ctx.show(chips[2], t + 4.6, { y: 14, s: 0.9 });
+    ctx.sfx(t + 4.8, 'thump');
+    cam(ctx, 'globe', t + 6.0, { lon: 58, lat: -10, dist: 3.5 }, 1.8);
+    setS(ctx, 'globe', t + 6.0, { l_war: 0 }, 0.3);
+    ctx.show(chips.slice(4), t + 6.2, { y: 14, s: 0.9, st: 0.2 });
     ctx.valu.set(t + 0.3, { brow: -1 }, 0.5);
-    ctx.valu.act(t + 0.6, 'shake', 1.0);
-    ctx.valu.set(t + 2.0, { brow: 0, point: 1, pointAng: 175 }, 0.5);
-    ctx.sfx(t + 2.0, 'chime');
+    ctx.valu.act(t + 4.6, 'shake', 1.0);
+    t = ctx.stop(t + 7.0);
+    // clic 4: los marineros sin paga → liquidez
+    ctx.hide(prob, t, 0.4);
+    cam(ctx, 'globe', t, { lon: 4.6, lat: 50.2, dist: 1.62, shift: 470 }, 2.0);
+    setS(ctx, 'globe', t, { r1: 0, r2: 0, ship: 0 }, 0.8);
+    setS(ctx, 'globe', t + 0.8, { sailors: 1 }, 1.0);
+    setS(ctx, 'globe', t + 1.6, { l_angry: 1 }, 0.5);
+    ctx.show(crew, t + 0.5, { y: 24 });
+    ctx.show(liq, t + 2.2, { y: 20 });
+    ctx.valu.act(t + 1.4, 'shake', 1.0);
+    ctx.valu.set(t + 2.2, { brow: 0, point: 1, pointAng: 175 }, 0.5);
+    ctx.sfx(t + 1.6, 'alarm'); ctx.sfx(t + 2.2, 'chime');
     return ctx.stop(t + 3.0);
   },
 };
@@ -235,12 +266,16 @@ const s11 = {
     const { M } = ctx;
     const el = ctx.scene('s11', 'hist');
     el.innerHTML = titleHTML('La idea genial: acciones', { kick: 'VOC · 1602' }) + `
-      <div class="abs bt b0" style="left:96px;top:300px;width:700px"><p class="lead">${ml(['Pedirle dinero a cualquier ciudadano.', 'El inversionista entrega su dinero', 'a la VOC…'])}</p></div>
-      <div class="abs bt b1" style="left:96px;top:300px;width:700px"><p class="lead">${ml(['…y la VOC le entrega un título:', 'un papel que dice que una parte', 'de la compañía le pertenece.'])}</p>
+      <div class="abs bt b0 glass" style="left:96px;top:300px;width:660px;padding:28px 34px;border-radius:26px"><p class="lead">${ml(['Pedirle dinero a cualquier ciudadano.', 'Un comerciante de la época', 'le entrega su oro a la VOC…'])}</p></div>
+      <div class="abs bt b0b glass" style="left:96px;top:300px;width:660px;padding:28px 34px;border-radius:26px"><p class="lead">${ml(['…firman un contrato que deja', 'el trato por escrito:'])}</p>
+        <p class="h3 t-display" style="margin-top:22px;color:var(--brick)">${ml('Títulos valor')}</p></div>
+      <div class="abs bt b1 glass" style="left:96px;top:300px;width:660px;padding:28px 34px;border-radius:26px"><p class="lead">${ml(['…y la VOC le entrega un título:', 'un papel que dice que una parte', 'de la compañía le pertenece.'])}</p>
         <p class="h3 t-display" style="margin-top:26px;color:var(--brick)">${ml(['Acción = un pedazo', 'de la empresa'])}</p></div>
-      <div class="abs bt b2" style="left:96px;top:300px;width:700px"><span class="chip">${icon('flag', 22)} Agosto de 1602 · primera oferta pública</span>
+      <div class="abs bt b2 glass" style="left:96px;top:300px;width:660px;padding:28px 34px;border-radius:26px"><span class="chip">${icon('flag', 22)} Agosto de 1602 · primera oferta pública</span>
         <div class="stat" style="position:relative;margin-top:36px"><div class="v num" id="voc-inv">0</div><div class="k">inversionistas</div></div>
         <div class="stat" style="position:relative;margin-top:30px"><div class="v num"><span id="voc-fl">0</span> M</div><div class="k">millones de florines</div></div></div>
+      <div class="abs bt b4 glass" style="left:96px;top:300px;width:720px;padding:30px 34px;border-radius:26px"><p class="lead" style="color:#0B2236">${ml(['Con ese dinero la VOC pagó barcos,', 'puertos y tripulaciones', 'antes de zarpar.'])}</p>
+        <p class="h3 t-display" style="margin-top:20px;color:#0B4F8A">${ml('Ahora sí: todos con su paga')}</p></div>
       <div class="abs bt b3" style="left:96px;top:300px;width:700px"><div class="rows">
         <div class="row"><div class="ic">${icon('coins', 34)}</div><div><h4>1 · Dividendos</h4><p>Si el viaje salía bien, la ganancia se repartía entre los socios según cuántos pedazos tenía cada uno.</p></div></div>
         <div class="row r2b"><div class="ic">${icon('spark', 34)}</div><div><h4>2 · Plusvalía</h4><p>La empresa pasa de valer 100 a 500 millones: tu pedazo es el mismo porcentaje… pero vale mucho más.</p></div></div></div></div>
@@ -249,56 +284,102 @@ const s11 = {
       ${fichaHTML('s11', 'Conceptos', terms('s11'))}`;
     ctx.enter(el, t, 0.5);
     ctx.hide(document.querySelector('#sc-s10 .liq'), t, 0.3);
-    useSets(ctx, t + 0.3, ['props'], 0.8);
-    setS(ctx, 'props', t, { shield: 0, shieldSpin: 0, coin: 0, chest: 0, bars: 0, lid: 0, dots: 0, dotsOn: 0, pie: 0, pieOut: 0, pieGrow: 0, l_pie: 0, l_slice: 0 }, 0.01);
-    cam(ctx, 'props', t, { az: -8, el: 14, dist: 14, ty: 1.2, tx: 0, shift: 330 }, 0.01);
-    let tt = showTitle(ctx, el, t + 0.4);
+    ctx.hide(document.querySelector('#sc-s10 .crew'), t, 0.3);
+    const voc = ctx.sets.voc;
+    const CAM0 = { az: -14, el: 8, dist: 12.2, tx: 0.2, ty: 1.75, tz: 0.4, shift: 330, fov: 34 };
+    const CAM1 = { az: -4, el: 46, dist: 3.7, tx: 1.25, ty: 1.2, tz: 0.4, shift: 330, fov: 34 };
+    const CAM2 = { az: -20, el: 10, dist: 11, tx: 0.0, ty: 1.85, tz: 0.4, shift: 330, fov: 34 };
+    const at = (cm) => { const f = proj(voc, VOC_SPOTS.merchant, cm), hd = proj(voc, [VOC_SPOTS.merchant[0], 2.75, VOC_SPOTS.merchant[2]], cm); return { x: f.x, y: f.y, h: Math.round(f.y - hd.y) }; };
+    const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.12, 0.9);
+    useSets(ctx, sw, ['voc'], 0.05);
+    setS(ctx, 'voc', sw, { gold: 0, sign1: 0, sign2: 0, stamp: 0, cert: 0, certFly: 0, nod: 0, l_gold: 0, l_contract: 0, l_cert: 0 }, 0.01);
+    cam(ctx, 'voc', sw, { ...CAM0, dist: 13.5, az: -26 }, 0.01);
+    cam(ctx, 'voc', sw, CAM0, 3.0, 'out');
+    let tt = showTitle(ctx, el, t + 0.6);
     const bts = [...el.querySelectorAll('.bt')], cert = el.querySelector('.cert');
     ctx.gsap.set([...bts, cert], { autoAlpha: 0 });
-    ctx.M.fromTo(bts[0], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, t + 0.8);
-    ctx.reveal(bts[0], t + 0.8);
-    setS(ctx, 'props', t + 0.6, { chest: 1 }, 0.9);
-    setS(ctx, 'props', t + 1.3, { lid: 1 }, 0.8, 'inout');
-    setS(ctx, 'props', t + 1.8, { bars: 1 }, 1.6, 'power1.inOut');
+    ctx.M.fromTo(bts[0], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, t + 1.0);
+    ctx.reveal(bts[0], t + 1.0);
+    // VALU comerciante entra por la izquierda y entrega su oro
+    const m0 = at(CAM0);
     ctx.valu.set(t, { captain: 0, point: 0, brow: 0 }, 0.4);
-    ctx.valu.to(t + 0.2, { x: 560, y: 1000, h: 300, yaw: 25 }, 1.4);
-    ctx.valu.act(t + 1.8, 'wave', 1.2);
-    ctx.sfx(t + 2.4, 'clink'); ctx.sfx(t + 3.0, 'clink');
-    t = ctx.stop(Math.max(tt, t + 3.6));
-    // clic 1: el título (acción)
-    beat(ctx, el, '.b1', t, '.b0');
-    M.fromTo(cert, { autoAlpha: 0, x: -200, y: 380, rotation: -14, scale: 0.4 }, { autoAlpha: 1, x: 0, y: 0, rotation: 3, scale: 1, duration: 1.2, ease: 'back.out(1.3)', immediateRender: false }, t + 0.3);
-    setS(ctx, 'props', t + 0.2, { lid: 0.25 }, 0.6);
-    ctx.valu.act(t + 1.3, 'cheer', 1.2);
-    ctx.sfx(t + 0.4, 'whoosh');
-    t = ctx.stop(t + 2.3);
-    // clic 2: 1,143 inversionistas · 6.4 M florines
+    ctx.valu.to(sw, { x: -200, y: m0.y, h: m0.h, yaw: 60 }, 0.01);
+    ctx.valu.set(sw, { merchant: 1 }, 0.01);
+    ctx.valu.to(sw + 0.3, { x: m0.x, yaw: 35 }, 1.8, 'power2.out');
+    ctx.valu.set(sw + 2.1, { point: 1, pointAng: 20 }, 0.5);
+    setS(ctx, 'voc', sw + 2.2, { gold: 1 }, 1.8, 'none');
+    setS(ctx, 'voc', sw + 3.4, { l_gold: 1 }, 0.5);
+    setS(ctx, 'voc', sw + 3.6, { nod: 1 }, 1.0, 'none');
+    ctx.valu.set(sw + 3.8, { point: 0 }, 0.5);
+    ctx.sfx(sw + 2.8, 'clink'); ctx.sfx(sw + 3.3, 'clink'); ctx.sfx(sw + 3.8, 'clink');
+    t = ctx.stop(Math.max(tt, sw + 4.2));
+    // clic 1: el contrato (títulos valor)
+    beat(ctx, el, '.b0b', t, '.b0');
+    setS(ctx, 'voc', t, { l_gold: 0 }, 0.3);
+    cam(ctx, 'voc', t, CAM1, 2.0);
+    ctx.valu.to(t, { x: 300, y: 1680, h: 920, yaw: 40 }, 1.6);
+    setS(ctx, 'voc', t + 1.4, { sign1: 1 }, 1.4, 'none');
+    setS(ctx, 'voc', t + 3.0, { sign2: 1 }, 1.3, 'none');
+    setS(ctx, 'voc', t + 4.4, { stamp: 1 }, 1.1, 'none');
+    setS(ctx, 'voc', t + 4.9, { l_contract: 1 }, 0.5);
+    ctx.valu.act(t + 3.0, 'nod', 0.8);
+    ctx.sfx(t + 4.95, 'thump');
+    t = ctx.stop(t + 5.8);
+    // clic 2: la acción (título de propiedad) vuela al comerciante
+    beat(ctx, el, '.b1', t, '.b0b');
+    setS(ctx, 'voc', t, { l_contract: 0 }, 0.3);
+    const m2 = at(CAM2);
+    cam(ctx, 'voc', t, CAM2, 1.8);
+    ctx.valu.to(t + 0.2, { x: m2.x, y: m2.y, h: m2.h, yaw: 30 }, 1.6);
+    setS(ctx, 'voc', t + 0.6, { cert: 1 }, 1.0, 'inout');
+    setS(ctx, 'voc', t + 1.4, { l_cert: 1 }, 0.4);
+    setS(ctx, 'voc', t + 2.0, { certFly: 1 }, 1.2, 'inout');
+    setS(ctx, 'voc', t + 2.0, { l_cert: 0 }, 0.3);
+    ctx.valu.act(t + 3.1, 'cheer', 1.2);
+    M.fromTo(cert, { autoAlpha: 0, x: -760, y: 420, rotation: -14, scale: 0.3 }, { autoAlpha: 1, x: 0, y: 0, rotation: 3, scale: 1, duration: 1.2, ease: 'back.out(1.3)', immediateRender: false }, t + 3.3);
+    setS(ctx, 'voc', t + 3.3, { cert: 0 }, 0.3);
+    ctx.sfx(t + 2.0, 'whoosh'); ctx.sfx(t + 3.3, 'chime');
+    t = ctx.stop(t + 4.6);
+    // clic 3: 1,143 inversionistas · 6.4 M florines
     beat(ctx, el, '.b2', t, '.b1');
     M.to(cert, { x: 120, y: -40, scale: 0.7, autoAlpha: 0, duration: 0.8, ease: 'inout' }, t);
-    setS(ctx, 'props', t, { chest: 0 }, 0.6);
-    cam(ctx, 'props', t, { az: 0, el: 6, dist: 22, ty: 0.2, shift: 330 }, 1.4);
+    useSets(ctx, t, ['props'], 0.9);
+    setS(ctx, 'props', t, { shield: 0, shieldSpin: 0, coin: 0, chest: 0, bars: 0, lid: 0, dots: 0, dotsOn: 0, pie: 0, pieOut: 0, pieGrow: 0, l_pie: 0, l_slice: 0, layer: 0 }, 0.01);
+    cam(ctx, 'props', t, { az: 0, el: 6, dist: 22, ty: 0.2, tx: 0, shift: 330 }, 0.01);
     setS(ctx, 'props', t + 0.4, { dotsOn: 1 }, 0.4);
     setS(ctx, 'props', t + 0.5, { dots: 1 }, 2.4, 'power2.inOut');
     ctx.count(el.querySelector('#voc-inv'), t + 0.5, 0, 1143, 2.4);
     ctx.count(el.querySelector('#voc-fl'), t + 0.7, 0, 6.4, 2.2, 1);
-    ctx.valu.to(t, { x: 1800, y: 1010, h: 260, yaw: -20 }, 1.2);
+    ctx.valu.to(t, { x: 1800, y: 1012, h: 290, yaw: -20 }, 1.2);
     ctx.sfx(t + 0.5, 'tick'); ctx.sfx(t + 2.9, 'chime');
     t = ctx.stop(t + 3.3);
-    // clic 3: dividendos
-    beat(ctx, el, '.b3', t, '.b2');
+    // clic 4: la misma escena del viaje… ahora todos con su paga
+    beat(ctx, el, '.b4', t, '.b2');
+    useSets(ctx, t, ['globe'], 0.9);
+    setS(ctx, 'globe', t, { voc: 1, ports: 1, fleet: 1, war: 0, pirates: 0, sailors: 1, mood: 1, l_angry: 0, l_happy: 0, l_ports: 0, l_fleet: 0, l_war: 0, l_pirates: 0, r1: 0, r2: 0, ship: 0, pin_banda: 0, pin_amsterdam: 1, hl_amsterdam: 0 }, 0.01);
+    cam(ctx, 'globe', t, { lon: 4.6, lat: 50.2, dist: 1.62, shift: 470, az: 0, el: 0, ty: 0 }, 0.01);
+    setS(ctx, 'globe', t + 0.9, { l_happy: 1 }, 0.5);
+    cam(ctx, 'globe', t + 0.9, { lon: 3.2, lat: 49.6, dist: 1.5 }, 5.0, 'none');
+    ctx.valu.act(t + 0.8, 'cheer', 1.3);
+    ctx.sfx(t + 0.9, 'chime'); ctx.sfx(t + 1.2, 'clink');
+    t = ctx.stop(t + 4.2);
+    // clic 5: dividendos
+    beat(ctx, el, '.b3', t, '.b4');
     const r2b = el.querySelector('.r2b');
     ctx.gsap.set(r2b, { autoAlpha: 0 });
-    setS(ctx, 'props', t, { dotsOn: 0 }, 0.6);
-    cam(ctx, 'props', t, { az: -10, el: 26, dist: 14, ty: 0.7, shift: 360 }, 1.4);
+    useSets(ctx, t, ['props'], 0.9);
+    setS(ctx, 'props', t, { dotsOn: 0, dots: 0 }, 0.01);
+    cam(ctx, 'props', t, { az: -10, el: 28, dist: 13, ty: 0.6, shift: 380 }, 0.01);
+    cam(ctx, 'props', t + 0.1, { az: -18, el: 22, dist: 12.5 }, 2.4);
     setS(ctx, 'props', t + 0.6, { pie: 1 }, 0.9);
     setS(ctx, 'props', t + 1.3, { pieOut: 1 }, 0.9, 'back.out(2)');
     setS(ctx, 'props', t + 1.4, { l_slice: 1 }, 0.5);
     ctx.sfx(t + 1.3, 'pop');
-    t = ctx.stop(t + 2.4);
-    // clic 4: plusvalía (100 M → 500 M)
+    t = ctx.stop(t + 2.6);
+    // clic 6: plusvalía (100 M → 500 M)
     ctx.show(r2b, t + 0.1, { x: -30, y: 0 });
     setS(ctx, 'props', t + 0.2, { l_pie: 1 }, 0.5);
-    cam(ctx, 'props', t + 0.2, { dist: 19, ty: 1.0 }, 2.0);
+    cam(ctx, 'props', t + 0.2, { dist: 20, ty: 1.0, el: 24, shift: 300 }, 2.0);
     setS(ctx, 'props', t + 0.6, { pieGrow: 1 }, 2.2, 'inout');
     ctx.valu.act(t + 2.2, 'cheer', 1.2);
     ctx.sfx(t + 2.6, 'chime');
@@ -317,12 +398,12 @@ const s12 = {
     ];
     el.innerHTML = `<div class="abs" style="left:96px;top:84px;width:820px"><h2 class="h1 t-display">${ml('Primera bolsa')}</h2>
         <p class="lead p-lead" style="margin-top:22px;width:900px">${ml(['Por la gran demanda y la necesidad de controlar', 'la compraventa de estos títulos, se creó', 'la primera institución que regulara', 'toda esta actividad.'])}</p></div>
-      <div class="lpanel tlp" style="left:1236px;top:110px;width:630px;height:900px"></div>
+      <div class="lpanel tlp glass" style="left:1236px;top:110px;width:630px;height:900px"></div>
       ${items.map(([y, n, p], i) => `<div class="tl-item" style="left:${1286 - (i % 2) * 10}px;top:${128 + i * 222}px"><div class="y">${y}</div><div class="n">${n}</div><p>${p}</p></div>`).join('')}
       ${fichaHTML('s12', 'Para repasar', terms('s12'))}`;
     ctx.enter(el, t, 0.5);
     useSets(ctx, t, ['globe'], 1.0);
-    setS(ctx, 'globe', t, { pin_amsterdam: 0, l_ams2: 0, pin_banda: 0, r1: 0, r2: 0, ship: 0, l_ida: 0, l_vuelta: 0, l_banda: 0 }, 0.01);
+    setS(ctx, 'globe', t, { pin_amsterdam: 0, l_ams2: 0, pin_banda: 0, r1: 0, r2: 0, ship: 0, l_ida: 0, l_vuelta: 0, l_banda: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0, l_happy: 0, l_angry: 0, hl_amsterdam: 0, hl_amberes: 0, hl_viena: 0, hl_filadelfia: 0, pin_amberes: 0, pin_viena: 0, pin_filadelfia: 0, l_amberes: 0, l_amsterdam: 0, l_viena: 0, l_filadelfia: 0 }, 0.01);
     cam(ctx, 'globe', t, { lon: 10, lat: 44, dist: 6.2, shift: -60, ty: 0.9, az: 0, el: 0 }, 0.01);
     cam(ctx, 'globe', t + 0.3, { shift: -180, dist: 5.4, ty: 0.72 }, 1.6);
     ctx.show(el.querySelector('.tlp'), t + 0.6, { x: 40, y: 0 });
@@ -330,26 +411,35 @@ const s12 = {
     ctx.reveal(el.querySelector('.p-lead'), t + 0.9);
     const tl = [...el.querySelectorAll('.tl-item')];
     ctx.gsap.set(tl, { autoAlpha: 0 });
-    ctx.valu.set(t, { point: 0, captain: 0, brow: 0 }, 0.4);
+    ctx.valu.set(t, { point: 0, captain: 0, brow: 0, merchant: 0 }, 0.4);
     ctx.valu.to(t + 0.2, { x: 1130, y: 1010, h: 230, yaw: -10 }, 1.2);
     t = ctx.stop(Math.max(tt, t + 2.4));
+    // la cámara viaja y se acerca a cada ciudad; el país se resalta con discreción
     const stops = [
-      { k: 'amberes', g: { lon: 4.4, lat: 51.2, dist: 4.2, ty: 0.12, shift: -200 } },
-      { k: 'amsterdam', g: { lon: 4.8, lat: 52, dist: 4.1, ty: 0.12 } },
-      { k: 'viena', g: { lon: 11, lat: 50, dist: 4.3, ty: 0.12 } },
-      { k: 'filadelfia', g: { lon: -36, lat: 44, dist: 4.9, ty: 0.12 } },
+      { k: 'amberes', g: { lon: 4.4, lat: 51.0, dist: 1.5, ty: 0, shift: -300 } },
+      { k: 'amsterdam', g: { lon: 4.9, lat: 52.2, dist: 1.42, ty: 0, shift: -300 } },
+      { k: 'viena', g: { lon: 15.6, lat: 48.0, dist: 1.5, ty: 0, shift: -300 } },
+      { k: 'filadelfia', g: { lon: -75.2, lat: 39.8, dist: 1.5, ty: 0, shift: -300 }, hop: { lon: -36, lat: 47, dist: 3.4 } },
     ];
     stops.forEach((s, i) => {
       if (i === 0) ctx.conceal(el.querySelector('.p-lead'), t);
-      cam(ctx, 'globe', t, s.g, 1.8);
-      setS(ctx, 'globe', t + 1.0, { ['pin_' + s.k]: 1 }, 0.8);
-      setS(ctx, 'globe', t + 1.3, { ['l_' + s.k]: 1 }, 0.5);
+      const prev = stops[i - 1];
+      if (prev) setS(ctx, 'globe', t, { ['hl_' + prev.k]: 0, ['l_' + prev.k]: 0 }, 0.5);
+      let ta = t;
+      if (s.hop) { cam(ctx, 'globe', t, s.hop, 1.3, 'power2.in'); ta = t + 1.3; cam(ctx, 'globe', ta, s.g, 1.6, 'power3.out'); }
+      else cam(ctx, 'globe', t, s.g, i === 0 ? 2.2 : 1.8);
+      const tp = ta + (s.hop ? 1.0 : 1.0);
+      setS(ctx, 'globe', tp, { ['pin_' + s.k]: 1 }, 0.8);
+      setS(ctx, 'globe', tp + 0.2, { ['hl_' + s.k]: 1 }, 0.9);
+      setS(ctx, 'globe', tp + 0.4, { ['l_' + s.k]: 1 }, 0.5);
       ctx.show(tl[i], t + 0.3, { x: 40, y: 0 });
-      ctx.sfx(t + 1.0, 'pop');
-      if (i === 3) { ctx.valu.act(t + 1.4, 'wave', 1.4); setS(ctx, 'globe', t, { l_amberes: 0, l_amsterdam: 0, l_viena: 0 }, 0.4); }
-      else ctx.valu.act(t + 1.2, 'nod', 0.7);
-      t = ctx.stop(t + 2.4);
+      if (i > 0) ctx.dim(tl[i - 1], t + 0.3, 0.55);
+      ctx.sfx(tp, 'pop');
+      if (i === 3) ctx.valu.act(tp + 0.4, 'wave', 1.4);
+      else ctx.valu.act(tp + 0.2, 'nod', 0.7);
+      t = ctx.stop(tp + 1.4);
     });
+    // al salir: vista general con las cuatro bolsas
     return t;
   },
 };
@@ -438,13 +528,13 @@ const s14 = {
       ['1990', 'Centro Bursátil en Paseo de la Reforma 255: las pantallas electrónicas sustituyen los gritos de viva voz.'],
       ['2005 – 2008', 'Las Siefores (ahorro para el retiro) entran al mercado. En 2008 la BMV sale a bolsa: su IPO la compran más de <b class="num" id="bmv-n">13,700</b> inversionistas locales.'],
     ];
-    el.innerHTML = `<div class="lpanel" style="left:60px;top:44px;width:1030px;height:246px"></div><div class="abs" style="left:96px;top:70px;width:1000px"><h2 class="h3 t-serif" style="font-style:italic;font-size:62px">${ml(['La Bolsa Mexicana:', 'de la calle Plateros a Paseo de la Reforma'])}</h2></div>
+    el.innerHTML = `<div class="lpanel" style="left:60px;top:44px;width:1030px;height:246px"></div><div class="abs" style="left:96px;top:70px;width:1000px"><h2 class="h3 t-display" style="font-size:56px">${ml(['La Bolsa Mexicana:', 'de la calle Plateros a Paseo de la Reforma'])}</h2></div>
       ${cards.map(([y, p], i) => `<div class="card mx${i}" style="left:96px;top:auto;bottom:90px;width:660px"><div class="yr">${y}</div><p>${p}</p></div>`).join('')}`;
     ctx.enter(el, t, 0.5);
     const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.1, 0.9);
     useSets(ctx, sw, ['avenue'], 0.05);
     const L = { l_m0: 0, l_m1: 0, l_m2: 0, l_m3: 0, l_m4: 0, l_bmv: 0 };
-    setS(ctx, 'avenue', sw, { s: 0, modern: 0, dome: 0, shift: -140, ...L }, 0.01);
+    setS(ctx, 'avenue', sw, { s: 0, modern: 0, dome: 0, fov: 40, shift: -140, ...L }, 0.01);
     const at = (i) => Math.max(0, MILES[i] - 0.055);
     setS(ctx, 'avenue', sw, { s: at(0) }, 2.0, 'inout');
     setS(ctx, 'avenue', sw + 1.4, { l_m0: 1 }, 0.5);
@@ -466,10 +556,11 @@ const s14 = {
       ctx.valu.act(t + 0.1, 'bounce', 2.0);
       ctx.sfx(t + 0.1, 'whoosh');
       if (i === 4) {
-        setS(ctx, 'avenue', t + 1.6, { dome: 1, l_bmv: 1 }, 1.0);
+        setS(ctx, 'avenue', t + 0.9, { dome: 1, fov: 57, shift: 240 }, 2.6, 'inout');
+        setS(ctx, 'avenue', t + 2.6, { l_bmv: 1, l_m4: 0 }, 0.6);
         ctx.count(el.querySelector('#bmv-n'), t + 1.4, 0, 13700, 1.6);
-        ctx.valu.act(t + 2.4, 'cheer', 1.2);
-        t = ctx.stop(t + 3.2);
+        ctx.valu.act(t + 2.8, 'cheer', 1.2);
+        t = ctx.stop(t + 3.8);
       } else t = ctx.stop(t + 2.7);
     }
     return t;
