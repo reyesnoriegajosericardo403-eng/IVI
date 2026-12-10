@@ -20,3 +20,5 @@ Rules:
 ## Presentaciones del curso InValue
 
 - Reglas fijas de estilo para todas las presentaciones del curso (títulos en letra redonda y esponjosa ≈ Arista Pro Bold, cartelas Liquid Glass sobre mapas/escenas, mapas azules con cámara que sigue el lugar): `curso-inversion/ESTILO.md`. Léelas antes de crear o modificar cualquier presentación.
+- Pendientes y recordatorios de mejora de cada presentación: `curso-inversion/PENDIENTES-PRESENTACIONES.md` (título «Pendientes de presentaciones» → un apartado por módulo → categorías Diseño · Contenido · Edición · Otros). Cuando el usuario pida «guarda/agrega como pendiente» algo de una presentación, acomódalo ahí en su módulo y categoría; al resolverlo márcalo `[x]` con fecha.
+- Enlaces de las presentaciones publicadas: `curso-inversion/LINKS-PRESENTACIONES.md`. Cuando el usuario pida el link de un módulo, dáselo desde ahí; al publicar o republicar una presentación, actualiza esa tabla.
