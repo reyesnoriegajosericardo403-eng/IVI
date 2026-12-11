@@ -115,7 +115,7 @@ export function makeMuseum() {
       p.userData.a.rotation.y = Math.sin(time * 0.6 + i) * 0.35;
       p.userData.a.position.y = 1.32 + hl * 0.12 + Math.sin(time * 1.3 + i) * 0.04;
       p.userData.pl.material.opacity = clamp(v * 1.5 - 0.5);
-      p.userData.beam.material.opacity = 0.03 + hl * 0.08;
+      p.userData.beam.material.opacity = (0.03 + hl * 0.08) * (1 + 2.6 * clamp(S.night));
       if (p.userData.arrow) p.userData.arrow.visible = clamp(S['q' + (i + 1)]) > 0.3;
     });
   };

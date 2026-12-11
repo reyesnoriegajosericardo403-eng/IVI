@@ -77,7 +77,7 @@ const winTex = (col = '#9fd8ff', rows = 10, cols = 5, base = '#2c4a66') => canva
 export function tower(o = {}) {
   const g = new THREE.Group(), h = o.h || 2.4, w = o.w || 0.9;
   const t = winTex(o.win || '#bfe6ff', o.rows || 12, 4, o.base || '#24476a'); t.wrapS = THREE.RepeatWrapping;
-  const m = std('#ffffff', { map: t, roughness: 0.35, metalness: 0.2 });
+  const m = std('#ffffff', { map: t, roughness: 0.35, metalness: 0.2 }); m.userData.nightGlow = 0.95;
   const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), [m, m, std('#dfe6ec'), std('#dfe6ec'), m, m]); b.position.y = h / 2; g.add(b);
   const top = new THREE.Mesh(new THREE.BoxGeometry(w * 0.6, 0.25, w * 0.6), std('#dfe6ec')); top.position.y = h + 0.12; g.add(top);
   if (o.sign) { const st = canvasTex(256, 64, (c, W, H) => { c.fillStyle = o.signBg || '#0A2B42'; roundRectPath(c, 0, 0, W, H, 14); c.fill(); c.fillStyle = '#fff'; c.font = FT(34); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(o.sign, W / 2, H / 2 + 2); }); const s = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.05, w * 0.26), new THREE.MeshBasicMaterial({ map: st, toneMapped: false })); s.position.set(0, h * 0.86, w / 2 + 0.01); g.add(s); }
@@ -97,7 +97,7 @@ export function shops(o = {}) {
   for (let i = 0; i < 3; i++) {
     const s = new THREE.Group(); s.position.x = (i - 1) * 0.82;
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.9, 0.9), std('#f4f1ea')); b.position.y = 0.45; s.add(b);
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.42), phys('#bfe6ff', { roughness: 0.1, metalness: 0.2 })); win.position.set(0, 0.36, 0.451); s.add(win);
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.42), phys('#bfe6ff', { roughness: 0.1, metalness: 0.2 })); win.material.userData.nightGlow = 1.1; win.material.userData.nightGlowColor = '#ffe2a0'; win.position.set(0, 0.36, 0.451); s.add(win);
     const aw = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.78, 3, 1, false, 0, Math.PI), std(cols[i])); aw.rotation.z = Math.PI / 2; aw.rotation.y = Math.PI / 2; aw.position.set(0, 0.72, 0.46); s.add(aw);
     g.add(s);
   }

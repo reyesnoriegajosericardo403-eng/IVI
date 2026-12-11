@@ -111,7 +111,13 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
-- (sin pendientes)
+- [ ] **Revisar el rediseño «cine» y pedir correcciones** — capítulos alternos día/noche (noche: deuda
+  gubernamental, fondos indexados, FIBRAS, commodities y cripto; día: corporativa, ETF, acciones y Forex), barrido de
+  luz entre vitrinas, franjas de cine en cada portada, número gigante de la vitrina, partículas por capítulo (escarcha,
+  burbujas, bokeh, brasas, chispas) y conos de luz en los sets. Recorrerla completa y anotar aquí lo que haya que
+  corregir (colores, ritmo, algo que no se lea). · dónde: toda la presentación · archivos:
+  curso-inversion/m3/deck/src/slides/common.js (`NIGHT_CH`, `FXCH`), curso-inversion/m3/deck/src/world/kit.js
+  (`NIGHTS`, `applyNight`), curso-inversion/m3/deck/src/fx.js, curso-inversion/m3/deck/style.css · (agregado 2026-12-11)
 
 ### Contenido
 
@@ -128,12 +134,20 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [ ] **Lámina 3 del PDF** — muestra 8 familias; se agregó la deuda corporativa como segunda vitrina para que coincida
   con el capítulo 2. Confirmar que así se queda. · archivos: curso-inversion/m3/deck/src/content.js · (agregado 2026-12-11)
 
+- [ ] **Revisar las dinámicas que redactó Claude** — las 6 «Preguntas de campeón» (3 fáciles × $10 y 3 difíciles ×
+  $20 sobre el M2) y las 9 personas de «Asesor por un día» con su sugerencia del instructor; cambiar nombres, edades o
+  respuestas si no se parecen a tu grupo. · dónde: escenas «Preguntas de campeón» y «Asesor por un día» · archivos:
+  curso-inversion/m3/deck/src/content.js (`CHAMP`, `ASESOR`) · (agregado 2026-12-11)
+
 ### Edición
 
 - (sin pendientes)
 
 ### Otros
 
-- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 183 paradas; probar F (pantalla completa) y Q (calidad
-  ligera) si va lenta. · dónde: toda la presentación · archivos:
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 195 paradas; probar F (pantalla completa) y Q (calidad
+  ligera) si va lenta; probar R (ruleta), M (marcador) y T (temporizador). · dónde: toda la presentación · archivos:
   curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html · (agregado 2026-12-11)
+- [ ] **Cargar la lista de alumnos de cada grupo** — R → «Editar lista»: pegar los nombres (uno por renglón) y ponerle
+  nombre al grupo (p. ej. «Sábado»). Se guarda en el navegador de ese equipo; si el navegador no deja guardar (p. ej.
+  dentro de la vista del artefacto), se vuelve a pegar al abrir. · dónde: ruleta (tecla R) · (agregado 2026-12-11)

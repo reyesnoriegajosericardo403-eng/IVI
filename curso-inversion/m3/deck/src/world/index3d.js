@@ -1,7 +1,7 @@
 // Set «index»: un índice como columnas de cristal con su peso (ancho) y su movimiento (alto).
 // S.dA, S.dB, S.dC: cambio en % de cada acción · la columna dorada es el índice (promedio ponderado).
 // Modo réplica (S.rep = 1): el índice como reglas (contornos) y el fondo que construye la misma cartera (S.build).
-import { THREE, makeSet, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 import { miniValu } from './valuModel.js';
 import { coin, ticket, FT } from './props.js';
 
@@ -15,6 +15,7 @@ export function makeIndex() {
   const set = makeSet('index', { fov: 32, shadow: 12, key: 1.8, keyPos: [4, 13, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 8, dist: 22, tx: 0, ty: 2.8, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { dA: 0, dB: 0, dC: 0, cols: 1, idx: 0, rep: 0, build: 0, you: 0, crowd: 0, wl: 1 });
   const sc = set.scene;
+  nightSpot(set, -3.2, 0, { r: 3.6, h: 11 }); nightSpot(set, 3.4, 0, { r: 3.6, h: 11 }); nightSpot(set, 7.6, 2.6, { r: 2.4, h: 9, k: 0.7 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), std('#f1f6f8', { roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
   const plat = new THREE.Mesh(new THREE.BoxGeometry(14, 0.3, 4.2), phys('#ffffff', { roughness: 0.3, clearcoat: 0.5 })); plat.position.set(-0.4, 0.15, 0); plat.receiveShadow = true; sc.add(plat);
   // línea base (precio inicial)

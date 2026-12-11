@@ -97,8 +97,9 @@ export function makeGallery() {
       em.rotation.y = time * (0.35 + hl * 0.5) + i + S.spin * Math.PI * 2 * hl;
       em.position.y = GTOP + 0.05 + Math.sin(time * 1.2 + i) * 0.06 + hl * 0.25;
       em.scale.setScalar(1 + hl * 0.18);
-      p.userData.beam.material.opacity = hl * 0.16;
-      p.userData.ring.material.emissiveIntensity = 0.6 + hl * 1.2;
+      const nn = clamp(S.night);
+      p.userData.beam.material.opacity = hl * (0.16 + 0.2 * nn) + nn * 0.045;
+      p.userData.ring.material.emissiveIntensity = 0.6 + hl * 1.2 + nn * 0.8;
     }
     const upd = (pts, dir, amt) => {
       pts.visible = amt > 0.02; pts.material.opacity = 0.85 * amt; const a = pts.geometry.attributes.position.array, { sp, base } = pts.userData;

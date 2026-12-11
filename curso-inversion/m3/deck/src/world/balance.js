@@ -1,7 +1,7 @@
 // Set «balance»: la balanza de «qué me da / qué arriesgo». Pesas verdes a la izquierda, rojas a la derecha;
 // el emblema del instrumento corona el fiel. S.wl / S.wr: pesas que caen (0..4) · S.tilt (-1..1) · S.item: emblema 0..8.
 // Variante Forex (S.fx = 1): un euro a la izquierda y dólares a la derecha (S.usd 0..1).
-import { THREE, makeSet, canvasTex, std, phys, gold, clamp, back, smooth, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, canvasTex, std, phys, gold, clamp, back, smooth, addLabel } from './kit.js';
 import { emblem, coin, RISK } from './props.js';
 
 const PY = 4.2, ARM = 3.3, DROP = 1.9;
@@ -9,6 +9,7 @@ export function makeBalance() {
   const set = makeSet('balance', { fov: 32, shadow: 10, key: 1.8, keyPos: [5, 12, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 8, dist: 19, tx: 0, ty: 2.8, drift: 0.6 }, dragK: 0.4 });
   const S = set.S; Object.assign(S, { wl: 0, wr: 0, tilt: 0, item: 0, emb: 1, fx: 0, eur: 0, usd: 0, glowL: 0, glowR: 0 });
   const sc = set.scene;
+  nightSpot(set, 0, 0, { r: 4.6, h: 12 });
   const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 64), std('#f4f7fa', { roughness: 0.5 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
   const stage = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.8, 0.25, 64), phys('#ffffff', { roughness: 0.3, clearcoat: 0.6 })); stage.position.y = 0.12; stage.receiveShadow = true; stage.castShadow = true; sc.add(stage);
   const brass = phys('#D9A441', { metalness: 0.95, roughness: 0.28, clearcoat: 0.5 });

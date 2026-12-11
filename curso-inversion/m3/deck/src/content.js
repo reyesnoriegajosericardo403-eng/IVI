@@ -36,6 +36,18 @@ export const SLIDES = [
   },
   // ---------------- 1 · Deuda gubernamental ----------------
   {
+    id: 'd01', ch: 0, src: ['dinámica'], title: 'Dinámica · Preguntas de campeón',
+    steps: [
+      'Antes de entrar a la galería, calentamos: preguntas de campeón sobre la clase pasada. Tres fáciles de diez pesos y tres difíciles de veinte. Gana quien responda bien primero; pueden ser voluntarios o la ruleta.',
+      'Fácil uno, diez pesos: ¿cuál es la diferencia principal entre trading e inversión?',
+      'Fácil dos, diez pesos: ¿qué es la liquidez?',
+      'Fácil tres, diez pesos: denme un ejemplo de renta fija y uno de renta variable.',
+      'Difícil uno, veinte pesos: una tiendita vale cien pesos y el señor Mercado te la ofrece en setenta. ¿Qué te dice eso y qué harías?',
+      'Difícil dos, veinte pesos: tienes mil pesos tuyos y nueve mil prestados, diez veces. El precio baja diez por ciento. ¿Qué le pasa a tu dinero?',
+      'Difícil tres, veinte pesos: mil pesos al diez por ciento anual durante dos años. ¿Cuánto tienes con interés compuesto y cuánto con interés simple?',
+    ],
+  },
+  {
     id: 's03', ch: 1, src: [4], title: 'Deuda gubernamental',
     steps: ['Primera vitrina, la más fría de la galería: la deuda gubernamental. Riesgo orientativo: uno de cinco.'],
   },
@@ -449,6 +461,21 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd02', ch: 10, src: ['dinámica'], title: 'Dinámica · Asesor por un día',
+    steps: [
+      'Ahora ustedes son los asesores. En parejas, cada equipo recibe a una persona ficticia: dos minutos para descubrir su perfil y cinco para elegir dos o tres instrumentos que sí le recomendarían y dos o tres que definitivamente no, con sus razones.',
+      'La ruleta reparte los casos: hay tres conservadores, tres moderados y tres de mayor tolerancia al riesgo. Lean la tarjeta con calma: edad, objetivo, plazo y cómo reacciona si su inversión baja.',
+      'Presentan los equipos que elija la ruleta: uno de cada perfil. Quince pesos por persona que presenta. Recuerden la idea central: ningún instrumento es bueno o malo por sí mismo; depende de la persona.',
+    ],
+  },
+  {
+    id: 'd03', ch: 10, src: ['dinámica'], title: 'Tarea · Mi radiografía financiera',
+    steps: [
+      'Tarea para la siguiente clase: tu radiografía financiera. No es contabilidad pesada: es mirarte por dentro, como en una radiografía.',
+      'Dos hojas. Uno: tu presupuesto semanal, lo que te entra y en qué se te va. Dos: tu balance personal, lo que tienes y lo que debes. En el módulo cuatro lo vamos a leer como si fueras una empresa.',
+    ],
+  },
+  {
     id: 's53', ch: 10, src: [53], title: 'Fin',
     steps: [
       'Estas son las fuentes del módulo: bancos centrales, reguladores, bolsas y gestoras reconocidas.',
@@ -503,6 +530,7 @@ export const REVIEW = [
   'Criptomonedas «seguras»: es el texto del PDF; conviene aclarar que la red puede ser segura, pero las cuentas, claves y plataformas pueden ser hackeadas.',
   'Forex «24 horas»: opera de forma continua entre semana; cierra el fin de semana.',
   'Escena de síntesis (cuadro del documento) agregada antes del FIN; no tiene lámina en el PDF.',
+  'Dinámicas (guía del instructor del M3): las 6 preguntas de campeón y las 9 personas de «Asesor por un día» las redactó Claude a partir del M2 y del M3; revisar que se ajusten al grupo (están en content.js: CHAMP y ASESOR).',
   'Puerto de la importación (Forex en la práctica): el tipo de cambio USD/MXN ≈ 18 que se ve en la casa de cambio es ilustrativo. La columna «Facilidad para vender» de la síntesis es orientativa.',
   'Las cifras de las animaciones (pesos del índice, precios, rentas) son ilustrativas.',
 ];
@@ -526,3 +554,30 @@ export const REFERENCES = [
   'Vanguard. (2026). 50 years, 50 facts: Indexing since 1976 · World Gold Council. (2026). Gold the safe haven versus silver the wildcard.',
   'Euronext / Capital Amsterdam, Nationaal Archief y WA Museum (lámina de la VOC) · ICE (energéticos y agrícolas).',
 ];
+
+// ---------------- Dinámicas en vivo (guía del instructor del M3) ----------------
+export const CHAMP = [
+  { tag: 'Fácil 1 · $10', value: 10, q: '¿Cuál es la diferencia principal entre <b>trading</b> e <b>inversión</b>?', a: '<b>El plazo y el enfoque.</b> El trading busca ganancias de corto plazo (días o semanas) apoyado en gráficas; la inversión mantiene activos de calidad a largo plazo (más de un año) apoyada en el análisis del negocio.' },
+  { tag: 'Fácil 2 · $10', value: 10, q: '¿Qué es la <b>liquidez</b>?', a: 'Qué tan rápido conviertes algo en <b>efectivo sin perder valor</b>. El efectivo es lo más líquido; una casa, de lo menos líquido (tarda meses y quizá la malbarates).' },
+  { tag: 'Fácil 3 · $10', value: 10, q: 'Dame un ejemplo de <b>renta fija</b> y uno de <b>renta variable</b>.', a: '<b>Renta fija:</b> CETES (sabes cuánto y cuándo recibes). <b>Renta variable:</b> acciones, ETF, commodities o criptomonedas (el monto depende del mercado).' },
+  { tag: 'Difícil 1 · $20', value: 20, hard: 1, q: 'Una tiendita <b>vale $100</b> y el señor Mercado te la ofrece en <b>$70</b>. ¿Qué te dice eso y qué harías?', a: '<b>Precio no es valor.</b> El precio está por debajo del valor: si tu análisis es correcto, es momento de <b>comprar</b>. El ánimo del señor Mercado no decide por ti: a $140 le vendes, a $100 lo ignoras.' },
+  { tag: 'Difícil 2 · $20', value: 20, hard: 1, q: 'Tienes <b>$1,000 tuyos</b> y <b>$9,000 prestados</b> (10×). El precio <b>baja 10 %</b>. ¿Qué le pasa a tu dinero?', a: 'La posición de $10,000 pierde $1,000: <b>pierdes todo tu capital (−100 %)</b>. El apalancamiento multiplica las ganancias… y las pérdidas, por igual.' },
+  { tag: 'Difícil 3 · $20', value: 20, hard: 1, q: '<b>$1,000</b> al <b>10 % anual</b> durante <b>2 años</b>: ¿cuánto tienes con interés <b>compuesto</b> y cuánto con interés <b>simple</b>?', a: '<b>Compuesto:</b> $1,000 × 1.10 × 1.10 = <b>$1,210</b> (la curva). <b>Simple:</b> $1,000 + 2 × $100 = <b>$1,200</b> (la recta). La diferencia crece cada año.' },
+];
+const card = (o) => `<div class="dyn-case"><h4>${o.name}</h4><div class="who">${o.who}</div><p>${o.story}</p><dl><dt>Objetivo</dt><dd>${o.goal}</dd><dt>Plazo</dt><dd>${o.term}</dd><dt>Si baja 20 %…</dt><dd>${o.drop}</dd><dt>Liquidez</dt><dd>${o.liq}</dd></dl>
+  <div class="dyn-row"><button class="dyn-b ghost small" data-k="showhint">Ver sugerencia del instructor</button></div>
+  <div class="hint"><b>Perfil ${o.profile}.</b><br><b>Sí:</b> ${o.yes}<br><b>No:</b> ${o.no}</div></div>`;
+export const ASESOR = [
+  { name: 'Doña Carmen', who: '68 años · jubilada', story: 'Vive de su pensión y tiene $300,000 ahorrados. Quiere que su dinero no pierda contra la inflación y sacar una parte cada mes.', goal: 'Cuidar su ahorro y tener un ingreso extra', term: '1 a 3 años', drop: 'Se angustia y no duerme; vendería todo', liq: 'Alta: necesita sacar dinero cada mes', profile: 'conservador', yes: 'CETES y UDIBONOS (protegen contra la inflación); una parte pequeña en deuda corporativa de alta calificación.', no: 'Criptomonedas (volatilidad extrema), Forex (movimientos rápidos y apalancamiento) y acciones individuales (pueden caer justo cuando necesite el dinero).' },
+  { name: 'Luis', who: '34 años · empleado', story: 'Está juntando el enganche de su casa para dentro de 18 meses. Ya tiene $150,000 y no puede arriesgar esa meta.', goal: 'Enganche de una casa', term: '18 meses', drop: 'Sería un problema: perdería el enganche', liq: 'Media: lo usará en una fecha fija', profile: 'conservador (por su meta y su plazo corto)', yes: 'CETES a plazos que coincidan con su fecha, Bonos M o UDIBONOS de corto plazo y fondos de deuda gubernamental.', no: 'Acciones, commodities y criptomonedas: en 18 meses una caída puede no recuperarse.' },
+  { name: 'Sofía', who: '22 años · estudiante', story: 'Tiene su primer trabajo de medio tiempo y un fondo de emergencia de $12,000. Es su único ahorro y nunca ha invertido.', goal: 'Tener su colchón disponible', term: 'Cualquier día puede necesitarlo', drop: 'No lo soportaría: es su emergencia', liq: 'Muy alta', profile: 'conservador (es su fondo de emergencia)', yes: 'CETES de corto plazo y un fondo de deuda con liquidez diaria.', no: 'Criptomonedas, Forex y FIBRAS: el precio puede bajar justo cuando necesite el dinero.' },
+  { name: 'Andrés', who: '40 años · contador', story: 'Tiene ingresos estables y quiere complementar su retiro dentro de 15 años. Acepta bajas temporales si a largo plazo crece.', goal: 'Complementar su retiro', term: '15 años', drop: 'Le incomoda, pero espera', liq: 'Baja', profile: 'moderado', yes: 'Fondos indexados o ETF amplios (S&P 500, IPC) como base, deuda gubernamental para equilibrar y una parte en FIBRAS.', no: 'Criptomonedas como base, Forex apalancado y concentrarse en una sola acción.' },
+  { name: 'Mariana', who: '31 años · diseñadora independiente', story: 'Sus ingresos cambian cada mes. Quiere hacer crecer $80,000 en 5 a 7 años para abrir su estudio y prefiere no ver caídas de más de 10 a 15 %.', goal: 'Abrir su propio estudio', term: '5 a 7 años', drop: 'Se preocupa; aguanta bajas moderadas', liq: 'Media: sus ingresos son variables', profile: 'moderado', yes: 'Un colchón en CETES (por sus ingresos variables), ETF diversificados y deuda corporativa de buena calificación.', no: 'Criptomonedas, commodities especulativos (como el petróleo) y Forex.' },
+  { name: 'Don Roberto', who: '55 años · dueño de una ferretería', story: 'Quiere un ingreso extra periódico sin tener que vender sus inversiones. Piensa en un horizonte de 10 años.', goal: 'Recibir rentas o cupones', term: '10 años', drop: 'Lo tolera si sigue recibiendo su ingreso', liq: 'Media', profile: 'moderado', yes: 'FIBRAS (reparten la mayor parte de su resultado), Bonos M con cupón y ETF de dividendos.', no: 'Criptomonedas, Forex y acciones de alto crecimiento sin dividendos como base.' },
+  { name: 'Diego', who: '26 años · ingeniero de software', story: 'No tiene deudas y ya completó su fondo de emergencia. Invierte pensando en 20 años o más y no le quita el sueño ver su portafolio caer 30 % en un año.', goal: 'Hacer crecer su patrimonio', term: '20 años o más', drop: 'Lo ve como oportunidad para comprar más', liq: 'Baja', profile: 'de mayor tolerancia al riesgo', yes: 'ETF y fondos indexados de acciones como base, acciones individuales que entienda y una parte pequeña en criptomonedas.', no: 'Forex o futuros apalancados sin experiencia, poner todo en una sola criptomoneda y dejar todo en CETES (no aprovecha su horizonte).' },
+  { name: 'Valeria', who: '29 años · emprendedora', story: 'Tiene ingresos altos, estudia los mercados por gusto y le apasiona la tecnología. Su fondo de emergencia está aparte.', goal: 'Crecimiento alto', term: '10 años o más', drop: 'Mantiene la calma y revisa su análisis', liq: 'Baja', profile: 'de mayor tolerancia al riesgo', yes: 'Acciones individuales (diversificadas, no solo tecnología), ETF sectoriales y una porción pequeña de criptomonedas.', no: 'Concentrar todo en un solo activo; Forex o futuros apalancados si no los domina; usar dinero que necesitará pronto.' },
+  { name: 'Ernesto', who: '45 años · empresario', story: 'Tiene un patrimonio de $5,000,000, la mayor parte en bienes raíces. Busca una parte de alto crecimiento con dinero que no necesitará en 10 años.', goal: 'Una parte de su dinero en alto crecimiento', term: '10 años o más', drop: 'Lo acepta con esa parte', liq: 'Baja', profile: 'de mayor tolerancia al riesgo (solo con esa parte)', yes: 'Acciones individuales, commodities como el oro (cobertura) y una porción de criptomonedas.', no: 'Apalancarse con su patrimonio principal (Forex, futuros) y más FIBRAS: ya está concentrado en bienes raíces.' },
+];
+export const DYN_SETS = {
+  asesor: { title: 'Ruleta de casos · Asesor por un día', items: ASESOR.map((o) => ({ label: o.name, html: card(o) })) },
+};

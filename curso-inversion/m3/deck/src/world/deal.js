@@ -1,7 +1,7 @@
 // Set «deal»: prestar dinero. Tú (izquierda) ↔ Gobierno o Empresa (derecha).
 // S.who: 0 gobierno · 1 empresa · S.give: el capital viaja · S.cert: regresa el título · S.cal: pasa el tiempo (0..4)
 // S.back: regresa capital + rendimiento · S.coupon: cupones periódicos · S.income: la tiendita genera ingresos (empresa).
-import { THREE, makeSet, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 import { miniValu } from './valuModel.js';
 import { govBuilding, tower, shops, certificate, coinStack, coin, FT, FS } from './props.js';
 
@@ -13,6 +13,7 @@ export function makeDeal() {
   const set = makeSet('deal', { fov: 32, shadow: 12, key: 1.8, keyPos: [4, 13, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 9, dist: 22, tx: 0, ty: 2.6, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { who: 0, give: 0, cert: 0, cal: 0, back: 0, coupon: 0, income: 0, path: 0, calOn: 0 });
   const sc = set.scene;
+  nightSpot(set, -5.2, 0.6, { r: 3.2, h: 11 }); nightSpot(set, 5.0, 0.2, { r: 3.6, h: 11 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), std('#f3f6f9', { roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
   const plat = (x, col) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.7, 0.22, 64), phys('#ffffff', { roughness: 0.3, clearcoat: 0.6 })); p.position.set(x, 0.11, 0); p.receiveShadow = true; sc.add(p); const r = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.05, 8, 64), std(col, { emissive: col, emissiveIntensity: 0.8 })); r.rotation.x = Math.PI / 2; r.position.set(x, 0.23, 0); sc.add(r); };
   plat(A.x, '#24C5CB'); plat(B.x + 0.2, '#3FA9F5');

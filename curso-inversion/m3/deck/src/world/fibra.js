@@ -2,7 +2,7 @@
 // Modo ciudad (S.mode 0): S.fid fideicomiso · S.wall separación · S.bld inmuebles · S.rent rentas · S.cbfi certificado → tú
 //   S.pay distribuciones · S.you tú visible · S.px cambio de precio (−1..1) · S.hotel · S.h0..h3 focos (nave, oficinas, locales, hotel)
 // Modo división (S.mode 1): S.whole inmueble completo · S.solo tú solo · S.split se divide · S.share certificados a muchos · S.trust fideicomiso
-import { THREE, makeSet, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 import { miniValu } from './valuModel.js';
 import { tower, warehouse, shops, certificate, coin, FT, FS } from './props.js';
 
@@ -15,6 +15,7 @@ export function makeFibra() {
   const set = makeSet('fibra', { fov: 32, shadow: 14, key: 1.8, keyPos: [4, 13, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 10, dist: 26, tx: 0, ty: 2.4, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { mode: 0, fid: 0, wall: 0, bld: 0, rent: 0, cbfi: 0, pay: 0, you: 1, px: 0, hotel: 0, h0: 0, h1: 0, h2: 0, h3: 0, whole: 0, solo: 0, split: 0, share: 0, trust: 0 });
   const sc = set.scene;
+  nightSpot(set, -5.6, 0, { r: 4.6, h: 12, k: 0.75 }); nightSpot(set, 1.2, 0, { r: 2.8, h: 11 }); nightSpot(set, 6.6, 0.6, { r: 2.2, h: 9, k: 0.8 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 44), std('#f3f5f2', { roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
 
   // ---------- modo ciudad ----------

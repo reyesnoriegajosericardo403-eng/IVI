@@ -5,5 +5,6 @@ import * as B from './b.js';
 import * as C from './c.js';
 import * as D from './d.js';
 import * as E from './e.js';
-const all = { ...A.default, ...B.default, ...C.default, ...D.default, ...E.default };
+import * as F from './f.js';
+const all = { ...A.default, ...B.default, ...C.default, ...D.default, ...E.default, ...F.default };
 export const MODULES = Object.fromEntries(SLIDES.map((s) => [s.id, all[s.id] || { build: generic }]));

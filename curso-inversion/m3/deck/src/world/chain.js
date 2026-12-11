@@ -9,6 +9,7 @@ export function makeChain() {
   const set = makeSet('chain', { fov: 32, shadow: 10, key: 1.4, keyPos: [4, 13, 9], hemi: 0.6, sky: '#3d2f6b', ground: '#0e1024', rim: 1.6, S: { az: 0, el: 9, dist: 24, tx: 0, ty: 2.6, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { blocks: 0, txn: 0, link: 0, tamper: 0, net: 0, bank: 1, bankOn: 0, u0: 0, u1: 0, u2: 0, dim: 0 });
   const sc = set.scene;
+  set.noNight = true;
   const gT = canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#0d1026'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,110,255,.22)'; c.lineWidth = 2; for (let i = 0; i <= 16; i++) { c.beginPath(); c.moveTo(i * 32, 0); c.lineTo(i * 32, h); c.stroke(); c.beginPath(); c.moveTo(0, i * 32); c.lineTo(w, i * 32); c.stroke(); } });
   gT.wrapS = gT.wrapT = THREE.RepeatWrapping; gT.repeat.set(8, 4);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), new THREE.MeshStandardMaterial({ map: gT, roughness: 0.4, metalness: 0.3 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);

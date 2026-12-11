@@ -15,7 +15,7 @@ CÓMO ABRIRLA
   muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
 
 CÓMO SE MANEJA
-  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 183)
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 195)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
   Clic en VALU ...................... VALU reacciona (no avanza)
@@ -26,6 +26,9 @@ CÓMO SE MANEJA
   D / L / Esc ....................... lápiz / foco de luz / borrar
   G ................................. menú de capítulos
   Q ................................. calidad ligera (si la computadora va lenta)
+  R ................................. ruleta de alumnos (Espacio la gira; «Editar lista» para pegar tu grupo)
+  M ................................. marcador de participaciones ($ y puntos; $15 = 2 pts)
+  T ................................. temporizador (se arrastra de su barra; se minimiza)
   ? ................................. ayuda
 
 EL HILO: «LA GALERÍA DEL RIESGO, DEL HIELO AL FUEGO»
@@ -42,6 +45,21 @@ las mismas cinco preguntas: ① ¿Qué es?  ② ¿Cómo funciona?  ③ ¿De dón
   8. Forex (3/5) ................. una moneda por otra; el ejemplo de una importación desde México.
   9. Criptomonedas (5/5) ......... activos digitales sobre blockchain.
   Cierre ......................... la galería completa (riesgo, cómo te paga, facilidad para vender) y fuentes.
+
+RITMO DE CINE
+Las vitrinas alternan día y noche: noche en deuda gubernamental (azul hielo), fondos indexados (verde azulado),
+FIBRAS (ciudad de noche), commodities (ámbar) y cripto (morado); día en corporativa, ETF, acciones y Forex. Cada
+portada entra con barrido de luz, franjas de cine y el número de la vitrina.
+
+DINÁMICAS EN VIVO (de la guía del instructor)
+- Preguntas de campeón (después del mapa): 3 fáciles × $10 y 3 difíciles × $20 sobre el M2, con «Ver respuesta»,
+  ruleta para elegir quién responde y botón para sumar al marcador.
+- Asesor por un día (después de «La galería completa»): ruleta de casos con 9 personas ficticias (3 conservadoras,
+  3 moderadas, 3 de mayor tolerancia), temporizadores de 2 y 5 min, «Ver sugerencia del instructor», $15 por
+  presentador (máx. $90).
+- Tarea «Mi radiografía financiera» (antes del FIN): presupuesto semanal y balance personal para el Módulo 4.
+Los botones de las dinámicas no avanzan la presentación. La lista de alumnos y el marcador se guardan en el
+navegador de esa computadora.
 
 ANTES DE LA CLASE
 Revisa la lista «Datos para revisar antes de la clase» al final del PDF (niveles orientativos, cifras ilustrativas,

@@ -2,7 +2,7 @@
 // (portada de vitrina, museo de la historia y balanza de «qué me da / qué arriesgo»).
 import { ml, icon } from '../ui.js';
 import { THREE, camRig } from '../world/kit.js';
-import { STUDY, CHAPTERS } from '../content.js';
+import { STUDY, CHAPTERS, SLIDES } from '../content.js';
 import { GX, GZ, levelHTML } from '../world/gallery.js';
 import { NAMES, LEVELS, RISK } from '../world/props.js';
 import { STORIES, STORY_KEYS, MX } from '../world/museum.js';
@@ -18,9 +18,21 @@ export const PAL = {
   museum: ['#faf6f0', '#efe3d2', '#ffffff', '#efe6d9'],
   gallery: ['#f7fbff', '#e6f2fb', '#fff7f1', '#fde9dd'],
   crypto: ['#0e1024', '#2a1a48', '#06070f', '#3d1c22'],
+  // noches de cine por capítulo (alternan con los de día)
+  n0: ['#071a33', '#123f70', '#030c18', '#0d2a52'],
+  n1: ['#05191c', '#0f4d52', '#020d10', '#0b3a44'],
+  n2: ['#0d0b20', '#2c2050', '#06050f', '#3e2645'],
+  n3: ['#160c05', '#4d2c10', '#0a0502', '#3c1d0c'],
+  n4: ['#0e1024', '#2a1a48', '#06070f', '#3d1c22'],
   sea: ['#eaf6fb', '#bfe3f2', '#fdf6e6', '#cfe9f5'],
 };
-export const THEME = { navy: 'dark', night: 'dark', crypto: 'dark' };
+export const THEME = { navy: 'dark', night: 'dark', crypto: 'dark', n0: 'dark', n1: 'dark', n2: 'dark', n3: 'dark', n4: 'dark' };
+// Capítulos de noche (alternan con los de día): capítulo → tono de noche (ver NIGHTS en world/kit.js)
+export const NIGHT_CH = { 1: 0, 3: 1, 5: 2, 7: 3, 9: 4 };
+// Partículas de cada capítulo
+export const FXCH = { 0: { dust: 0.45 }, 1: { frost: 1 }, 2: { dust: 0.75 }, 3: { bubbles: 0.9 }, 4: { dust: 0.75 }, 5: { bokeh: 1 }, 6: { dust: 0.75 }, 7: { embers: 1 }, 8: { dust: 0.75 }, 9: { sparks: 1 }, 10: { dust: 0.45 } };
+export const chOf = (id) => { const S = SLIDES.find((x) => x.id === id); return S ? S.ch : 0; };
+export const nightOf = (id) => NIGHT_CH[chOf(id)] ?? -1;
 export const themeOf = (p) => THEME[p] || 'light';
 
 export function useSets(ctx, t, names, d = 0.8) {
@@ -90,14 +102,21 @@ export const qk = (n, name) => `${Q[n - 1]} · ${name}`;
 const VS = { on: 1, point: 0, think: 0, hold: 0, carry: 0, hoodie: 0, phones: 0, sit: 0, hardhat: 0, jacket: 0, shieldH: 0, coinH: 0, arrowH: 0, basket: 0, fill: 0, brow: 0, lupa: 0, chef: 0, tie: 0, lookX: 0, lookY: 0, follow: 1 };
 // Arranque común de una escena: fondo, título, set, glosario «i» y VALU en su esquina.
 export function open(ctx, t, o) {
-  const pal = o.pal || 'white', dark = themeOf(pal) === 'dark';
-  const el = ctx.scene(o.id, (dark ? '' : 'light ') + 'cz ' + (o.cls || ''));
+  const nh = o.night ?? nightOf(o.id);
+  let pal = o.pal || 'white';
+  if (nh >= 0 && themeOf(pal) !== 'dark') pal = 'n' + nh;
+  const dark = themeOf(pal) === 'dark';
+  const el = ctx.scene(o.id, (dark ? '' : 'light ') + (nh >= 0 ? 'night ' : '') + 'cz ' + (o.cls || ''));
+  // día / noche del set y de la capa de cine
+  for (const n of o.sets || []) { const s = ctx.sets[n]; if (!s) continue; ctx.M.set(s.S, { nightHue: Math.max(0, nh) }, t); ctx.M.to(s.S, { night: nh >= 0 ? 1 : 0, duration: 1.0, ease: 'inout' }, t + 0.05); }
+  ctx.nightAt(t + 0.3, nh >= 0);
+  ctx.fxTo(t + 0.3, o.fx || FXCH[chOf(o.id)] || {}, 1.6);
   const top = PAL[pal][0], rgb = [1, 3, 5].map((i) => parseInt(top.slice(i, i + 2), 16)).join(',');
   const st = STUDY[o.id];
   el.innerHTML = (o.noScrim ? '' : `<div class="topscrim" style="background:linear-gradient(180deg,rgba(${rgb},.92) 0%,rgba(${rgb},.72) 45%,rgba(${rgb},0) 100%)"></div>`) +
     (o.title ? titleHTML(o.title, { kick: o.kick }) : '') + (o.html || '') + (st && st.terms ? fichaHTML(o.id, 'Glosario', st.terms) : '');
   ctx.valu.unsay(t);
-  if (o.curtain) ctx.curtain(t, o.curtain, 0.35, 0.15, 0.7);
+  if (o.curtain) ctx.curtain(t, nh >= 0 ? '#040a12' : o.curtain, 0.35, 0.15, 0.7);
   ctx.palette(t + 0.2, PAL[pal], 1.0);
   ctx.themeAt(t + 0.3, dark ? 'dark' : 'light');
   if (o.camFrom && o.sets && o.sets[0]) cam(ctx, o.sets[0], t, o.camFrom, 0.01);
@@ -115,15 +134,23 @@ const SUB = ['Le prestas al gobierno', 'Le prestas a una empresa', 'Un fondo que
 const QUAL = ['Muy bajo', 'Bajo a moderado', 'Bajo · según su contenido', 'Depende de su contenido', 'Moderado', 'Moderado a alto', 'Moderado', 'Moderado a alto', 'Muy alto'];
 export const camPed = (i, o = {}) => ({ az: o.az ?? -8, el: o.el ?? 9, dist: o.dist ?? 13, tx: GX(i), ty: o.ty ?? 2.3, tz: GZ(i), shift: o.shift ?? 470 });
 export function coverScene(ctx, t, id, i) {
-  const col = RISK[i], lvl = LEVELS[i];
-  const html = `<div class="card glass cc vcover" style="left:96px;top:200px;width:860px;--cc:${col}">
+  const col = RISK[i], lvl = LEVELS[i], nh = nightOf(id);
+  // cortinilla del color del capítulo; la escena cambia mientras la banda cubre la pantalla
+  ctx.wipe(t, nh >= 0 ? '#06121f' : col);
+  t += 0.45;
+  ctx.letterbox(t + 0.2, 1, 0.9);
+  const html = `<div class="vnum" style="--cc:${col}"><small>Vitrina</small>${i + 1}</div><div class="card glass cc vcover" style="left:96px;top:200px;width:860px;--cc:${col}"><i class="sweep"></i>
       <div class="vk">Vitrina ${i + 1} de 9</div>
       <h2 class="t-display">${ml(NAMES[i])}</h2>
       <p class="vsub">${SUB[i]}</p>
       <div class="vlvl">${levelHTML(lvl, 54)}<div><b>${lvl} de 5 · ${QUAL[i]}</b><small>Riesgo orientativo</small></div></div>
       <div class="vq">${Q.map((q) => `<span class="chip">${q}</span>`).join('')}</div></div>`;
-  const { el } = open(ctx, t, { id, pal: 'gallery', sets: ['gallery'], html, noScrim: true, curtain: i === 0 ? '#ffffff' : null });
-  const card = el.querySelector('.vcover');
+  const { el } = open(ctx, t, { id, pal: 'gallery', sets: ['gallery'], html, noScrim: true });
+  const card = el.querySelector('.vcover'), num = el.querySelector('.vnum');
+  // número gigante: entra, respira y se va cuando llega la tarjeta
+  ctx.M.fromTo(num, { autoAlpha: 0, scale: 1.35, x: 120, filter: 'blur(14px)' }, { autoAlpha: 0.95, scale: 1, x: 0, filter: 'blur(0px)', duration: 1.1, ease: 'out', immediateRender: false }, t + 0.45);
+  ctx.M.to(num, { autoAlpha: 0, scale: 0.92, x: -60, filter: 'blur(8px)', duration: 0.7, ease: 'inout' }, t + 1.7);
+  ctx.M.fromTo(card.querySelector('.sweep'), { '--sx': '-140%' }, { '--sx': '420%', duration: 1.5, ease: 'inout', immediateRender: false }, t + 2.5);
   const G = ctx.sets.gallery;
   // desde la vista anterior: se aleja y vuela a la vitrina
   setS(ctx, 'gallery', t, { hl: -1, snow: 0.5, ember: 0.5 }, 0.4);
@@ -144,7 +171,9 @@ export function coverScene(ctx, t, id, i) {
   ctx.sfx(t + 0.3, 'whoosh');
   ctx.valu.set(t + 2.4, { lookX: -0.5, lookY: 0.2, follow: 0 }, 0.6);
   ctx.valu.act(t + 3.2, i === 8 ? 'shake' : 'nod', 1.0);
-  return ctx.stop(t + 4.6);
+  const end = ctx.stop(t + 4.6);
+  ctx.letterbox(end + 0.05, 0, 0.7);
+  return end;
 }
 
 // ---------- Museo de la historia ----------

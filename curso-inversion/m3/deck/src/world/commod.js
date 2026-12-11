@@ -2,7 +2,7 @@
 // Modo 0 (lógica): S.items · S.sacks · S.std estándar · S.swap intercambio · S.sup oferta · S.dem demanda · S.price
 // Modo 1 (cosecha → contrato): S.farm · S.unc incertidumbre · S.deal contrato · S.lock precio pactado
 // Modo 2 (familias): S.f0 metales · S.f1 energéticos · S.f2 agrícolas
-import { THREE, makeSet, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, canvasTex, roundRectPath, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 import { miniValu } from './valuModel.js';
 import { ingot, barrel, wheat, sack, corn, coin, certificate, tower, FT, FS } from './props.js';
 
@@ -27,6 +27,7 @@ export function makeCommod() {
   const set = makeSet('commod', { fov: 32, shadow: 12, key: 1.8, keyPos: [4, 13, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 10, dist: 24, tx: 0, ty: 2.4, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { mode: 0, items: 0, sacks: 0, std: 0, swap: 0, sup: 0, dem: 0, price: 0, farm: 0, unc: 0, deal: 0, lock: 0, f0: 0, f1: 0, f2: 0 });
   const sc = set.scene;
+  nightSpot(set, 0, 0, { r: 3.4, h: 11 }); nightSpot(set, -6.4, 0.2, { r: 2.6, h: 10, k: 0.75 }); nightSpot(set, 6.4, 0.2, { r: 2.6, h: 10, k: 0.75 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), std('#f5f3ef', { roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
   const plat = (par, x, z, r, col) => { const g = new THREE.Group(); const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r + 0.1, 0.22, 64), phys('#ffffff', { roughness: 0.3, clearcoat: 0.6 })); p.position.y = 0.11; p.receiveShadow = true; g.add(p); const ring = new THREE.Mesh(new THREE.TorusGeometry(r + 0.02, 0.05, 8, 64), std(col, { emissive: col, emissiveIntensity: 0.8 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.23; g.add(ring); g.position.set(x, 0, z); par.add(g); return g; };
 

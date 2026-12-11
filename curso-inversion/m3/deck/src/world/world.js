@@ -1,5 +1,5 @@
 // Mundo 3D compartido: un renderer, fondo shader (mesh gradient) y sets que se dibujan en orden.
-import { THREE, camRig, applyFade, updateLabels, clamp } from './kit.js';
+import { THREE, camRig, applyFade, applyNight, updateLabels, clamp } from './kit.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const hex3 = (h) => { const n = parseInt(h.replace('#', ''), 16); return new THREE.Vector3(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); };
@@ -79,6 +79,7 @@ export function createWorld(canvas) {
         if (s.update) s.update(time, drag);
         camRig(s, time, drag);
         applyFade(s);
+        applyNight(s);
         updateLabels(s);
         if (s.S.fade <= 0.002) continue;
         renderer.clearDepth();

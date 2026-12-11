@@ -10,6 +10,9 @@ import { createValu } from './valu.js';
 import { makeSets } from './world/sets.js';
 import { MODULES } from './slides/index.js';
 import { presenterMode } from './presenter.js';
+import { createFX, FX_KEYS } from './fx.js';
+import { createDinamicas } from '../../../shared/dinamicas.js';
+import { DYN_SETS } from './content.js';
 
 gsap.registerPlugin(CustomEase);
 CustomEase.create('out', '0.23,1,0.32,1');
@@ -44,6 +47,15 @@ function boot() {
   const sets = makeSets();
   if (world) Object.values(sets).filter((s) => s.scene).forEach((s) => world.add(s));
   const V = valu ? valu.S : { on: 0, x: 0, y: 0, h: 1 };
+  // Capa de cine: partículas, cortinilla y barras de cinemascope
+  const fx = createFX($('#fx'));
+  if (REDUCE) fx.enabled = false;
+  const wipeEl = h('div', '', '<i></i>', { id: 'wipe', 'aria-hidden': 'true' }); stage.appendChild(wipeEl);
+  const lbox = h('div', '', '<i class="lb-t"></i><i class="lb-b"></i>', { id: 'lbox', 'aria-hidden': 'true' }); stage.appendChild(lbox);
+  gsap.set(wipeEl.firstChild, { x: -3500, skewX: -12 });
+  // Dinámicas en vivo (ruleta R, marcador M, temporizador T)
+  const D = createDinamicas({ stage, module: 'M3 · Instrumentos', sfx, budget: 180, value: 15 });
+  for (const [k, v] of Object.entries(DYN_SETS || {})) D.register(k, v.title, v.items);
 
   // ---------- Línea de tiempo maestra ----------
   const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
@@ -102,6 +114,19 @@ function boot() {
       M.to(c, { opacity: 0, duration: dOut, ease: 'inout' }, t + dIn + hold);
       return t + dIn + hold * 0.5; // instante para cambiar de set
     },
+    // ---- capa de cine ----
+    fxTo(t, o = {}, d = 1.4) { const to = {}; for (const k of FX_KEYS) to[k] = o[k] || 0; M.to(fx.S, { ...to, duration: d, ease: 'inout' }, t); },
+    nightAt(t, on) { const v = on ? '1' : '0'; if (ctx.night === v) return; M.set(stage, { attr: { 'data-night': v } }, t); ctx.night = v; },
+    wipe(t, color = '#1A84C4') {
+      const band = wipeEl.firstChild;
+      M.set(wipeEl, { autoAlpha: 1, '--wc': color }, t);
+      M.fromTo(band, { x: -3500 }, { x: -640, duration: 0.5, ease: 'power3.out', immediateRender: false }, t);
+      M.to(band, { x: 2200, duration: 0.6, ease: 'power2.in' }, t + 0.95);
+      M.set(wipeEl, { autoAlpha: 0 }, t + 1.56);
+      ctx.sfx(t, 'whoosh');
+      return t + 0.5;
+    },
+    letterbox(t, on, d = 0.8) { M.to(lbox.children, { height: on ? 92 : 0, duration: d, ease: 'inout' }, t); },
     hint(t, on, text = 'Arrastra para girar') {
       const el = $('#hint');
       if (on) { M.call(() => { el.innerHTML = icon('drag', 28) + text; }, null, t); M.to(el, { opacity: 1, duration: 0.6 }, t); }
@@ -174,6 +199,7 @@ function boot() {
     history.replaceState(null, '', '#p' + idx);
     if (chan) chan.postMessage({ type: 'state', idx, slide: st.slide, step: st.step, total: stops.length });
     closeFichas();
+    if (st.slide !== arrived._slide) { arrived._slide = st.slide; D.onSlide(); }
   }
   function go(i, isFast) {
     i = Math.max(0, Math.min(stops.length - 1, i));
@@ -205,8 +231,8 @@ function boot() {
     <dt>Arrastrar</dt><dd>Girar la escena 3D o a VALU</dd><dt>Clic en VALU</dt><dd>VALU reacciona (no avanza)</dd>
     <dt>N</dt><dd>Notas del presentador</dd><dt>P</dt><dd>Ventana del presentador</dd><dt>F</dt><dd>Pantalla completa</dd>
     <dt>S</dt><dd>Sonido (apagado al inicio)</dd><dt>D · L</dt><dd>Lápiz · Foco de luz (Esc borra)</dd>
-    <dt>G</dt><dd>Menú de capítulos</dd><dt>Q</dt><dd>Calidad alta / ligera</dd><dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
-  menu.innerHTML = '<h2>Capítulos</h2>' + SLIDES.map((S, i) => [S, i]).filter(([S]) => ['s01', 's02', 's03', 's08', 's13', 's14', 's15', 's17', 's22', 's28', 's33', 's37', 's42', 's47', 's52', 's53'].includes(S.id)).map(([S, i]) => `<button data-go="${stops.findIndex((s) => s.slide === i)}"><span>${i + 1}</span>${S.title}</button>`).join('');
+    <dt>G</dt><dd>Menú de capítulos</dd><dt>Q</dt><dd>Calidad alta / ligera</dd>${D.helpHTML}<dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
+  menu.innerHTML = '<h2>Capítulos</h2>' + SLIDES.map((S, i) => [S, i]).filter(([S]) => ['s01', 's02', 'd01', 's03', 's08', 's13', 's14', 's15', 's17', 's22', 's28', 's33', 's37', 's42', 's47', 's52', 'd02', 'd03', 's53'].includes(S.id)).map(([S, i]) => `<button data-go="${stops.findIndex((s) => s.slide === i)}"><span>${i + 1}</span>${S.title}</button>`).join('');
   menu.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { menu.hidden = true; go(+b.dataset.go, true); } });
   const toggle = (el) => { el.hidden = !el.hidden; };
   function toast(msg) { const tt = $('#toast'); tt.textContent = msg; tt.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => tt.classList.remove('on'), 1600); }
@@ -287,6 +313,7 @@ function boot() {
   addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 
   addEventListener('keydown', (e) => {
+    if (D.key(e)) return;
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
     if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; }
     const k = e.key;
@@ -317,6 +344,7 @@ function boot() {
     const time = frozen ?? (now - t0) / 1000;
     if (world) world.render(time);
     if (valu) { valu.update(time); valu.render(); }
+    fx.render(time);
     ink.draw();
     // gobernador de calidad (U9): primeros 90 cuadros
     if (!governed && !renderMode) {
@@ -331,7 +359,7 @@ function boot() {
   if (document.fonts) document.fonts.load('700 40px "InValue Titulos"').then(() => document.fonts.load('700 40px Comfortaa')).then(() => Promise.all(['600 40px Fraunces', 'italic 500 40px Fraunces', '700 40px "Open Sans"', '400 40px "Open Sans"'].map((f) => document.fonts.load(f)))).then(() => redrawTextures()).catch(() => {});
 
   // ---------- QA / depuración ----------
-  Object.assign(window, { __M: M, __stops: stops, __go: go, __world: world, __valu: valu, __slideStart: slideStart, __sets: sets });
+  Object.assign(window, { __D: D, __fx: fx, __M: M, __stops: stops, __go: go, __world: world, __valu: valu, __slideStart: slideStart, __sets: sets });
   Object.defineProperty(window, '__idx', { get: () => idx, configurable: true });
   if (renderMode && params.has('t')) { M.time(+params.get('t'), true); }
   const m = location.hash.match(/#p(\d+)/);

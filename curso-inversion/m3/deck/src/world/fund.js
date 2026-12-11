@@ -1,6 +1,6 @@
 // Set «fund»: el fondo de inversión como una gran pecera. Inversionistas aportan, la administradora arma la cartera,
 // regresan participaciones. S.pour · S.fill · S.mix · S.admin · S.part · S.fee
-import { THREE, makeSet, std, phys, clamp, smooth, back, addLabel } from './kit.js';
+import { THREE, makeSet, nightSpot, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 import { miniValu, magnifier } from './valuModel.js';
 import { fishbowl, coin, certificate, tower, coinStack, ticket } from './props.js';
 
@@ -12,6 +12,7 @@ export function makeFund() {
   const set = makeSet('fund', { fov: 32, shadow: 12, key: 1.8, keyPos: [4, 13, 9], hemi: 1.1, sky: '#ffffff', ground: '#c9d6e0', rim: 1.0, S: { az: 0, el: 9, dist: 24, tx: -1.5, ty: 2.6, drift: 0.6 }, dragK: 0.35 });
   const S = set.S; Object.assign(S, { pour: 0, fill: 0, mix: 0, admin: 0, part: 0, fee: 0, inv: 1 });
   const sc = set.scene;
+  nightSpot(set, 0, 0, { r: 3.4, h: 11 }); nightSpot(set, -6.4, 1.8, { r: 3.2, h: 10, k: 0.8 }); nightSpot(set, 5.3, 0.4, { r: 2.6, h: 10, k: 0.8 });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 40), std('#f1f6f8', { roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
   const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 0.5, 48), phys('#ffffff', { roughness: 0.3, clearcoat: 0.6 })); ped.position.y = 0.25; ped.castShadow = true; sc.add(ped);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.05, 8, 48), std('#1E9FB0', { emissive: '#1E9FB0', emissiveIntensity: 0.9 })); ring.rotation.x = Math.PI / 2; ring.position.y = 0.5; sc.add(ring);
