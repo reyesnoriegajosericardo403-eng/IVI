@@ -7,7 +7,7 @@ compartas desde la página).
 | Módulo | Presentación | Enlace (versión más reciente) | Archivo offline | Última actualización |
 |---|---|---|---|---|
 | 1 | Introducción al mercado de valores · «Inversión en bolsa, primera clase» | https://claude.ai/artifact/KYzZpQjb4Toj9TFvZXxjFw | `curso-inversion/m1/documentos/InValue-M1-Introduccion.html` (y el zip `InValue-M1-Entrega.zip`) | 2026-12-10 · v2 |
-| 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-10 · v1 |
+| 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-11 · v2 |
 
 ## Datos técnicos (para Claude)
 

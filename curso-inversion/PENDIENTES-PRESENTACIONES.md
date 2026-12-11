@@ -57,7 +57,18 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
-- (sin pendientes)
+- [x] **Rendimiento con gráfica dinámica** — tasa (%) o monto ($), recta (simple) y curva (compuesto), fórmula con
+  números en vivo, tasa y años ajustables. · dónde: «Rendimiento» · archivos: curso-inversion/m2/deck/src/slides/c.js ·
+  (agregado y resuelto 2026-12-11)
+- [x] **Liquidez y solvencia más entendible** — carrera para convertir en efectivo (efectivo, acción, oro, casa) y
+  balanza con montos ($800,000 vs. $500,000). · archivos: curso-inversion/m2/deck/src/world/liquidity.js · (resuelto 2026-12-11)
+- [x] **Ejemplo de Mr. Market** — la tiendita de $100: lunes eufórico $140 (véndele), martes asustado $70 (cómprale),
+  miércoles $100 (ignóralo). · dónde: «Precio por debajo o por encima del valor» · (resuelto 2026-12-11)
+- [x] **Apalancamiento: la tabla es el dinero** — tabla corta sobre una gráfica llega a ±10 %; se alarga 10× con la
+  parte prestada en azul y el mismo movimiento lleva la punta a ±100 %. · archivos:
+  curso-inversion/m2/deck/src/world/lever.js · (resuelto 2026-12-11)
+- [x] **Portales con sus colores** — Yahoo Finance morado, Investing.com negro con ámbar (solo nombres en texto, sin
+  logotipos). · archivos: curso-inversion/m2/deck/src/world/desk.js · (resuelto 2026-12-11)
 
 ### Contenido
 
@@ -80,6 +91,11 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Otros
 
-- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 96 paradas; probar F (pantalla completa) y Q (calidad
+- [ ] **Réplica fiel de la app de GBM con capturas reales** — toda la escena «GBM: lo que debes revisar» (seguridad,
+  enlazar cuenta bancaria, comisiones, horarios, servicios y formas de comprar) se rehará con **capturas de pantalla
+  de la aplicación** que tú tomes, para que el celular 3D se vea real y cada pantalla se explique tal como aparece.
+  Pásame las capturas (una por pantalla) y la armo. · dónde: escena 27 «GBM: lo que debes revisar» · archivos:
+  curso-inversion/m2/deck/src/world/phone.js, curso-inversion/m2/deck/src/slides/d.js · (agregado 2026-12-11)
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 99 paradas; probar F (pantalla completa) y Q (calidad
   ligera) si va lenta. · dónde: toda la presentación · archivos:
   curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html · (agregado 2026-12-10)

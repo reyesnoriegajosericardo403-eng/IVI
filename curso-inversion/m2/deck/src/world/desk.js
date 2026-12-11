@@ -5,27 +5,40 @@ import { magnifier } from './valuModel.js';
 
 const F = (w, s) => `${w} ${s}px "Open Sans"`;
 const NAMES = ['Yahoo Finance', 'Investing.com'];
+// Colores característicos de cada portal (solo colores y nombre en texto; sin logotipos).
+// Yahoo Finance: morado (#6001D2 / #7D2EFF). Investing.com: negro con amarillo ámbar (#F7B500).
+const THEME = [
+  { bar: '#6001D2', bar2: '#7D2EFF', name: '#ffffff', tab: 'rgba(255,255,255,.78)', strip: '#F1E9FF', stripTx: '#3b0a86', line: '#7D2EFF', card: '#F5F0FF', cardTx: '#5b3a91', head: '#1d0a3d', pill: '#7D2EFF', pillTx: '#fff', body: '#ffffff', dim: '#ddd0f5' },
+  { bar: '#111111', bar2: '#F7B500', name: '#ffffff', tab: 'rgba(255,255,255,.72)', strip: '#1e1e1e', stripTx: '#f2f2f2', line: '#E0A200', card: '#f6f6f6', cardTx: '#5f5f5f', head: '#111111', pill: '#F7B500', pillTx: '#111', body: '#ffffff', dim: '#dedede' },
+];
 function screenTex(i) {
+  const T = THEME[i];
   return canvasTex(768, 456, (c, w, h, k) => {
     k = k ?? 0;
     c.fillStyle = '#0b1220'; c.fillRect(0, 0, w, h);
     if (!k) { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, 'rgba(255,255,255,.10)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); return; }
-    c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h);
-    c.fillStyle = i ? '#1d2b3a' : '#24324a'; c.fillRect(0, 0, w, 70);
-    c.fillStyle = '#fff'; c.font = F(800, 34); c.fillText(NAMES[i], 26, 47);
-    c.fillStyle = 'rgba(255,255,255,.55)'; c.font = F(600, 18); ['Noticias', 'Mercados', 'Datos'].forEach((t, j) => c.fillText(t, w - 300 + j * 96, 44));
+    c.fillStyle = T.body; c.fillRect(0, 0, w, h);
+    // barra superior con el color de la marca
+    if (i === 0) { const g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, T.bar); g.addColorStop(1, T.bar2); c.fillStyle = g; } else c.fillStyle = T.bar;
+    c.fillRect(0, 0, w, 70);
+    if (i === 1) { c.fillStyle = T.bar2; c.fillRect(0, 66, w, 4); }
+    c.fillStyle = T.name; c.font = F(800, 34); c.fillText(NAMES[i], 26, 47);
+    c.fillStyle = T.tab; c.font = F(600, 18); ['Noticias', 'Mercados', 'Datos'].forEach((t, j) => c.fillText(t, w - 300 + j * 96, 44));
+    c.fillStyle = T.pill; roundRectPath(c, w - 300 - 8, 52, 92, 6, 3); c.fill();
     // cinta de cotizaciones
-    c.fillStyle = '#eef3f7'; c.fillRect(0, 70, w, 40); c.font = F(700, 17);
-    [['IPC', '+0.8%'], ['S&P 500', '+0.4%'], ['USD/MXN', '−0.2%'], ['Oro', '+1.1%']].forEach(([a, b], j) => { c.fillStyle = '#0B2236'; c.fillText(a, 22 + j * 190, 96); c.fillStyle = b[0] === '+' ? '#1f8a52' : '#c0392b'; c.fillText(b, 22 + j * 190 + c.measureText(a).width + 10, 96); });
+    c.fillStyle = T.strip; c.fillRect(0, 70, w, 40); c.font = F(700, 17);
+    [['IPC', '+0.8%'], ['S&P 500', '+0.4%'], ['USD/MXN', '−0.2%'], ['Oro', '+1.1%']].forEach(([a, b], j) => { c.fillStyle = T.stripTx; c.fillText(a, 22 + j * 190, 96); c.fillStyle = b[0] === '+' ? (i ? '#3fd07a' : '#1f8a52') : (i ? '#ff6b5e' : '#c0392b'); c.fillText(b, 22 + j * 190 + c.measureText(a).width + 10, 96); });
     // titulares
-    c.fillStyle = '#0B2236'; c.font = F(800, 26); c.fillText(i ? 'Lo que mueve hoy al mercado' : 'Resultados trimestrales: lo que debes saber', 26, 156);
-    c.fillStyle = '#c9d3dc'; for (let r = 0; r < 4; r++) { roundRectPath(c, 26, 180 + r * 30, 420 - (r % 2) * 90, 14, 7); c.fill(); }
+    c.fillStyle = T.head; c.font = F(800, 26); c.fillText(i ? 'Lo que mueve hoy al mercado' : 'Resultados trimestrales: lo que debes saber', 26, 156);
+    c.fillStyle = T.dim; for (let r = 0; r < 4; r++) { roundRectPath(c, 26, 180 + r * 30, 420 - (r % 2) * 90, 14, 7); c.fill(); }
     // mini gráfica
-    c.strokeStyle = '#e1e8ee'; c.lineWidth = 2; roundRectPath(c, 480, 140, 262, 150, 14); c.stroke();
-    c.strokeStyle = i ? '#1A84C4' : '#2E8B57'; c.lineWidth = 5; c.beginPath(); const r = prng(3 + i); let y = 250;
+    c.strokeStyle = '#e6e6ee'; c.lineWidth = 2; roundRectPath(c, 480, 140, 262, 150, 14); c.stroke();
+    c.strokeStyle = T.line; c.lineWidth = 5; c.beginPath(); const r = prng(3 + i); let y = 250;
     for (let x = 0; x <= 230; x += 10) { y = Math.max(160, Math.min(280, y - 4 + (r() - 0.5) * 26)); x ? c.lineTo(496 + x, y) : c.moveTo(496, y); } c.stroke();
     // tarjetas de datos
-    for (let j = 0; j < 3; j++) { c.fillStyle = '#f3f6f9'; roundRectPath(c, 26 + j * 245, 320, 225, 110, 16); c.fill(); c.fillStyle = '#5c7385'; c.font = F(700, 17); c.fillText(['Precio', 'Indicador', 'Empresa'][j], 44 + j * 245, 352); c.fillStyle = '#0B2236'; c.font = F(800, 30); c.fillText(['$100.05', '4.1 %', 'Datos'][j], 44 + j * 245, 396); }
+    for (let j = 0; j < 3; j++) { c.fillStyle = T.card; roundRectPath(c, 26 + j * 245, 320, 225, 110, 16); c.fill(); c.fillStyle = T.cardTx; c.font = F(700, 17); c.fillText(['Precio', 'Indicador', 'Empresa'][j], 44 + j * 245, 352); c.fillStyle = T.head; c.font = F(800, 30); c.fillText(['$100.05', '4.1 %', 'Datos'][j], 44 + j * 245, 396); }
+    // botón de acento
+    c.fillStyle = T.pill; roundRectPath(c, 608, 300, 134, 34, 17); c.fill(); c.fillStyle = T.pillTx; c.font = F(800, 16); c.fillText('Ver más', 642, 323);
   }, { key: 0 });
 }
 function monitor(i) {
@@ -72,8 +85,8 @@ export function makeDesk() {
   ring.position.set(2.3, 3.0, -0.35); ring.rotation.y = -0.14; ring.renderOrder = 3; sc.add(ring);
   sc.traverse((m) => { if (m.isMesh && m !== floor && m !== ring) m.castShadow = true; });
   top.receiveShadow = true;
-  addLabel(set, NAMES[0], () => new THREE.Vector3(-2.3, 0.85, 0.6), 'l_m0', 'light', { ay: 0 });
-  addLabel(set, `${NAMES[1]}<small>el que más usaremos</small>`, () => new THREE.Vector3(2.3, 0.85, 0.6), 'l_m1', 'light', { ay: 0 });
+  addLabel(set, `<b style="color:#6001D2">${NAMES[0]}</b>`, () => new THREE.Vector3(-2.3, 0.85, 0.6), 'l_m0', 'light', { ay: 0 });
+  addLabel(set, `<b style="color:#111">${NAMES[1]}</b><small>el que más usaremos</small>`, () => new THREE.Vector3(2.3, 0.85, 0.6), 'l_m1', 'light', { ay: 0 });
   set.spots = { left: [-2.3, 1.5, -0.6], right: [2.3, 1.5, -0.6] };
   set.update = (time) => {
     [S.m0, S.m1].forEach((v, i) => { const m = mons[i], k = v > 0.5 ? 1 : 0; if (k !== m.userData.shown) { m.userData.shown = k; m.userData.tex.userData.job.redraw(k); } m.userData.glow.intensity = 3 * clamp(v); m.scale.setScalar(1 + (Math.round(S.focus) === i ? 0.04 : 0)); });

@@ -288,6 +288,7 @@ function boot() {
 
   addEventListener('keydown', (e) => {
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
+    if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; }
     const k = e.key;
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }

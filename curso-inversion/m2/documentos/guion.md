@@ -1,8 +1,8 @@
 # Guion del presentador — InValue · Módulo 2 · Plataforma y conceptos clave
 
-Duración estimada de la narración: **22:26 min** (a 120 palabras por minuto, más ~2.5 s de animación por clic). Sin contar participaciones ni dinámicas.
+Duración estimada de la narración: **24:34 min** (a 120 palabras por minuto, más ~2.5 s de animación por clic). Sin contar participaciones ni dinámicas.
 
-28 escenas · 96 paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.
+28 escenas · 99 paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.
 
 ## Correspondencia con la presentación original
 
@@ -20,11 +20,11 @@ Duración estimada de la narración: **22:26 min** (a 120 palabras por minuto, m
 | 10 | Perfil moderado | 12 | 3 | 0:34 |
 | 11 | Perfil agresivo | 13 | 3 | 0:43 |
 | 12 | Mercado vs. Portafolio | 14 | 4 | 0:59 |
-| 13 | Rendimiento | 15 | 4 | 0:46 |
-| 14 | Liquidez y solvencia | 16, doc | 5 | 1:20 |
+| 13 | Rendimiento | 15 | 5 | 1:31 |
+| 14 | Liquidez y solvencia | 16, doc | 5 | 1:38 |
 | 15 | Precio vs. Valor | 17 | 4 | 1:08 |
-| 16 | Precio por debajo o por encima del valor | 18 | 4 | 0:57 |
-| 17 | Apalancamiento | doc | 5 | 1:16 |
+| 16 | Precio por debajo o por encima del valor | 18 | 5 | 1:26 |
+| 17 | Apalancamiento | doc | 6 | 1:52 |
 | 18 | Riesgo o volatilidad | 19 | 4 | 1:02 |
 | 19 | ¿Qué vamos a usar? | 20 | 1 | 0:13 |
 | 20 | Portales de noticias | 21 | 3 | 0:24 |
@@ -116,20 +116,21 @@ Duración estimada de la narración: **22:26 min** (a 120 palabras por minuto, m
 - **Clic 2:** VALU recorre los puestos y va eligiendo qué meter a su canasta.
 - **Clic 3:** Esa canasta es su portafolio: la elección que decides mantener. Cada instrumento se comporta diferente, por eso, según tu perfil, hay que saber cuáles son los adecuados para ti.
 
-#### 13. Rendimiento  _(láminas 15 · 0:46)_
+#### 13. Rendimiento  _(láminas 15 · 1:31)_
 
 - **Al llegar:** Concepto seis: rendimiento. Es el beneficio que genera una inversión, expresado como porcentaje del capital invertido en un periodo.
-- **Clic 1:** La fórmula: rendimiento es igual a la ganancia neta entre la inversión inicial, por cien.
-- **Clic 2:** Ejemplo: invertiste mil pesos y al final del periodo tienes mil cien. Tu ganancia neta fue de cien pesos.
-- **Clic 3:** Cien entre mil, por cien: diez por ciento de rendimiento. Con el rendimiento puedes comparar inversiones de distinto tamaño.
+- **Clic 1:** La fórmula: rendimiento es igual a la ganancia neta entre la inversión inicial, por cien. Ejemplo: invertiste mil pesos y al año tienes mil cien. Ganaste cien pesos: diez por ciento.
+- **Clic 2:** El mismo rendimiento se puede ver de dos formas: en tasa, el porcentaje, o en monto, los pesos. Con estos botones cambio la gráfica: es el mismo resultado con distinta lente.
+- **Clic 3:** Ahora en el tiempo. Si cada año retiras tu ganancia, tu dinero crece en línea recta: interés simple. Si la reinviertes, la ganancia también gana: es la curva del interés compuesto.
+- **Clic 4:** A diez años y con diez por ciento anual: en la recta llegas a dos mil pesos, cien por ciento; en la curva, a dos mil quinientos noventa y cuatro, ciento cincuenta y nueve por ciento. Puedo cambiar la tasa y los años para comparar.
 
-#### 14. Liquidez y solvencia  _(láminas 16, doc · 1:20)_
+#### 14. Liquidez y solvencia  _(láminas 16, doc · 1:38)_
 
-- **Al llegar:** Concepto siete: liquidez. Es la capacidad de un activo de convertirse en efectivo rápidamente y sin perder su valor.
-- **Clic 1:** Alta liquidez: hay muchas órdenes de compra y de venta, y los precios están muy cerca uno del otro. Vender es fácil y rápido.
-- **Clic 2:** Baja liquidez: hay pocas órdenes y la diferencia entre el precio de compra y el de venta es mayor. Para vender rápido, tendrías que bajar tu precio.
-- **Clic 3:** La liquidez depende del activo y del momento. El efectivo es lo más líquido que existe; una casa suele ser de lo menos líquido.
-- **Clic 4:** Y su pariente, la solvencia: no mide la rapidez, sino si todo lo que tienes alcanza para cubrir todo lo que debes a largo plazo. Banxico y la CNBV vigilan que los bancos mantengan niveles mínimos de solvencia y liquidez.
+- **Al llegar:** Concepto siete: liquidez. Es qué tan rápido conviertes algo en efectivo sin perder su valor. La pregunta clave: si hoy necesito el dinero, ¿cuánto tardo y cuánto pierdo?
+- **Clic 1:** ¡Arrancan! El efectivo ya es dinero: cero espera. Una acción de una empresa grande se vende en minutos y casi al mismo precio, porque hay muchos compradores.
+- **Clic 2:** El oro tarda más: hay que llevarlo con un comprador y te descuentan algo. Y la casa puede tardar meses; si la quieres vender rápido, tienes que bajarle el precio.
+- **Clic 3:** ¿Por qué unos llegan antes? Donde hay muchos compradores y vendedores, con precios pegados, vendes rápido y completo. Donde hay pocos, tienes que bajar el precio. Y depende del momento: en una crisis, hasta lo líquido se vuelve lento.
+- **Clic 4:** Su pariente, la solvencia, no mide la rapidez: mide si todo lo que tienes alcanza para pagar todo lo que debes. Si tienes ochocientos mil y debes quinientos mil, eres solvente. Banxico y la CNBV vigilan que los bancos mantengan niveles mínimos de solvencia y liquidez.
 
 #### 15. Precio vs. Valor  _(láminas 17 · 1:08)_
 
@@ -138,20 +139,22 @@ Duración estimada de la narración: **22:26 min** (a 120 palabras por minuto, m
 - **Clic 2:** El valor es lo que recibes: el beneficio económico futuro que puedes estimar. Se calcula con los flujos de efectivo futuros, el crecimiento esperado, el riesgo y el tiempo, traídos a valor presente: los flujos de caja descontados.
 - **Clic 3:** Warren Buffett lo resumió en su carta de 2008: el precio es lo que pagas, el valor es lo que obtienes. Distinguirlos es clave para identificar activos baratos y oportunidades.
 
-#### 16. Precio por debajo o por encima del valor  _(láminas 18 · 0:57)_
+#### 16. Precio por debajo o por encima del valor  _(láminas 18 · 1:26)_
 
 - **Al llegar:** Veámoslo en una gráfica. Esta línea es el valor intrínseco estimado de una empresa: crece despacio y con calma.
 - **Clic 1:** Y esta es el precio en el mercado: sube y baja todos los días.
 - **Clic 2:** Cuando el precio está por debajo del valor, zona verde, puede ser una oportunidad. Cuando está por encima, zona roja, puede estar sobrevalorado.
 - **Clic 3:** Benjamin Graham lo explicaba con «Mr. Market»: un socio que cada día te ofrece precios según su estado de ánimo, no según el valor real del negocio. Más adelante en el curso veremos cómo calcular el valor intrínseco.
+- **Clic 4:** Un ejemplo: tu tiendita vale cien pesos y ese valor no cambia. El lunes Mr. Market está eufórico y te ofrece ciento cuarenta: véndele. El martes está asustado y te la deja en setenta: cómprale. El miércoles está tranquilo y ofrece cien: ignóralo. Él pone el precio; tú decides si te conviene.
 
-#### 17. Apalancamiento  _(láminas doc · 1:16)_
+#### 17. Apalancamiento  _(láminas doc · 1:52)_
 
-- **Al llegar:** Concepto nueve: apalancamiento. Es usar dinero prestado, deuda o margen, para tener una posición más grande que tu propio capital. Como una palanca: con poca fuerza mueves algo grande.
-- **Clic 1:** Ejemplo ilustrativo: tienes mil pesos y te prestan nueve mil. Tu posición es de diez mil pesos, diez veces tu dinero.
-- **Clic 2:** Si el mercado sube diez por ciento, ganas mil pesos: el cien por ciento de tu dinero. La palanca multiplicó la ganancia.
-- **Clic 3:** Pero si baja diez por ciento, pierdes mil pesos: todo tu capital, y además debes intereses. La palanca también multiplica la pérdida, y puede superar lo que invertiste.
-- **Clic 4:** Por eso la CONDUSEF advierte sobre endeudarse para invertir y la CNBV regula las operaciones con margen. Para quien empieza, es una herramienta de alto riesgo.
+- **Al llegar:** Concepto nueve: apalancamiento. Es usar dinero prestado, deuda o margen, para tener una posición más grande que tu propio capital. Aquí, el largo de la tabla es el dinero que mueves.
+- **Clic 1:** Primero, solo con tu dinero: tu tabla mide mil pesos. Si el mercado sube diez por ciento, la punta llega a más diez por ciento: ganas cien pesos. Si baja diez por ciento, llega a menos diez: pierdes cien. Hasta ahí alcanza tu tabla.
+- **Clic 2:** Ahora la tabla se alarga diez veces. La parte azul es dinero prestado: tú pones mil pesos, te prestan nueve mil, y tu posición es de diez mil.
+- **Clic 3:** El mercado sube el mismo diez por ciento: la misma inclinación, pero con una tabla diez veces más larga la punta sube diez veces más. Ganas mil pesos: el cien por ciento de tu dinero.
+- **Clic 4:** Pero si baja diez por ciento, la punta cae a menos cien por ciento: pierdes mil pesos, todo tu capital, y además debes intereses. La palanca también multiplica la pérdida.
+- **Clic 5:** Por eso la CONDUSEF advierte sobre endeudarse para invertir y la CNBV regula las operaciones con margen. Para quien empieza, es una herramienta de alto riesgo.
 
 #### 18. Riesgo o volatilidad  _(láminas 19 · 1:02)_
 
