@@ -1089,3 +1089,19 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 .card.cc.refs li { break-inside: avoid; position: relative; padding-left: 46px; margin-bottom: 14px; font: 400 23px/1.38 var(--f-sans); color: #1d3346; }
 .card.cc.refs li::before { content: counter(rf); counter-increment: rf; position: absolute; left: 0; top: 1px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0A2B42; color: #fff; font: 700 17px/1 var(--f-sans); }
 .finale .next { left: 156px; top: 840px; width: 1000px; }
+
+/* ===== M4 · ajustes de revisión (2026-12-11) ===== */
+#sc-s01 h1 { font-size: 108px; }
+.card.glass-dark .cam3 .c3 { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+.card.glass-dark .cam3 .c3 b { color: #fff; }
+.card.glass-dark .cam3 .c3 small { color: rgba(255,255,255,.72); }
+.lbl.light.sm { padding: 6px 12px; border-radius: 12px; font: 500 21px/1.15 var(--f-sans); }
+.lbl.light.sm b { font-weight: 800; }
+.hbars { visibility: hidden; }
+.bridge { visibility: hidden; padding: 30px 30px 22px; border-radius: 32px; background: linear-gradient(160deg, rgba(8,26,22,.74), rgba(4,14,12,.58)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(160,255,210,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 80px -30px rgba(0,0,0,.7); }
+.journey3 .jp { background: linear-gradient(160deg, rgba(255,255,255,.98), rgba(246,249,252,.95)); }
+.credits { padding: 14px 34px 10px; border-radius: 32px; background: linear-gradient(150deg, rgba(26,8,16,.78), rgba(12,4,10,.6)); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,215,140,.2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.credits .crl:last-child { border-bottom: 0; }
+.three { top: 620px; width: 1180px; gap: 24px; }
+.three > .t3 { padding: 30px 28px 28px; }
+.three > .t3 b { font-size: 38px; }

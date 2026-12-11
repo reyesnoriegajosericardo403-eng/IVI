@@ -120,6 +120,7 @@ const s13 = {
     showCard(ctx, k1, t + 2.0);
     t = ctx.stop(Math.max(tt, t + 3.8));
     ctx.hide(k1, t, 0.4);
+    setS(ctx, 'bakery', t, { l_cost: 0 }, 0.3); // en el acercamiento la etiqueta quedaría detrás del título
     cam(ctx, 'bakery', t, { ...BK_CAM.kitchen, az: -4, dist: 11, tx: -13, ty: 2.0 }, 2.2, 'inout');
     showCard(ctx, k2, t + 0.4);
     ctx.valu.act(t + 1.0, 'nod', 1.0);
@@ -266,8 +267,9 @@ const s17 = {
     ctx.gsap.set(tb.querySelectorAll('.nrow'), { autoAlpha: 0 });
     ctx.M.set(tb, { autoAlpha: 1 }, t + 1.0);
     ctx.valu.set(t + 1.0, { lookX: -0.5, lookY: 0.2, follow: 0 }, 0.5);
-    t = ctx.stop(Math.max(tt, t + 2.6));
-    let te = showRows(ctx, tb, [0, 1, 2], t + 0.1);
+    showRows(ctx, tb, [0], t + 1.7);
+    t = ctx.stop(Math.max(tt, t + 3.0));
+    let te = showRows(ctx, tb, [1, 2], t + 0.1);
     hlRow(ctx, tb, 2, te - 0.4, 1, 'rgba(46,158,122,.18)');
     t = ctx.stop(te + 0.4);
     hlRow(ctx, tb, 2, t, 0);
@@ -292,18 +294,19 @@ const s18 = {
   build(ctx, t) {
     const legend = `<div class="sleg">${VN.map((n, i) => `<span style="--cc:${VC[i]}"><i></i>${n}</span>`).join('')}</div>`;
     const { el, tt } = open(ctx, t, {
-      id: 's18', title: 'Análisis vertical: ¿a dónde se va cada peso?', kick: 'Gráfico 1 · % de las ventas', sets: ['loaf'], curtain: '#000', look: 'analyst',
+      id: 's18', title: 'Análisis vertical', kick: 'Gráfico 1 · ¿a dónde se va cada peso?', sets: ['loaf'], curtain: '#000', look: 'analyst',
       camFrom: { ...LOAF_CAM.front, dist: 26, ty: 3.4, ...loafZero() },
-      html: ccard({ cls: 'a1', h: 'Cada renglón ÷ ventas del mismo año', ic: 'percent', cc: '#D9434F', style: 'left:96px;top:300px;width:900px', p: 'Así se ve la <b>estructura</b>: qué parte de cada peso vendido se va a cada lugar.' }) +
+      html: ccard({ cls: 'a1', h: 'Cada renglón entre las ventas del año', ic: 'percent', cc: '#D9434F', style: 'left:96px;top:300px;width:1040px', p: 'Así se ve la <b>estructura</b>: qué parte de cada peso vendido se va a cada lugar.' }) +
         `<div class="card glass-dark cc gstack" style="left:96px;top:700px;width:1600px;--cc:#D9434F">${stack(V1, 'Año 1')}${stack(V2, 'Año 2')}${legend}</div>` +
         ccard({ cls: 'a3', h: 'Solo 12 centavos de cada peso', ic: 'coins', cc: '#2E9E7A', style: 'left:96px;top:300px;width:900px', p: 'se convierten en <b>utilidad neta</b>. Así se compara la estructura de empresas de <b>tamaños muy distintos</b>.' }),
     });
     const [a1, g, a3] = ['.a1', '.gstack', '.a3'].map((s) => el.querySelector(s));
-    cam(ctx, 'loaf', t + 0.3, { ...LOAF_CAM.front, ty: 2.6, dist: 21, el: 22 }, 2.6, 'inout');
+    cam(ctx, 'loaf', t + 0.3, { ...LOAF_CAM.front, ty: 3.7, dist: 21, el: 22 }, 2.6, 'inout');
     for (let i = 0; i < 5; i++) setS(ctx, 'loaf', t + 1.6 + i * 0.25, { ['l_s' + i]: 1 }, 0.5);
     showCard(ctx, a1, t + 1.2);
     t = ctx.stop(Math.max(tt, t + 3.2));
     ctx.hide(a1, t, 0.4);
+    cam(ctx, 'loaf', t, { ...LOAF_CAM.front, ty: 2.6, dist: 21, el: 22 }, 1.4, 'inout');
     ctx.show(g, t + 0.3, { y: 40 });
     const segs = [...g.querySelectorAll('.sb i')];
     ctx.M.fromTo(segs, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: 'out', stagger: 0.12, immediateRender: false }, t + 0.6);
@@ -326,18 +329,16 @@ const s19 = {
     const g2 = barsHTML([{ k: 'Utilidad de operación', v: 53.3, c: '#2E9E7A' }, { k: 'Utilidad neta', v: 57.7, c: '#20B486' }], { max: 60, cls: 'gh2', style: 'left:96px;top:740px;width:1180px' });
     const { el, tt } = open(ctx, t, {
       id: 's19', title: 'Análisis horizontal: ¿qué creció más?', kick: 'Gráfico 2 · crecimiento del Año 1 al Año 2', sets: ['cinema'], curtain: '#000', look: 'analyst',
-      camFrom: { ...CINE_CAM.low, ...C0, frame: 3, screen: 0.5 },
-      html: ccard({ cls: 'hz1', h: 'El mismo renglón, dos años', ic: 'chart', cc: '#D9434F', style: 'left:96px;top:290px;width:1180px', p: '(Año 2 − Año 1) ÷ Año 1. ¿Qué creció más rápido?' }) + g1 + g2 +
+      camFrom: { ...CINE_CAM.low, ...C0, frame: 0, screen: 0.5 },
+      html: ccard({ cls: 'hz1', h: 'El mismo renglón, dos años', ic: 'chart', cc: '#D9434F', style: 'left:96px;top:290px;width:1180px', p: 'Cambio = (Año 2 − Año 1) / Año 1. ¿Qué creció más rápido?' }) + g1 + g2 +
         ccard({ cls: 'hz3', h: 'Apalancamiento operativo', ic: 'lever', cc: '#2E9E7A', style: 'left:1320px;top:520px;width:520px', p: 'Los costos crecieron <b>menos</b> que las ventas, así que la utilidad creció <b>mucho más</b>.' }),
     });
     const [h1, b1, b2, h3] = ['.hz1', '.gh1', '.gh2', '.hz3'].map((s) => el.querySelector(s));
     cam(ctx, 'cinema', t + 0.3, { ...CINE_CAM.low, shift: -420 }, 2.6, 'inout');
     showCard(ctx, h1, t + 1.2);
     t = ctx.stop(Math.max(tt, t + 2.8));
-    ctx.M.set(b1, { autoAlpha: 1 }, t);
     showBars(ctx, b1, t + 0.2, { count: true, pre: '+', st: 0.35 });
     t = ctx.stop(t + 2.6);
-    ctx.M.set(b2, { autoAlpha: 1 }, t);
     showBars(ctx, b2, t + 0.2, { count: true, pre: '+', st: 0.4 });
     ctx.sfx(t + 0.4, 'chime');
     showCard(ctx, h3, t + 1.2);
@@ -347,7 +348,7 @@ const s19 = {
 };
 
 // ---------- s20 · Margen de utilidad: tres lentes ----------
-const LENS = [['Margen bruto', 'utilidad bruta ÷ ventas', 40.0, 42.5, '#D9A441'], ['Margen operativo', 'utilidad de operación ÷ ventas', 15.0, 19.2, '#1A84C4'], ['Margen neto', 'utilidad neta ÷ ventas', 9.1, 12.0, '#2E9E7A']];
+const LENS = [['Margen bruto', 'utilidad bruta entre ventas', 40.0, 42.5, '#D9A441'], ['Margen operativo', 'utilidad de operación entre ventas', 15.0, 19.2, '#1A84C4'], ['Margen neto', 'utilidad neta entre ventas', 9.1, 12.0, '#2E9E7A']];
 const s20 = {
   build(ctx, t) {
     const lenses = `<div class="lenses">${LENS.map(([a, b, y1, y2, c]) => `<div class="lens" style="--cc:${c}"><div class="lr"><span class="y1">${y1.toFixed(1)} %</span><i>${icon('arrow', 26, 2.4)}</i><b class="y2">0 %</b></div><h5>${a}</h5><small>${b}</small></div>`).join('')}</div>`;
@@ -365,12 +366,11 @@ const s20 = {
     ctx.show(ls, t + 1.6, { y: 30, s: 0.85, st: 0.2, ease: 'back.out(1.6)' });
     t = ctx.stop(Math.max(tt, t + 3.2));
     ctx.hide(m1, t, 0.4);
-    const steps = [[0, 1, 'l_ub'], [1, 2, 'l_uo'], [3, 4, 'l_un']];
-    steps.forEach(([cIdx, rem, lab], k) => {
+    const steps = [[0, 1], [1, 2], [3, 4]];
+    steps.forEach(([cIdx, rem], k) => {
       const st = {}; for (let i = 0; i <= cIdx; i++) { st['c' + i] = 1; st['w' + i] = 1; }
       ctx.M.to(S, { ...st, duration: 1.2, ease: 'inout' }, t + 0.2);
       ctx.M.to(S, { l_ub: 0, l_uo: 0, l_un: 0, duration: 0.3 }, t + 0.1);
-      ctx.M.to(S, { [lab]: 1, duration: 0.5 }, t + 1.3);
       if (k === 2) ctx.M.to(S, { glow: 1, duration: 0.6 }, t + 1.2);
       cam(ctx, 'loaf', t, { ...camRem(rem, { dist: 17, el: 18 }), ty: 2.6 }, 1.6, 'inout');
       ctx.M.to(ls, { opacity: (i) => (i === k ? 1 : 0.45), scale: (i) => (i === k ? 1.06 : 0.96), duration: 0.5 }, t + 0.2);

@@ -1,24 +1,28 @@
-# Deck M3 · código fuente
+# Deck M4 · código fuente
 
-Presentación cinemática (GSAP + Three.js) del Módulo 3 «Instrumentos de inversión». Usa el mismo motor que el M1 y el M2.
-El contenido vive en un solo archivo: `src/content.js` (guion por clic, glosario, datos a revisar y referencias).
-Hilo narrativo: «La galería del riesgo: del hielo al fuego» (9 vitrinas, cada una con las 5 preguntas ①–⑤).
+Presentación cinemática (GSAP + Three.js) del Módulo 4 «Finanzas para inversores». Usa el mismo motor que el M1, M2 y M3.
+El contenido vive en un solo archivo: `src/content.js` (guion por clic, glosario, datos a revisar, preguntas de la taquería y referencias).
+Hilo narrativo: «Una película en tres cámaras»: La Espiga (panadería de VALUs) grabada por la película (Estado de Resultados),
+la foto (Balance General) y la cámara de la caja (Flujo de efectivo); al final, la taquería El Buen Sazón para practicar con números.
 
 ```
 npm install
 node build.mjs                 # dist/app.js + fuentes
-node tools/standalone.mjs      # ../documentos/InValue-M3-Instrumentos-de-inversion.html (un solo archivo, offline)
-node tools/guion.mjs           # ../documentos/guion.md + InValue-M3-Guion-y-estudio.pdf
-node tools/shots.mjs <salida> all --wait=1500   # captura de cada parada (QA)
+node tools/standalone.mjs      # ../documentos/InValue-M4-Finanzas-para-inversores.html (un solo archivo, offline)
+node tools/guion.mjs           # ../documentos/guion.md + InValue-M4-Guion-y-estudio.pdf
+node tools/map.mjs             # mapa de paradas por escena (avisa si paradas ≠ pasos del guion)
+node tools/shots.mjs <salida> all --wait=900   # captura de cada parada (QA)
 ```
 
 - `src/main.js` motor: escenario 1920×1080, línea de tiempo maestra con paradas, navegación, herramientas de clase.
-- `src/valu.js` + `src/world/valuModel.js` VALU en 3D (vivo; vestuario y mini-VALU para personajes).
-- `src/world/*.js` escenarios 3D: estudio, galería del riesgo (9 pedestales hielo→fuego), museo de la historia,
-  balanza (con variante Forex), trato del préstamo (bono), fondo, índice, ETF (flujo y cápsulas), FIBRAS (ciudad y
-  reparto), pastel de la empresa (acciones), commodities (estandarización, futuros y familias), puerto y casa de
-  cambio (Forex) y blockchain (cripto). Se registran en `src/world/sets.js`.
+- `src/valu.js` + `src/world/valuModel.js` VALU en 3D (vivo; vestuario: mandil y gorro de panadero, sudadera, lupa).
+- `src/world/*.js` escenarios 3D: estudio, panadería La Espiga (cocina, mostrador, reparto, marketing, oficina, banco,
+  gobierno y dueños; cámara de fotos, cámara de cine y cámara de seguridad), cine (la película), pan en rebanadas
+  (análisis vertical y márgenes), balanza (Balance General), caja con tres tuberías (flujo de efectivo) y taquería.
+  Se registran en `src/world/sets.js`.
   Ojo: los parámetros propios de un set no pueden llamarse como los de la cámara (dist, az, el, tx, ty, tz, shift, fov).
-- `src/slides/a–e.js` escenas por bloque; cada escena registra tantas paradas como pasos tiene en `content.js`.
-  `src/slides/common.js` trae las plantillas (portada de vitrina, historia, balanza), las tarjetas Liquid Glass
-  (`ccard`, `showCard`) y la cámara (`cam`, `setS`, `valuAt`).
+  Cámara: `shift` positivo mueve la escena 3D a la derecha (las tarjetas viven a la izquierda).
+- `src/slides/a–d.js` escenas por bloque; cada escena registra tantas paradas como pasos tiene en `content.js`.
+  `src/slides/common.js` trae las plantillas (portada de capítulo, tablas con conteo, barras, calculadoras),
+  las tarjetas Liquid Glass (`ccard`, `showCard`) y la cámara (`cam`, `setS`, `valuAt`).
+- Dinámicas (ruleta, marcador, temporizador, preguntas con respuesta): `../../shared/dinamicas.js`.

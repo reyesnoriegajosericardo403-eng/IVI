@@ -1,9 +1,9 @@
 {
-  "name": "invalue-m3-deck",
+  "name": "invalue-m4-deck",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "InValue · Módulo 3 · Presentación cinematográfica con VALU en 3D",
+  "description": "InValue · Módulo 4 · Finanzas para inversores · presentación cinematográfica con VALU en 3D",
   "scripts": {
     "build": "node build.mjs",
     "standalone": "node tools/standalone.mjs",

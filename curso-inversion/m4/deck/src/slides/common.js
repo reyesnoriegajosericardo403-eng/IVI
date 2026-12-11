@@ -184,6 +184,7 @@ export function barsHTML(items, o = {}) {
 }
 export function showBars(ctx, el, t, o = {}) {
   const bs = [...el.querySelectorAll('.hb')];
+  ctx.M.set(el, { autoAlpha: 1 }, t); // el contenedor aparece junto con su primera barra (no antes, vacío)
   bs.forEach((b, k) => {
     const tt = t + k * (o.st ?? 0.25);
     ctx.show(b, tt, { x: -20, y: 0, d: 0.5 });

@@ -169,7 +169,8 @@ function filmCam() {
 function cctv() {
   const g = new THREE.Group(), w = phys('#eef2f5', { roughness: 0.4, clearcoat: 0.6 });
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.7), w); arm.position.set(0, 0, 0.35); g.add(arm);
-  const body = new THREE.Mesh(roundedBox(0.5, 0.42, 1.0, 0.1), w); body.position.set(0, -0.15, 0.85); body.rotation.x = 0.5; g.add(body);
+  const body = new THREE.Mesh(roundedBox(0.5, 0.42, 1.0, 0.1), w); body.position.set(0, -0.15, 0.85); body.rotation.x = 0.6; g.add(body);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.08, 20), phys('#1b2430', { roughness: 0.2, clearcoat: 1 })); lens.rotation.x = Math.PI / 2 + 0.6; lens.position.set(0, -0.44, 1.32); g.add(lens);
   const led = new THREE.MeshStandardMaterial({ color: '#ff3b3b', emissive: '#ff2020', emissiveIntensity: 0 });
   const l = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), led); l.position.set(0.16, -0.02, 1.25); g.add(l);
   g.userData.led = led;
@@ -271,7 +272,14 @@ export function makeBakery() {
 
   // ===== cámaras (foto y seguridad) =====
   const cam = camera3(); cam.position.set(-6, 0, 9); cam.rotation.y = Math.PI; sc.add(cam);
-  const cc = cctv(); cc.position.set(ST.counter + 3.6, 5.2, -6.0); cc.rotation.y = -0.4; sc.add(cc);
+  const cc = cctv(); cc.position.set(ST.counter + 3.6, 5.2, -6.0); cc.rotation.y = -0.23; cc.scale.setScalar(1.7); sc.add(cc);
+  // cono de visión: la cámara de seguridad vigila la caja
+  cc.updateMatrixWorld(true);
+  const lensW = cc.localToWorld(new THREE.Vector3(0, -0.44, 1.36)), regW = new THREE.Vector3(ST.counter + 2.5, 1.75, -1.3);
+  const coneLen = lensW.distanceTo(regW), coneGeo = new THREE.ConeGeometry(1.15, coneLen, 40, 1, true); coneGeo.translate(0, -coneLen / 2, 0);
+  const coneMat = new THREE.MeshBasicMaterial({ color: '#20B486', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  const ccCone = new THREE.Mesh(coneGeo, coneMat); ccCone.position.copy(lensW); ccCone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), regW.clone().sub(lensW).normalize()); ccCone.visible = false; ccCone.userData.noNight = true; sc.add(ccCone);
+  const ccSpot = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.05, 48), new THREE.MeshBasicMaterial({ color: '#20B486', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); ccSpot.rotation.x = -Math.PI / 2; ccSpot.position.set(regW.x, 1.83, regW.z); ccSpot.visible = false; ccSpot.userData.noNight = true; sc.add(ccSpot);
   const film = filmCam(); film.position.set(-15, 0, 9); film.rotation.y = Math.PI + 0.25; sc.add(film);
 
   // monedas que viajan (pagos)
@@ -283,23 +291,23 @@ export function makeBakery() {
 
   // etiquetas
   const L = (html, pos, p, cls = 'light') => addLabel(set, html, pos, p, cls);
-  L('<b>Ventas</b><small>clientes que pagan</small>', new THREE.Vector3(ST.counter, 4.2, -1.3), 'l_sales');
-  L('<b>Costo de ventas</b><small>harina, huevo, mantequilla y horno</small>', new THREE.Vector3(ST.kitchen, 5.4, -2), 'l_cost');
+  L('<b>Ventas</b><small>clientes que pagan</small>', new THREE.Vector3(ST.counter - 1.0, 3.1, 0.2), 'l_sales');
+  L('<b>Costo de ventas</b><small>harina, huevo, mantequilla y horno</small>', new THREE.Vector3(ST.kitchen + 1.2, 3.9, -0.6), 'l_cost');
   L('<b>Cuenta por cobrar</b><small>la cafetería paga en 30 días</small>', new THREE.Vector3(ST.counter + 5.3, 3.6, 2.2), 'l_cxc');
   L('<b>Transporte</b><small>gasolina y mantenimiento</small>', new THREE.Vector3(ST.ops - 3.6, 3.4, 1.2), 'l_trans');
-  L('<b>Marketing</b><small>carteles y redes</small>', new THREE.Vector3(ST.ops + 1.6, 4.6, -2.6), 'l_mkt');
+  L('<b>Marketing</b><small>carteles y redes</small>', new THREE.Vector3(ST.ops + 1.6, 3.8, -2.6), 'l_mkt');
   L('<b>Administración</b><small>renta, luz y sueldos de oficina</small>', new THREE.Vector3(ST.ops + 5.6, 4.2, -0.9), 'l_adm');
-  L('<b>Intereses</b><small>el banco cobra por el préstamo del horno</small>', new THREE.Vector3(ST.bank, 6.0, -2), 'l_int');
-  L('<b>Impuestos</b><small>el gobierno cobra 30 % de la utilidad</small>', new THREE.Vector3(ST.gov, 6.0, -2), 'l_tax');
-  L('<b>Utilidad neta</b><small>lo que queda para los dueños</small>', new THREE.Vector3(ST.owners, 3.6, -1.6), 'l_net');
+  L('<b>Intereses</b><small>el banco cobra por el préstamo del horno</small>', new THREE.Vector3(ST.bank, 3.6, 0.6), 'l_int');
+  L('<b>Impuestos</b><small>el gobierno cobra 30 % de la utilidad</small>', new THREE.Vector3(ST.gov, 3.6, 0.6), 'l_tax');
+  L('<b>Utilidad neta</b><small>lo que queda para los dueños</small>', new THREE.Vector3(ST.owners + 3.2, 2.6, 0), 'l_net');
   L('<b>Efectivo</b><small>la caja</small>', new THREE.Vector3(ST.counter + 2.5, 2.9, -1.3), 'l_cash');
-  L('<b>Inventarios</b><small>harina y pan en anaquel</small>', new THREE.Vector3(ST.counter - 0.4, 4.9, -5.4), 'l_inv');
-  L('<b>Propiedad, planta y equipo</b><small>horno, camioneta y local</small>', new THREE.Vector3(ST.kitchen - 2.4, 6.0, -3.6), 'l_ppe');
+  L('<b>Inventarios</b><small>harina y pan en anaquel</small>', new THREE.Vector3(ST.counter - 0.4, 3.9, -5.4), 'l_inv');
+  L('<b>Propiedad, planta y equipo</b><small>horno, camioneta y local</small>', new THREE.Vector3(ST.kitchen + 0.5, 4.2, -3.6), 'l_ppe');
   L('<b>Cuenta por pagar</b><small>factura del proveedor</small>', new THREE.Vector3(ST.kitchen - 4.7, 3.8, 2.2), 'l_cxp');
-  L('<b>Deuda con el banco</b><small>préstamo del horno</small>', new THREE.Vector3(ST.bank, 6.0, -2), 'l_debt');
-  L('<b>Capital contable</b><small>lo que pusieron los socios + utilidades retenidas</small>', new THREE.Vector3(ST.owners, 3.6, -1.6), 'l_cap');
+  L('<b>Deuda con el banco</b><small>préstamo del horno</small>', new THREE.Vector3(ST.bank, 3.6, 0.6), 'l_debt');
+  L('<b>Capital contable</b><small>lo que pusieron los socios + utilidades retenidas</small>', new THREE.Vector3(ST.owners + 3.2, 2.6, 0), 'l_cap');
   L('<b>Camioneta</b><small>también es activo</small>', new THREE.Vector3(ST.ops - 3.6, 3.4, 1.2), 'l_van');
-  L('<b>Depreciación</b><small>el horno y la camioneta se desgastan un poco cada año</small>', new THREE.Vector3(ST.kitchen - 2.4, 6.0, -3.6), 'l_dep');
+  L('<b>Depreciación</b><small>el horno y la camioneta se desgastan un poco cada año</small>', new THREE.Vector3(ST.kitchen + 0.5, 4.2, -3.6), 'l_dep');
   L('<b>Hornean</b><small>la cocina</small>', new THREE.Vector3(ST.kitchen + 1.4, 3.5, -0.1), 'l_rb');
   L('<b>Venden</b><small>el mostrador</small>', new THREE.Vector3(ST.counter - 0.2, 3.3, -3.0), 'l_rs');
   L('<b>Reparte</b><small>la camioneta</small>', new THREE.Vector3(ST.ops - 5.9, 3.2, 2.6), 'l_rd');
@@ -362,6 +370,7 @@ export function makeBakery() {
     const ph = clamp(S.photo); cam.visible = ph > 0.01; if (cam.visible) cam.scale.setScalar(back(ph));
     cam.userData.flash.emissiveIntensity = clamp(S.flash) * 6;
     const cv = clamp(S.cctv); cc.visible = cv > 0.01; cc.userData.led.emissiveIntensity = cv * (Math.sin(time * 6) > 0 ? 3 : 0.4);
+    ccCone.visible = ccSpot.visible = cv > 0.01; coneMat.opacity = cv * (0.16 + Math.sin(time * 2.4) * 0.04); ccSpot.material.opacity = cv * (0.55 + Math.sin(time * 4) * 0.2); ccSpot.scale.setScalar(1 + ((time * 0.6) % 1) * 0.25);
     const fm = clamp(S.film); film.visible = fm > 0.01; if (film.visible) { film.scale.setScalar(back(fm)); film.userData.reels.forEach((r, i) => { r.rotation.x = time * (i ? 2.4 : 1.8); }); }
     // anillos de estación
     rings.forEach((r, i) => { r.material.opacity = clamp(S['r' + i]) * (0.55 + Math.sin(time * 3) * 0.15); });

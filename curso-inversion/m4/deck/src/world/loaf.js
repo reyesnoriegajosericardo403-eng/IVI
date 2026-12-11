@@ -92,7 +92,7 @@ export function makeLoaf() {
   const NM = [['Costo de ventas', 'proveedores y horno'], ['Gastos de operación', 'reparto, marketing y oficina'], ['Intereses', 'el banco'], ['Impuestos', 'el gobierno'], ['Utilidad neta', 'para los dueños']];
   const _w = new THREE.Vector3();
   const H_ON = [0, 0, 1.8, 0.9, 0], _up = new THREE.Vector3();
-  segs.forEach((s, i) => L(`<b>${LOAF_PCT[i].toFixed(1)} %</b><small>${NM[i][0]} · ${NM[i][1]}</small>`, () => s.getWorldPosition(_w).add(_up.set(0, i < 4 && S['c' + i] > 0.5 ? 2.0 + (i === 2 ? 1.0 : 0) : 2.0 + H_ON[i], 0)), 'l_s' + i));
+  segs.forEach((s, i) => L(`<b>${LOAF_PCT[i].toFixed(1)} %</b><small>${NM[i][0]}</small>`, () => s.getWorldPosition(_w).add(_up.set(0, i < 4 && S['c' + i] > 0.5 ? 1.9 + (i === 2 ? 1.3 : 0) : 2.0 + H_ON[i], 0)), 'l_s' + i));
   const remPos = (k) => () => { const a = LOAF_X[k].a, b = X0 + LOAF_LEN; return _w.set((a + b) / 2, B + Y0 + 1.1, 0.4); };
   L('<b>Utilidad bruta · 42.5 %</b><small>lo que queda después del costo</small>', remPos(1), 'l_ub');
   L('<b>Utilidad de operación · 19.2 %</b><small>EBIT: lo que deja el negocio</small>', remPos(2), 'l_uo');

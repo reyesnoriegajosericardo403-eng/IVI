@@ -26,7 +26,7 @@ const s01 = {
     ctx.enter(el, t, 0.01);
     const st = ctx.sets.studio;
     const CAM0 = { az: -34, el: 9, dist: 5.2, tx: -2.3, ty: 1.2, tz: 1.5, shift: 0, fov: 30 };
-    const CAM1 = { az: -16, el: 11, dist: 14.5, tx: 0.4, ty: 1.9, tz: 0.2, shift: 360, fov: 30 };
+    const CAM1 = { az: -16, el: 11, dist: 14.5, tx: 0.4, ty: 1.9, tz: 0.2, shift: 450, fov: 30 };
     cam(ctx, 'studio', t, CAM0, 0.01);
     useSets(ctx, t, ['studio'], 0.6);
     cam(ctx, 'studio', t + 0.2, CAM1, 3.2, 'inout');
@@ -48,7 +48,6 @@ const s01 = {
     ctx.valu.set(t + 0.8, { apron: 1, chef: 1 }, 0.7, 'back.out(1.6)');
     ctx.sfx(t + 0.8, 'boing');
     ctx.valu.act(t + 1.5, 'wave', 1.8);
-    setS(ctx, 'studio', t + 0.6, { l_books: 1 }, 0.6);
     ctx.valu.say(t + 1.6, '¡Me pongo el mandil! Hoy las finanzas son <em>una película en una panadería</em>.', { side: 'right', dy: 30, w: 420 });
     return ctx.stop(t + 3.4);
   },
@@ -66,7 +65,7 @@ const d01 = {
     const qs = `<div class="bigq q1"><span class="qn">1</span><p>¿Cuál ha sido uno de tus <b>peores errores financieros</b>?</p></div>
       <div class="bigq q2"><span class="qn">2</span><p>¿Qué crees que te habría ayudado a <b>evitarlo</b> o a <b>reducir su impacto</b>?</p></div>
       <div class="dyn-btns qbtns">${dynButtons([{ dyn: 'ruleta', label: '¿Quién sigue?', value: 10, reason: 'Mi peor error financiero', cls: 'gold' }, { dyn: 'award', label: '+$10 a…', value: 10, reason: 'Mi peor error financiero', cls: 'ghost' }])}</div>`;
-    const keep = `<div class="card glass cc keep" style="left:96px;top:300px;width:1180px;--cc:#C9A227"><div class="hd"><span class="ic">${icon('film', 34, 1.8)}</span><h4>Guarden esas historias</h4></div>
+    const keep = `<div class="card glass-dark cc keep" style="left:96px;top:300px;width:1180px;--cc:#C9A227"><div class="hd"><span class="ic">${icon('film', 34, 1.8)}</span><h4>Guarden esas historias</h4></div>
       <p>Al final de la clase verán que casi todos esos errores se entienden con <b>tres cámaras</b>:</p>
       <div class="cam3">${[['film', 'La película', 'lo que entra y lo que sale'], ['camera', 'La foto', 'lo que tienes y lo que debes'], ['cctv', 'La cámara de la caja', 'el efectivo de verdad']].map(([ic, a, b]) => `<div class="c3"><span>${icon(ic, 46, 1.6)}</span><b>${a}</b><small>${b}</small></div>`).join('')}</div></div>`;
     const { el, tt, qa } = open(ctx, t, { id: 'd01', title: 'Mi peor error financiero', kick: 'Dinámica · Icebreaker', pal: 'navy', sets: [], html: intro + qs + keep, curtain: '#04111b', fx: { dust: 0.9, bokeh: 0.5 } });
@@ -112,7 +111,7 @@ const s02 = {
     showCard(ctx, c2, t + 1.4);
     ctx.valu.act(t + 1.2, 'nod', 1.0);
     t = ctx.stop(t + 3.0);
-    ctx.hide(c2, t, 0.4);
+    ctx.hide([c2, rd], t, 0.4);
     ctx.M.to(dc, { y: -60, scale: 0.86, duration: 0.8, ease: 'inout', stagger: 0.05 }, t);
     ctx.M.set(rl, { autoAlpha: 1 }, t + 0.4);
     ctx.show(seals, t + 0.5, { y: 0, s: 0.4, r: -12, st: 0.35, d: 0.7, ease: 'back.out(2)' });
@@ -174,7 +173,7 @@ const s04 = {
     const shots = [
       [k0, k1, { az: -22, el: 10, dist: 16, tx: -14.5, ty: 2.6, tz: 6.5, shift: 420 }, { film: 1 }, 0],
       [k1, k2, { az: -14, el: 10, dist: 15, tx: -6.2, ty: 2.4, tz: 6.5, shift: 420 }, { photo: 1 }, 1],
-      [k2, k3, { az: -6, el: 4, dist: 13, tx: -0.8, ty: 4.4, tz: -3.5, shift: 420 }, { cctv: 1 }, 2],
+      [k2, k3, { az: 26, el: 7, dist: 11.5, tx: -1.0, ty: 3.2, tz: -2.6, shift: 420 }, { cctv: 1 }, 2],
     ];
     shots.forEach(([prev, card, c, p, i]) => {
       ctx.hide(prev, t, 0.4);

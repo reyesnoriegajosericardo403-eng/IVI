@@ -6,7 +6,7 @@
 import { THREE, makeSet, nightSpot, canvasTex, roundedBox, std, phys, clamp, smooth, back, addLabel } from './kit.js';
 
 export const SC_CAM = {
-  front: { az: 0, el: 9, dist: 27, tx: 0, ty: 4.6, tz: 0, shift: 0 },
+  front: { az: 0, el: 8, dist: 30, tx: 0, ty: 5.8, tz: 0, shift: 0 },
   left: { az: -12, el: 9, dist: 18, tx: -4.6, ty: 3.6, tz: 0, shift: 0 },
   right: { az: 12, el: 9, dist: 18, tx: 4.6, ty: 3.6, tz: 0, shift: 0 },
 };
@@ -67,8 +67,14 @@ export function makeScale() {
   const L = (html, pos, p, o) => addLabel(set, html, pos, p, 'light', o);
   const _w = new THREE.Vector3();
   const at = (o, dx) => () => o.b.getWorldPosition(_w).add(new THREE.Vector3(dx, 0, 0));
-  LB.forEach((o, i) => L(`<b>${SC_L[i][0]}</b><small>${fmt(SC_L[i][1])}</small>`, at(o, -1.45), 'l_a' + i, { ax: -100, ay: -50, dx: -10 }));
-  RB.forEach((o, i) => L(`<b>${SC_R[i][0]}</b><small>${fmt(SC_R[i][1])}</small>`, at(o, 1.45), (i < 3 ? 'l_p' + i : 'l_k' + (i - 3)), { ax: 0, ay: -50, dx: 10 }));
+  // etiquetas compactas de una línea (los bloques chicos miden menos que una etiqueta de dos renglones)
+  const LS = (html, pos, p, o) => addLabel(set, html, pos, p, 'light sm', o);
+  LB.forEach((o, i) => LS(`<b>${SC_L[i][0]}</b> ${fmt(SC_L[i][1])}`, at(o, -1.45), 'l_a' + i, { ax: -100, ay: -50, dx: -10 }));
+  // la porción corriente (35,000) es muy delgada: se nombra junto con las cuentas por pagar como «pasivo circulante»
+  const atPC = () => RB[0].b.getWorldPosition(_w).add(new THREE.Vector3(1.45, RB[1].h / 2, 0));
+  LS('<b>Pasivo circulante</b> 145,000', atPC, 'l_p0', { ax: 0, ay: -50, dx: 10 });
+  S.l_p1 = 0; // la porción corriente comparte etiqueta con las cuentas por pagar
+  RB.forEach((o, i) => { if (i < 2) return; LS(`<b>${SC_R[i][0]}</b> ${fmt(SC_R[i][1])}`, at(o, 1.45), (i < 3 ? 'l_p' + i : 'l_k' + (i - 3)), { ax: 0, ay: -50, dx: 10 }); });
   L('<b>Activo total</b><small>988,500 · lo que tiene</small>', () => pans[0].getWorldPosition(_w).add(new THREE.Vector3(0, -0.6, 2.2)), 'l_A', { ay: 0 });
   L('<b>Pasivo + capital</b><small>365,000 + 623,500 = 988,500</small>', () => pans[1].getWorldPosition(_w).add(new THREE.Vector3(0, -0.6, 2.2)), 'l_P', { ay: 0 });
   const keys = (side) => (side === 0 ? LB.map((_, i) => 'a' + i) : [0, 1, 2].map((i) => 'p' + i).concat([0, 1].map((i) => 'k' + i)));

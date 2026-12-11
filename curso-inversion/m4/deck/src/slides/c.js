@@ -153,6 +153,7 @@ const s26 = {
     ctx.hide(e1, t, 0.4);
     setS(ctx, 'scale', t, { l_a0: 0, l_a1: 0, l_a2: 0, l_a3: 0, l_p0: 0, l_p1: 0, l_p2: 0, l_k0: 0, l_k1: 0 }, 0.4);
     setS(ctx, 'scale', t + 0.5, { eq: 1, l_A: 1, l_P: 1 }, 0.8);
+    cam(ctx, 'scale', t, { ...SC_CAM.front, dist: 36, ty: 7.0 }, 1.6, 'inout');
     ctx.M.set(be, { autoAlpha: 1 }, t + 0.4);
     ctx.show([...be.children], t + 0.5, { y: 30, s: 0.8, st: 0.15, ease: 'back.out(1.8)' });
     ctx.sfx(t + 0.6, 'chime');
@@ -169,26 +170,25 @@ const s27 = {
     const { el, tt } = open(ctx, t, {
       id: 's27', title: 'Liquidez y capital de trabajo', kick: 'La foto · dos palabras clave del reparto', pal: 'photo', sets: ['scale'], curtain: '#ffffff',
       camFrom: { ...SC_CAM.front, ...scaleFull() },
-      html: ccard({ cls: 'l1', h: 'Liquidez', ic: 'drop', cc: '#3FA9F5', style: 'left:96px;top:300px;width:780px', p: 'Poder pagar lo de <b>corto plazo</b> con lo que tienes o con lo que puedes convertir <b>pronto</b> en efectivo.' }) +
+      html: ccard({ cls: 'l1', h: 'Liquidez', ic: 'drop', cc: '#3FA9F5', style: 'left:96px;top:810px;width:1000px', p: 'Poder pagar lo de <b>corto plazo</b> con lo que tienes o con lo que puedes convertir <b>pronto</b> en efectivo.' }) +
         `<div class="card glass cc l2" style="left:96px;top:760px;width:1500px;--cc:#2E9E7A">${cushion}</div>` +
-        ccard({ cls: 'l3a', h: 'Ganar no basta', ic: 'alert', cc: '#E8632F', style: 'left:96px;top:300px;width:760px', p: 'Una panadería puede ganar mucho y <b>quedarse sin efectivo</b> si su dinero está atrapado en harina o en clientes que pagan tarde.' }) +
-        ccard({ cls: 'l3b', h: 'Negativo no siempre es malo', ic: 'cart', cc: '#2E9E7A', style: 'left:1080px;top:300px;width:740px', p: 'Los <b>supermercados</b> cobran de contado y pagan después: operan así a propósito.' }),
+        ccard({ cls: 'l3a', h: 'Ganar no basta', ic: 'alert', cc: '#E8632F', style: 'left:96px;top:760px;width:820px', p: 'Una panadería puede ganar mucho y <b>quedarse sin efectivo</b> si su dinero está atrapado en harina o en clientes que pagan tarde.' }) +
+        ccard({ cls: 'l3b', h: 'Negativo no siempre es malo', ic: 'cart', cc: '#2E9E7A', style: 'left:950px;top:760px;width:820px', p: 'Los <b>supermercados</b> cobran de contado y pagan después: operan así a propósito.' }),
     });
     const [l1, l2, l3a, l3b] = ['.l1', '.l2', '.l3a', '.l3b'].map((s) => el.querySelector(s));
-    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, shift: -360 }, 2.6, 'inout');
+    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front }, 2.6, 'inout');
     setS(ctx, 'scale', t + 1.2, { hlC: 1 }, 1.2, 'inout');
     setS(ctx, 'scale', t + 1.6, { l_a0: 1, l_a1: 1, l_a2: 1, l_p0: 1, l_p1: 1 }, 0.6);
     showCard(ctx, l1, t + 1.2);
     t = ctx.stop(Math.max(tt, t + 3.2));
     ctx.hide(l1, t, 0.4);
-    cam(ctx, 'scale', t, { ...SC_CAM.front, ty: 3.2, dist: 29, shift: 0 }, 1.8, 'inout');
+    cam(ctx, 'scale', t, { ...SC_CAM.front, ty: 4.0, dist: 38 }, 1.8, 'inout');
     showCard(ctx, l2, t + 0.4);
     ctx.show([...l2.querySelectorAll('.cu, i')], t + 0.8, { y: 18, st: 0.18, d: 0.5 });
     ctx.sfx(t + 1.6, 'chime');
     t = ctx.stop(t + 3.0);
     ctx.hide(l2, t, 0.4);
     setS(ctx, 'scale', t, { l_a0: 0, l_a1: 0, l_a2: 0, l_p0: 0, l_p1: 0 }, 0.4);
-    cam(ctx, 'scale', t, { ...SC_CAM.front, dist: 30, ty: 5.2 }, 1.8, 'inout');
     showCard(ctx, l3a, t + 0.4);
     showCard(ctx, l3b, t + 1.2);
     ctx.valu.act(t + 1.0, 'shake', 1.0);
@@ -203,21 +203,22 @@ const s28 = {
   build(ctx, t) {
     const { el, tt } = open(ctx, t, {
       id: 's28', title: 'Ahora con números: la foto', kick: 'Balance General de La Espiga · al cierre de cada año', pal: 'photo', sets: ['scale'], curtain: '#ffffff', look: 'analyst',
-      camFrom: { ...SC_CAM.front, dist: 30, shift: -520, ...scaleFull() },
+      camFrom: { ...SC_CAM.front, dist: 34, ty: 6.0, shift: 520, ...scaleFull() },
       html: tableHTML(ROWS28, { style: 'left:96px;top:236px;width:1060px', cls: 'bg compact' }) +
         `<div class="card glass cc chk" style="left:1200px;top:560px;width:620px;--cc:#2E9E7A"><div class="hd"><span class="ic">${icon('check', 34, 2)}</span><h4>¿Cuadra? Año 2</h4></div><p class="ceq"><span>365,000</span> + <span>623,500</span> = <b>988,500</b></p><p>Pasivo + capital = <b>activo total</b>. ✔ Cuadra.</p></div>`,
     });
     const tb = el.querySelector('.ntable'), chk = el.querySelector('.chk');
-    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 26, shift: -560 }, 2.6, 'inout');
+    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 34, ty: 6.2, shift: 520 }, 2.6, 'inout');
     ctx.gsap.set(tb.querySelectorAll('.nrow'), { autoAlpha: 0 });
     ctx.M.set(tb, { autoAlpha: 1 }, t + 1.0);
     ctx.show(tb.querySelector('.nhead'), t + 1.2, { y: -12 });
     ctx.valu.set(t + 1.0, { lookX: -0.5, lookY: 0.2, follow: 0 }, 0.5);
-    t = ctx.stop(Math.max(tt, t + 2.6));
-    let te = showRows(ctx, tb, [0, 1, 2, 3, 4, 5, 6], t + 0.1, { st: 0.32 });
+    showRows(ctx, tb, [0, 7, 13], t + 1.6, { st: 0.25 });
+    t = ctx.stop(Math.max(tt, t + 3.0));
+    let te = showRows(ctx, tb, [1, 2, 3, 4, 5, 6], t + 0.1, { st: 0.32 });
     hlRow(ctx, tb, 6, te - 0.3, 1, 'rgba(26,132,196,.16)');
     t = ctx.stop(te + 0.4);
-    te = showRows(ctx, tb, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16], t + 0.1, { st: 0.26 });
+    te = showRows(ctx, tb, [8, 9, 10, 11, 12, 14, 15, 16], t + 0.1, { st: 0.28 });
     t = ctx.stop(te + 0.4);
     hlRow(ctx, tb, 12, t, 1, 'rgba(232,99,47,.14)'); hlRow(ctx, tb, 16, t + 0.2, 1, 'rgba(46,158,122,.16)');
     showCard(ctx, chk, t + 0.5);
@@ -233,14 +234,14 @@ const s29 = {
     const g3 = barsHTML([{ k: 'Año 1', v: 180000, c: '#7CCB8E', txt: '180,000' }, { k: 'Año 2', v: 283500, c: '#2E9E7A', txt: '283,500' }], { max: 320000, h: 'Gráfico 3 · capital de trabajo', cls: 'g3', style: 'left:96px;top:300px;width:1100px' });
     const gauge = (v, y) => `<div class="gauge"><svg viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" class="gt"/><path d="M20 110 A80 80 0 0 1 180 110" class="gv" pathLength="100" style="stroke-dasharray:${(v / 4) * 100} 100"/></svg><b>${v.toFixed(2)}</b><small>${y}</small></div>`;
     const { el, tt } = open(ctx, t, {
-      id: 's29', title: 'Con números: el colchón y la razón circulante', kick: 'Capital de trabajo y liquidez', pal: 'photo', sets: ['scale'], curtain: '#ffffff', look: 'analyst',
-      camFrom: { ...SC_CAM.front, shift: -560, ...scaleFull({ hlC: 1 }) },
+      id: 's29', title: 'Colchón y razón circulante', kick: 'Con números · capital de trabajo y liquidez', pal: 'photo', sets: ['scale'], curtain: '#ffffff', look: 'analyst',
+      camFrom: { ...SC_CAM.front, dist: 34, ty: 6.0, shift: 560, ...scaleFull({ hlC: 1 }) },
       html: g3 + `<div class="g3f"><span>300,000 − 120,000 = <b>180,000</b></span><span>428,500 − 145,000 = <b>283,500</b></span></div>` +
         ccard({ cls: 'w2', h: 'Creció 103,500', ic: 'coins', cc: '#2E9E7A', style: 'left:96px;top:660px;width:1100px', p: 'Ese dinero está <b>trabajando</b> en caja, en clientes y en inventario: por eso el efectivo no creció al mismo ritmo que la utilidad.' }) +
-        `<div class="card glass cc rc" style="left:96px;top:300px;width:1100px;--cc:#1A84C4"><div class="hd"><span class="ic">${icon('drop', 34, 1.8)}</span><h4>Razón circulante = activo circulante ÷ pasivo circulante</h4></div><div class="gauges">${gauge(2.5, 'Año 1 · 300,000 ÷ 120,000')}${gauge(2.96, 'Año 2 · 428,500 ÷ 145,000')}</div><p>Por cada peso que debe a corto plazo, tiene <b>casi tres</b> para pagarlo.</p></div>`,
+        `<div class="card glass cc rc" style="left:96px;top:300px;width:1100px;--cc:#1A84C4"><div class="hd"><span class="ic">${icon('drop', 34, 1.8)}</span><h4>Razón circulante</h4></div><p>Activo circulante <b>entre</b> pasivo circulante.</p><div class="gauges">${gauge(2.5, 'Año 1 · 300,000 / 120,000')}${gauge(2.96, 'Año 2 · 428,500 / 145,000')}</div><p>Por cada peso que debe a corto plazo, tiene <b>casi tres</b> para pagarlo.</p></div>`,
     });
     const [g, f, w2, rc] = ['.g3', '.g3f', '.w2', '.rc'].map((s) => el.querySelector(s));
-    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 26, shift: -560 }, 2.6, 'inout');
+    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 34, ty: 6.2, shift: 560 }, 2.6, 'inout');
     ctx.M.set(g, { autoAlpha: 1 }, t + 1.0);
     showBars(ctx, g, t + 1.1, { st: 0.5 });
     ctx.show(f, t + 2.2, { y: 14 });
@@ -350,11 +351,11 @@ const s33 = {
     const { el, tt, qa } = open(ctx, t, {
       id: 's33', title: 'De la utilidad al efectivo', kick: 'Flujo de operación · método indirecto', sets: ['register'], curtain: '#000', look: 'analyst',
       camFrom: { ...RG_CAM.op, ...regZero({ op: 1, l_op: 0 }) },
-      html: CCTV + `<div class="bridge" style="left:96px;top:300px;width:1560px">${cols}</div>`,
+      html: CCTV + `<div class="bridge" style="left:96px;top:290px;width:1320px">${cols}</div>`,
     });
     const bc = qa('.bc');
     showCctv(ctx, el, t + 0.6);
-    cam(ctx, 'register', t + 0.3, { ...RG_CAM.op, dist: 26, shift: 0, el: 22 }, 2.6, 'inout');
+    cam(ctx, 'register', t + 0.3, { ...RG_CAM.op, dist: 24, shift: 560, el: 18 }, 2.6, 'inout');
     ctx.M.set(el.querySelector('.bridge'), { autoAlpha: 1 }, t + 1.0);
     const grow = (b, tt2) => { ctx.show(b, tt2, { y: 20, d: 0.5 }); ctx.M.fromTo(b.querySelector('.bt i'), { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: 'out', immediateRender: false }, tt2 + 0.2); ctx.sfx(tt2 + 0.2, 'tick'); };
     grow(bc[0], t + 1.2);
@@ -378,13 +379,13 @@ const ROWS34 = FE.map(([k, v, c]) => [k, v, null, c + (['op', 'inv', 'fin'].incl
 const s34 = {
   build(ctx, t) {
     const { el, tt } = open(ctx, t, {
-      id: 's34', title: 'Ahora con números: la cámara de La Espiga', kick: 'Flujo de efectivo · Año 2', sets: ['register'], curtain: '#000', look: 'analyst',
-      camFrom: { ...RG_CAM.tank, dist: 20, shift: -560, ...regZero({ op: 1, inv: 1, fin: 1, flow: 0 }) },
+      id: 's34', title: 'La cámara, con números', kick: 'Flujo de efectivo de La Espiga · Año 2', sets: ['register'], curtain: '#000', look: 'analyst',
+      camFrom: { ...RG_CAM.tank, dist: 20, shift: 420, ...regZero({ op: 1, inv: 1, fin: 1, flow: 0 }) },
       html: CCTV + tableHTML(ROWS34, { cols: ['Año 2'], style: 'left:96px;top:236px;width:1040px', cls: 'fe compact' }),
     });
     const tb = el.querySelector('.ntable'), S = ctx.sets.register.S;
     showCctv(ctx, el, t + 0.6);
-    cam(ctx, 'register', t + 0.3, { ...RG_CAM.tank, dist: 17, shift: -560, ty: 3.2 }, 2.6, 'inout');
+    cam(ctx, 'register', t + 0.3, { ...RG_CAM.tank, dist: 17, shift: 420, ty: 3.6 }, 2.6, 'inout');
     setS(ctx, 'register', t + 1.0, { l_cash: 1 }, 0.5);
     ctx.gsap.set(tb.querySelectorAll('.nrow'), { autoAlpha: 0 });
     ctx.M.set(tb, { autoAlpha: 1 }, t + 0.9);
@@ -394,15 +395,13 @@ const s34 = {
     t = ctx.stop(Math.max(tt, te0 + 0.3));
     let te = showRows(ctx, tb, [2, 3, 4, 5], t + 0.1, { plus: true });
     hlRow(ctx, tb, 5, te - 0.3, 1, 'rgba(32,180,134,.2)');
-    setS(ctx, 'register', te - 0.6, { flow: 1, l_cash: 0, l_opn: 1 }, 0.6);
+    setS(ctx, 'register', te - 0.6, { flow: 1 }, 0.6);
     t = ctx.stop(te + 0.4);
     te = showRows(ctx, tb, [6, 7, 8, 9], t + 0.1, { plus: true });
-    setS(ctx, 'register', t + 0.6, { l_invn: 1 }, 0.5); setS(ctx, 'register', t + 1.6, { l_finn: 1 }, 0.5);
     t = ctx.stop(te + 0.4);
     te = showRows(ctx, tb, [10, 11, 12], t + 0.1, { plus: true });
     hlRow(ctx, tb, 12, t + 1.2, 1, 'rgba(32,180,134,.25)');
-    setS(ctx, 'register', t, { l_opn: 0, l_invn: 0, l_finn: 0, l_cash: 1 }, 0.4);
-    cam(ctx, 'register', t, { ...RG_CAM.tank, dist: 13, shift: -560, ty: 3.4, az: -4 }, 1.8, 'inout');
+    cam(ctx, 'register', t, { ...RG_CAM.tank, dist: 13, shift: 420, ty: 3.9, az: -4 }, 1.8, 'inout');
     ctx.M.to(S, { cash: 158500, duration: 2.4, ease: 'inout' }, t + 0.6);
     ctx.sfx(t + 0.8, 'clink'); ctx.sfx(t + 2.9, 'chime');
     ctx.valu.act(t + 2.4, 'cheer', 1.2);

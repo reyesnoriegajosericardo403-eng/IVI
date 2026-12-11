@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = process.argv[2] || join(ROOT, '..', 'documentos', 'InValue-M3-Instrumentos-de-inversion.html');
+const out = process.argv[2] || join(ROOT, '..', 'documentos', 'InValue-M4-Finanzas-para-inversores.html');
 let css = readFileSync(join(ROOT, 'style.css'), 'utf8');
 css = css.replace(/url\((dist\/fonts\/[^)]+\.woff2)\)/g, (_, p) => `url(data:font/woff2;base64,${readFileSync(join(ROOT, p)).toString('base64')})`);
 const js = readFileSync(join(ROOT, 'dist', 'app.js'), 'utf8').replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');

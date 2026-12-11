@@ -16,16 +16,16 @@ const label = (i) => (i === 0 ? 'Al llegar' : `Clic ${i}`);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // ---------- Markdown ----------
-let md = `# Guion del presentador — InValue · Módulo 3 · Instrumentos de inversión\n\n`;
+let md = `# Guion del presentador — InValue · Módulo 4 · Finanzas para inversores\n\n`;
 md += `Duración estimada de la narración: **${mmss(total)} min** (a ${WPM} palabras por minuto, más ~${ANIM} s de animación por clic). Sin contar participaciones ni dinámicas.\n\n`;
 md += `${SLIDES.length} escenas · ${nClicks} paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.\n\n`;
-md += `## Correspondencia con la presentación original\n\n| Escena | Título | Láminas originales | Clics | Tiempo |\n|---|---|---|---|---|\n`;
+md += `## Correspondencia con el documento del módulo\n\n| Escena | Título | Sección del documento | Clics | Tiempo |\n|---|---|---|---|---|\n`;
 SLIDES.forEach((S, i) => { md += `| ${i + 1} | ${S.title} | ${S.src.join(', ')} | ${S.steps.length} | ${mmss(secs(S))} |\n`; });
 md += `\n## Guion por escena\n`;
 let ch = -1;
 SLIDES.forEach((S, i) => {
   if (S.ch !== ch) { ch = S.ch; md += `\n### ${CHAPTERS[ch].name}\n`; }
-  md += `\n#### ${i + 1}. ${S.title}  _(láminas ${S.src.join(', ')} · ${mmss(secs(S))})_\n\n`;
+  md += `\n#### ${i + 1}. ${S.title}  _(sección ${S.src.join(', ')} · ${mmss(secs(S))})_\n\n`;
   S.steps.forEach((s, k) => { md += `- **${label(k)}:** ${s}\n`; });
 });
 md += `\n## Datos para revisar antes de la clase\n\n` + REVIEW.map((r) => `- [ ] ${r}`).join('\n') + '\n';
@@ -54,16 +54,16 @@ dl dt{font-weight:700;margin-top:6pt;color:#0A2B42}dl dd{margin:0 0 0 0;color:#3
 .cover{height:240mm;display:flex;flex-direction:column;justify-content:center}.cover .k{font:700 10pt O;letter-spacing:.14em;text-transform:uppercase;color:#1E9FB0}
 .pb{break-before:page}
 </style></head><body>
-<section class="cover"><div class="k">InValue · Inversión en bolsa</div><h1>Módulo 3 · Instrumentos de inversión</h1><p class="lead">Guion del presentador y material de estudio de la tercera clase.</p>
+<section class="cover"><div class="k">InValue · Inversión en bolsa</div><h1>Módulo 4 · Finanzas para inversores</h1><p class="lead">Guion del presentador y material de estudio de la cuarta clase.</p>
 <div class="box">Duración estimada de la narración: <b>${mmss(total)} min</b> · ${SLIDES.length} escenas · ${nClicks} clics.<br>Las participaciones y dinámicas se suman a este tiempo.</div>
 <h3>Cómo se maneja</h3><table><tr><td>Clic · → · Espacio</td><td>Avanzar una parada</td></tr><tr><td>← · clic derecho</td><td>Retroceder</td></tr><tr><td>Arrastrar</td><td>Girar la escena 3D o a VALU</td></tr><tr><td>Clic en VALU</td><td>VALU reacciona (no avanza)</td></tr><tr><td>N · P</td><td>Notas · ventana del presentador</td></tr><tr><td>F · S</td><td>Pantalla completa · sonido</td></tr><tr><td>D · L</td><td>Lápiz · foco de luz (Esc borra)</td></tr><tr><td>G · ?</td><td>Menú de capítulos · ayuda</td></tr><tr><td>Q</td><td>Calidad alta / ligera</td></tr></table></section>
-<section class="pb"><h2>Correspondencia con la presentación original</h2><table><tr><th>#</th><th>Escena</th><th>Láminas</th><th>Clics</th><th>Tiempo</th></tr>
+<section class="pb"><h2>Correspondencia con el documento del módulo</h2><table><tr><th>#</th><th>Escena</th><th>Sección</th><th>Clics</th><th>Tiempo</th></tr>
 ${SLIDES.map((S, i) => `<tr><td>${i + 1}</td><td>${esc(S.title)}</td><td>${S.src.join(', ')}</td><td>${S.steps.length}</td><td>${mmss(secs(S))}</td></tr>`).join('')}</table></section>
 <section class="pb"><h2>Guion por escena</h2>`;
 ch = -1;
 SLIDES.forEach((S, i) => {
   if (S.ch !== ch) { ch = S.ch; html += `<h3>${CHAPTERS[ch].name}</h3>`; }
-  html += `<div class="sc"><h4>${i + 1}. ${esc(S.title)} <small>· láminas ${S.src.join(', ')} · ${mmss(secs(S))}</small></h4>${S.steps.map((s, k) => `<div class="st"><b>${label(k)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
+  html += `<div class="sc"><h4>${i + 1}. ${esc(S.title)} <small>· sección ${S.src.join(', ')} · ${mmss(secs(S))}</small></h4>${S.steps.map((s, k) => `<div class="st"><b>${label(k)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
 });
 html += `</section><section class="pb"><h2>Material de estudio</h2><h3>Glosario</h3><dl>${terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
 <h3>Preguntas de repaso</h3><dl>${qa.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>
@@ -72,6 +72,6 @@ html += `</section><section class="pb"><h2>Material de estudio</h2><h3>Glosario<
 const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch(); const p = await b.newPage();
 await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
-await p.pdf({ path: join(DOCS, 'InValue-M3-Guion-y-estudio.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font:8px sans-serif;color:#7d8a96;width:100%;text-align:center">InValue · Módulo 3 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
+await p.pdf({ path: join(DOCS, 'InValue-M4-Guion-y-estudio.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font:8px sans-serif;color:#7d8a96;width:100%;text-align:center">InValue · Módulo 4 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
 await b.close();
 console.log('ok guion.md + PDF ·', mmss(total), 'min ·', nClicks, 'clics');

@@ -151,3 +151,47 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [ ] **Cargar la lista de alumnos de cada grupo** — R → «Editar lista»: pegar los nombres (uno por renglón) y ponerle
   nombre al grupo (p. ej. «Sábado»). Se guarda en el navegador de ese equipo; si el navegador no deja guardar (p. ej.
   dentro de la vista del artefacto), se vuelve a pegar al abrir. · dónde: ruleta (tecla R) · (agregado 2026-12-11)
+
+---
+
+## Módulo 4 · Finanzas para inversores
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m4/deck/`
+
+### Diseño
+
+- [ ] **Revisar la primera versión y pedir correcciones** — «Una película en tres cámaras»: La Espiga (panadería de
+  VALUs: cocina, mostrador, reparto, marketing, oficina, banco, gobierno y dueños), el cine (la película), el pan en
+  rebanadas (análisis vertical y márgenes), la balanza (la foto), la caja con tres tuberías y la cámara de seguridad
+  (la caja), «Todo está conectado» y la taquería El Buen Sazón. Recorrerla completa y anotar aquí lo que haya que
+  corregir. · dónde: toda la presentación · archivos: curso-inversion/m4/deck/src/slides/a.js–d.js,
+  curso-inversion/m4/deck/src/world/*.js, curso-inversion/m4/deck/style.css · (agregado 2026-12-11)
+- [ ] **Capítulo 1 «Mis finanzas como empresa» sin escenario 3D** — usa fondo menta con las calculadoras en vivo y
+  la ruleta de imprevistos; decidir si se le agrega un set (p. ej. el cuarto de VALU con su alcancía y sus recibos).
+  · dónde: escenas 7–11 · archivos: curso-inversion/m4/deck/src/slides/a.js · (agregado 2026-12-11)
+
+### Contenido
+
+- [ ] **Unidades de La Espiga** — el documento dice «en miles de pesos», pero las cantidades se leen como pesos (una
+  panadería con ventas de 1,200,000 al año); la presentación las muestra en pesos. Confirmar. · dónde: capítulos 2 a
+  5 · archivos: curso-inversion/m4/deck/src/content.js (`ER`, `BG`, `FE`, `REVIEW`) · (agregado 2026-12-11)
+- [ ] **Cantidades de la ruleta de imprevistos** — los 7 imprevistos salen de la guía del instructor; las cantidades
+  ($5,000, $300, $2,000…) las redactó Claude como ejemplo: ajustarlas al grupo. · dónde: «La ruleta de imprevistos» ·
+  archivos: curso-inversion/m4/deck/src/content.js (`IMP`) · (agregado 2026-12-11)
+- [ ] **Valor de las participaciones de la taquería** — la guía dice «a definir según la dinámica»; la ruleta usa
+  $10 por respuesta como sugerencia. · dónde: capítulo 6 «Tu turno» · archivos: curso-inversion/m4/deck/src/slides/d.js
+  · (agregado 2026-12-11)
+- [ ] **Orden de las dinámicas** — «Mis finanzas como empresa» va antes de La Espiga (la guía pide empezar por las
+  situaciones personales); para el grupo entre semana cada bloque «Ahora con números» trae el botón «Saltar números».
+  Confirmar que así se queda. · archivos: curso-inversion/m4/deck/src/content.js · (agregado 2026-12-11)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 126 paradas; probar F (pantalla completa) y Q (calidad
+  ligera) si va lenta; probar R (ruleta), M (marcador), T (temporizador), las calculadoras del capítulo 1 y el botón
+  «Saltar números». · dónde: toda la presentación · archivos:
+  curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html · (agregado 2026-12-11)

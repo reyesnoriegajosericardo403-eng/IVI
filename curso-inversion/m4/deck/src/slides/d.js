@@ -46,20 +46,24 @@ const s36 = {
     const { el, tt, q, qa } = open(ctx, t, {
       id: 's36', title: 'El viaje de la utilidad', kick: 'Todo está conectado', pal: 'gold', sets: ['bakery'], curtain: '#fffaf0', look: 'analyst',
       camFrom: { ...BK_CAM.owners, dist: 30, ...bakeryZero({ bake: 1, own: 1 }) },
-      html: html + ccard({ cls: 'j4', h: '¡El cuadre!', ic: 'check', cc: '#2E9E7A', style: 'left:96px;top:870px;width:1400px', p: 'El efectivo final del flujo es <b>el mismo</b> efectivo de la foto. Sobre estas tres cámaras se construye la <b>valuación del Módulo 5</b>.' }),
+      html: html + ccard({ cls: 'j4', h: '¡El cuadre!', ic: 'check', cc: '#2E9E7A', style: 'left:96px;top:790px;width:1400px', p: 'El efectivo final del flujo es <b>el mismo</b> efectivo de la foto. Sobre estas tres cámaras se construye la <b>valuación del Módulo 5</b>.' }),
     });
     const J = q('.journey3'), [pe, fo, ca] = qa('.jp'), tok = q('.token'), un = q('.jr.un'), ur = q('.ur'), ret = q('.jr.ret'), f0 = q('.jr.f0'), ch = qa('.jr.ch'), adj = q('.jr.adj'), ef = q('.jr.ef'), ff = q('.jr.ff'), j4 = q('.j4');
     cam(ctx, 'bakery', t + 0.3, { ...BK_CAM.owners, shift: 0, dist: 26 }, 3.0, 'inout');
     ctx.M.set(J, { autoAlpha: 1 }, t + 0.9);
     ctx.show([pe, fo, ca], t + 1.0, { y: 40, st: 0.2, s: 0.95 });
-    ctx.M.to(pe, { opacity: 1 }, t + 1.0); ctx.M.to([fo, ca], { opacity: 0.4, duration: 0.6 }, t + 1.8);
+    const kids = (p) => [...p.children];
+    ctx.M.to([...kids(fo), ...kids(ca)], { opacity: 0.32, duration: 0.6 }, t + 1.8);
+    const unB = un.querySelector('b');
     ctx.M.fromTo(un, { backgroundColor: 'rgba(201,162,39,0)' }, { backgroundColor: 'rgba(201,162,39,.35)', duration: 0.6, immediateRender: false }, t + 2.0);
     ctx.gsap.set(tok, { autoAlpha: 0 });
     ctx.M.fromTo(tok, { autoAlpha: 0, scale: 0.4, left: 296, top: 387 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', immediateRender: false }, t + 2.3);
+    ctx.M.to(unB, { opacity: 0, duration: 0.2 }, t + 2.4);
     ctx.sfx(t + 2.4, 'clink');
     t = ctx.stop(Math.max(tt, t + 3.4));
     // 1 · a la foto: utilidades retenidas
-    ctx.M.to(fo, { opacity: 1, duration: 0.5 }, t);
+    ctx.M.to(kids(fo), { opacity: 1, duration: 0.5 }, t);
+    ctx.M.to(unB, { opacity: 1, duration: 0.3 }, t + 0.5);
     ctx.M.fromTo(q('.jlinks .l1'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, immediateRender: false }, t + 0.2);
     ctx.M.to(tok, { left: 900, top: 387, duration: 1.1, ease: 'inout' }, t + 0.2);
     ctx.M.to(tok, { scale: 0.5, autoAlpha: 0, duration: 0.4 }, t + 1.3);
@@ -70,9 +74,10 @@ const s36 = {
     t = ctx.stop(t + 3.4);
     // 2 · a la cámara de la caja: primera línea y ajustes del balance
     ctx.valu.unsay(t);
-    ctx.M.to(ca, { opacity: 1, duration: 0.5 }, t);
+    ctx.M.to(kids(ca), { opacity: 1, duration: 0.5 }, t);
     ctx.M.set(tok, { left: 296, top: 387, scale: 0.5 }, t);
     ctx.M.to(tok, { autoAlpha: 1, scale: 1, duration: 0.4 }, t + 0.1);
+    ctx.M.to(unB, { opacity: 0, duration: 0.2 }, t + 0.1); ctx.M.to(unB, { opacity: 1, duration: 0.3 }, t + 0.7);
     ctx.M.to(tok, { left: 1504, top: 99, duration: 1.3, ease: 'inout' }, t + 0.4);
     ctx.M.to(tok, { autoAlpha: 0, scale: 0.5, duration: 0.4 }, t + 1.7);
     ctx.M.fromTo(f0, { backgroundColor: 'rgba(201,162,39,0)' }, { backgroundColor: 'rgba(201,162,39,.35)', duration: 0.5, immediateRender: false }, t + 1.7);
@@ -179,8 +184,8 @@ const s42 = {
     const roll = `<div class="credits"><div class="cr-in">${CAST.map(([a, b], i) => `<div class="crl"><span class="crn">${i + 1}</span><b>${a}</b><small>${b}</small></div>`).join('')}</div></div>`;
     const { el, tt, qa } = open(ctx, t, {
       id: 's42', title: 'El reparto, en una línea', kick: 'Cierre · los créditos', pal: 'navy', sets: ['cinema'], curtain: '#05030a', look: 'plain',
-      camFrom: { ...CINE_CAM.hall, curt: 1, screen: 0.3, frame: 5, beam: 0, clap: 0, clapOn: 0, crowd: 1, house: 0.3 }, fx: { dust: 0.7, bokeh: 0.5 },
-      html: roll + ccard({ cls: 'z2', ic: 'spark', cc: '#C9A227', style: 'left:96px;top:850px;width:1300px', p: 'Leer estados financieros <b>no se memoriza, se construye</b>: de dónde viene cada cifra, qué significa y cómo se conectan las tres cámaras.' }),
+      camFrom: { ...CINE_CAM.hall, curt: 1, screen: 0.3, frame: 0, beam: 0, clap: 0, clapOn: 0, crowd: 1, house: 0.3 }, fx: { dust: 0.7, bokeh: 0.5 },
+      html: roll + ccard({ cls: 'z2', dark: true, ic: 'spark', cc: '#C9A227', style: 'left:96px;top:850px;width:1300px', p: 'Leer estados financieros <b>no se memoriza, se construye</b>: de dónde viene cada cifra, qué significa y cómo se conectan las tres cámaras.' }),
     });
     const rows = qa('.crl'), z2 = el.querySelector('.z2');
     cam(ctx, 'cinema', t + 0.3, { ...CINE_CAM.hall, dist: 26, shift: 420 }, 3.0, 'inout');
@@ -239,7 +244,7 @@ const s44 = {
     ctx.curtain(t, '#04111b', 0.35, 0.15, 0.7);
     ctx.enter(el, t + 0.3, 0.4);
     const st = ctx.sets.studio;
-    const CAM1 = { az: -16, el: 11, dist: 14.5, tx: 0.4, ty: 1.9, tz: 0.2, shift: 360, fov: 30, night: 0 };
+    const CAM1 = { az: -16, el: 11, dist: 14.5, tx: 0.4, ty: 1.9, tz: 0.2, shift: 450, fov: 30, night: 0 };
     cam(ctx, 'studio', t, { ...CAM1, dist: 18, az: -30 }, 0.01);
     useSets(ctx, t + 0.3, ['studio'], 0.8);
     cam(ctx, 'studio', t + 0.4, CAM1, 3.0, 'inout');
