@@ -8,7 +8,7 @@ compartas desde la página).
 |---|---|---|---|---|
 | 1 | Introducción al mercado de valores · «Inversión en bolsa, primera clase» | https://claude.ai/artifact/KYzZpQjb4Toj9TFvZXxjFw | `curso-inversion/m1/documentos/InValue-M1-Introduccion.html` (y el zip `InValue-M1-Entrega.zip`) | 2026-12-11 · v3 |
 | 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-11 · v2 |
-| 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-11 · v1 |
+| 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-11 · v2 (día/noche, cine y dinámicas) |
 
 ## Datos técnicos (para Claude)
 
