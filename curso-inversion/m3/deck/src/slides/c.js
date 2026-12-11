@@ -20,7 +20,7 @@ const s23 = {
         ccard({ h: 'Valor y precio no son idénticos', ic: 'eye', cc: '#2E9E7A', style: 'left:96px;top:820px;width:1240px', p: 'El <b>valor de la cartera</b> y el <b>precio en bolsa</b> pueden diferir un poco en cada momento.' }),
     });
     const cs = qa('.card.cc');
-    cam(ctx, 'etf', t + 0.3, { ...CAME, dist: 17, tx: 0.2, ty: 3.2 }, 2.6, 'inout');
+    cam(ctx, 'etf', t + 0.3, { ...CAME, dist: 10.5, el: 5, tx: 0.9, ty: 3.3 }, 2.6, 'inout');
     setS(ctx, 'etf', t + 1.6, { l_tk: 1 }, 0.5);
     showCard(ctx, cs[0], t + 1.4);
     ctx.sfx(t + 0.8, 'whoosh');
