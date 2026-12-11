@@ -9,8 +9,9 @@ import { makeFlow } from './flow.js';
 import { makePyramid } from './pyramid.js';
 import { makePhone } from './phone.js';
 import { makeVoc } from './vocoffice.js';
+import { makeBroker } from './broker.js';
 
-const MAKERS = { props: makeProps, globe: makeGlobe, house: makeHouse, tree: makeTree, avenue: makeAvenue, ipo: makeIpo, flow: makeFlow, pyramid: makePyramid, phone: makePhone, voc: makeVoc };
+const MAKERS = { props: makeProps, globe: makeGlobe, house: makeHouse, tree: makeTree, avenue: makeAvenue, ipo: makeIpo, flow: makeFlow, pyramid: makePyramid, phone: makePhone, voc: makeVoc, broker: makeBroker };
 
 export function makeSets() {
   const sets = {};

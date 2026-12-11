@@ -126,57 +126,81 @@ const s16 = {
 const s17 = {
   build(ctx, t) {
     const { gsap } = ctx;
+    const B = ctx.sets.broker;
     const el = ctx.scene('s17', 'light temas');
-    el.innerHTML = pillHTML('y… ¿Dónde compro las acciones de<br>las empresas que están en la bolsa?', { cls: 'ghost', style: 'left:96px;top:48px' }) + `
-      <div class="abs sic-ch" style="left:1060px;top:820px;display:flex;gap:10px;flex-wrap:wrap;width:780px;justify-content:flex-end">${['Apple', 'Amazon', 'Microsoft', '… en pesos, sin cuenta en otro país'].map((x) => `<span class="chip">${x}</span>`).join('')}</div>
+    const cap = (html) => `<div class="card cap17" style="left:96px;top:872px;width:1500px;background:rgba(255,255,255,.97)"><p style="margin:0">${html}</p></div>`;
+    el.innerHTML = pillHTML('y… ¿Dónde compro las acciones de<br>las empresas que están en la bolsa?', { cls: 'ghost', style: 'left:96px;top:48px' }) +
+      cap('<b>Tú no puedes entrar directo a la bolsa.</b> Necesitas una <b>casa de bolsa</b>: un intermediario. En este curso usaremos <b>GBM</b>, regulada por la <b>CNBV</b> y la <b>SHCP</b>.') +
+      cap('La casa de bolsa <b>lleva tu orden a la bolsa</b>. En México hay dos: la <b>BMV</b> y la <b>BIVA</b>.') +
+      cap('Dentro de la BMV está el <b>SIC</b> (Sistema Internacional de Cotizaciones): compras acciones extranjeras <b>en pesos</b> y sin abrir cuenta en otro país.') + `
+      <div class="abs sic-ch" style="left:880px;top:770px;display:flex;gap:10px;flex-wrap:wrap;width:780px;justify-content:flex-end">${['Apple', 'Amazon', 'Microsoft', '… en pesos, sin cuenta en otro país'].map((x) => `<span class="chip">${x}</span>`).join('')}</div>
       <div class="route" style="left:96px;top:930px">${['Tú', 'Casa de bolsa', 'Bolsa', 'Indeval', 'Tu portafolio'].map((x, i) => `${i ? `<span class="ar">${icon('arrow', 30)}</span>` : ''}<span class="st${i === 4 ? ' hl' : ''}">${x}</span>`).join('')}<span class="small" style="margin-left:18px">La casa de bolsa cobra una <b class="strong">comisión</b>.</span></div>
       ${fichaHTML('s17', 'Conceptos', terms('s17'))}`;
     ctx.valu.unsay(t);
     ctx.enter(el, t, 0.5);
-    useSets(ctx, t + 0.1, ['flow'], 1.0);
-    const CAM = { az: -8, el: 16, dist: 21, tx: 0.2, ty: 1.9, tz: 0, shift: 0 };
-    setS(ctx, 'flow', t, { gbm: 0, bolsa: 0, sic: 0, orders: 0, back: 0, indeval: 0, pathA: 0, pathB: 0, l_gbm: 0, l_bolsas: 0, l_sic: 0, l_indeval: 0 }, 0.01);
-    cam(ctx, 'flow', t, CAM, 0.01);
-    const you = proj(ctx.sets.flow, [-6.2, 0, 0.3], CAM);
+    useSets(ctx, t + 0.1, ['broker'], 1.0);
+    const CAMW = { az: 0, el: 13, dist: 33, tx: 1.0, ty: 4.6, tz: 0, shift: 0 };
+    setS(ctx, 'broker', t, { nodes: 0, tower: 0, path: 0, assets: 0, pickA: 0, send: 0, route: 0, counter: 0, match: 0, sic: 0, indeval: 0, settle: 0, home: 0, l_c: 0, l_g: 0, l_m: 0, l_cnbv: 0, l_sic: 0, l_port: 0 }, 0.01);
+    cam(ctx, 'broker', t, { ...CAMW, az: -12, dist: 40 }, 0.01);
+    cam(ctx, 'broker', t + 0.1, CAMW, 2.6, 'inout');
+    setS(ctx, 'broker', t + 0.6, { nodes: 1 }, 1.2);
+    setS(ctx, 'broker', t + 1.6, { l_c: 1, l_m: 1 }, 0.6);
     let tt = showPill(ctx, el, t + 0.3);
-    const ch = [...el.querySelectorAll('.sic-ch .chip')], route = el.querySelector('.route');
-    gsap.set([...ch, route], { autoAlpha: 0 });
-    ctx.valu.to(t + 0.1, { x: you.x, y: you.y, h: 330, yaw: 30, tie: 1, chef: 0 }, 1.4);
-    ctx.valu.act(t + 1.5, 'wave', 1.2);
-    t = ctx.stop(Math.max(tt, t + 2.6));
-    // clic 1: casa de bolsa (GBM)
-    setS(ctx, 'flow', t, { gbm: 1 }, 1.0);
-    setS(ctx, 'flow', t + 0.4, { pathA: 1 }, 0.8);
-    setS(ctx, 'flow', t + 0.9, { l_gbm: 1 }, 0.5);
-    ctx.valu.set(t + 0.5, { point: 1, pointAng: 8 }, 0.5);
-    ctx.sfx(t + 0.2, 'pop');
-    t = ctx.stop(t + 2.0);
-    // clic 2: la bolsa (BMV · BIVA)
-    setS(ctx, 'flow', t, { bolsa: 1 }, 1.0);
-    setS(ctx, 'flow', t + 0.4, { pathB: 1 }, 0.8);
-    setS(ctx, 'flow', t + 0.9, { l_bolsas: 1 }, 0.5);
-    cam(ctx, 'flow', t, { az: -4, tx: 0.6 }, 1.6);
-    ctx.valu.set(t + 0.2, { point: 0 }, 0.4);
-    ctx.sfx(t + 0.2, 'pop');
-    t = ctx.stop(t + 2.0);
-    // clic 3: el SIC
-    setS(ctx, 'flow', t, { sic: 1 }, 1.0);
-    setS(ctx, 'flow', t + 0.7, { l_sic: 1 }, 0.5);
-    ctx.show(ch, t + 0.8, { y: 14, st: 0.12 });
-    ctx.valu.act(t + 1.0, 'cheer', 1.2);
+    const caps = [...el.querySelectorAll('.cap17')], ch = [...el.querySelectorAll('.sic-ch .chip')], route = el.querySelector('.route');
+    gsap.set([...caps, ...ch, route], { autoAlpha: 0 });
+    ctx.valu.to(t + 0.1, { x: 1790, y: 1030, h: 250, yaw: -25, tie: 1, chef: 0 }, 1.4);
+    ctx.valu.act(t + 1.8, 'wave', 1.2);
+    ctx.sfx(t + 0.6, 'whoosh');
+    t = ctx.stop(Math.max(tt, t + 3.0));
+    // clic 1: entre tú y la bolsa se levanta la casa de bolsa (GBM)
+    cam(ctx, 'broker', t, { az: -6, el: 9, dist: 22, tx: -2.2, ty: 4.4, shift: 0 }, 2.0, 'inout');
+    setS(ctx, 'broker', t + 0.3, { tower: 1 }, 1.4, 'back.out(1.4)');
+    setS(ctx, 'broker', t + 1.2, { path: 0.5 }, 1.0, 'inout');
+    setS(ctx, 'broker', t + 1.4, { l_cnbv: 1 }, 0.5);
+    ctx.show(caps[0], t + 0.8, { y: 24 });
+    ctx.sfx(t + 0.3, 'boing');
+    ctx.valu.act(t + 1.6, 'nod', 0.9);
+    t = ctx.stop(t + 2.8);
+    // clic 2: tu orden viaja a la bolsa (BMV · BIVA)
+    ctx.hide(caps[0], t, 0.3);
+    setS(ctx, 'broker', t, { l_cnbv: 0, l_c: 0 }, 0.3);
+    setS(ctx, 'broker', t, { path: 1 }, 0.9, 'inout');
+    setS(ctx, 'broker', t + 0.2, { send: 1 }, 1.4, 'inout');
+    setS(ctx, 'broker', t + 1.6, { route: 1 }, 1.6, 'inout');
+    cam(ctx, 'broker', t, { az: -4, el: 10, dist: 26, tx: 2.0, ty: 4.2, shift: 0 }, 1.6, 'inout');
+    cam(ctx, 'broker', t + 1.6, { az: -8, el: 10, dist: 20, tx: 8.5, ty: 3.8, shift: -260 }, 1.8, 'inout');
+    ctx.show(caps[1], t + 0.6, { y: 24 });
+    ctx.sfx(t + 0.2, 'whoosh'); ctx.sfx(t + 1.6, 'whoosh');
+    t = ctx.stop(t + 3.6);
+    // clic 3: el SIC, dentro de la BMV
+    ctx.hide(caps[1], t, 0.3);
+    cam(ctx, 'broker', t, { az: -6, el: 7, dist: 22, tx: 8.5, ty: 5.2, shift: -260 }, 1.4, 'inout');
+    setS(ctx, 'broker', t, { l_m: 0 }, 0.3);
+    setS(ctx, 'broker', t + 0.3, { sic: 1 }, 1.2);
+    setS(ctx, 'broker', t + 1.0, { l_sic: 1 }, 0.5);
+    ctx.show(caps[2], t + 0.6, { y: 24 });
+    ctx.show(ch, t + 1.0, { y: 14, st: 0.12 });
+    ctx.valu.act(t + 1.2, 'cheer', 1.2);
     ctx.sfx(t + 0.3, 'chime');
-    t = ctx.stop(t + 2.4);
-    // clic 4: recorrido completo de una orden
-    ctx.hide(ch, t, 0.4);
-    setS(ctx, 'flow', t, { l_sic: 0 }, 0.4);
-    setS(ctx, 'flow', t + 0.2, { indeval: 1 }, 0.9);
-    setS(ctx, 'flow', t + 0.6, { orders: 1, back: 1 }, 1.0);
-    setS(ctx, 'flow', t + 1.0, { l_indeval: 1 }, 0.5);
-    cam(ctx, 'flow', t, { az: -14, el: 24, dist: 22, tx: 0.4, tz: 1.4 }, 1.8);
-    ctx.show(route, t + 0.8, { y: 20 });
-    ctx.show([...route.children], t + 0.9, { x: -14, y: 0, st: 0.09 });
-    ctx.sfx(t + 0.6, 'clink');
-    return ctx.stop(t + 2.8);
+    t = ctx.stop(t + 2.6);
+    // clic 4: el recorrido completo — se cruza, Indeval resguarda y llega a tu portafolio
+    ctx.hide([caps[2], ...ch], t, 0.3);
+    setS(ctx, 'broker', t, { l_sic: 0, sic: 0 }, 0.5);
+    setS(ctx, 'broker', t + 2.0, { l_m: 1, l_g: 1 }, 0.5);
+    cam(ctx, 'broker', t, { az: -4, el: 11, dist: 22, tx: 8.0, ty: 3.6, shift: -200 }, 1.2, 'inout');
+    setS(ctx, 'broker', t + 0.1, { counter: 1 }, 1.2, 'inout');
+    setS(ctx, 'broker', t + 1.3, { match: 1 }, 0.8);
+    ctx.sfx(t + 1.3, 'clink');
+    cam(ctx, 'broker', t + 1.6, { az: 0, el: 19, dist: 30.5, tx: 0.2, ty: 3.0, shift: 0 }, 2.2, 'inout');
+    setS(ctx, 'broker', t + 1.7, { indeval: 1 }, 1.0);
+    setS(ctx, 'broker', t + 2.2, { settle: 1 }, 1.8, 'inout');
+    setS(ctx, 'broker', t + 4.1, { home: 1 }, 1.6, 'inout');
+    setS(ctx, 'broker', t + 5.6, { l_port: 1, l_c: 0 }, 0.5);
+    ctx.sfx(t + 2.2, 'whoosh'); ctx.sfx(t + 5.7, 'chime');
+    ctx.show(route, t + 2.0, { y: 20 });
+    ctx.show([...route.children], t + 2.1, { x: -14, y: 0, st: 0.35 });
+    ctx.valu.act(t + 5.8, 'cheer', 1.2);
+    return ctx.stop(t + 6.6);
   },
 };
 

@@ -14,6 +14,9 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
+- [x] **Animación del bróker en «¿Dónde compro las acciones?»** — la misma del Módulo 2 con el contenido del M1:
+  tú → GBM (CNBV y SHCP) → BMV · BIVA (con el SIC) → se cruza la orden → Indeval → tu portafolio. · archivos:
+  curso-inversion/m1/deck/src/world/broker.js, curso-inversion/m1/deck/src/slides/c.js · (agregado y resuelto 2026-12-11)
 - [ ] **Fondo blanco en «Historia y datos»** — todo el capítulo de historia usa un fondo crema; cambiarlo a blanco
   (mantener los acentos del capítulo). · dónde: capítulo 2 «Historia y datos» (desde la portada hasta la BMV) ·
   archivos: curso-inversion/m1/deck/src/main.js (paletas `PAL`), curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10)

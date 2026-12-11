@@ -35,5 +35,11 @@ PARA LAS DINÁMICAS DE CLASE
 - Botón «i» arriba a la derecha en varias escenas: ficha con los conceptos clave.
   (Lo editado en pantalla no se guarda al cerrar el archivo.)
 
+NOVEDADES (versión del 11 de diciembre de 2026)
+- «¿Dónde compro las acciones?»: nueva animación del bróker (la misma del Módulo 2). Entre tú y la bolsa se levanta
+  la casa de bolsa (GBM, regulada por la CNBV y la SHCP); tu orden «COMPRAR» viaja a la BMV · BIVA, aparece el SIC
+  con acciones extranjeras en pesos, la orden se cruza con un «VENDER», Indeval liquida y resguarda, y la acción
+  llega a tu portafolio.
+
 ANTES DE LA CLASE
 Revisa la lista «Datos para revisar antes de la clase» al final del PDF.
