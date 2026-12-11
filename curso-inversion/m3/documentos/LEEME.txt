@@ -1,0 +1,48 @@
+InValue · Módulo 3 · Instrumentos de inversión
+================================================
+
+QUÉ HAY AQUÍ
+- InValue-M3-Instrumentos-de-inversion.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M3-Guion-y-estudio.pdf             → Guion del presentador (qué decir en cada clic), tabla de correspondencia
+                                               con las láminas originales, glosario, preguntas de repaso, datos para
+                                               revisar antes de la clase y referencias.
+- guion.md                                   → El mismo guion en texto (para editarlo o copiarlo).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en InValue-M3-Instrumentos-de-inversion.html. Recomendado: Chrome, Edge
+  o Safari actualizados. Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 183)
+  Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... VALU reacciona (no avanza)
+  N ................................. notas del presentador en pantalla
+  P ................................. ventana del presentador (notas, siguiente paso, reloj)
+  F ................................. pantalla completa
+  S ................................. sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  G ................................. menú de capítulos
+  Q ................................. calidad ligera (si la computadora va lenta)
+  ? ................................. ayuda
+
+EL HILO: «LA GALERÍA DEL RIESGO, DEL HIELO AL FUEGO»
+Nueve vitrinas ordenadas por riesgo orientativo (cubos de hielo = poco riesgo, flamas = mucho). Cada vitrina responde
+las mismas cinco preguntas: ① ¿Qué es?  ② ¿Cómo funciona?  ③ ¿De dónde viene?  ④ ¿Qué me da y qué arriesgo?  ⑤ Ejemplos.
+
+  1. Deuda gubernamental (1/5) ... le prestas al gobierno: CETES, Bonos M y UDIBONOS.
+  2. Deuda corporativa (2/5) ..... le prestas a una empresa; calificación crediticia y tipos de bonos.
+  3. Fondos indexados (2/5) ...... un fondo que copia a un índice (S&P 500, IPC, Nasdaq-100, DAX).
+  4. ETF (2/5) ................... un fondo que cotiza en bolsa durante el día.
+  5. FIBRAS (3/5) ................ bienes raíces desde la bolsa: rentas que se distribuyen.
+  6. Acciones (4/5) .............. una parte de una empresa: derechos económicos y corporativos.
+  7. Commodities (3/5) ........... materias primas estandarizadas; futuros; metales, energía y agrícolas.
+  8. Forex (3/5) ................. una moneda por otra; el ejemplo de una importación desde México.
+  9. Criptomonedas (5/5) ......... activos digitales sobre blockchain.
+  Cierre ......................... la galería completa (riesgo, cómo te paga, facilidad para vender) y fuentes.
+
+ANTES DE LA CLASE
+Revisa la lista «Datos para revisar antes de la clase» al final del PDF (niveles orientativos, cifras ilustrativas,
+fechas y ejemplos con nombre). Las marcas aparecen solo en texto, sin logotipos.

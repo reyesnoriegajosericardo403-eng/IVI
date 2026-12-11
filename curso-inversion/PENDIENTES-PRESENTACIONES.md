@@ -102,3 +102,38 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [ ] **Ensayar en el iPad y en el proyector** — recorrer las 99 paradas; probar F (pantalla completa) y Q (calidad
   ligera) si va lenta. · dónde: toda la presentación · archivos:
   curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html · (agregado 2026-12-10)
+
+---
+
+## Módulo 3 · Instrumentos de inversión
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m3/deck/`
+
+### Diseño
+
+- (sin pendientes)
+
+### Contenido
+
+- [ ] **Confirmar los niveles orientativos del termómetro** — el PDF solo marca commodities 3/5, Forex 3/5 y cripto
+  5/5; el resto sale del cuadro de síntesis del documento (gubernamental 1, corporativa 2, indexados 2, ETF 2,
+  FIBRAS 3, acciones 4). · dónde: portadas de cada vitrina y «La galería completa» · archivos:
+  curso-inversion/m3/deck/src/world/props.js (`LEVELS`), curso-inversion/m3/deck/src/content.js · (agregado 2026-12-11)
+- [ ] **Verificar cifras y ejemplos con nombre** — CETE $9.92 → $10, EUR/USD = 1.08 y USD/MXN ≈ 18 (ilustrativos);
+  Vanguard, SPY, VOO, FUNO, Fibra Prologis, FibraHotel vigentes y con ese nombre. · dónde: escenas 7, 23–24, 32, 43
+  y 46 · archivos: curso-inversion/m3/deck/src/content.js (`REVIEW`) · (agregado 2026-12-11)
+- [ ] **Aclarar «seguras por diseño» en cripto** — la red puede ser segura, pero cuentas, claves y plataformas pueden
+  ser hackeadas (ya se dice en la balanza; decidir si se refuerza en la escena 48). · archivos:
+  curso-inversion/m3/deck/src/slides/e.js · (agregado 2026-12-11)
+- [ ] **Lámina 3 del PDF** — muestra 8 familias; se agregó la deuda corporativa como segunda vitrina para que coincida
+  con el capítulo 2. Confirmar que así se queda. · archivos: curso-inversion/m3/deck/src/content.js · (agregado 2026-12-11)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 183 paradas; probar F (pantalla completa) y Q (calidad
+  ligera) si va lenta. · dónde: toda la presentación · archivos:
+  curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html · (agregado 2026-12-11)
