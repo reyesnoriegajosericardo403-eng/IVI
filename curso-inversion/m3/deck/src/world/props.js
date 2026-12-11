@@ -183,8 +183,14 @@ export function wheat(n = 7) {
 export function sack(label = 'TRIGO', col = '#c9a46a') {
   const g = new THREE.Group();
   const pts = [[0.001, 0], [0.42, 0.02], [0.52, 0.3], [0.5, 0.75], [0.38, 1.02], [0.18, 1.12], [0.001, 1.14]].map(([x, y]) => new THREE.Vector2(x, y));
-  const tex = canvasTex(256, 128, (c, w, h) => { c.fillStyle = col; c.fillRect(0, 0, w, h); for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(90,60,20,${Math.random() * 0.12})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); } c.fillStyle = '#5a3c14'; c.font = FT(30); c.textAlign = 'center'; c.fillText(label, w * 0.25, h * 0.58); });
-  const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 })); g.add(b);
+  // la etiqueta va en u = 0.25 (lado +x del torno); el costal se gira para que mire al frente (+z) y el texto cabe en la cara visible
+  const tex = canvasTex(512, 128, (c, w, h) => {
+    c.fillStyle = col; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(90,60,20,${Math.random() * 0.12})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    if (!label) return;
+    let fs = 44; c.font = FT(fs); const mw = c.measureText(label).width; if (mw > 150) { fs = Math.floor(fs * 150 / mw); c.font = FT(fs); }
+    c.fillStyle = '#5a3c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w * 0.25, h * 0.5);
+  });
+  const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 })); b.rotation.y = -Math.PI / 2; g.add(b);
   const tie = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.04, 6, 16), std('#6b4a33')); tie.rotation.x = Math.PI / 2; tie.position.y = 1.08; g.add(tie);
   return g;
 }
