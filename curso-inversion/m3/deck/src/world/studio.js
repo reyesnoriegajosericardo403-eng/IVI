@@ -54,7 +54,7 @@ function laptop() {
   const lid = new THREE.Mesh(roundedBox(2.6, 1.7, 0.07, 0.035), al); lid.position.y = 0.85; scr.add(lid);
   const tex = canvasTex(640, 400, (c, w, h) => {
     c.fillStyle = '#0d2236'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#16324f'; c.fillRect(0, 0, w, 46); c.fillStyle = '#fff'; c.font = F(800, 26); c.fillText('InValue · Clase 2', 20, 32);
+    c.fillStyle = '#16324f'; c.fillRect(0, 0, w, 46); c.fillStyle = '#fff'; c.font = F(800, 26); c.fillText('InValue · Clase 3', 20, 32);
     c.strokeStyle = 'rgba(255,255,255,.08)'; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(0, 46 + i * 58); c.lineTo(w, 46 + i * 58); c.stroke(); }
     c.strokeStyle = '#24C5CB'; c.lineWidth = 9; c.lineJoin = 'round'; c.beginPath(); [[30, 330], [120, 290], [200, 305], [300, 220], [390, 240], [480, 150], [610, 110]].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
     c.fillStyle = 'rgba(217,164,65,.85)'; [0, 1, 2, 3].forEach((i) => c.fillRect(420 + i * 46, 360 - i * 26, 32, i * 26 + 20));
