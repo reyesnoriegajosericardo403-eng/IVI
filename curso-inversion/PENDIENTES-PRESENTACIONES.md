@@ -17,32 +17,32 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [x] **Animación del bróker en «¿Dónde compro las acciones?»** — la misma del Módulo 2 con el contenido del M1:
   tú → GBM (CNBV y SHCP) → BMV · BIVA (con el SIC) → se cruza la orden → Indeval → tu portafolio. · archivos:
   curso-inversion/m1/deck/src/world/broker.js, curso-inversion/m1/deck/src/slides/c.js · (agregado y resuelto 2026-12-11)
-- [ ] **Fondo blanco en «Historia y datos»** — todo el capítulo de historia usa un fondo crema; cambiarlo a blanco
+- [x] **Fondo blanco en «Historia y datos»** — todo el capítulo de historia usa un fondo crema; cambiarlo a blanco
   (mantener los acentos del capítulo). · dónde: capítulo 2 «Historia y datos» (desde la portada hasta la BMV) ·
-  archivos: curso-inversion/m1/deck/src/main.js (paletas `PAL`), curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10)
-- [ ] **Más elementos visuales de las especias** — en el viaje de la VOC faltan las especias que traían de Asia:
+  archivos: curso-inversion/m1/deck/src/main.js (paletas `PAL`), curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10 · resuelto 2026-12-11: fondo, cortinillas y niebla blancos)
+- [x] **Más elementos visuales de las especias** — en el viaje de la VOC faltan las especias que traían de Asia:
   canela, clavo, nuez moscada, pimienta, y otros objetos que expliquen esa parte (sacos, barriles, costales en el
   puerto, el barco cargado de regreso). · dónde: escena VOC «Ida: Europa → Asia» y «Regreso: a vender muy caro» ·
-  archivos: curso-inversion/m1/deck/src/world/globe.js, curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10)
-- [ ] **«Mercados globales: el pánico, el sicomoro y el pacto» más cinematográfica** — mejor cámara y ritmo, y
+  archivos: curso-inversion/m1/deck/src/world/globe.js, curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10 · resuelto 2026-12-11: chips de las 4 especias, puesto con costales y barriles en las islas, barco cargado de regreso y puesto «a precio de oro» en Ámsterdam)
+- [x] **«Mercados globales: el pánico, el sicomoro y el pacto» más cinematográfica** — mejor cámara y ritmo, y
   ambientar todo el entorno en 1792 (Wall Street de la época: casas de ladrillo de estilo federal, calle de tierra o
   empedrada, faroles, carretas, ropa y sombreros de época para los corredores). · dónde: escena del sicomoro de
-  Buttonwood · archivos: curso-inversion/m1/deck/src/world/tree.js, curso-inversion/m1/deck/src/slides/c.js · (agregado 2026-12-10)
-- [ ] **Pines rojos que se vean bien en el mapa de México** — los pines del mapa no se distinguían; hacerlos más
+  Buttonwood · archivos: curso-inversion/m1/deck/src/world/tree.js, curso-inversion/m1/deck/src/slides/b.js · (agregado 2026-12-10 · resuelto 2026-12-11: casas federales de ladrillo, calle empedrada, faroles, carretas, papeles volando en el pánico, corredores con capa y sombrero, y cámara de grúa, dolly-zoom y primer plano)
+- [x] **Pines rojos que se vean bien en el mapa de México** — los pines del mapa no se distinguían; hacerlos más
   grandes, rojos, con sombra/contorno. · dónde: «¿Cómo llega una empresa a la bolsa?» · archivos:
-  curso-inversion/m1/deck/src/world/ipo.js · (agregado 2026-12-10)
+  curso-inversion/m1/deck/src/world/ipo.js · (agregado 2026-12-10 · resuelto 2026-12-11: pines rojos grandes con centro blanco, punta y sombra)
 
 ### Contenido
 
-- [ ] **Cerrar el círculo de «¿Cómo llega una empresa a la bolsa?»** — falta la parte final del círculo: un mapa de
+- [x] **Cerrar el círculo de «¿Cómo llega una empresa a la bolsa?»** — falta la parte final del círculo: un mapa de
   México con más ubicaciones marcadas con pines rojos (la empresa ya creció por todo el país). · dónde: final del
   carrusel de la IPO de «VALU tacos» · archivos: curso-inversion/m1/deck/src/world/ipo.js,
-  curso-inversion/m1/deck/src/slides/c.js, curso-inversion/m1/deck/src/content.js · (agregado 2026-12-10)
-- [ ] **Pregunta «¿Cuánto es una ganancia alta?» en la estafa** — antes de que aparezca «Ganancias muy altas», lanzar
+  curso-inversion/m1/deck/src/slides/c.js, curso-inversion/m1/deck/src/content.js · (agregado 2026-12-10 · resuelto 2026-12-11: séptima estación «El círculo se cierra», mapa con 50 taquerías y tarjeta del ciclo socios → taquerías → ganancias)
+- [x] **Pregunta «¿Cuánto es una ganancia alta?» en la estafa** — antes de que aparezca «Ganancias muy altas», lanzar
   la pregunta al grupo; después, al mostrar la información, explicar que hay que compararla con la **tasa de
   referencia: CETES** y su tasa vigente (si te prometen mucho más que CETES, sospecha). · dónde: «¿Cómo identifico una
   estafa?» · archivos: curso-inversion/m1/deck/src/slides/c.js, curso-inversion/m1/deck/src/content.js ·
-  (agregado 2026-12-10)
+  (agregado 2026-12-10 · resuelto 2026-12-11: pregunta con ruleta y «Ver respuesta», y barras CETES ≈ 6 % al año contra «10 % al mes»; la tasa es editable en pantalla)
 
 ### Edición
 
@@ -50,7 +50,13 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Otros
 
-- (sin pendientes)
+- [x] **Dinámicas en vivo de la guía del instructor** — icebreaker «Foto: mi gasto más culposo» (ruleta y temporizadores),
+  «¿Dónde puedo invertir legalmente?» (búsqueda en el listado de la CNBV), apertura en vivo de una cuenta y «Así
+  funcionan las participaciones» (marcador y ruleta); teclas R / M / T en cualquier escena. · archivos:
+  curso-inversion/m1/deck/src/slides/e.js, curso-inversion/shared/dinamicas.js · (agregado y resuelto 2026-12-11)
+- [ ] **Confirmar la tasa de CETES el día de la clase** — la escena de estafas dice ≈ 6.2 % al año (primera subasta de
+  diciembre de 2026); el número es editable en pantalla, pero conviene revisarlo en Banxico antes de clase. · dónde:
+  «¿Cómo identifico una estafa?» · archivos: curso-inversion/m1/deck/src/slides/c.js · (agregado 2026-12-11)
 
 ---
 

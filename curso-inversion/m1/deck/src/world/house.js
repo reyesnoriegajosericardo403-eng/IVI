@@ -41,7 +41,7 @@ export function makeHouse() {
   const set = makeSet('house', { fov: 32, shadow: 14, key: 2.6, keyPos: [-8, 12, 10], hemi: 0.95, sky: '#fff3e2', ground: '#6e5a48', S: { az: -18, el: 10, dist: 19, ty: 4, tx: 0.5, drift: 1 }, dragK: 0.5 });
   const S = set.S; Object.assign(S, { enter: 0, merchants: 0, shieldHi: 0, plaque: 0 });
   const sc = set.scene;
-  sc.fog = new THREE.Fog('#efe2cf', 30, 70);
+  sc.fog = new THREE.Fog('#f5f3ef', 30, 70);
   // empedrado
   const cob = canvasTex(1024, 1024, (c, w, h) => {
     c.fillStyle = '#9c8f80'; c.fillRect(0, 0, w, h); const r = prng(3);

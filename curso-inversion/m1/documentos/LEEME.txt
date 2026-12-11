@@ -15,7 +15,7 @@ CÓMO ABRIRLA
   muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
 
 CÓMO SE MANEJA
-  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 89)
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 100)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
   Clic en VALU ...................... VALU reacciona (no avanza)
@@ -26,16 +26,41 @@ CÓMO SE MANEJA
   D / L / Esc ....................... lápiz / foco de luz / borrar
   G ................................. menú de capítulos
   Q ................................. calidad ligera (si la computadora va lenta)
+  R ................................. ruleta de alumnos (Espacio la gira)
+  M ................................. marcador de participaciones
+  T ................................. temporizador
   ? ................................. ayuda
 
 PARA LAS DINÁMICAS DE CLASE
-- Escena 5 (Participaciones por dinero): las notas de cada clase son editables; da clic en «[Agregar notas]».
-- Escena 7: temporizador de participación de 1 minuto (clic para iniciar, pausar y reiniciar).
-- Escena 11: el certificado de la acción es editable (monto y nombre).
+Las dinámicas de la guía del instructor ya están dentro de la presentación, cada una en su escena:
+- Escena 2 · «Foto: mi gasto más culposo» (icebreaker): botón «¿Quién cuenta?» (ruleta), temporizador de 15 min y
+  de 1 min por historia. En el teléfono del grupo aparecen las fotos y la ruleta marca a tres.
+- Escena 20 · «¿Dónde puedo invertir legalmente?»: se ve cómo buscar en el listado oficial de la CNBV; si no
+  aparece, no le confíes tu dinero. Temporizador de 10 min.
+- Escena 21 · Estafas: antes de «Ganancias muy altas» sale la pregunta «¿Cuánto es una ganancia alta?» con
+  «Ver respuesta» y «¿Quién responde?»; después, la comparación con CETES (≈ 6 % al año; el número es editable:
+  da clic y escribe la tasa vigente del día).
+- Escena 25 · «Abrimos una cuenta, paso a paso» (demostración en vivo con cuenta de prueba): temporizador de 20 min.
+- Escena 27 · «Así funcionan las participaciones»: el marcador y la ruleta para que los conozcan. En el Módulo 1
+  no hay recompensa económica; desde la clase 2 cada participación vale $15 MXN de referencia.
+- Escena 6 (Participaciones por dinero): las notas de cada clase son editables; da clic en «[Agregar notas]».
+- Escena 8: temporizador de participación de 1 minuto (clic para iniciar, pausar y reiniciar).
+- Escena 12: el certificado de la acción es editable (monto y nombre).
+- En la ruleta se escribe la lista de alumnos (un nombre por renglón); con «Quitar al elegido» no repite a quien
+  ya pasó. El marcador suma lo de cada alumno. Los botones de las dinámicas no avanzan la presentación, y la lista
+  y el marcador se guardan en el navegador de esa computadora.
 - Botón «i» arriba a la derecha en varias escenas: ficha con los conceptos clave.
   (Lo editado en pantalla no se guarda al cerrar el archivo.)
 
 NOVEDADES (versión del 11 de diciembre de 2026)
+- Dinámicas en vivo integradas (ver arriba) y teclas R / M / T en cualquier escena.
+- «Historia y datos» ahora con fondo blanco.
+- Viaje de la VOC: las especias (pimienta, clavo, nuez moscada y canela), costales y barriles en las islas, el barco
+  cargado de regreso y el puesto de especias en Ámsterdam.
+- El sicomoro de 1792 más cinematográfico: Wall Street de la época (casas de ladrillo, calle empedrada, faroles,
+  carretas, papeles volando en el pánico) y corredores con capa y sombrero.
+- IPO de VALU tacos: pines rojos que sí se ven y un paso final, «El círculo se cierra»: con el dinero de los
+  socios, 50 taquerías por todo el país.
 - «¿Dónde compro las acciones?»: nueva animación del bróker (la misma del Módulo 2). Entre tú y la bolsa se levanta
   la casa de bolsa (GBM, regulada por la CNBV y la SHCP); tu orden «COMPRAR» viaja a la BMV · BIVA, aparece el SIC
   con acciones extranjeras en pesos, la orden se cruza con un «VENDER», Indeval liquida y resguarda, y la acción

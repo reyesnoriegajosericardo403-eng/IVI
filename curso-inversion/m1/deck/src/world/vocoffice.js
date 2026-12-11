@@ -103,7 +103,7 @@ export function makeVoc() {
   const set = makeSet('voc', { fov: 34, shadow: 9, key: 2.6, keyColor: '#ffe0b0', keyPos: [-7, 7, 5], hemi: 0.95, sky: '#fff3e0', ground: '#7a5a3a', rim: 1.0, rimColor: '#9cc8ff', S: { az: -18, el: 7, dist: 10.5, ty: 1.6, tx: 0, drift: 0.5 }, dragK: 0.25 });
   const S = set.S;
   Object.assign(S, { gold: 0, sign1: 0, sign2: 0, stamp: 0, cert: 0, certFly: 0, nod: 0, glow: 0 });
-  const sc = set.scene; sc.fog = new THREE.Fog('#efe2cc', 15, 38);
+  const sc = set.scene; sc.fog = new THREE.Fog('#f3efe9', 15, 38);
   // piso y paredes
   const pl = planks(); pl.repeat.set(3, 3);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), std('#ffffff', { map: pl, roughness: 0.7 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);

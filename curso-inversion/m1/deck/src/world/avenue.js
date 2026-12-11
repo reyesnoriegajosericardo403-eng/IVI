@@ -31,7 +31,7 @@ function slopedBox(w, h, d, top) {
 export function makeAvenue() {
   const set = makeSet('avenue', { fov: 40, shadow: 60, key: 2.5, keyPos: [-30, 42, 18], hemi: 1.0, sky: '#fff6ea', ground: '#6a6a66', S: { el: 12, dist: 12, drift: 0.35 }, dragK: 0.4 });
   const S = set.S; Object.assign(S, { s: 0.01, modern: 0, dome: 0 });
-  const sc = set.scene; const fog = new THREE.Fog('#efe2cf', 28, 110); sc.fog = fog;
+  const sc = set.scene; const fog = new THREE.Fog('#f5f3ef', 28, 110); sc.fog = fog;
 
   // ---------- texturas ----------
   const cobble = canvasTex(256, 256, (c, w, h) => {

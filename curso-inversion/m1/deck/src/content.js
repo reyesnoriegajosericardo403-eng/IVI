@@ -19,6 +19,14 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd01', ch: 0, src: [], title: 'Dinámica · Foto: mi gasto más culposo',
+    steps: [
+      'Antes de empezar, una dinámica para romper el hielo: «mi gasto más culposo». Todos suben al grupo de WhatsApp del curso la foto de un gasto gracioso, impulsivo, innecesario o del que se arrepientan… o uno del que no se arrepientan.',
+      'La ruleta elige a tres personas. Cada una cuenta en un minuto qué hay en su foto, por qué hizo ese gasto y si se arrepiente o no. Sin juicios: a todos nos ha pasado.',
+      'Cada foto es una decisión de dinero, y de eso trata este curso: decidir mejor qué hacer con lo que ganamos. En este primer módulo no hay recompensa por participar; el sistema empieza en la segunda clase.',
+    ],
+  },
+  {
     id: 's02', ch: 0, src: [2, 3, 4, 5], title: 'Mapa de la clase',
     steps: [
       'Hoy la clase tiene cuatro partes. Primero, la introducción: de qué trata el curso y cómo funcionan las participaciones.',
@@ -80,8 +88,8 @@ export const SLIDES = [
     id: 's10', ch: 2, src: [13], title: 'VOC · El viaje',
     steps: [
       'Ahora, la empresa que le dio origen a la bolsa moderna: la VOC, Vereenigde Oostindische Compagnie, la Compañía Neerlandesa de las Indias Orientales, fundada el 20 de marzo de 1602.',
-      'Su negocio: salir de Europa en barco hacia las islas asiáticas por especias: pimienta, nuez moscada, clavo. En la lámina original lo marcamos como tres meses de viaje.',
-      'Y regresar a Europa a venderlas muy caras. Ese dinero se repartía entre los que participaban en el viaje.',
+      'Su negocio: salir de Europa en barco hacia las islas asiáticas por especias: pimienta, clavo, nuez moscada y canela. En la lámina original lo marcamos como tres meses de viaje. Allá cargaban costales y barriles de especias en el puerto.',
+      'Y regresar a Europa con el barco cargado, a venderlas muy caras en Ámsterdam: en Europa las especias valían como oro. Ese dinero se repartía entre los que participaban en el viaje.',
       'El problema: todo esto costaba muchísimo. Puertos que construir y defender, flotas enteras de barcos, guerras con otras potencias, piratas, expediciones… y también colonización y masacres, como la de Banda en 1621.',
       'Y la tripulación quería su paga: sin dinero por adelantado, nadie se subía al barco. Necesitaban dinero antes de zarpar: necesitaban liquidez.',
     ],
@@ -143,6 +151,7 @@ export const SLIDES = [
       'Después, autorización: la Comisión Nacional Bancaria y de Valores y la Bolsa Mexicana de Valores revisan y aprueban.',
       'Y llega el gran día: la IPO, la Oferta Pública Inicial. Se fija un precio inicial, un símbolo, una fecha y una hora.',
       'Ahora VALU tacos es de miles de socios: cualquiera puede comprar un pedazo. Los datos de VALU tacos son un ejemplo para aprender, no una empresa real.',
+      'Y se cierra el círculo: con el dinero de sus socios, VALU tacos abre taquerías por todo el país. Cada pin rojo es una sucursal nueva… y cada socio es dueño de un pedacito de todas.',
     ],
   },
   {
@@ -165,11 +174,19 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd02', ch: 3, src: [], title: 'Dinámica · ¿Dónde puedo invertir legalmente?',
+    steps: [
+      'Dinámica en vivo: ¿dónde puedo invertir legalmente? Comparto pantalla y lo buscamos juntos en los sitios oficiales de la CNBV y de la Secretaría de Hacienda, la SHCP.',
+      'Si la casa de bolsa no aparece en la lista oficial de entidades autorizadas, no le confíen su dinero. Guarden ese enlace para consultarlo cada vez que alguien les ofrezca invertir.',
+    ],
+  },
+  {
     id: 's19', ch: 3, src: [21], title: '¿Cómo identifico una estafa?',
     steps: [
       '¿Cómo identifico una estafa? Una estafa se construye como pirámide, capa por capa.',
       'La base: falta de transparencia. Te invitan a un modelo de negocio confuso o que no se entiende.',
-      'Luego: te prometen ganancias o rendimientos muy altos, y se presentan con ganancias «garantizadas».',
+      'Antes de la siguiente capa, una pregunta para el grupo: ¿cuánto es una ganancia alta? ¿Diez por ciento al año? ¿Treinta? ¿Diez por ciento al mes? Escuchemos dos o tres respuestas.',
+      'Luego: te prometen ganancias o rendimientos muy altos, y se presentan con ganancias «garantizadas». ¿Altas comparadas con qué? Con la tasa de referencia: CETES, que hoy paga alrededor de seis por ciento al año. Si te prometen mucho más que CETES, y además «garantizado», sospecha.',
       'Después: no están regulados. No aparecen en registros oficiales como la CNBV ni tienen permisos claros.',
       'Y en la punta, el anzuelo: el enfoque es reclutar o atraer dinero nuevo. Te presionan a invitar gente (piramidal) o pagan a los primeros con el dinero de los nuevos (Ponzi).',
       'Por eso se caen: en cuanto deja de entrar dinero nuevo, la pirámide se derrumba y los últimos en entrar lo pierden todo.',
@@ -197,12 +214,26 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd03', ch: 4, src: [], title: 'Dinámica · Apertura en vivo de una cuenta',
+    steps: [
+      'Ahora lo hacemos en vivo: comparto pantalla y recorremos la apertura de una cuenta en GBM paso a paso, de preferencia con una cuenta de prueba.',
+      'Fíjense en tres cosas: identidad, seguridad y datos bancarios. No necesitan abrir su cuenta hoy; solo entender qué información van a tener que tener a la mano.',
+    ],
+  },
+  {
     id: 's23', ch: 5, src: [27], title: '¿Qué veremos la siguiente clase?',
     steps: [
       '¿Qué veremos la siguiente clase?',
       'Conceptos clave: el vocabulario básico para entender la bolsa.',
       'Todas las herramientas: la plataforma por dentro.',
       'Y los diferentes tipos de activos financieros que puedes comprar.',
+    ],
+  },
+  {
+    id: 'd04', ch: 5, src: [], title: 'Dinámica · Así funcionan las participaciones',
+    steps: [
+      'Antes de despedirnos: así van a funcionar las participaciones. A partir de la segunda clase, las participaciones seleccionadas dan puntos y una recompensa en dinero; el valor de referencia es de quince pesos, salvo que esa clase indique otro monto.',
+      'Este es el marcador: aquí se lleva la cuenta de cada quien. Lleguen a la siguiente clase listos para participar.',
     ],
   },
   {
@@ -244,6 +275,10 @@ export const REVIEW = [
   'Recorrido de una orden (Indeval, comisión) y el SIC ~40% del volumen: tomados del documento de investigación.',
   'Cuentas de redes sociales de la lámina 22: reemplazadas por nombres ficticios.',
   'Pasos de apertura en GBM: tomados de la lámina; la app de GBM cambia con frecuencia, verifica las pantallas actuales antes de la clase.',
+  'Tasa de CETES en «¿Cómo identifico una estafa?»: CETES a 28 días ≈ 6.2 % anual en la primera subasta de diciembre de 2026; la cifra en pantalla es editable: actualízala con la subasta más reciente antes de la clase.',
+  'Dinámicas del M1 (guía del instructor): sin recompensa económica en este módulo; el sistema de participaciones ($15 de referencia) se explica al cierre. La apertura en vivo va en el capítulo de GBM (la guía la pone «tras el icebreaker»).',
+  'Especias del viaje de la VOC: pimienta, clavo, nuez moscada y canela; la canela venía sobre todo de Ceilán (hoy Sri Lanka), no de las islas Banda.',
+  'Mapa final de VALU tacos: 50 ciudades ilustrativas para mostrar que la cadena creció por todo el país.',
 ];
 
 export const REFERENCES = [

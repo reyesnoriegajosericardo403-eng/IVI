@@ -4,7 +4,7 @@ import { ml } from '../ui.js';
 export const PAL = {
   navy: ['#06263d', '#0f4a73', '#041a2b', '#0a2e4a'],
   paper: ['#f7f9fb', '#e9f0f5', '#ffffff', '#e3ebf1'],
-  hist: ['#f6ecdd', '#ecd7bd', '#f5e9d8', '#e4cab0'],
+  hist: ['#ffffff', '#f4f6f8', '#ffffff', '#f6f1ee'], // blanco (antes crema); el ladrillo queda en los acentos
   histDark: ['#3a1d1b', '#5a2a27', '#241211', '#40201d'],
   temas: ['#f2f8fc', '#d6e8f3', '#f8fbfd', '#cde1ee'],
   gbm: ['#22211d', '#34312b', '#141412', '#2a2823'],

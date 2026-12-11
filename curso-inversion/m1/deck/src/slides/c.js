@@ -2,7 +2,8 @@
 import { ml, icon } from '../ui.js';
 import { STUDY } from '../content.js';
 import { PAL, divider, useSets, proj, cam, setS, titleHTML, showTitle, pillHTML, showPill, fichaHTML } from './common.js';
-import { STATION_ANG } from '../world/ipo.js';
+import { STATION_ANG, RAD } from '../world/ipo.js';
+import { dynQuestionHTML } from '../../../../shared/dinamicas.js';
 
 const terms = (id) => (STUDY[id] && (STUDY[id].terms || STUDY[id].qa)) || [];
 
@@ -20,28 +21,32 @@ const s16 = {
   build(ctx, t) {
     const { M, gsap } = ctx;
     const el = ctx.scene('s16', 'light temas');
-    const steps = ['Un puesto de tacos', 'Puebla y CDMX', 'Cadena nacional', '¿Crédito o bolsa?', 'Prepararse', 'Autorización', 'La IPO', 'Miles de socios'];
+    const steps = ['Un puesto de tacos', 'Puebla y CDMX', 'Cadena nacional', '¿Crédito o bolsa?', 'Prepararse', 'Autorización', 'La IPO', 'Miles de socios', 'El círculo se cierra'];
     el.innerHTML = pillHTML('¿Cómo llega una empresa a la bolsa?', { style: 'left:96px;top:48px' }) + `
-      <ol class="stepper abs" style="left:96px;top:190px;list-style:none">${steps.map((s, i) => `<li data-i="${i}"><i>${i + 1}</i><span>${s}</span></li>`).join('')}</ol>
+      <ol class="stepper s9 abs" style="left:96px;top:166px;list-style:none">${steps.map((s, i) => `<li data-i="${i}"><i>${i + 1}</i><span>${s}</span></li>`).join('')}</ol>
       <div class="opt no" style="left:1420px;top:180px"><h4><span class="mk" style="background:#B0185A">${icon('x', 24)}</span><s>Pedir un crédito</s></h4><p>Pagar intereses cada mes.</p></div>
       <div class="opt yes" style="left:1420px;top:350px"><h4><span class="mk" style="background:#2E8B57">${icon('check', 24)}</span>Salir a bolsa</h4><p>Consigue dinero <b>sin endeudarse</b>: en lugar de deuda, suma socios.</p></div>
       <div class="abs ipo-t" style="left:1330px;top:170px;width:520px;text-align:right"><div class="t-display" style="font-size:120px;line-height:1;color:#0A2B42">${ml('IPO')}</div>
         <p class="small" style="font-style:italic">Initial Public Offering · Oferta Pública Inicial</p>
         <div class="ticket" style="position:relative;justify-content:flex-end;margin-top:18px">${['Precio inicial · $20.00', 'Símbolo · VALU', 'Fecha · día D', 'Hora · 08:30'].map((x) => `<span class="chip">${x}</span>`).join('')}</div></div>
       <p class="small abs disc" style="left:1240px;top:980px;width:600px;text-align:right">VALU tacos es un ejemplo para aprender, no una empresa real.</p>
+      <div class="card circ abs" style="left:1420px;top:150px;width:430px">
+        <div class="kick">El círculo se cierra</div>
+        <ol class="loop">${[['users', 'Los socios ponen dinero'], ['home', 'VALU abre más taquerías'], ['coins', 'Hay más ventas y ganancias'], ['spark', 'Cada socio es dueño de un pedacito de todas']].map(([ic, x]) => `<li><span class="mk">${icon(ic, 22)}</span>${x}</li>`).join('')}</ol>
+      </div>
       ${fichaHTML('s16', 'Conceptos', terms('s16'), { y: 60 })}`;
     ctx.palette(t, PAL.temas, 1.2);
     ctx.themeAt(t + 0.3, 'light');
     ctx.enter(el, t, 0.5);
     useSets(ctx, t + 0.2, ['ipo'], 1.0);
-    const base = { az: 0, el: 20, dist: 11.5, ty: 1.2, tz: 5.2, shift: 300 };
-    setS(ctx, 'ipo', t, { rot: -40, on0: 0, on1: 0, mx: 0, pins: 0, on3: 0, stampT: 0, on4: 0, on5: 0, confetti: 0, glow: 0, socios: 0, l_cnbv: 0, l_bmvlbl: 0, l_bank: 0, l_audit: 0, l_adv: 0 }, 0.01);
+    const base = { az: 0, el: 20, dist: 11.5, ty: 1.2, tz: RAD, shift: 300 };
+    setS(ctx, 'ipo', t, { rot: -40, on0: 0, on1: 0, mx: 0, pins: 0, on3: 0, stampT: 0, on4: 0, on5: 0, confetti: 0, glow: 0, socios: 0, on6: 0, pins2: 0, l_country: 0, l_cnbv: 0, l_bmvlbl: 0, l_bank: 0, l_audit: 0, l_adv: 0 }, 0.01);
     cam(ctx, 'ipo', t, { ...base, el: 32, dist: 15 }, 0.01);
     cam(ctx, 'ipo', t + 0.2, base, 2.2, 'out');
     setS(ctx, 'ipo', t + 0.2, { rot: STATION_ANG[0] }, 2.2, 'out');
     setS(ctx, 'ipo', t + 1.0, { on0: 1 }, 0.9);
-    const li = [...el.querySelectorAll('.stepper li')], opts = [...el.querySelectorAll('.opt')], ipoT = el.querySelector('.ipo-t'), disc = el.querySelector('.disc');
-    gsap.set([...li, ...opts, ipoT, disc], { autoAlpha: 0 });
+    const li = [...el.querySelectorAll('.stepper li')], opts = [...el.querySelectorAll('.opt')], ipoT = el.querySelector('.ipo-t'), disc = el.querySelector('.disc'), circ = el.querySelector('.circ');
+    gsap.set([...li, ...opts, ipoT, disc, circ], { autoAlpha: 0 });
     const cur = (i, tt) => { ctx.show(li[i], tt, { x: -20, y: 0 }); M.fromTo(li[i].querySelector('i'), { backgroundColor: '#cfe1ee', color: '#23678F' }, { backgroundColor: '#1E9FB0', color: '#ffffff', duration: 0.4, immediateRender: false }, tt + 0.2); if (i > 0) { M.to(li[i - 1], { opacity: 0.55, duration: 0.4 }, tt); M.to(li[i - 1].querySelector('i'), { backgroundColor: '#23678F', duration: 0.4 }, tt); } };
     let tt = showPill(ctx, el, t + 0.3);
     cur(0, t + 1.0);
@@ -119,7 +124,26 @@ const s16 = {
     cur(7, t + 0.3);
     ctx.show(disc, t + 1.6, { y: 10 });
     ctx.valu.say(t + 1.0, 'Ahora VALU tacos es de <em>miles de socios</em>.', { side: 'right', dy: -40, w: 380 });
-    return ctx.stop(t + 3.0);
+    t = ctx.stop(t + 3.0);
+    // clic 8: el círculo se cierra → con el dinero de los socios, taquerías por todo el país
+    ctx.valu.unsay(t);
+    ctx.hide(disc, t, 0.3);
+    setS(ctx, 'ipo', t, { socios: 0, glow: 0 }, 1.0);
+    cam(ctx, 'ipo', t, { el: 36, dist: 12.6, ty: 0.7, tz: RAD, shift: 40 }, 1.8, 'inout');
+    setS(ctx, 'ipo', t, { rot: STATION_ANG[6] }, 1.8, 'inout');
+    setS(ctx, 'ipo', t + 0.9, { on6: 1 }, 0.9);
+    setS(ctx, 'ipo', t + 1.4, { pins2: 1, l_country: 1 }, 2.6, 'none');
+    cur(8, t + 0.4);
+    ctx.sfx(t, 'whoosh'); [1.6, 2.2, 2.8, 3.4].forEach((k) => ctx.sfx(t + k, 'tick'));
+    ctx.valu.act(t + 3.9, 'cheer', 1.2);
+    // la cámara se abre: la cadena nacional junto al primer puesto de tacos
+    cam(ctx, 'ipo', t + 4.3, { el: 30, dist: 16.5, ty: 0.9, tz: RAD - 0.4, shift: -40 }, 2.0, 'inout');
+    setS(ctx, 'ipo', t + 4.3, { rot: STATION_ANG[6] + 24 }, 2.0, 'inout');
+    ctx.show(circ, t + 4.4, { x: 30, y: 0 });
+    ctx.show([...circ.querySelectorAll('.loop li')], t + 4.8, { y: 12, st: 0.18 });
+    ctx.valu.say(t + 5.2, '¡Del primer puesto… a <em>todo el país</em>!', { side: 'right', dy: -40, w: 360 });
+    ctx.sfx(t + 4.6, 'chime');
+    return ctx.stop(t + 6.4);
   },
 };
 
@@ -264,6 +288,13 @@ const s19 = {
       <p class="note n2" style="left:1380px;top:640px;width:460px"><b>Ganancias muy altas.</b> Se presentan con ganancias «garantizadas».</p>
       <p class="note n3" style="left:96px;top:440px;width:470px"><b>No están regulados.</b> No aparecen en registros oficiales (como la CNBV) ni tienen permisos claros.</p>
       <div class="note n4" style="left:1380px;top:170px;width:460px"><b>El anzuelo:</b> reclutar o atraer dinero nuevo. Te presionan a invitar gente (piramidal) o pagan a los primeros con el dinero de los nuevos (Ponzi).<div style="margin-top:14px">${tree}</div></div>
+      ${dynQuestionHTML({ tag: 'Pregunta al grupo', cls: 'q19', style: 'left:1360px;top:170px;width:480px', q: '¿Cuánto es una ganancia <em>alta</em>?<div class="qchips"><span>¿10 % al año?</span><span>¿30 % al año?</span><span>¿10 % al mes?</span></div>', a: 'Depende… <b>¿alta comparada con qué?</b> Con lo que paga lo más seguro: <b>CETES</b>, alrededor de <b>6 % al año</b>. Un 10 % <b>al mes</b> ya son <b>más de 120 % al año</b>.', value: 0, reason: 'Pregunta · estafas' })}
+      <div class="cetes abs" style="left:96px;top:170px;width:540px">
+        <div class="ck">¿Alta comparada con qué?</div>
+        <div class="cbar ok"><span class="lb">CETES · lo más seguro en México</span><div class="trk"><i style="width:6%"></i></div><b><span class="ed" contenteditable="true" spellcheck="false">6.2</span> % al año</b></div>
+        <div class="cbar no"><span class="lb">«Te prometo 10 % al mes»</span><div class="trk"><i style="width:100%"></i></div><b>más de 120 % al año</b></div>
+        <p>Si te prometen <b>mucho más que CETES</b>… y además «garantizado»: <b>sospecha</b>.</p>
+      </div>
       <div class="why fall" style="left:560px;top:880px;width:800px;max-width:800px;text-align:center"><b>Por eso se caen</b>En cuanto deja de entrar dinero nuevo, la pirámide se derrumba y los últimos en entrar lo pierden todo.</div>
       ${fichaHTML('s19', 'Conceptos', terms('s19'), { y: 60 })}`;
     ctx.valu.unsay(t);
@@ -276,7 +307,8 @@ const s19 = {
     cam(ctx, 'pyramid', t + 0.2, { az: 18, el: 16, dist: 20 }, 2.4, 'out');
     let tt = showPill(ctx, el, t + 0.4);
     const ns = [1, 2, 3, 4].map((i) => el.querySelector('.n' + i)), fall = el.querySelector('.fall'), nodes = [...el.querySelectorAll('.nd')];
-    gsap.set([...ns, fall], { autoAlpha: 0 });
+    const q19 = el.querySelector('.q19'), cet = el.querySelector('.cetes');
+    gsap.set([...ns, fall, q19, cet], { autoAlpha: 0 });
     ctx.valu.set(t, { lupa: 0, think: 0, point: 0 }, 0.4);
     ctx.valu.to(t + 0.2, { x: 1790, y: 1010, h: 260, yaw: -25, brow: 1 }, 1.3);
     t = ctx.stop(Math.max(tt, t + 2.4));
@@ -287,9 +319,26 @@ const s19 = {
       ctx.sfx(tt + 0.6, i === 3 ? 'chime' : 'thump');
     };
     lay(0, t); t = ctx.stop(t + 1.8);
-    lay(1, t); t = ctx.stop(t + 1.8);
+    // pregunta al grupo antes de la segunda capa: ¿cuánto es una ganancia alta?
+    cam(ctx, 'pyramid', t, { az: 8, el: 19 }, 1.8);
+    ctx.show(q19, t + 0.2, { x: 40, y: 0 });
+    ctx.show([...q19.querySelectorAll('.qchips span')], t + 0.8, { y: 14, st: 0.22 });
+    ctx.valu.set(t + 0.2, { think: 1, brow: 0 }, 0.5);
+    ctx.sfx(t + 0.2, 'pop');
+    t = ctx.stop(t + 1.8);
+    // capa 2: ganancias muy altas… ¿comparadas con qué? CETES
+    ctx.hide(q19, t, 0.4);
+    ctx.valu.set(t, { think: 0, brow: 1 }, 0.4);
+    cam(ctx, 'pyramid', t, { az: 18, el: 16, dist: 20 }, 1.6);
+    lay(1, t);
+    ctx.show(cet, t + 0.9, { x: -30, y: 0 });
+    M.fromTo(cet.querySelectorAll('.trk i'), { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power3.out', stagger: 0.45, immediateRender: false }, t + 1.3);
+    ctx.show(cet.querySelector('p'), t + 2.4, { y: 12 });
+    t = ctx.stop(t + 3.0);
+    ctx.hide(cet, t, 0.4);
     lay(2, t); t = ctx.stop(t + 1.8);
     lay(3, t);
+    cam(ctx, 'pyramid', t, { dist: 22, ty: 2.9 }, 1.4); // que «El anzuelo» no choque con el título
     M.fromTo(nodes, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.12, immediateRender: false }, t + 1.0);
     ctx.valu.set(t + 0.5, { brow: -1 }, 0.5);
     t = ctx.stop(t + 2.4);

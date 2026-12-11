@@ -580,7 +580,8 @@ export function createDinamicas(o = {}) {
     // Devuelve true si la tecla la usa el kit (el motor no debe navegar).
     key(e) {
       const tg = e.target;
-      if (tg && tg.closest && tg.closest('#dyn') && /^(TEXTAREA|INPUT|SELECT)$/.test(tg.tagName)) { if (e.key === 'Escape') tg.blur(); return true; }
+      // Escribiendo en un campo: las teclas R/M/T no abren nada (dentro del kit se atienden aquí; fuera, las atiende la presentación)
+      if (tg && tg.closest && (tg.isContentEditable || /^(TEXTAREA|INPUT|SELECT)$/.test(tg.tagName))) { if (!tg.closest('#dyn')) return false; if (e.key === 'Escape') tg.blur(); return true; }
       if (modal) {
         if (e.key === 'Escape') closeModal();
         else if ((e.key === ' ' || e.key === 'Enter') && modal.el._spin) { e.preventDefault(); modal.el._spin(); }
@@ -588,7 +589,7 @@ export function createDinamicas(o = {}) {
       }
       const k = e.key;
       if (e.metaKey || e.ctrlKey || e.altKey) return false;
-      if (k === 'r' || k === 'R') { ruleta({ value: o.value || 15, reason: 'Participación' }); return true; }
+      if (k === 'r' || k === 'R') { ruleta({ value: o.value ?? 15, reason: 'Participación' }); return true; }
       if (k === 'm' || k === 'M') { marcador(); return true; }
       if (k === 't' || k === 'T') { timer(); return true; }
       return false;

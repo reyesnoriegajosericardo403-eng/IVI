@@ -96,7 +96,7 @@ const s08 = {
     cam(ctx, 'globe', t, { dist: 1.06, lat: 51.21 }, 0.9, 'power2.in');
     ctx.hide(el.querySelector('.why'), t, 0.3);
     M.to(card, { x: -680, duration: 0.8, ease: 'inout' }, t);
-    const sw = ctx.curtain(t + 0.6, '#F4EADB', 0.3, 0.15, 0.8);
+    const sw = ctx.curtain(t + 0.6, '#ffffff', 0.3, 0.15, 0.8);
     useSets(ctx, sw, ['house'], 0.05);
     setS(ctx, 'props', sw, { layer: 0 }, 0.01);
     cam(ctx, 'house', sw, { az: -30, el: 8, dist: 22, ty: 4.6, tx: 0.5, shift: 330 }, 0.01);
@@ -171,9 +171,9 @@ const s10 = {
         <p class="small v-name" style="margin-top:12px;font-style:italic">Vereenigde Oostindische Compagnie</p>
         <p class="h3 t-display v-what" style="margin-top:14px;color:var(--ink)">${ml(['La Compañía Neerlandesa de las Indias', 'Orientales: le dio origen a la bolsa'])}</p>
         <span class="chip v-date" style="margin-top:22px">${icon('flag', 22)} 20 de marzo de 1602</span></div>
-      <div class="abs rows r1" style="left:96px;top:560px;width:720px">
-        <div class="row"><div class="ic">${icon('arrow', 34)}</div><div><h4>Ida: Europa → Asia</h4><p>En barco, por especias: pimienta, nuez moscada y clavo.</p></div></div>
-        <div class="row r2"><div class="ic">${icon('coins', 34)}</div><div><h4>Regreso: a vender muy caro</h4><p>La ganancia se repartía entre los que participaban en el viaje.</p></div></div></div>
+      <div class="abs rows r1" style="left:96px;top:596px;width:720px">
+        <div class="row"><div class="ic">${icon('arrow', 34)}</div><div><h4>Ida: Europa → Asia</h4><p>En barco, por especias:</p><div class="spz">${[['Pimienta', '#2b2421'], ['Clavo', '#5a3020'], ['Nuez moscada', '#9a6a3c'], ['Canela', '#a0522d']].map(([n, c]) => `<span class="sp"><i style="background:${c}"></i>${n}</span>`).join('')}</div></div></div>
+        <div class="row r2"><div class="ic">${icon('coins', 34)}</div><div><h4>Regreso: a vender muy caro</h4><p>Barco cargado de costales; en Ámsterdam, las especias valían como oro. La ganancia se repartía entre los que participaban en el viaje.</p></div></div></div>
       <div class="card prob glass" style="left:96px;top:520px;width:720px"><h4>El problema: todo costaba muchísimo</h4>
         <div class="ticket" style="position:relative;margin-top:16px">${['Puertos', 'Flotas', 'Guerras', 'Piratas', 'Expediciones', 'Colonización y masacres (Banda, 1621)'].map((x) => `<span class="chip pp">${x}</span>`).join('')}</div></div>
       <div class="card crew glass" style="left:96px;top:520px;width:720px"><h4>Y la tripulación quería su paga</h4><p>Sin dinero por adelantado, nadie se subía al barco.</p></div>
@@ -181,9 +181,9 @@ const s10 = {
       ${fichaHTML('s10', 'Conceptos', terms('s10'))}`;
     ctx.enter(el, t, 0.5);
     ctx.hide(document.querySelector('#sc-s09 .quote'), t, 0.3);
-    const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.1, 0.8);
+    const sw = ctx.curtain(t, '#ffffff', 0.35, 0.1, 0.8);
     useSets(ctx, sw, ['globe'], 0.05);
-    setS(ctx, 'globe', sw, { pin_brujas: 0, l_brujas: 0, hl_brujas: 0, pin_amsterdam: 1, hl_amsterdam: 0, l_ams2: 0, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0 }, 0.01);
+    setS(ctx, 'globe', sw, { pin_brujas: 0, l_brujas: 0, hl_brujas: 0, pin_amsterdam: 1, hl_amsterdam: 0, l_ams2: 0, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0, spices: 0, market: 0, cargo: 0, l_spices: 0, l_market: 0 }, 0.01);
     cam(ctx, 'globe', sw, { lon: -6, lat: 44, dist: 3.4, shift: 420, az: 0, el: 0, ty: 0 }, 0.01);
     cam(ctx, 'globe', sw, { lon: 4.9, lat: 51.4, dist: 1.6 }, 2.4, 'out');
     setS(ctx, 'globe', sw + 1.2, { l_ams2: 1, hl_amsterdam: 1 }, 0.6);
@@ -198,30 +198,47 @@ const s10 = {
     ctx.valu.to(t + 0.2, { x: 1800, y: 1012, h: 270, yaw: -25, captain: 1 }, 1.2);
     ctx.valu.act(t + 1.4, 'nod', 0.8);
     t = ctx.stop(Math.max(tt, t + 2.6));
-    // clic 1: la ida (3 meses)
-    setS(ctx, 'globe', t, { l_ams2: 0, hl_amsterdam: 0 }, 0.4);
+    // clic 1: la ida (3 meses) y las islas de las especias
+    const spz = [...el.querySelectorAll('.spz .sp')];
+    ctx.gsap.set(spz, { autoAlpha: 0 });
+    setS(ctx, 'globe', t, { l_ams2: 0, hl_amsterdam: 0, voc: 1 }, 0.4);
     cam(ctx, 'globe', t, { lon: 84, lat: 4, dist: 4.6 }, 2.6);
     setS(ctx, 'globe', t + 0.3, { r1: 1 }, 2.6, 'inout');
     setS(ctx, 'globe', t + 0.3, { ship: 1 }, 0.5);
     setS(ctx, 'globe', t + 0.3, { shipU: 1 }, 2.8, 'inout');
     setS(ctx, 'globe', t + 1.4, { l_ida: 1 }, 0.5);
-    setS(ctx, 'globe', t + 2.6, { pin_banda: 1, l_banda: 1 }, 0.6);
+    setS(ctx, 'globe', t + 2.6, { pin_banda: 1 }, 0.6);
+    setS(ctx, 'globe', t + 3.0, { l_ida: 0 }, 0.4);
+    cam(ctx, 'globe', t + 3.0, { lon: 128.6, lat: -3.6, dist: 2.15 }, 2.0, 'inout');
+    setS(ctx, 'globe', t + 3.7, { spices: 1 }, 1.0);
+    setS(ctx, 'globe', t + 4.2, { l_banda: 1 }, 0.6);
+    setS(ctx, 'globe', t + 4.6, { l_spices: 1 }, 0.5);
     ctx.show(rr[0], t + 0.4, { x: -30, y: 0 });
-    ctx.sfx(t + 0.3, 'whoosh'); ctx.sfx(t + 2.7, 'pop');
-    t = ctx.stop(t + 3.4);
-    // clic 2: el regreso
-    setS(ctx, 'globe', t, { shipR: 1, shipU: 0 }, 0.01);
-    setS(ctx, 'globe', t + 0.1, { r2: 1 }, 2.6, 'inout');
-    setS(ctx, 'globe', t + 0.1, { shipU: 1 }, 2.8, 'inout');
-    cam(ctx, 'globe', t, { lon: 76, lat: 10 }, 2.8);
-    setS(ctx, 'globe', t + 1.2, { l_vuelta: 1 }, 0.5);
+    ctx.show(spz, t + 3.9, { y: 12, s: 0.85, st: 0.15, ease: 'back.out(2)' });
+    ctx.sfx(t + 0.3, 'whoosh'); ctx.sfx(t + 2.7, 'pop'); ctx.sfx(t + 3.9, 'pop');
+    t = ctx.stop(t + 5.6);
+    // clic 2: cargan el barco, regresan y venden muy caro en Ámsterdam
+    setS(ctx, 'globe', t, { l_spices: 0 }, 0.3);
+    setS(ctx, 'globe', t + 0.1, { cargo: 1 }, 0.8);
+    ctx.sfx(t + 0.3, 'pop');
+    setS(ctx, 'globe', t + 1.0, { shipR: 1, shipU: 0 }, 0.01);
+    setS(ctx, 'globe', t + 1.0, { l_banda: 0 }, 0.4);
+    setS(ctx, 'globe', t + 1.1, { r2: 1 }, 2.6, 'inout');
+    setS(ctx, 'globe', t + 1.1, { shipU: 1 }, 2.8, 'inout');
+    cam(ctx, 'globe', t + 0.9, { lon: 76, lat: 10, dist: 4.6 }, 2.6);
+    setS(ctx, 'globe', t + 2.2, { l_vuelta: 1 }, 0.5);
+    setS(ctx, 'globe', t + 3.9, { l_vuelta: 0 }, 0.3);
+    cam(ctx, 'globe', t + 3.9, { lon: 5.2, lat: 50.6, dist: 1.85 }, 1.8, 'inout');
+    setS(ctx, 'globe', t + 4.5, { market: 1, spices: 0 }, 0.9);
+    setS(ctx, 'globe', t + 4.7, { ship: 0, cargo: 0 }, 0.6); // el barco atraca: queda el puesto de especias
+    setS(ctx, 'globe', t + 5.0, { l_market: 1 }, 0.5);
     ctx.show(rr[1], t + 0.4, { x: -30, y: 0 });
-    ctx.valu.act(t + 2.4, 'cheer', 1.2);
-    ctx.sfx(t + 2.6, 'clink');
-    t = ctx.stop(t + 3.3);
+    ctx.valu.act(t + 4.8, 'cheer', 1.2);
+    ctx.sfx(t + 5.0, 'clink');
+    t = ctx.stop(t + 6.0);
     // clic 3: el problema — recorrido por puertos, flotas, guerras y piratas
     ctx.hide(r1, t, 0.4);
-    setS(ctx, 'globe', t, { l_ida: 0, l_vuelta: 0, l_banda: 0, ship: 0 }, 0.4);
+    setS(ctx, 'globe', t, { l_ida: 0, l_vuelta: 0, l_banda: 0, ship: 0, market: 0, l_market: 0, cargo: 0 }, 0.4);
     setS(ctx, 'globe', t, { voc: 1 }, 0.6);
     ctx.show(prob, t + 0.3, { y: 24 });
     ctx.show(prob.querySelector('h4'), t + 0.3, { y: 10 });
@@ -290,7 +307,7 @@ const s11 = {
     const CAM1 = { az: -4, el: 46, dist: 3.7, tx: 1.25, ty: 1.2, tz: 0.4, shift: 330, fov: 34 };
     const CAM2 = { az: -20, el: 10, dist: 11, tx: 0.0, ty: 1.85, tz: 0.4, shift: 330, fov: 34 };
     const at = (cm) => { const f = proj(voc, VOC_SPOTS.merchant, cm), hd = proj(voc, [VOC_SPOTS.merchant[0], 2.75, VOC_SPOTS.merchant[2]], cm); return { x: f.x, y: f.y, h: Math.round(f.y - hd.y) }; };
-    const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.12, 0.9);
+    const sw = ctx.curtain(t, '#ffffff', 0.35, 0.12, 0.9);
     useSets(ctx, sw, ['voc'], 0.05);
     setS(ctx, 'voc', sw, { gold: 0, sign1: 0, sign2: 0, stamp: 0, cert: 0, certFly: 0, nod: 0, l_gold: 0, l_contract: 0, l_cert: 0 }, 0.01);
     cam(ctx, 'voc', sw, { ...CAM0, dist: 13.5, az: -26 }, 0.01);
@@ -461,11 +478,12 @@ const s13 = {
       ${fichaHTML('s13', 'Conceptos', terms('s13'))}`;
     ctx.palette(t, PAL.hist, 1.0);
     ctx.enter(el, t, 0.5);
-    const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.1, 0.9);
+    const sw = ctx.curtain(t, '#ffffff', 0.35, 0.1, 0.9);
     useSets(ctx, sw, ['tree'], 0.05);
     setS(ctx, 'tree', sw, { brokers: 0, mood: 0, chairs: 0, sit: 0, doc: 0, l_tree: 0, l_doc: 0, l_brokers: 0 }, 0.01);
-    cam(ctx, 'tree', sw, { az: 30, el: 10, dist: 36, ty: 4.4, tx: 0.6, shift: -300 }, 0.01);
-    cam(ctx, 'tree', sw, { az: 14, el: 15, dist: 31 }, 2.6, 'out');
+    // plano de calle a ras del empedrado, entre faroles y carretas → la grúa sube y revela el sicomoro
+    cam(ctx, 'tree', sw, { az: 64, el: 2.5, dist: 26, ty: 2.0, tx: -9, tz: -6, fov: 32, shift: -300 }, 0.01);
+    cam(ctx, 'tree', sw + 0.2, { az: 16, el: 13, dist: 31, ty: 4.2, tx: 0.6, tz: 0 }, 3.4, 'inout');
     const rib = el.querySelector('.ribbon'), scroll = el.querySelector('.scroll'), its = [...el.querySelectorAll('.scroll .it')];
     M.fromTo(rib, { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.0, ease: 'inout', immediateRender: false }, t + 0.5);
     let tt = ctx.reveal(rib, t + 0.9);
@@ -477,7 +495,8 @@ const s13 = {
     // clic 1: el pánico de 1792
     ctx.hide(el.querySelector('.trio'), t, 0.3);
     setS(ctx, 'tree', t, { mood: 1 }, 1.4, 'inout');
-    cam(ctx, 'tree', t, { az: 4, el: 12, dist: 25, ty: 5.2 }, 1.6);
+    // dolly-zoom: la cámara se acerca mientras el lente se abre (vértigo del crac); vuelan los papeles
+    cam(ctx, 'tree', t, { az: 2, el: 8, dist: 20, ty: 4.6, fov: 40 }, 1.5, 'inout');
     ctx.palette(t, ['#5b2a22', '#8a3a2a', '#2e1512', '#6b2f24'], 1.2);
     ctx.show(its[0], t + 0.3, { x: 30, y: 0 });
     ctx.valu.set(t + 0.4, { brow: -1 }, 0.5);
@@ -486,7 +505,8 @@ const s13 = {
     t = ctx.stop(t + 2.2);
     // clic 2: sicomoro y 24 firmas
     setS(ctx, 'tree', t, { mood: 0 }, 1.2, 'inout');
-    cam(ctx, 'tree', t, { az: 16, el: 18, dist: 31, ty: 3.6 }, 2.0);
+    cam(ctx, 'tree', t, { az: 18, el: 18, dist: 31, ty: 3.6, fov: 32 }, 2.0);
+    cam(ctx, 'tree', t + 2.0, { dist: 28, tx: 1.0 }, 1.6, 'inout');
     ctx.palette(t, PAL.hist, 1.2);
     setS(ctx, 'tree', t + 0.2, { l_tree: 1 }, 0.5);
     setS(ctx, 'tree', t + 0.3, { brokers: 1, l_brokers: 1 }, 2.2, 'none');
@@ -501,7 +521,8 @@ const s13 = {
     setS(ctx, 'tree', t, { l_tree: 0, l_doc: 0 }, 0.4);
     M.to(its[1], { opacity: 0.45, duration: 0.5 }, t);
     ctx.show(its[2], t + 0.2, { x: 30, y: 0 });
-    cam(ctx, 'tree', t, { az: 8, el: 16, dist: 28, ty: 3.6 }, 1.6);
+    // primer plano del acuerdo sobre el barril
+    cam(ctx, 'tree', t, { az: 4, el: 26, dist: 13.5, ty: 1.0, tx: 1.4, tz: 2.2 }, 1.8);
     ctx.valu.set(t + 0.3, { point: 1, pointAng: 10 }, 0.5);
     t = ctx.stop(t + 1.8);
     // clic 4: el asiento
@@ -511,7 +532,7 @@ const s13 = {
     setS(ctx, 'tree', t + 0.2, { l_brokers: 0 }, 0.3);
     setS(ctx, 'tree', t + 0.3, { chairs: 1 }, 1.2, 'none');
     setS(ctx, 'tree', t + 1.2, { sit: 1 }, 0.8, 'inout');
-    cam(ctx, 'tree', t, { az: 34, el: 20, dist: 29 }, 2.2);
+    cam(ctx, 'tree', t, { az: 34, el: 20, dist: 29, ty: 3.6, tx: 0.6, tz: 0 }, 2.2);
     ctx.sfx(t + 1.2, 'thump');
     return ctx.stop(t + 2.6);
   },
@@ -531,7 +552,7 @@ const s14 = {
     el.innerHTML = `<div class="lpanel" style="left:60px;top:44px;width:1030px;height:246px"></div><div class="abs" style="left:96px;top:70px;width:1000px"><h2 class="h3 t-display" style="font-size:56px">${ml(['La Bolsa Mexicana:', 'de la calle Plateros a Paseo de la Reforma'])}</h2></div>
       ${cards.map(([y, p], i) => `<div class="card mx${i}" style="left:96px;top:auto;bottom:90px;width:660px"><div class="yr">${y}</div><p>${p}</p></div>`).join('')}`;
     ctx.enter(el, t, 0.5);
-    const sw = ctx.curtain(t, '#F4EADB', 0.35, 0.1, 0.9);
+    const sw = ctx.curtain(t, '#ffffff', 0.35, 0.1, 0.9);
     useSets(ctx, sw, ['avenue'], 0.05);
     const L = { l_m0: 0, l_m1: 0, l_m2: 0, l_m3: 0, l_m4: 0, l_bmv: 0 };
     setS(ctx, 'avenue', sw, { s: 0, modern: 0, dome: 0, fov: 40, shift: -140, ...L }, 0.01);

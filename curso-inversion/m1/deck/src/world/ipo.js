@@ -4,8 +4,9 @@ import { feature } from 'topojson-client';
 import world50 from 'world-atlas/countries-50m.json';
 import { miniValu } from './valuModel.js';
 
-export const STATION_ANG = [0, 60, 120, 180, 240, 300];
-const RAD = 5.2;
+// 7 estaciones: la última (todo el país) cierra el círculo junto al puesto de tacos
+export const STATION_ANG = [0, 1, 2, 3, 4, 5, 6].map((i) => (i * 360) / 7);
+export const RAD = 5.4;
 
 function stripes(a = '#C8452E', b = '#fbf6ea', n = 8) { return canvasTex(256, 128, (c, w, h) => { for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? b : a; c.fillRect((i * w) / n, 0, w / n + 1, h); } }); }
 function signTex(text, bg = '#8E3F3F', fg = '#fff6e0', font = '700 84px Fraunces') { return canvasTex(512, 160, (c, w, h) => { c.fillStyle = bg; roundRectPath(c, 4, 4, w - 8, h - 8, 26); c.fill(); c.fillStyle = fg; c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, w / 2, h / 2 + 6); }); }
@@ -44,7 +45,20 @@ function shop(name, color) {
   const win = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.45), phys('#bfe3f7', { roughness: 0.1 })); win.position.set(0.35, 0.65, 0.71); g.add(win);
   return g;
 }
-function mexico() {
+// Pin rojo de mapa: cabeza redonda con centro blanco, punta cónica y sombra de contacto
+const PIN_M = () => phys('#E0322E', { roughness: 0.28, clearcoat: 0.8 });
+function redPin(scale = 1) {
+  const p = new THREE.Group(), red = PIN_M();
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.3, 14), red); tip.rotation.x = Math.PI; tip.position.y = 0.17; p.add(tip);
+  const hd = new THREE.Mesh(new THREE.SphereGeometry(0.13, 18, 14), red); hd.position.y = 0.4; p.add(hd);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), std('#ffffff', { roughness: 0.4 })); dot.position.set(0, 0.42, 0.1); p.add(dot);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(0.12, 20), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.28, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.005; sh.scale.set(1.25, 0.8, 1); sh.userData.noShadow = true; p.add(sh);
+  p.scale.setScalar(scale);
+  return p;
+}
+const CITIES = [[19.43, -99.13], [19.04, -98.2], [20.67, -103.35], [25.69, -100.32], [32.51, -117.04], [20.97, -89.62], [21.16, -86.85], [17.07, -96.72], [28.63, -106.07], [29.07, -110.96], [19.17, -96.13], [21.12, -101.68], [20.59, -100.39], [16.85, -99.88], [24.14, -110.31], [24.8, -107.39], [25.54, -103.41], [17.99, -92.93], [22.23, -97.86], [22.15, -100.97]];
+const MORE = [[32.62, -115.45], [31.69, -106.42], [25.42, -101.0], [21.88, -102.29], [22.77, -102.58], [24.03, -104.65], [19.7, -101.19], [19.28, -99.66], [18.92, -99.23], [20.1, -98.76], [16.75, -93.12], [19.85, -90.53], [18.5, -88.3], [19.54, -96.91], [21.5, -104.89], [19.24, -103.72], [23.22, -106.42], [31.87, -116.6], [27.48, -99.52], [26.09, -98.28], [25.87, -97.5], [20.65, -105.23], [25.79, -108.99], [27.49, -109.94], [19.32, -98.24], [20.52, -100.81], [20.68, -101.35], [19.41, -102.06], [14.9, -92.26], [18.13, -94.46]];
+function mexico(cities = CITIES, o = {}) {
   const fc = feature(world50, world50.objects.countries);
   const mx = fc.features.find((f) => +f.id === 484);
   const polys = mx.geometry.type === 'Polygon' ? [mx.geometry.coordinates] : mx.geometry.coordinates;
@@ -54,12 +68,10 @@ function mexico() {
   const geo = new THREE.ExtrudeGeometry(shapes, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2 });
   geo.rotateX(-Math.PI / 2);
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(geo, phys('#2E8B57', { roughness: 0.55, clearcoat: 0.3 })));
-  const cities = [[19.43, -99.13], [19.04, -98.2], [20.67, -103.35], [25.69, -100.32], [32.51, -117.04], [20.97, -89.62], [21.16, -86.85], [17.07, -96.72], [28.63, -106.07], [29.07, -110.96], [19.17, -96.13], [21.12, -101.68], [20.59, -100.39], [16.85, -99.88], [24.14, -110.31], [24.8, -107.39], [25.54, -103.41], [17.99, -92.93], [22.23, -97.86], [22.15, -100.97]];
+  g.add(new THREE.Mesh(geo, phys(o.color || '#2E8B57', { roughness: 0.55, clearcoat: 0.3 })));
+  // pines rojos grandes, con centro blanco y sombra, para que se distingan sobre el mapa
   const pins = cities.map(([lat, lon], i) => {
-    const p = new THREE.Group(); const v = P([lon, lat]); p.position.set(v.x, 0.3, -v.y);
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.4, 6), std('#333')); stem.position.y = 0.2; p.add(stem);
-    const hd = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), phys(i < 2 ? '#C8452E' : '#ffffff', { roughness: 0.3 })); hd.position.y = 0.42; p.add(hd);
+    const p = redPin(o.pin || 1.15); const v = P([lon, lat]); p.position.set(v.x, 0.27, -v.y);
     g.add(p); return p;
   });
   g.userData.pins = pins;
@@ -103,7 +115,7 @@ function ticker() {
 
 export function makeIpo() {
   const set = makeSet('ipo', { fov: 32, shadow: 12, key: 2.4, hemi: 1.05, sky: '#f4fbff', ground: '#51677a', S: { az: 0, el: 20, dist: 11.5, ty: 1.2, tz: RAD, drift: 0.8 }, dragK: 0.5 });
-  const S = set.S; Object.assign(S, { rot: 0, on0: 0, on1: 0, mx: 0, pins: 0, on3: 0, stampT: 0, on4: 0, on5: 0, confetti: 0, glow: 0, socios: 0 });
+  const S = set.S; Object.assign(S, { rot: 0, on0: 0, on1: 0, mx: 0, pins: 0, on3: 0, stampT: 0, on4: 0, on5: 0, confetti: 0, glow: 0, socios: 0, on6: 0, pins2: 0 });
   const sc = set.scene;
   const disc = new THREE.Group(); sc.add(disc);
   const top = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 8.2, 0.5, 96), phys('#ffffff', { roughness: 0.5 })); top.position.y = -0.25; top.receiveShadow = true; disc.add(top);
@@ -121,8 +133,10 @@ export function makeIpo() {
   const advisors = [-0.2, 0.5, 1.2].map((x, i) => { const P = miniValu({ hat: 'tie', shadows: true }); P.root.scale.setScalar(0.3); P.root.position.set(x, 0, 1.3); P.root.rotation.y = -0.3 + i * 0.3; st3.add(P.root); return P; });
   const st4 = at(4, stamp());
   const st5 = at(5, ticker());
-  const stations = [st0, st1, st2, st3, st4, st5];
-  stations.forEach((s) => s.traverse((m) => { if (m.isMesh && !m.isInstancedMesh) { m.castShadow = true; } }));
+  // estación 6 (cierra el círculo): VALU tacos por todo el país
+  const st6 = at(6, new THREE.Group()); const mx2 = mexico([...CITIES, ...MORE], { pin: 0.85, color: '#2E8B57' }); mx2.scale.setScalar(1.12); st6.add(mx2);
+  const stations = [st0, st1, st2, st3, st4, st5, st6];
+  stations.forEach((s) => s.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && !m.userData.noShadow) { m.castShadow = true; } }));
   tmp.traverse((m) => { if (m.isMesh) m.castShadow = true; });
   // socios: puntos que orbitan la bolsa
   const NS = 220, soc = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 10, 8), std('#ffffff', { roughness: 0.4 }), NS); soc.frustumCulled = false; disc.add(soc);
@@ -133,6 +147,7 @@ export function makeIpo() {
   addLabel(set, 'Banco de inversión', () => st3.localToWorld(new THREE.Vector3(-1.3, 2.4, -0.4)), 'l_bank');
   addLabel(set, 'Auditoría', () => st3.localToWorld(new THREE.Vector3(1.4, 1.0, 0.3)), 'l_audit');
   addLabel(set, 'Asesores', () => st3.localToWorld(new THREE.Vector3(0.5, 1.9, 1.3)), 'l_adv');
+  addLabel(set, '<span class="num" id="ipo-n">0</span> taquerías VALU', () => st6.localToWorld(new THREE.Vector3(0, 2.6, 0)), 'l_country');
 
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SC = new THREE.Vector3();
   set.update = (time) => {
@@ -141,7 +156,10 @@ export function makeIpo() {
     showS(st0, S.on0); st0.userData.trompo.rotation.y = time * 1.5;
     showS(sA, clamp(S.on1 * 2)); showS(sB, clamp(S.on1 * 2 - 0.6));
     showS(st2, S.mx);
-    mx.userData.pins.forEach((p, i) => { const v = i < 2 ? clamp(S.mx * 2 - 0.8) : clamp(S.pins * 20 - (i - 2)); p.visible = v > 0.01; p.scale.setScalar(Math.max(0.001, back(v))); });
+    mx.userData.pins.forEach((p, i) => { const v = i < 2 ? clamp(S.mx * 2 - 0.8) : clamp(S.pins * 20 - (i - 2)); p.visible = v > 0.01; p.scale.setScalar(1.15 * Math.max(0.001, back(v))); });
+    showS(st6, S.on6);
+    const n2 = mx2.userData.pins.length;
+    mx2.userData.pins.forEach((p, i) => { const v = clamp(S.pins2 * (n2 + 6) - i * 1); p.visible = v > 0.01; p.position.y = 0.27 + (1 - clamp(v * 1.4)) * 0.9; p.scale.setScalar(0.85 * Math.max(0.001, back(v))); });
     showS(st3, S.on3);
     advisors.forEach((P, i) => { P.headPivot.rotation.y = Math.sin(time * 0.8 + i * 2) * 0.4; P.armR.rotation.z = 0.2 + Math.max(0, Math.sin(time * 2 + i * 2)) * 0.8; });
     showS(st4, S.on4);
@@ -155,6 +173,7 @@ export function makeIpo() {
     if (cf.visible) seeds.forEach(([x, z, ph, rot], i) => { const fall = (S.confetti * 2.2 + ph) % 1; V.set(x + Math.sin(time * 2 + i) * 0.2, 5 - fall * 5, z + 1.5); Q.setFromEuler(new THREE.Euler(time * 3 + rot, time * 2 + i, 0)); SC.setScalar(S.confetti < 0.98 ? 1 : 0); M4.compose(V, Q, SC); cf.setMatrixAt(i, M4); });
     cf.instanceMatrix.needsUpdate = true;
     halo.material.opacity = S.glow * (0.55 + 0.25 * Math.sin(time * 3));
+    const nT = Math.round(clamp(S.pins2) * n2), ipoN = document.getElementById('ipo-n'); if (ipoN && ipoN.textContent !== String(nT)) ipoN.textContent = nT;
     soc.visible = S.socios > 0.001;
     if (soc.visible) for (let i = 0; i < NS; i++) { const [r, a, y, sp2] = socSeed[i]; const v = clamp(S.socios * NS / 40 - i / 40); const aa = a + time * sp2; V.set(Math.sin(aa) * r, y + Math.sin(time + i) * 0.1, Math.cos(aa) * r); SC.setScalar(v); M4.compose(V, Q.identity(), SC); soc.setMatrixAt(i, M4); }
     soc.instanceMatrix.needsUpdate = true;

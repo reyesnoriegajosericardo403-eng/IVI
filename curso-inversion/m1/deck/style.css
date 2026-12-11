@@ -314,3 +314,95 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 
 .lpanel.glass { border-radius: 30px; background: linear-gradient(140deg, rgba(255,255,255,.80), rgba(255,255,255,.62) 60%, rgba(255,255,255,.72)); }
 .lpanel.glass ~ .tl-item p { color: #1d3346; }
+
+/* ===== M1 · dinámicas en vivo y pendientes (2026-12-11) ===== */
+/* «Historia y datos» con fondo blanco (se conservan los acentos ladrillo del capítulo) */
+.scene.hist { --panel: #ffffff; }
+.scene.hist .card { background: rgba(255,255,255,.96); }
+/* d01 · fotos del grupo */
+.phone-m { position: absolute; left: 1110px; top: 150px; width: 560px; height: 820px; padding: 22px 22px 26px; border-radius: 54px; background: linear-gradient(170deg, #12324a, #081a28); border: 10px solid #1d2c38; box-shadow: 0 50px 90px -40px rgba(0,0,0,.75), inset 0 0 0 2px rgba(255,255,255,.08); }
+.phone-m .ph-hd { display: flex; align-items: center; gap: 14px; padding: 8px 10px 18px; border-bottom: 1px solid rgba(255,255,255,.1); color: #fff; font: 700 24px/1.15 var(--f-sans); }
+.phone-m .ph-hd i { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #2E8B57; color: #fff; }
+.phone-m .ph-hd small { display: block; font: 500 18px/1.3 var(--f-sans); color: rgba(255,255,255,.6); }
+.phone-m .ph-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-top: 18px; }
+.phone-m .ph { padding: 10px; border-radius: 22px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); color: #fff; }
+.phone-m .pimg { position: relative; height: 108px; border-radius: 16px; display: grid; place-items: center; }
+.phone-m .ph b { display: block; margin-top: 10px; font: 700 18px/1.2 var(--f-sans); }
+.phone-m .ph small { display: block; margin-top: 4px; font: 500 15px/1 var(--f-sans); color: rgba(255,255,255,.6); }
+.phone-m .pick { position: absolute; right: -8px; top: -8px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #D9A441; color: #2A1A02; font: 800 24px/1 var(--f-sans); box-shadow: 0 0 0 4px rgba(217,164,65,.35); }
+.phone-m .pick:empty { display: none; }
+.dyn-m1 .dyn-steps li b { font-weight: 700; }
+/* d02 · buscador ilustrativo */
+.srch { position: absolute; left: 1060px; top: 300px; width: 650px; }
+.srch .sbar { display: flex; align-items: center; gap: 16px; padding: 22px 28px; border-radius: 999px; background: rgba(255,255,255,.92); border: 1px solid rgba(10,43,66,.12); box-shadow: 0 24px 60px -30px rgba(10,43,66,.4); color: #23678F; font: 600 28px/1 var(--f-sans); }
+.srch .q { position: relative; display: inline-flex; align-items: center; color: #0B2236; }
+.srch .caret { width: 3px; height: 32px; margin-left: 4px; background: #23678F; animation: srchBlink 1s steps(2) infinite; }
+@keyframes srchBlink { 50% { opacity: 0; } }
+.srch .slist { margin-top: 26px; padding: 24px 26px; border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.82), rgba(240,247,252,.72)); border: 1px solid #fff; box-shadow: 0 30px 80px rgba(10,43,66,.16), inset 0 1px 0 #fff; -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+.srch .shd { display: flex; align-items: center; gap: 12px; font: 700 21px/1.3 var(--f-sans); color: #23678F; letter-spacing: .02em; margin-bottom: 16px; }
+.srch .srow { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 22px; border-radius: 18px; margin-top: 12px; background: #fff; border: 1px solid rgba(10,43,66,.08); font: 600 25px/1.25 var(--f-sans); color: #0B2236; }
+.srch .srow span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 700 22px/1 var(--f-sans); padding: 10px 16px; border-radius: 999px; }
+.srch .srow.ok span { background: rgba(46,139,87,.12); color: #1F6B42; }
+.srch .srow.no { background: #FFF4F4; border-color: rgba(224,50,46,.25); }
+.srch .srow.no span { background: rgba(224,50,46,.12); color: #B3261E; }
+.srch .srow.dim b { font-weight: 500; color: #3D5466; }
+.srch .sverdict { margin-top: 22px; padding: 20px 26px; border-radius: 22px; background: #0A2B42; color: #fff; font: 600 28px/1.3 var(--f-sans); }
+.srch .sverdict b { color: #FFD27A; }
+/* d03 · en vivo */
+.live-b { position: absolute; left: 860px; top: 150px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: #C8452E; color: #fff; font: 800 22px/1 var(--f-sans); letter-spacing: .16em; }
+.live-b i { width: 14px; height: 14px; border-radius: 50%; background: #fff; animation: liveDot 1.2s ease-in-out infinite; }
+@keyframes liveDot { 50% { opacity: .25; } }
+/* d04 · moneda y marcador de ejemplo */
+.coin15 { position: absolute; left: 1200px; top: 270px; width: 360px; height: 360px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #FFE7A6, #D9A441 55%, #A8781F); box-shadow: 0 40px 80px -30px rgba(120,80,10,.55), inset 0 0 0 14px rgba(255,255,255,.28), inset 0 -10px 30px rgba(120,80,10,.35); }
+.coin15 .cface { text-align: center; color: #4A3208; }
+.coin15 b { display: block; font: 700 124px/1 var(--f-display); -webkit-text-stroke: .03em currentColor; paint-order: stroke fill; }
+.coin15 small { display: block; font: 700 22px/1.3 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.mini-score { position: absolute; left: 1120px; top: 680px; width: 520px; padding: 22px 26px; border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,.84), rgba(240,247,252,.74)); border: 1px solid #fff; box-shadow: 0 30px 80px rgba(10,43,66,.16), inset 0 1px 0 #fff; }
+.mini-score .msh { display: flex; align-items: center; gap: 10px; font: 700 20px/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: #B07A12; margin-bottom: 10px; }
+.mini-score .msr { display: grid; grid-template-columns: 1fr auto 90px; align-items: center; gap: 14px; padding: 12px 6px; border-top: 1px solid rgba(10,43,66,.08); font: 600 25px/1 var(--f-sans); color: #0B2236; }
+.mini-score .msr b { font: 700 28px/1 var(--f-sans); color: #1F6B42; }
+.mini-score .msr small { font: 600 20px/1 var(--f-sans); color: #3D5466; text-align: right; }
+/* s10 · especias del viaje */
+.rows .spz { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
+.rows .spz .sp { display: inline-flex; align-items: center; gap: 10px; padding: 7px 13px 7px 8px; border-radius: 999px; background: #fff; border: 1px solid rgba(142,63,63,.2); font: 600 20px/1 var(--f-sans); white-space: nowrap; color: #3A1E1B; box-shadow: 0 10px 24px -18px rgba(58,30,27,.5); }
+.rows .spz .sp i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0,0,0,.25); }
+
+/* s16 · el círculo se cierra */
+.card.circ { padding: 26px 30px 24px; background: rgba(255,255,255,.96); }
+.card.circ .kick { font: 700 30px/1.1 var(--f-display); color: #0A2B42; margin-bottom: 14px; }
+.card.circ .loop { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: lp; }
+.card.circ .loop li { display: flex; align-items: center; gap: 14px; font: 600 23px/1.25 var(--f-sans); color: var(--ink); position: relative; }
+.card.circ .loop li .mk { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #E0322E; color: #fff; }
+.card.circ .loop li:not(:last-child)::after { content: ''; position: absolute; left: 20px; top: 44px; width: 2px; height: 10px; background: #E0322E; opacity: .5; }
+
+/* s19 · ¿cuánto es una ganancia alta? + comparación con CETES */
+.q19 { padding: 30px 34px 30px; }
+.q19 .dyn-q-text { font-size: 38px; }
+.q19 .qchips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; -webkit-text-stroke: 0; }
+.q19 .qchips span { font: 700 24px/1 var(--f-sans); padding: 12px 18px; border-radius: 999px; background: rgba(224,69,126,.18); border: 1px solid rgba(224,69,126,.5); color: #fff; }
+.q19 .dyn-ans > div { font-size: 24px; }
+.cetes { padding: 26px 30px; border-radius: 28px; background: rgba(20,8,14,.78); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; }
+.cetes .ck { font: 700 30px/1.1 var(--f-display); margin-bottom: 18px; -webkit-text-stroke: .02em currentColor; }
+.cetes .cbar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 14px; margin-bottom: 16px; }
+.cetes .cbar .lb { grid-column: 1 / -1; font: 600 21px/1.2 var(--f-sans); color: rgba(255,255,255,.78); }
+.cetes .cbar .trk { height: 22px; border-radius: 11px; background: rgba(255,255,255,.08); overflow: hidden; }
+.cetes .cbar .trk i { display: block; height: 100%; min-width: 22px; border-radius: 11px; transform-origin: 0 50%; }
+.cetes .cbar.ok .trk i { background: linear-gradient(90deg, #2E8B57, #5FD08F); }
+.cetes .cbar.no .trk i { background: linear-gradient(90deg, #E0457E, #FF7A59); }
+.cetes .cbar b { font: 700 24px/1 var(--f-sans); white-space: nowrap; }
+.cetes .cbar.ok b { color: #7CE0A8; } .cetes .cbar.no b { color: #FF9AB8; }
+.cetes .cbar .ed { border-bottom: 2px dashed rgba(124,224,168,.6); outline: none; padding: 0 2px; }
+.cetes p { margin: 6px 0 0; font: 600 22px/1.35 var(--f-sans); color: rgba(255,255,255,.86); }
+.cetes p b { color: #fff; }
+
+/* d01 · la moraleja como mensaje fijado en el chat */
+.why.moral.pinmsg { max-width: none; padding: 18px 24px 20px 24px; border-radius: 26px; background: rgba(255,255,255,.97); color: #0B2236; border: 1px solid #fff; box-shadow: 0 30px 70px -20px rgba(0,0,0,.65); font-size: 23px; }
+.why.moral.pinmsg .pm { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 700 16px/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: #2E8B57; }
+.why.moral.pinmsg b { display: inline; color: #0B2236; }
+
+/* s16 · nueve pasos: la lista sube y se compacta para que VALU no la tape */
+.stepper.s9 li { height: 54px; }
+
+/* QA M1 dinámicas: la moneda con su leyenda dentro */
+.coin15 small { font-size: 18px; letter-spacing: .05em; }
+.coin15 .cface small:first-child { max-width: 230px; margin: 0 auto 4px; line-height: 1.15; }

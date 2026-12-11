@@ -171,6 +171,48 @@ export function ship(kind = 'voc') {
   });
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.32), new THREE.MeshBasicMaterial({ map: flagTex(kind), side: THREE.DoubleSide })); fl.position.set(0.39, 2.08, 0); fl.rotation.y = Math.PI / 2; g.add(fl);
   g.userData.flag = fl;
+  // carga de especias: costales y barriles sobre cubierta (se muestra al regresar)
+  const cargo = new THREE.Group(); cargo.visible = false; g.add(cargo);
+  [[-0.16, 0.1, '#c9a46e'], [0.02, -0.12, '#b8925c'], [0.43, 0.08, '#c9a46e'], [0.95, -0.06, '#b8925c']].forEach(([x, z, c]) => { const sk = sack(c, 0.17); sk.position.set(x, 0.3, z); cargo.add(sk); });
+  [[-0.95, 0.12], [0.9, 0.14]].forEach(([x, z]) => { const b = keg(0.12); b.position.set(x, 0.3, z); cargo.add(b); });
+  g.userData.cargo = cargo;
+  return g;
+}
+// ---- especias: costal, barril y puesto del mercado ----
+const SPICE = { pimienta: '#2b2421', clavo: '#5a3020', nuez: '#9a6a3c', canela: '#a0522d' };
+function sack(color = '#c9a46e', r = 0.3, heap = null) {
+  const g = new THREE.Group();
+  const pts = [[0, 0], [r * 0.95, 0.02], [r * 1.05, r * 0.6], [r * 0.95, r * 1.35], [r * 0.7, r * 1.6], [r * 0.6, r * 1.7]].map(([x, y]) => new THREE.Vector2(x, y));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 18), std(color, { roughness: 0.95 })));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.64, r * 0.1, 6, 18), std('#8a6a3e', { roughness: 0.95 })); rim.rotation.x = Math.PI / 2; rim.position.y = r * 1.68; g.add(rim);
+  if (heap) { const h = new THREE.Mesh(new THREE.SphereGeometry(r * 0.62, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(heap, { roughness: 0.9 })); h.scale.y = 0.6; h.position.y = r * 1.66; g.add(h); }
+  return g;
+}
+function keg(r = 0.3) {
+  const g = new THREE.Group();
+  const pts = [[r * 0.85, 0], [r, r * 0.6], [r * 1.05, r * 1.1], [r, r * 1.6], [r * 0.85, r * 2.2]].map(([x, y]) => new THREE.Vector2(x, y));
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 18), std('#8a5a33', { roughness: 0.75 })));
+  [r * 0.35, r * 1.85].forEach((y) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r * 0.95, r * 0.06, 6, 24), std('#3a3a3a', { metalness: 0.6, roughness: 0.4 })); t.rotation.x = Math.PI / 2; t.position.y = y; g.add(t); });
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(r * 0.85, 18), std('#6e4426')); lid.rotation.x = -Math.PI / 2; lid.position.y = r * 2.2; g.add(lid);
+  return g;
+}
+const awningTex = () => canvasTex(256, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#fbf6ea' : '#B3262B'; c.fillRect((i * w) / 8, 0, w / 8 + 1, h); } });
+function spiceStall(o = {}) {
+  const g = new THREE.Group(), wood = std('#7a4a2a', { roughness: 0.8 });
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.1, 0.9), wood); top.position.set(0, 0.78, -0.2); g.add(top);
+  [[-1.05, -0.55], [1.05, -0.55], [-1.05, 0.15], [1.05, 0.15]].forEach(([x, z]) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.78, 0.08), wood); l.position.set(x, 0.39, z); g.add(l); });
+  [[-1.1, -0.62], [1.1, -0.62], [-1.1, 0.5], [1.1, 0.5]].forEach(([x, z], i) => { const h = i < 2 ? 2.25 : 1.85; const p = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, h, 6), std('#5b3a20')); p.position.set(x, h / 2, z); g.add(p); });
+  const aw = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.05, 1.35), std('#ffffff', { map: awningTex(), roughness: 0.8 })); aw.position.set(0, 2.05, -0.06); aw.rotation.x = 0.28; g.add(aw);
+  // especias sobre la mesa: montones de colores, rajas de canela, nueces y clavos
+  [['pimienta', -0.75], ['clavo', -0.25], ['nuez', 0.25]].forEach(([k, x]) => { const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.17, 0.12, 16), std('#d8c7a6')); bowl.position.set(x, 0.89, -0.25); g.add(bowl); const h = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(SPICE[k], { roughness: 0.9 })); h.scale.y = 0.75; h.position.set(x, 0.94, -0.25); g.add(h); });
+  for (let i = 0; i < 7; i++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.62, 8), std(SPICE.canela, { roughness: 0.85 })); st.rotation.z = Math.PI / 2; st.position.set(0.78, 0.88 + (i % 3) * 0.06, -0.42 + i * 0.05); g.add(st); }
+  // costales al frente y barriles a los lados
+  [[-0.78, 0.55, 'pimienta'], [-0.22, 0.62, 'clavo'], [0.34, 0.6, 'nuez'], [0.9, 0.5, 'canela']].forEach(([x, z, k]) => { const sk = sack('#c9a46e', 0.3, SPICE[k]); sk.position.set(x, 0, z); g.add(sk); });
+  [[-1.45, 0.1], [1.48, 0.05]].forEach(([x, z]) => { const b = keg(0.3); b.position.set(x, 0, z); g.add(b); });
+  if (o.sell) {
+    const coinM = std('#E3B34C', { metalness: 0.7, roughness: 0.3, emissive: '#7a5410', emissiveIntensity: 0.25 });
+    [[-0.45, 0], [-0.3, 0.12], [0.55, 0.05]].forEach(([x, dz], k) => { for (let i = 0; i < 4 + k * 2; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.035, 16), coinM); c.position.set(x, 0.85 + i * 0.038, -0.02 + dz); g.add(c); } });
+  }
   return g;
 }
 function port() {
@@ -196,7 +238,7 @@ const symTex = (kind) => canvasTex(128, 128, (c, w) => {
 export function makeGlobe() {
   const set = makeSet('globe', { fov: 30, hemi: 1.15, key: 1.7, keyPos: [-4, 6, 9], rim: 0.5, S: { az: 0, el: 0, dist: 3.4, drift: 0.6 }, dragK: 0.6 });
   const S = set.S;
-  Object.assign(S, { lon: 5, lat: 40, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0, spin: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0, sail: 0 });
+  Object.assign(S, { lon: 5, lat: 40, r1: 0, r2: 0, ship: 0, shipU: 0, shipR: 0, spin: 0, voc: 0, ports: 0, fleet: 0, war: 0, pirates: 0, sailors: 0, mood: 0, sail: 0, spices: 0, market: 0, cargo: 0 });
   const g = new THREE.Group(); set.scene.add(g); set.globeG = g;
   const tex = canvasTex(4096, 2048, (c, W, H) => paintBase(c, W, H));
   tex.anisotropy = 8;
@@ -255,6 +297,9 @@ export function makeGlobe() {
   const fleet = [[-12, 62], [-24, 30], [8, -27], [-36, 74]].map(([la, lo], i) => addPop(ship(), la, lo, 0.03, 'fleet', { bob: 1, yaw: i % 2 ? 0.4 : -0.3 }));
   const warA = addPop(ship(), -2.5, 88.5, 0.032, 'war', { bob: 1, yaw: 0.1 }), warB = addPop(ship('rival'), -1.8, 93.5, 0.032, 'war', { bob: 1, yaw: Math.PI - 0.1 });
   const pirate = addPop(ship('pirate'), -16, 54, 0.034, 'pirates', { bob: 1, yaw: 0.3 });
+  // especias: el puesto en las islas (ida) y la venta en Ámsterdam (regreso)
+  const spiceIt = addPop(spiceStall(), -3.3, 127.6, 0.034, 'spices', { yaw: 0.25 });
+  const marketIt = addPop(spiceStall({ sell: true }), 51.7, 6.4, 0.03, 'market', { yaw: -0.35 });
   // humo y fogonazos de cañón
   const smokeM = new THREE.SpriteMaterial({ map: symTex('smoke'), transparent: true, depthWrite: false }), flashM = new THREE.SpriteMaterial({ map: symTex('flash'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const puffs = [...Array(8).keys()].map((i) => { const s = new THREE.Sprite(i % 4 === 0 ? flashM : smokeM); pop.add(s); return s; });
@@ -276,6 +321,8 @@ export function makeGlobe() {
   vocLbl('Piratas', topOf(pirate, 1.05), 'l_pirates');
   vocLbl('¿Y nuestra paga?', topOf(sailors[2], 1.25), 'l_angry');
   vocLbl('¡Ya nos pagaron!', topOf(sailors[2], 1.25), 'l_happy');
+  vocLbl('Especias en Ámsterdam<small>¡a precio de oro!</small>', topOf(marketIt, 1.05), 'l_market');
+  vocLbl('Costales y barriles<small>listos para cargar el barco</small>', () => spiceIt.obj.localToWorld(new THREE.Vector3(0, 0.4, 0)), 'l_spices', { ax: -100, ay: -50, dx: -22 });
 
   // etiquetas de lugares
   const L = (html, pos, p, cls = 'light', o) => addLabel(set, html, pos, p, cls, o);
@@ -286,7 +333,7 @@ export function makeGlobe() {
   L('1771 · Viena<small>Austria</small>', pinTop('viena'), 'l_viena');
   L('1790 · Filadelfia<small>Pensilvania, EUA</small>', pinTop('filadelfia'), 'l_filadelfia');
   L('Ámsterdam', pinTop('amsterdam'), 'l_ams2');
-  L('Islas de las especias<small>pimienta · nuez moscada · clavo</small>', pinTop('banda'), 'l_banda', 'light', { ax: -100, ay: -50, dx: -16 });
+  L('Islas de las especias<small>pimienta · clavo · nuez moscada · canela</small>', pinTop('banda'), 'l_banda', 'light', { ax: 0, ay: -50, dx: 18 });
   L('3 meses de ida', () => g.localToWorld(c1.getPointAt(0.42).clone().multiplyScalar(1.04)), 'l_ida');
   L('3 meses de regreso', () => g.localToWorld(c2.getPointAt(0.55).clone().multiplyScalar(1.04)), 'l_vuelta', 'light', { dy: 46, ay: 0 });
 
@@ -314,6 +361,7 @@ export function makeGlobe() {
       sh.position.copy(p).addScaledVector(up, 0.004 + Math.sin(time * 3) * 0.0015);
       sh.up.copy(up); sh.lookAt(sh.position.clone().add(tg)); sh.rotateY(-Math.PI / 2);
       sh.scale.setScalar(0.045 * clamp(S.ship) * Math.max(0.6, near));
+      const cg = sh.userData.cargo, cv = clamp(S.cargo); cg.visible = cv > 0.01; cg.scale.setScalar(Math.max(0.001, cv < 1 ? cv * (1 + Math.sin(cv * Math.PI) * 0.3) : 1));
     }
     // figuras pop-up
     set.camera.updateMatrixWorld(); camUp.set(0, 1, 0).applyQuaternion(set.camera.quaternion);

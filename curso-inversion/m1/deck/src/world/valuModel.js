@@ -351,11 +351,13 @@ export function wearOutfit(P, kind, o = {}) {
   if (kind === 'clerk') { wearHat(P, 'dutch'); P.bodyPivot.add(ruff()); }
   if (kind === 'sailor') { wearHat(P, 'sailor', o.capColor); P.bodyPivot.add(neckerchief(o.scarf || '#f1e6d2')); }
   if (kind === 'merchant') { wearHat(P, 'merchant'); P.bodyPivot.add(cape(o.capeColor), beltBag()); }
+  // corredor de 1792: levita larga y corbatín blanco (el sombrero va aparte: tricornio o de copa)
+  if (kind === 'colonial') { P.bodyPivot.add(cape(o.capeColor || '#23324a'), neckerchief('#f6f2e8')); }
 }
 
 // Mini VALU para multitudes: misma forma, menos polígonos; escala interna para conservar la talla anterior (4.82)
 export function miniValu(opts = {}) {
-  const P = buildValu({ seg: opts.seg || 30, accessories: false, hat: opts.hat, hatColor: opts.hatColor, outfit: opts.outfit, capColor: opts.capColor, scarf: opts.scarf, shadows: opts.shadows });
+  const P = buildValu({ seg: opts.seg || 30, accessories: false, hat: opts.hat, hatColor: opts.hatColor, outfit: opts.outfit, capColor: opts.capColor, capeColor: opts.capeColor, scarf: opts.scarf, shadows: opts.shadows });
   const outer = new THREE.Group(); outer.add(P.root); P.root.scale.setScalar(4.82 / VALU_H); P.inner = P.root; P.root = outer;
   return P;
 }
