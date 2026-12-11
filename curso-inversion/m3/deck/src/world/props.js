@@ -187,7 +187,7 @@ export function sack(label = 'TRIGO', col = '#c9a46a') {
   const tex = canvasTex(512, 128, (c, w, h) => {
     c.fillStyle = col; c.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { c.fillStyle = `rgba(90,60,20,${Math.random() * 0.12})`; c.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
     if (!label) return;
-    let fs = 44; c.font = FT(fs); const mw = c.measureText(label).width; if (mw > 150) { fs = Math.floor(fs * 150 / mw); c.font = FT(fs); }
+    let fs = 40; c.font = FT(fs); const mw = c.measureText(label).width; if (mw > 92) { fs = Math.floor(fs * 92 / mw); c.font = FT(fs); }
     c.fillStyle = '#5a3c14'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, w * 0.25, h * 0.5);
   });
   const b = new THREE.Mesh(new THREE.LatheGeometry(pts, 32), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 })); b.rotation.y = -Math.PI / 2; g.add(b);
