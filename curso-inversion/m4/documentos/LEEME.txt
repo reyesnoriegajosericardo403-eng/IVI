@@ -1,0 +1,77 @@
+InValue · Módulo 4 · Finanzas para inversores
+=============================================
+
+QUÉ HAY AQUÍ
+- InValue-M4-Finanzas-para-inversores.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M4-Guion-y-estudio.pdf             → Guion del presentador (qué decir en cada clic), tabla de correspondencia
+                                               con el documento del módulo, glosario, preguntas de repaso, datos para
+                                               revisar antes de la clase y referencias.
+- guion.md                                   → El mismo guion en texto (para editarlo o copiarlo).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en InValue-M4-Finanzas-para-inversores.html. Recomendado: Chrome, Edge
+  o Safari actualizados. Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 126)
+  Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... VALU reacciona (no avanza)
+  N ................................. notas del presentador en pantalla
+  P ................................. ventana del presentador (notas, siguiente paso, reloj)
+  F ................................. pantalla completa
+  S ................................. sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  G ................................. menú de capítulos
+  Q ................................. calidad ligera (si la computadora va lenta)
+  R ................................. ruleta de alumnos (Espacio la gira; «Editar lista» para pegar tu grupo)
+  M ................................. marcador de participaciones ($ y puntos)
+  T ................................. temporizador (se arrastra de su barra; se minimiza)
+  ? ................................. ayuda
+
+EL HILO: «UNA PELÍCULA EN TRES CÁMARAS»
+La Espiga es una panadería de VALUs. Tres cámaras la graban y cada una cuenta una parte de la historia:
+  - La película (Estado de Resultados): lo que pasó durante el año, escena por escena.
+  - La foto (Balance General): lo que tiene, lo que debe y lo que es de los dueños, en un instante.
+  - La cámara de la caja (Flujo de efectivo): por dónde entró y salió el dinero de verdad.
+Primero se ve cada concepto como una escena (VALUs vendiendo, horneando, repartiendo, pagando al banco, al gobierno
+y a los dueños); al final de cada capítulo vienen los mismos conceptos «Ahora con números».
+
+  Apertura .................................... La Espiga, las tres cámaras y el reparto (seis palabras clave).
+  1. Mis finanzas como empresa ................ tu semana (película), tu foto de hoy y tu cartera, con calculadoras.
+  2. La película · Estado de Resultados ....... ventas, costo, gastos, banco/gobierno/dueños, la cascada; con
+                                                números: tabla, análisis vertical y horizontal, márgenes y EBITDA.
+  3. La foto · Balance General ................ activos, pasivos, capital contable, la ecuación (la balanza),
+                                                liquidez; con números: la foto de La Espiga y la razón circulante.
+  4. La cámara de la caja · Flujo de efectivo . ganar no es tener efectivo, tres tuberías, de la utilidad al efectivo.
+  5. Todo está conectado ...................... tres vistas de la misma historia y el viaje de la utilidad.
+  6. Tu turno · Taquería El Buen Sazón ........ siete preguntas con cifras redondas para calcular a mano.
+  Cierre ...................................... los créditos (el reparto en una línea), la tarea, fuentes y FIN.
+
+RITMO DE CINE
+Los capítulos alternan día y noche: «Mis finanzas» de día (menta); la película de noche (sala de cine, rojo vino);
+la foto de día (azul claro); la cámara de la caja de noche (verde); «Todo está conectado» de día (dorado); la
+taquería de noche (ámbar). Cada portada de capítulo entra con barrido de luz, franjas de cine y su número.
+
+DINÁMICAS EN VIVO (de la guía del instructor)
+- Mi peor error financiero (al inicio): la ruleta elige a cuatro personas; cada participación suma $10.
+  Temporizador de 10 min y botón «+$10 a…».
+- Mis finanzas como empresa (capítulo 1): calculadoras en vivo (escribe las cifras del grupo; «Limpiar» vuelve
+  a las de ejemplo) y la «Ruleta de imprevistos» con siete casos (sube una deuda, suben los intereses, un acreedor
+  te cobra ya, pagas con lo que tenías, te quedas sin colchón, bajan tus ingresos, suben tus gastos), cada uno con
+  «Ver qué se mueve» en la película, la foto y la cartera.
+- «Saltar números»: cada bloque «Ahora con números» tiene este botón (arriba a la derecha) para los grupos
+  que no ven el caso con números; brinca a la siguiente escena sin cifras.
+- Taquería El Buen Sazón (capítulo 6): en parejas; la ruleta elige qué pareja comparte; $10 por respuesta;
+  temporizadores de 15 y 3 min; cada pregunta tiene «Ver respuesta».
+- Tarea «El perfil financiero de tus padres» (antes de Fuentes): entrevistar a uno de sus padres con el
+  cuestionario de perfil de inversionista del curso.
+Los botones de las dinámicas no avanzan la presentación. La lista de alumnos y el marcador se guardan en el
+navegador de esa computadora.
+
+ANTES DE LA CLASE
+Revisa la lista «Datos para revisar antes de la clase» al final del PDF (unidades de La Espiga, montos de la ruleta
+de imprevistos y valor de las participaciones de la taquería). La Espiga y la taquería son casos ficticios con cifras
+simplificadas; todas cuadran entre sí (Estado de Resultados, Balance General y Flujo de efectivo).
