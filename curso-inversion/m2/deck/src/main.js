@@ -10,6 +10,7 @@ import { createValu } from './valu.js';
 import { makeSets } from './world/sets.js';
 import { MODULES } from './slides/index.js';
 import { presenterMode } from './presenter.js';
+import { createDinamicas, dicon } from '../../../shared/dinamicas.js';
 
 gsap.registerPlugin(CustomEase);
 CustomEase.create('out', '0.23,1,0.32,1');
@@ -44,6 +45,18 @@ function boot() {
   const sets = makeSets();
   if (world) Object.values(sets).filter((s) => s.scene).forEach((s) => world.add(s));
   const V = valu ? valu.S : { on: 0, x: 0, y: 0, h: 1 };
+  // Dinámicas en vivo (ruleta, marcador, temporizador): desde este módulo, $15 MXN = 2 puntos por participación
+  const D = createDinamicas({ stage, module: 'M2 · Conceptos y plataforma', sfx, budget: 180, value: 15 });
+  // Lectura activa con relevo: del concepto 5 al 10, a la derecha, «¿Quién sigue?» y «+$15»
+  const RELAY_N = { s12: 5, s13: 6, s14: 7, s15: 8, s16: 8, s17: 9, s18: 10 };
+  const relay = h('div', 'relay-dock', `<div class="rd-k">Relevo</div><div class="rd-n"><small>concepto</small><b>5</b></div>
+    <button class="rd-b gold" data-dyn="ruleta" data-value="15" data-points="2" data-reason="Lectura activa" aria-label="¿Quién sigue? (ruleta)">${dicon('wheel', 28)}<span>¿Quién sigue?</span></button>
+    <button class="rd-b" data-dyn="award" data-value="15" data-points="2" data-reason="Lectura activa" aria-label="Dar 15 pesos a un alumno">${dicon('coins', 28)}<span>+$15</span></button>`, { 'data-hot': '' });
+  stage.appendChild(relay);
+  function relayFor(sid) {
+    const n = RELAY_N[sid]; relay.classList.toggle('on', !!n);
+    if (n) { relay.querySelector('.rd-n b').textContent = n; relay.querySelectorAll('[data-dyn]').forEach((b) => { b.dataset.reason = `Lectura · concepto ${n}`; }); }
+  }
 
   // ---------- Línea de tiempo maestra ----------
   const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
@@ -170,6 +183,7 @@ function boot() {
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m2') : null;
   function arrived() {
     const st = stops[idx];
+    if (st.slide !== arrived._slide) { arrived._slide = st.slide; D.onSlide(); relayFor(SLIDES[st.slide].id); }
     updateJourney(st); updateNotes();
     history.replaceState(null, '', '#p' + idx);
     if (chan) chan.postMessage({ type: 'state', idx, slide: st.slide, step: st.step, total: stops.length });
@@ -205,7 +219,7 @@ function boot() {
     <dt>Arrastrar</dt><dd>Girar la escena 3D o a VALU</dd><dt>Clic en VALU</dt><dd>VALU reacciona (no avanza)</dd>
     <dt>N</dt><dd>Notas del presentador</dd><dt>P</dt><dd>Ventana del presentador</dd><dt>F</dt><dd>Pantalla completa</dd>
     <dt>S</dt><dd>Sonido (apagado al inicio)</dd><dt>D · L</dt><dd>Lápiz · Foco de luz (Esc borra)</dd>
-    <dt>G</dt><dd>Menú de capítulos</dd><dt>Q</dt><dd>Calidad alta / ligera</dd><dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
+    <dt>G</dt><dd>Menú de capítulos</dd><dt>Q</dt><dd>Calidad alta / ligera</dd>${D.helpHTML}<dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
   menu.innerHTML = '<h2>Capítulos</h2>' + SLIDES.map((S, i) => [S, i]).filter(([S]) => ['s01', 's02', 's03', 's05', 's06', 's07', 's08', 's12', 's13', 's14', 's15', 's17', 's18', 's19', 's20', 's22', 's24', 's26', 's27', 's28'].includes(S.id)).map(([S, i]) => `<button data-go="${stops.findIndex((s) => s.slide === i)}"><span>${i + 1}</span>${S.title}</button>`).join('');
   menu.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { menu.hidden = true; go(+b.dataset.go, true); } });
   const toggle = (el) => { el.hidden = !el.hidden; };
@@ -287,6 +301,7 @@ function boot() {
   addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 
   addEventListener('keydown', (e) => {
+    if (D.key(e)) return;
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
     if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; }
     const k = e.key;
@@ -331,7 +346,7 @@ function boot() {
   if (document.fonts) document.fonts.load('700 40px "InValue Titulos"').then(() => document.fonts.load('700 40px Comfortaa')).then(() => Promise.all(['600 40px Fraunces', 'italic 500 40px Fraunces', '700 40px "Open Sans"', '400 40px "Open Sans"'].map((f) => document.fonts.load(f)))).then(() => redrawTextures()).catch(() => {});
 
   // ---------- QA / depuración ----------
-  Object.assign(window, { __M: M, __stops: stops, __go: go, __world: world, __valu: valu, __slideStart: slideStart, __sets: sets });
+  Object.assign(window, { __D: D, __M: M, __stops: stops, __go: go, __world: world, __valu: valu, __slideStart: slideStart, __sets: sets });
   Object.defineProperty(window, '__idx', { get: () => idx, configurable: true });
   if (renderMode && params.has('t')) { M.time(+params.get('t'), true); }
   const m = location.hash.match(/#p(\d+)/);

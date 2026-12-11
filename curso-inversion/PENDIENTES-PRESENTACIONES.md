@@ -91,8 +91,14 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
   curso-inversion/m2/deck/src/content.js, curso-inversion/m2/deck/src/world/phone.js · (agregado 2026-12-10)
 - [ ] **Revisar los textos que se interpretaron o suavizaron** — círculo rojo sobre Investing.com («el que más
   usaremos»), frase cortada de la lámina 13 y la frase suavizada de la lámina 7; solvencia y apalancamiento se
-  agregaron con datos del documento (no tenían lámina). · dónde: escenas 5, 11, 14, 17 y 20 · archivos:
+  agregaron con datos del documento (no tenían lámina). · dónde: escenas 6, 12, 16, 19 y 24 · archivos:
   curso-inversion/m2/deck/src/content.js · (agregado 2026-12-10)
+
+- [ ] **Preparar los materiales de las dinámicas** — el cuestionario de los 10 conceptos (en pantalla sólo hay una
+  pregunta de ejemplo y el PIN es editable), los enlaces del test de perfil y de los videos de compra y venta para
+  compartirlos por el grupo, la operación de práctica entre semana y el activo del ejercicio de fin de semana
+  (IVVPESO, editable; no es recomendación). · dónde: escenas 21, 22 y 33 · archivos:
+  curso-inversion/m2/deck/src/slides/e.js · (agregado 2026-12-11)
 
 ### Edición
 
@@ -100,13 +106,19 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Otros
 
+- [x] **Dinámicas en vivo** — integradas las de la guía del instructor: reflexión del día con frase editable y cuatro
+  ideas (escena 2), «Ahora leen ustedes» con ruleta, +$15 y marcador (escena 13) y el «Relevo» arriba a la derecha en
+  los conceptos 5 a 10 (escenas 14 a 20), cuestionario con PIN editable y podio (21), perfil de inversionista con
+  medidor (22), exploración de la plataforma con token ilustrativo (32) y práctica en casa (33). $15 = 2 puntos,
+  hasta 12 participaciones ($180); teclas R / M / T. · archivos: curso-inversion/m2/deck/src/slides/e.js,
+  curso-inversion/m2/deck/src/main.js, curso-inversion/shared/dinamicas.js · (agregado y resuelto 2026-12-11)
 - [ ] **Réplica fiel de la app de GBM con capturas reales** — toda la escena «GBM: lo que debes revisar» (seguridad,
   enlazar cuenta bancaria, comisiones, horarios, servicios y formas de comprar) se rehará con **capturas de pantalla
   de la aplicación** que tú tomes, para que el celular 3D se vea real y cada pantalla se explique tal como aparece.
-  Pásame las capturas (una por pantalla) y la armo. · dónde: escena 27 «GBM: lo que debes revisar» · archivos:
+  Pásame las capturas (una por pantalla) y la armo. · dónde: escena 31 «GBM: lo que debes revisar» · archivos:
   curso-inversion/m2/deck/src/world/phone.js, curso-inversion/m2/deck/src/slides/d.js · (agregado 2026-12-11)
-- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 99 paradas; probar F (pantalla completa) y Q (calidad
-  ligera) si va lenta. · dónde: toda la presentación · archivos:
+- [ ] **Ensayar en el iPad y en el proyector** — recorrer las 111 paradas; probar F (pantalla completa), Q (calidad
+  ligera) si va lenta y R / M / T (ruleta, marcador y temporizador) con la lista real del grupo. · dónde: toda la presentación · archivos:
   curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html · (agregado 2026-12-10)
 
 ---

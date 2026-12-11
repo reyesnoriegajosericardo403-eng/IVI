@@ -18,6 +18,13 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd01', ch: 0, src: [], title: 'Dinámica · La reflexión del día',
+    steps: [
+      'Antes de entrar a lo técnico, la reflexión del día. Léela en voz alta y cuéntales en una o dos frases por qué la elegiste. Si traes otra, da clic en la frase y escríbela, o toca una de las ideas de la derecha.',
+      'Y conéctala con hoy: vamos a aprender a hablar como inversionistas y a conocer las plataformas que vamos a usar.',
+    ],
+  },
+  {
     id: 's02', ch: 0, src: [2, 3, 4], title: 'Mapa de la clase',
     steps: [
       'La clase tiene tres partes. Primero: conceptos clave. Diez palabras que todo inversionista necesita entender antes de operar.',
@@ -97,6 +104,13 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd02', ch: 1, src: [], title: 'Dinámica · Ahora leen ustedes',
+    steps: [
+      'Los primeros cuatro conceptos los expliqué yo. Desde el concepto cinco, leen ustedes: la ruleta elige quién lee en voz alta, yo digo «alto», y quien leía explica en sus palabras qué entendió. Cada participación vale quince pesos, dos puntos.',
+      'Luego la ruleta elige a quien sigue, como un relevo, hasta el concepto diez. En cada concepto, a la derecha, tienen «¿Quién sigue?» y «más quince pesos».',
+    ],
+  },
+  {
     id: 's12', ch: 1, src: [14], title: 'Mercado vs. Portafolio',
     steps: [
       'Concepto cinco: mercado contra portafolio. El mercado es un sistema organizado donde distintos instrumentos se negocian entre compradores y vendedores. Imagínenlo como un gran mercado con puestos.',
@@ -162,6 +176,20 @@ export const SLIDES = [
       'Mayor volatilidad, mayor incertidumbre: el precio brinca de cien a ciento cuarenta y vuelve a caer, como un barco en una tormenta.',
       'Menor volatilidad: el precio es más predecible y estable, como navegar en un lago en calma.',
       'El termómetro más famoso es el VIX de la bolsa de Chicago, el «índice del miedo». Calcula cuánto se espera que se mueva el mercado en los próximos treinta días, pero no dice si va a subir o a bajar.',
+    ],
+  },
+  {
+    id: 'd03', ch: 1, src: [], title: 'Dinámica · Cuestionario de los conceptos',
+    steps: [
+      '¿Qué tanto aprendimos? Entren al cuestionario con el PIN de la pantalla. Cuentan los aciertos y la rapidez.',
+      'Al terminar, revisamos las preguntas con más errores y reforzamos esos conceptos. Si quieres, los primeros lugares se llevan puntos.',
+    ],
+  },
+  {
+    id: 'd04', ch: 1, src: [], title: 'Dinámica · Descubre tu perfil de inversionista',
+    steps: [
+      'Ahora, cada quien descubre su perfil de inversionista. Abran el enlace del cuestionario que les comparto y contesten con honestidad: no hay respuestas buenas ni malas. Tienen diez minutos.',
+      'Guarden su resultado, una captura basta. Hoy no lo analizamos a fondo: lo retomamos más adelante en el curso.',
     ],
   },
   {
@@ -237,6 +265,20 @@ export const SLIDES = [
     ],
   },
   {
+    id: 'd05', ch: 3, src: [], title: 'Dinámica · Exploramos la plataforma en vivo',
+    steps: [
+      'Ahora lo vemos en vivo, con la pantalla compartida: la interfaz, dónde se consultan las comisiones, las funciones principales, la seguridad de la cuenta y cómo se vincula el token.',
+      'El token es tu llave: nunca lo compartas, ni tu contraseña. Nadie de la casa de bolsa te los va a pedir.',
+    ],
+  },
+  {
+    id: 'd06', ch: 4, src: [], title: 'Dinámica · Para practicar en casa',
+    steps: [
+      'Para practicar: les comparto los videos de compra y venta en GBM. Grupos entre semana: revísenlos y hagan la operación que les indique. Grupos de fin de semana: revísenlos durante la semana y hagan la compra indicada con el activo del ejercicio.',
+      'Ojo: es un ejercicio práctico de aprendizaje, nunca una recomendación personalizada de inversión.',
+    ],
+  },
+  {
     id: 's28', ch: 4, src: [28], title: 'Fin',
     steps: [
       'Estas son las fuentes del módulo: reguladores, bancos centrales, bolsas y casas de inversión reconocidas.',
@@ -277,6 +319,10 @@ export const REVIEW = [
   'Comisiones de GBM: no se muestran montos; revisar el tarifario vigente en la app.',
   'Pantallas de la app de GBM y activos «Acción A / ETF B / FIBRA C»: ilustrativos; la app cambia con frecuencia.',
   'Cifras de las gráficas (velas, precio vs. valor, volatilidad 100–140): ilustrativas.',
+  'Dinámicas (guía del instructor): $15 MXN = 2 puntos por participación; presupuesto de la clase hasta 12 participaciones ($180). El marcador y la lista de alumnos se guardan en el navegador de esa computadora.',
+  'Cuestionario: el ejemplo de la pantalla (pregunta sobre liquidez, podio) es ilustrativo; el PIN es editable. Prepara el Kahoot de los 10 conceptos antes de la clase.',
+  'Perfil de inversionista y videos de GBM: comparte los enlaces por el grupo del curso; el activo del ejercicio (IVVPESO) es editable en pantalla y no es una recomendación.',
+  'Token de seguridad de la pantalla: código ilustrativo; los nombres y pasos de la app pueden cambiar.',
 ];
 
 export const REFERENCES = [

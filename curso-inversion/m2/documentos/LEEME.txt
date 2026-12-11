@@ -15,7 +15,7 @@ CÓMO ABRIRLA
   muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
 
 CÓMO SE MANEJA
-  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 99)
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 111)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
   Clic en VALU ...................... VALU reacciona (no avanza)
@@ -26,6 +26,9 @@ CÓMO SE MANEJA
   D / L / Esc ....................... lápiz / foco de luz / borrar
   G ................................. menú de capítulos
   Q ................................. calidad ligera (si la computadora va lenta)
+  R ................................. ruleta de alumnos (Espacio la gira)
+  M ................................. marcador de participaciones
+  T ................................. temporizador
   ? ................................. ayuda
 
 ESTRUCTURA (tres paradas)
@@ -35,7 +38,32 @@ ESTRUCTURA (tres paradas)
   2. ¿Qué vamos a usar? ...... portales de noticias (Investing.com), TradingView y el bróker.
   3. Uso de plataforma GBM ... seguridad, cuenta bancaria, comisiones, horarios, servicios y formas de comprar.
 
+PARA LAS DINÁMICAS DE CLASE
+Las dinámicas de la guía del instructor ya están dentro de la presentación, cada una en su escena:
+- Escena 2 · «La reflexión del día» (icebreaker, 2 a 5 min): la frase es editable (da clic y escribe la tuya) o
+  cámbiala con una de las cuatro ideas de la derecha. Temporizador de 5 min.
+- Escena 13 · «Ahora leen ustedes»: desde el concepto 5 leen los alumnos. Botones «¿Quién lee?» (ruleta),
+  «+$15 a…» y marcador. Cada participación vale $15 MXN (2 puntos); hasta 12 con recompensa en la clase ($180).
+- Escenas 14 a 20 (conceptos 5 a 10): arriba a la derecha aparece el «Relevo» con el número del concepto y los
+  botones «¿Quién sigue?» (ruleta) y «+$15». Así eliges al siguiente lector sin salir de la explicación.
+- Escena 21 · «¿Qué tanto aprendimos?» (cuestionario, 10 a 15 min): el PIN del juego es editable (da clic y escribe
+  el de tu cuestionario); temporizador de 15 min y botón «Puntos a…» para los primeros lugares. La pregunta que se
+  ve es sólo un ejemplo.
+- Escena 22 · «Tu perfil de inversionista» (10 min, individual): temporizador; el medidor recorre conservador,
+  moderado y agresivo. Hoy no se analiza a fondo el resultado.
+- Escena 32 · «Exploramos la plataforma» (demostración en vivo, 15 a 20 min): los cinco puntos a mostrar (interfaz,
+  comisiones, funciones, seguridad y token) y temporizador de 20 min. El token de la pantalla es ilustrativo:
+  nadie de la casa de bolsa te pide el token ni la contraseña.
+- Escena 33 · «Para practicar en casa»: la tarea de los grupos entre semana y de fin de semana; el activo del
+  ejercicio (IVVPESO) es editable. Es un ejercicio de aprendizaje, nunca una recomendación de inversión.
+- En la ruleta se escribe la lista de alumnos (un nombre por renglón); con «Quitar al elegido» no repite a quien
+  ya pasó. El marcador suma el dinero y los puntos de cada alumno. Los botones de las dinámicas no avanzan la
+  presentación, y la lista y el marcador se guardan en el navegador de esa computadora.
+  (Lo editado en pantalla, como la frase o el PIN, no se guarda al cerrar el archivo.)
+
 NOVEDADES (versión del 11 de diciembre de 2026)
+- Dinámicas en vivo integradas (ver arriba): reflexión del día, lectura con relevo y ruleta, cuestionario, perfil
+  de inversionista, exploración de la plataforma y práctica en casa. Teclas R / M / T en cualquier escena.
 - Rendimiento: gráfica interactiva. Botones para verlo en tasa (%) o en monto ($), en recta (interés simple),
   curva (interés compuesto) o ambas; cambia la tasa y los años. La fórmula usada se ve con números en vivo.
 - Liquidez y solvencia: carrera para convertir en efectivo (efectivo, acción, oro y casa) y balanza de lo que
