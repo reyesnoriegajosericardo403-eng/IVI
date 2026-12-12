@@ -6,10 +6,10 @@ compartas desde la página).
 
 | Módulo | Presentación | Enlace (versión más reciente) | Archivo offline | Última actualización |
 |---|---|---|---|---|
-| 1 | Introducción al mercado de valores · «Inversión en bolsa, primera clase» | https://claude.ai/artifact/KYzZpQjb4Toj9TFvZXxjFw | `curso-inversion/m1/documentos/InValue-M1-Introduccion.html` (y el zip `InValue-M1-Entrega.zip`) | 2026-12-11 · v4 (dinámicas en vivo, historia en blanco, especias, 1792, pines rojos y CETES) |
-| 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-11 · v3 (dinámicas en vivo: reflexión, lectura con relevo y ruleta, cuestionario, perfil, plataforma y práctica en casa) |
-| 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-11 · v3 (día/noche, cine, dinámicas y laptop «Clase 3») |
-| 4 | Finanzas para inversores · «Inversión en bolsa, cuarta clase» | https://claude.ai/artifact/Kv1g2sPN4wVt6VKJ9AdkAP | `curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html` (y el zip `InValue-M4-Entrega.zip`) | 2026-12-11 · v2 (las teclas R / M / T ya no se activan al escribir en la calculadora) |
+| 1 | Introducción al mercado de valores · «Inversión en bolsa, primera clase» | https://claude.ai/artifact/KYzZpQjb4Toj9TFvZXxjFw | `curso-inversion/m1/documentos/InValue-M1-Introduccion.html` (y el zip `InValue-M1-Entrega.zip`) | 2026-12-12 · v5 (VALU definitivo: forma y color de la hoja de referencia, piel mate, gira la cabeza; clic en VALU → dato, pista o reto) |
+| 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-12 · v4 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
+| 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-12 · v4 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
+| 4 | Finanzas para inversores · «Inversión en bolsa, cuarta clase» | https://claude.ai/artifact/Kv1g2sPN4wVt6VKJ9AdkAP | `curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html` (y el zip `InValue-M4-Entrega.zip`) | 2026-12-12 · v3 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
 
 ## Datos técnicos (para Claude)
 

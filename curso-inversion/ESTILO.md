@@ -37,6 +37,21 @@ Reglas que valen para **todas** las presentaciones del curso, de aquí en adelan
 - Plano de cine: VALU se ve desde un ligero contrapicado (cámara a la altura del pecho), no de frente plano.
 - Escenas con ambientación y detalles (utilería, luz cálida, sombras), cámaras que empujan hacia lo importante.
 
+## VALU definitivo (desde 2026-12-12)
+
+- **Forma**: la de la hoja de referencia de 8 vistas (frente, 45°, 90°… y vistas superior/inferior). Cabeza esférica
+  apoyada sobre un cuerpo de huevo (más ancho abajo), brazos de aleta separados del cuerpo, logo blanco en relieve
+  (barra arriba, anillo redondeado abajo). Fuente única: `m*/deck/src/world/valuModel.js` (igual en los cuatro módulos).
+- **Color**: degradado vertical con la paleta #1695A8 (teal arriba) · #177DB4 · #1556A3 · #0C357C (azul profundo abajo).
+  **Piel mate y suave** (aterciopelada, con grano finísimo y un contorno de luz teal), nunca plástico brillante.
+  En los sets 3D se compensa la luz de día para que no se vea cian deslavado.
+- **Personalidad** (estilo mascota cómica y amable): gira la cabeza hacia la escena y el cursor, se asoma, se estira,
+  saluda, brinca, da maromas, se ríe con cosquillas, se marea si le dan muchos clics y se duerme si nadie lo toca.
+- **Clic en VALU**: cuadrito tipo globo con un dato curioso, pista, reto rápido o plática **solo cuando le dan clic**;
+  los textos de cada escena viven en `m*/deck/src/tips.js` (exactos, cortos, con humor, sin recomendar inversiones).
+- **Cuadrito de participaciones** (desde el M2): desplegable y movible, arriba a la derecha bajo el botón «i»; misma
+  cuenta que el marcador (M) y la ruleta (R).
+
 ## Ritmo de cine: capítulos día / noche (desde 2026-12-11)
 
 - En módulos con varios capítulos del mismo tipo (por ejemplo, los instrumentos del M3), los capítulos **alternan

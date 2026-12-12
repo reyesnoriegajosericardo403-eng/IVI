@@ -14,6 +14,15 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
+- [x] **VALU definitivo** — modelo ajustado a la hoja de referencia de 8 vistas (silueta, logo y paleta #1695A8 ·
+  #177DB4 · #1556A3 · #0C357C), piel mate en lugar de plástico brillante, gira la cabeza, más reacciones y se duerme si
+  nadie lo toca; el mismo VALU en las escenas 3D (de día se compensa la luz para conservar el azul). · archivos:
+  curso-inversion/m1/deck/src/world/valuModel.js, curso-inversion/m1/deck/src/valu.js, curso-inversion/m1/deck/src/tips.js, curso-inversion/shared/valuTalk.js · (agregado y resuelto 2026-12-12)
+- [x] **Clic en VALU → cuadrito de datos** — solo al darle clic: dato curioso, pista, reto rápido o plática de cada
+  escena (archivo tips.js, fácil de editar). · archivos: curso-inversion/m1/deck/src/tips.js · (agregado y resuelto 2026-12-12)
+- [ ] **Conector de modelado 3D (lupa.art)** — no se pudo instalar desde la sesión: conéctalo en claude.ai →
+  Personalizar → Conectores y abre una sesión nueva si quieres que escanee la hoja de VALU y compare con el
+  modelo actual (hoy VALU está modelado a mano sobre la hoja). · archivos: curso-inversion/m*/deck/src/world/valuModel.js · (agregado 2026-12-12)
 - [x] **Animación del bróker en «¿Dónde compro las acciones?»** — la misma del Módulo 2 con el contenido del M1:
   tú → GBM (CNBV y SHCP) → BMV · BIVA (con el SIC) → se cruza la orden → Indeval → tu portafolio. · archivos:
   curso-inversion/m1/deck/src/world/broker.js, curso-inversion/m1/deck/src/slides/c.js · (agregado y resuelto 2026-12-11)
@@ -66,6 +75,15 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
+- [x] **VALU definitivo** — modelo ajustado a la hoja de referencia de 8 vistas (silueta, logo y paleta #1695A8 ·
+  #177DB4 · #1556A3 · #0C357C), piel mate en lugar de plástico brillante, gira la cabeza, más reacciones y se duerme si
+  nadie lo toca; el mismo VALU en las escenas 3D (de día se compensa la luz para conservar el azul). · archivos:
+  curso-inversion/m2/deck/src/world/valuModel.js, curso-inversion/m2/deck/src/valu.js, curso-inversion/m2/deck/src/tips.js, curso-inversion/shared/valuTalk.js · (agregado y resuelto 2026-12-12)
+- [x] **Clic en VALU → cuadrito de datos** — solo al darle clic: dato curioso, pista, reto rápido o plática de cada
+  escena (archivo tips.js, fácil de editar). · archivos: curso-inversion/m2/deck/src/tips.js · (agregado y resuelto 2026-12-12)
+- [x] **Cuadrito de participaciones desplegable y movible** — arriba a la derecha: participaciones, puntos y pesos
+  acumulados; se abre/cierra y se arrastra; sirve para anotar una participación extra; total del curso si las clases
+  se dieron en el mismo navegador. · archivos: curso-inversion/shared/dinamicas.js · (agregado y resuelto 2026-12-12)
 - [x] **Rendimiento con gráfica dinámica** — tasa (%) o monto ($), recta (simple) y curva (compuesto), fórmula con
   números en vivo, tasa y años ajustables. · dónde: «Rendimiento» · archivos: curso-inversion/m2/deck/src/slides/c.js ·
   (agregado y resuelto 2026-12-11)
@@ -129,6 +147,15 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
+- [x] **VALU definitivo** — modelo ajustado a la hoja de referencia de 8 vistas (silueta, logo y paleta #1695A8 ·
+  #177DB4 · #1556A3 · #0C357C), piel mate en lugar de plástico brillante, gira la cabeza, más reacciones y se duerme si
+  nadie lo toca; el mismo VALU en las escenas 3D (de día se compensa la luz para conservar el azul). · archivos:
+  curso-inversion/m3/deck/src/world/valuModel.js, curso-inversion/m3/deck/src/valu.js, curso-inversion/m3/deck/src/tips.js, curso-inversion/shared/valuTalk.js · (agregado y resuelto 2026-12-12)
+- [x] **Clic en VALU → cuadrito de datos** — solo al darle clic: dato curioso, pista, reto rápido o plática de cada
+  escena (archivo tips.js, fácil de editar). · archivos: curso-inversion/m3/deck/src/tips.js · (agregado y resuelto 2026-12-12)
+- [x] **Cuadrito de participaciones desplegable y movible** — arriba a la derecha: participaciones, puntos y pesos
+  acumulados; se abre/cierra y se arrastra; sirve para anotar una participación extra; total del curso si las clases
+  se dieron en el mismo navegador. · archivos: curso-inversion/shared/dinamicas.js · (agregado y resuelto 2026-12-12)
 - [ ] **Revisar el rediseño «cine» y pedir correcciones** — capítulos alternos día/noche (noche: deuda
   gubernamental, fondos indexados, FIBRAS, commodities y cripto; día: corporativa, ETF, acciones y Forex), barrido de
   luz entre vitrinas, franjas de cine en cada portada, número gigante de la vitrina, partículas por capítulo (escarcha,
@@ -178,6 +205,15 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 
 ### Diseño
 
+- [x] **VALU definitivo** — modelo ajustado a la hoja de referencia de 8 vistas (silueta, logo y paleta #1695A8 ·
+  #177DB4 · #1556A3 · #0C357C), piel mate en lugar de plástico brillante, gira la cabeza, más reacciones y se duerme si
+  nadie lo toca; el mismo VALU en las escenas 3D (de día se compensa la luz para conservar el azul). · archivos:
+  curso-inversion/m4/deck/src/world/valuModel.js, curso-inversion/m4/deck/src/valu.js, curso-inversion/m4/deck/src/tips.js, curso-inversion/shared/valuTalk.js · (agregado y resuelto 2026-12-12)
+- [x] **Clic en VALU → cuadrito de datos** — solo al darle clic: dato curioso, pista, reto rápido o plática de cada
+  escena (archivo tips.js, fácil de editar). · archivos: curso-inversion/m4/deck/src/tips.js · (agregado y resuelto 2026-12-12)
+- [x] **Cuadrito de participaciones desplegable y movible** — arriba a la derecha: participaciones, puntos y pesos
+  acumulados; se abre/cierra y se arrastra; sirve para anotar una participación extra; total del curso si las clases
+  se dieron en el mismo navegador. · archivos: curso-inversion/shared/dinamicas.js · (agregado y resuelto 2026-12-12)
 - [ ] **Revisar la primera versión y pedir correcciones** — «Una película en tres cámaras»: La Espiga (panadería de
   VALUs: cocina, mostrador, reparto, marketing, oficina, banco, gobierno y dueños), el cine (la película), el pan en
   rebanadas (análisis vertical y márgenes), la balanza (la foto), la caja con tres tuberías y la cámara de seguridad
