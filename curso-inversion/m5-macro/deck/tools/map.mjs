@@ -1,0 +1,22 @@
+// QA: paradas por escena y errores de consola. Uso: node tools/map.mjs
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+import { readFileSync, existsSync } from 'node:fs';
+import { join, extname, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+const errors = [];
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });
+page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+await page.route('http://deck.local/**', (route) => { const f = join(ROOT, decodeURIComponent(new URL(route.request().url()).pathname)); if (!existsSync(f)) return route.fulfill({ status: 404, body: '' }); route.fulfill({ status: 200, body: readFileSync(f), contentType: MIME[extname(f)] || 'application/octet-stream' }); });
+await page.goto('http://deck.local/index.html#p0');
+await page.waitForFunction(() => window.__stops && window.__stops.length > 0, null, { timeout: 60000 });
+const m = await page.evaluate(async () => { const { SLIDES } = { SLIDES: null }; const st = window.__stops; const out = {}; st.forEach((s, i) => { (out[s.slide] = out[s.slide] || []).push(i); }); return { n: st.length, out }; });
+const ids = await page.evaluate(() => [...document.querySelectorAll('#scenes > section')].map((s) => s.dataset.scene));
+console.log('paradas', m.n);
+console.log(Object.entries(m.out).map(([k, v]) => `${ids[k] || k}:${v[0]}-${v[v.length - 1]}`).join('  '));
+console.log(errors.length ? errors.slice(0, 20).join('\n') : 'sin errores de consola');
+await browser.close();
