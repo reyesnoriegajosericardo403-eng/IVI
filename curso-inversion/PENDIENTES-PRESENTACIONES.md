@@ -249,3 +249,51 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
   ligera) si va lenta; probar R (ruleta), M (marcador), T (temporizador), las calculadoras del capítulo 1 y el botón
   «Saltar números». · dónde: toda la presentación · archivos:
   curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html · (agregado 2026-12-11)
+
+---
+
+## Módulo 5 · Parte 1 · Análisis macroeconómico
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m5-macro/deck/` · el Módulo 5
+tiene tres presentaciones (macro → fundamental → técnico).
+
+### Diseño
+
+- [x] **Ciudad 3D de la economía** — diez torres de sector, banco central, fábrica, pozo petrolero y casa; responde a
+  cada palanca (torres que suben/bajan, luces, letreros de tasa y petróleo). · archivos:
+  curso-inversion/m5-macro/deck/src/world/city.js · (agregado y resuelto 2026-12-12)
+- [x] **Cada «cómo impacta» es un simulador** — simuladores con palancas (deslizadores, interruptores, escenarios)
+  (14 «cómo impacta», más el de sorpresa vs. consenso) que mueven acciones por sector, bonos y finanzas personales; cada clic los anima como película. · archivos:
+  curso-inversion/m5-macro/deck/src/slides/sim.js, simslide.js, a.js–d.js · (agregado y resuelto 2026-12-12)
+- [x] **Selector de temas al inicio + Índice persistente** — botones de temas complementarios (apagados se saltan) y
+  botón «Índice» arriba a la derecha para ir al inicio o a cualquier escena (enciende la escena si estaba apagada). ·
+  archivos: curso-inversion/m5-macro/deck/src/topics.js, curso-inversion/shared/navegador.js · (agregado y resuelto 2026-12-12)
+- [ ] **Revisar la primera versión y pedir correcciones** — recorrerla completa (178 paradas con todo encendido) y
+  anotar aquí lo que haya que corregir. · dónde: toda la presentación · archivos:
+  curso-inversion/m5-macro/deck/src/slides/*.js, curso-inversion/m5-macro/deck/style.css · (agregado 2026-12-12)
+
+### Contenido
+
+- [ ] **Error del documento en el modelo de la Fed** — con diferencial −1.15 el documento dice ≈ 55 %; con su propia
+  fórmula da 57.7 % (la presentación muestra 57.7 % y lo menciona). Corregir el documento o confirmar. · dónde:
+  «Cómo impacta · El modelo de la Fed de Nueva York» · archivos: curso-inversion/m5-macro/deck/src/content.js (`REVIEW`) · (agregado 2026-12-12)
+- [ ] **Datos históricos aproximados** — inflación y desempleo de EE. UU., alzas de la Fed, S&P 500 2007-2010, Era
+  Volcker y composición del PIB están redondeados; verificar si se quieren cifras exactas. · archivos:
+  curso-inversion/m5-macro/deck/src/content.js · (agregado 2026-12-12)
+- [ ] **Situaciones y «cadena de VALU» del dominó** — las redactó Claude a partir del documento; ajustarlas al grupo.
+  · archivos: curso-inversion/m5-macro/deck/src/content.js (`DOMINO`) · (agregado 2026-12-12)
+- [ ] **Zonas de cobertura de intereses de La Espiga** — (≥5 holgada · 3–5 justa · 1.5–3 vigilancia · <1.5 peligro)
+  son orientativas. · archivos: curso-inversion/m5-macro/deck/src/slides/c.js · (agregado 2026-12-12)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Índice en M1–M4** — sumar el mismo botón «Índice» (curso-inversion/shared/navegador.js) a las otras
+  presentaciones y republicarlas. · archivos: curso-inversion/m1..m4/deck/src/main.js · (agregado 2026-12-12)
+- [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
+  clics), dominó (ruleta, 5 min, escribir en fichas, +$15) y Q si va lenta. · archivos:
+  curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html · (agregado 2026-12-12)
+- [ ] **Partes 2 y 3 del Módulo 5** — análisis fundamental y análisis técnico (pendiente su documento). · (agregado 2026-12-12)

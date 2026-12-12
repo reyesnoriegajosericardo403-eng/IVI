@@ -76,3 +76,28 @@ Reglas que valen para **todas** las presentaciones del curso, de aquí en adelan
 
 - Los temas de números se cuentan **primero como escenas con VALUs** (vender, hornear, repartir, anunciar, pagar) y
   **después** se muestran los números del ejemplo, renglón por renglón, con contadores. El ejercicio va al final.
+
+## Simuladores «cómo impacta» (desde el M5)
+
+- Todo «cómo impacta» es un **simulador**: palancas (deslizadores, interruptores, escenarios) a la izquierda abajo,
+  números clave arriba a la izquierda, tablero de efectos a la derecha (acciones por sector, bonos, tus finanzas) y
+  la escena 3D que responde al centro. Cada clic mueve las palancas como película; entre clics el presentador las
+  mueve a mano. «Restablecer» regresa al escenario de la escena. Las palancas nunca avanzan la presentación.
+- Si se llega saltando (Índice o regreso), el simulador muestra el escenario **acumulado** de ese paso, no el inicial.
+- Modelos ilustrativos con cifras redondas «todo lo demás igual», anotados en «Datos para revisar» del guion.
+- Los paneles de datos sobre la ciudad usan cristal oscuro casi sólido para que no se cuelen las torres.
+
+## Dinámica «Efecto dominó» (desde el M5)
+
+- Va **entre el «qué es» y el «cómo impacta»** de cada tema. Escena oscura (azul marino) con la ficha de SITUACIÓN y
+  cuatro fichas obligatorias (Sociedad · Empresas · Tu portafolio · Tus finanzas personales), ficha extra, «Cadena de
+  VALU», ruleta del equipo, 5 minutos y «+$15 al equipo…». El letrero dice «Participación n de N».
+
+## Índice y temas complementarios (desde el M5)
+
+- Botón **«Índice»** fijo arriba a la derecha (tecla G o I): capítulos, escenas en tarjetas y temas; «Ir al inicio».
+  Código común: `curso-inversion/shared/navegador.js` (para sumarlo a las demás presentaciones).
+- Los temas que quizá no dé tiempo de ver son **complementarios**: se escogen con botones al inicio, vienen apagados
+  y la presentación los salta; desde el Índice se encienden con un toque.
+- Ojo técnico: en el motor `#stage > *` ocupa todo el escenario; los elementos fijos nuevos necesitan su propia regla
+  `#stage > .clase { inset: auto; … }`, y sus clases no deben chocar con las de las escenas (`.sim`, `.tg`, `.opt`).

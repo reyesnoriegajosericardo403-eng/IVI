@@ -10,6 +10,7 @@ compartas desde la página).
 | 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-12 · v4 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
 | 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-12 · v4 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
 | 4 | Finanzas para inversores · «Inversión en bolsa, cuarta clase» | https://claude.ai/artifact/Kv1g2sPN4wVt6VKJ9AdkAP | `curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html` (y el zip `InValue-M4-Entrega.zip`) | 2026-12-12 · v3 (VALU definitivo con datos al darle clic y cuadrito movible de participaciones) |
+| 5 · Parte 1 | Análisis macroeconómico · «Inversión en bolsa, quinta clase (1 de 3)» | https://claude.ai/artifact/4pdYhb6SYCzTu8EPdHYSw4 | `curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html` (y el zip `InValue-M5-1-Entrega.zip`) | 2026-12-12 · v1 (ciudad 3D de la economía, simulador en cada «cómo impacta», dinámica «Efecto dominó», selector de temas e Índice) |
 
 ## Datos técnicos (para Claude)
 
@@ -17,3 +18,4 @@ compartas desde la página).
 - Módulo 2 · slug del artefacto `ddfdd045-b40d-442a-8ee6-c7e9cb030012` · rama `claude/stock-investment-presentation-zlawwe`.
 - Módulo 3 · slug del artefacto `2b0e0ebe-29bd-4d04-a179-f9050c7d5f5f` · rama `claude/stock-investment-presentation-zlawwe`.
 - Módulo 4 · slug del artefacto `992b5496-86f0-4df8-ac6d-435199ac389c` · rama `claude/stock-investment-presentation-zlawwe`.
+- Módulo 5 · Parte 1 · slug del artefacto `1ef1e551-de76-412a-bafc-37e14b407c1b` · rama `claude/stock-investment-presentation-zlawwe`.

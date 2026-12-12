@@ -1,0 +1,87 @@
+InValue · Módulo 5 · Parte 1 · Análisis macroeconómico
+======================================================
+
+QUÉ HAY AQUÍ
+- InValue-M5-1-Analisis-macroeconomico.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M5-1-Guion-y-estudio.pdf          → Guion del presentador (qué decir en cada clic), temas complementarios,
+                                              tabla de correspondencia con el documento del módulo, glosario,
+                                              preguntas de repaso, datos para revisar antes de la clase y referencias.
+- guion.md                                  → El mismo guion en texto (para editarlo o copiarlo).
+
+El Módulo 5 tiene tres presentaciones: 1) análisis macroeconómico (esta), 2) análisis fundamental y 3) análisis técnico.
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en el HTML. Recomendado: Chrome, Edge o Safari actualizados.
+  Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 178 con todo encendido)
+  Flecha ← · clic derecho ........... retroceder
+  Botón «Índice» (arriba a la der.) . capítulos, escenas y temas: salta a la escena que quieras (también tecla G o I)
+  Arrastrar ......................... girar la ciudad 3D o a VALU
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
+  N · P ............................. notas en pantalla · ventana del presentador
+  F · S ............................. pantalla completa · sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  Q ................................. calidad ligera (si la computadora va lenta)
+  R · M · T ......................... ruleta · marcador · temporizador
+  Fin ............................... última escena encendida
+  ? ................................. ayuda
+
+ESCOGER LOS TEMAS (AL INICIO)
+En la escena «Hoy vemos…» hay botones con los temas complementarios. Vienen APAGADOS: la presentación los salta
+sola. Prende los que sí te va a dar tiempo de ver. Los temas son: Sorpresa vs. consenso · PIB real y brecha ·
+Política fiscal · La Era Volcker · Cinco crisis · Efecto Tequila · ★ Curva de rendimientos · ★ Indicadores líderes.
+También ahí se escogen los dominós extra (PIB, desempleo, petróleo).
+¿Sobró tiempo? Abre el Índice y toca cualquier escena: si estaba apagada, se enciende y te lleva ahí. «Ir al inicio»
+te regresa a la portada. Las escenas apagadas se ven atenuadas y con la leyenda «Apagado · clic para encenderlo».
+
+LA CIUDAD DE LA ECONOMÍA (EL HILO)
+Toda la clase pasa en una ciudad 3D con diez torres (una por sector), el banco central, una fábrica, un pozo petrolero
+y una casa. Cada vez que movemos un indicador, la ciudad responde: las torres suben o bajan, se encienden o se
+apagan, el banco cambia su tasa y el pozo su precio.
+
+  Apertura ...................... la ciudad, las tres partes del módulo y «ninguna empresa vive en el vacío».
+  1. Ciclos económicos .......... qué es un ciclo, las cuatro fases, los dos primeros dominós, el simulador del
+                                  ciclo, el reloj del ciclo, 2008 y por qué la bolsa se adelanta.
+  2. Indicadores macroeconómicos  PIB, inflación, tasas (con la ecuación de Fisher) y desempleo; cada uno con su
+                                  «qué es», su dominó y su «cómo impacta» con simulador.
+  3. Eventos que también afectan  geopolítica y petróleo, regulación, recompras, flujos de fondos y 2022 todo junto.
+  4. De la macro a la empresa ... la cadena de transmisión, cíclicos/defensivos/sensibles, las dos preguntas
+                                  (poder de precios y deuda) y La Espiga frente a las tasas.
+  5. ★ Curva de rendimientos .... qué es, el modelo de la Fed de Nueva York (simulador), historial y qué hacer.
+  6. ★ Indicadores líderes ...... antes/durante/después, los diez del índice líder, «quién avisa primero» y el NBER.
+  Cierre ........................ el tablero del analista, tres preguntas, lo que sigue, fuentes y FIN.
+
+SIMULADORES («CÓMO IMPACTA»)
+Cada «Cómo impacta» es un simulador: mueves las palancas (deslizadores, interruptores o botones de escenario) y ves
+en vivo cuánto le pega a cada sector, a las acciones, a los bonos y a tus finanzas. Cada clic de la presentación
+mueve las palancas por ti (como película); entre clic y clic puedes moverlas tú. «Restablecer» regresa al escenario
+de la escena. Escribir o mover un deslizador no avanza la presentación.
+
+DINÁMICA «EFECTO DOMINÓ» (4 PARTICIPACIONES · $15 CADA UNA · $60 EN TOTAL)
+- Antes de empezar: el grupo forma equipos de dos.
+- Cada dominó va entre el «qué es» y el «cómo impacta» de su tema, para que el simulador muestre después qué tan cerca
+  estuvieron.
+- La ruleta («¿Qué equipo?») elige al equipo. Tienen 5 minutos (botón «5 min») para armar su cadena: la ficha de
+  SITUACIÓN y cuatro fichas obligatorias: Sociedad · Empresas · Tu portafolio · Tus finanzas personales. Si se les
+  ocurren más, «Ficha extra».
+- Toca el título de una ficha para derribarla y escribe ahí lo que dice el equipo. «Cadena de VALU» muestra una
+  respuesta de ejemplo; «Limpiar» borra el tablero. «+$15 al equipo…» anota la participación en el marcador.
+- De inicio: Recesión y Recuperación (en ciclos, siempre van) + Inflación y Tasas = 4. Si cambias cuáles van en el
+  selector, el letrero dice «Participación n de N».
+
+ÍNDICE PERSISTENTE
+El botón «Índice» está siempre arriba a la derecha (con el número de escena). El mismo índice se va a sumar a las
+demás presentaciones del curso.
+
+VALU
+Lleva corbata de economista en esta clase. Clic en VALU: dato curioso, pista o reto sobre la escena (no avanza).
+
+ANTES DE LA CLASE
+Revisa «Datos para revisar antes de la clase» al final del PDF. Los modelos de los simuladores son ilustrativos (con
+cifras redondas) y las series históricas son aproximadas; las empresas son ficticias. Ojo: en el documento del
+módulo, la probabilidad del modelo de la Fed con la curva invertida en −1.15 puntos dice 55 %; con la fórmula del
+propio documento da ≈ 58 % (la presentación muestra 57.7 %).

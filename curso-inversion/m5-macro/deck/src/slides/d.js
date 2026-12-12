@@ -255,7 +255,7 @@ const o15 = {
       },
     };
     return simSlide(ctx, t, S, sim, { kick: 'Indicadores líderes · simulador', cls: 'leisc', sets: ['city'], beatDur: 3.6,
-      intro: (ctx, el) => { cityBg(ctx, t, { ...CITY_CAM.wide, shift: 0, dist: 44 }, { act: 0.5 }); ctx.show(el.querySelector('.leisim'), t + 1.0, { y: 30 }); } });
+      intro: (ctx, el) => { cityBg(ctx, t, { ...CITY_CAM.cover, shift: 760, dist: 46 }, { act: 0.5 }); ctx.show(el.querySelector('.leisim'), t + 1.0, { y: 30 }); } });
   },
 };
 
@@ -311,7 +311,7 @@ const Q3 = [['zigzag', '¿En qué fase del ciclo probablemente estamos?', '#3FA9
 const s37 = {
   build(ctx, t) {
     const html = `<div class="q3">${Q3.map(([ic, txt, col], i) => `<div class="q3c glass-dark" style="--cc:${col}"><span class="q3n t-display">${i + 1}</span><p>${txt}</p></div>`).join('')}</div>
-      <div class="why glass-dark q3f">La macro no elimina la incertidumbre, pero te deja decidir <b>con los ojos abiertos</b>.</div>`;
+      <div class="why glass-dark q3f"><b>Con los ojos abiertos</b> La macro no elimina la incertidumbre, pero te deja decidir mejor.</div>`;
     const { el, tt, q, qa } = open(ctx, t, { id: 's37', title: 'Tres preguntas para cualquier momento', kick: 'Cierre · conclusión', pal: 'navy', sets: ['city'], html });
     cityBg(ctx, t, { ...CITY_CAM.cover, shift: 0, dist: 40 }, { lt: 0 });
     const c = qa('.q3c');
@@ -370,7 +370,7 @@ const s39 = {
     ctx.show(el.querySelector('.next'), t + 2.8, { y: 30 });
     ctx.valu.set(t, { x: 1560, y: 1000, h: 330, yaw: -18, on: 1, tie: 1, lupa: 0, hoodie: 0, phones: 0, chef: 0, apron: 0, follow: 1, sit: 0, brow: 0 }, 0.6);
     ctx.valu.act(t + 2.4, 'wave', 1.8);
-    ctx.valu.say(t + 3.0, '¡Gracias! Nos vemos en el <em>análisis fundamental</em>.', { side: 'left', w: 420 });
+    ctx.valu.say(t + 3.0, '¡Gracias! Nos vemos en el <em>análisis fundamental</em>.', { side: 'top', dx: -80, w: 420 });
     return ctx.stop(Math.max(tt, t + 4.0));
   },
 };

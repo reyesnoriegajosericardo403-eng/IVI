@@ -1604,3 +1604,11 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 .textra .chip { background: rgba(10,20,36,.86) !important; }
 .cmini.glass { background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,.8)); }
 .emodel.glass { background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,.8)); }
+
+/* ===== M5 · ajustes de revisión 2 (cap. 6–7) ===== */
+/* paneles de datos sobre la ciudad: vidrio más sólido para que no se cuelen las torres */
+.leisc .leisim, .nber, .lei10 .lc10, .q3 .q3c, #sc-s37 .q3f { background: linear-gradient(150deg, rgba(22,48,64,.95), rgba(8,22,34,.93)); }
+.lei10 .lc10.key { background: linear-gradient(150deg, rgba(30,70,96,.97), rgba(10,30,46,.95)); }
+#sc-s39 .sub { width: 940px; top: 560px; }
+#sc-s39 .mod { top: 700px; }
+#sc-s39 .next { top: 790px; }
