@@ -11,6 +11,8 @@ import { makeSets } from './world/sets.js';
 import { MODULES } from './slides/index.js';
 import { presenterMode } from './presenter.js';
 import { createDinamicas, dicon } from '../../../shared/dinamicas.js';
+import { createValuTalk } from '../../../shared/valuTalk.js';
+import TIPS from './tips.js';
 
 gsap.registerPlugin(CustomEase);
 CustomEase.create('out', '0.23,1,0.32,1');
@@ -46,7 +48,9 @@ function boot() {
   if (world) Object.values(sets).filter((s) => s.scene).forEach((s) => world.add(s));
   const V = valu ? valu.S : { on: 0, x: 0, y: 0, h: 1 };
   // Dinámicas en vivo (ruleta, marcador, temporizador): desde este módulo, $15 MXN = 2 puntos por participación
-  const D = createDinamicas({ stage, module: 'M2 · Conceptos y plataforma', sfx, budget: 180, value: 15 });
+  const D = createDinamicas({ stage, module: 'M2 · Conceptos y plataforma', sfx, budget: 180, value: 15, dock: true });
+  // VALU habla sólo cuando le dan clic: datos curiosos, pistas y plática de cada escena
+  const VT = createValuTalk({ stage, valu, sfx, tips: TIPS, slideId: () => (SLIDES[(stops[idx] || {}).slide] || {}).id || '' });
   // Lectura activa con relevo: del concepto 5 al 10, a la derecha, «¿Quién sigue?» y «+$15»
   const RELAY_N = { s12: 5, s13: 6, s14: 7, s15: 8, s16: 8, s17: 9, s18: 10 };
   const relay = h('div', 'relay-dock', `<div class="rd-k">Relevo</div><div class="rd-n"><small>concepto</small><b>5</b></div>
@@ -182,6 +186,7 @@ function boot() {
   let idx = 0, tw = null;
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m2') : null;
   function arrived() {
+    VT.hide(); if (valu) valu.poke();
     const st = stops[idx];
     if (st.slide !== arrived._slide) { arrived._slide = st.slide; D.onSlide(); relayFor(SLIDES[st.slide].id); }
     updateJourney(st); updateNotes();
@@ -293,7 +298,7 @@ function boot() {
     if (world) world.drag.active = false;
     if (d.valu && valu) valu.drag(0, false);
     if (d.moved) return;
-    if (d.valu) { valu.react(); sfx('boing'); return; }
+    if (d.valu) { VT.click(); return; }
     if (d.x < 1920 * 0.12) prev(); else next();
   };
   stage.addEventListener('pointerup', end);
@@ -301,6 +306,7 @@ function boot() {
   addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 
   addEventListener('keydown', (e) => {
+    if (valu) valu.poke();
     if (D.key(e)) return;
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
     if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; }

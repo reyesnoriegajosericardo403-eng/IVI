@@ -18,7 +18,7 @@ CÓMO SE MANEJA
   Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 126)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
-  Clic en VALU ...................... VALU reacciona (no avanza)
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
   N ................................. notas del presentador en pantalla
   P ................................. ventana del presentador (notas, siguiente paso, reloj)
   F ................................. pantalla completa
@@ -70,6 +70,24 @@ DINÁMICAS EN VIVO (de la guía del instructor)
   cuestionario de perfil de inversionista del curso.
 Los botones de las dinámicas no avanzan la presentación. La lista de alumnos y el marcador se guardan en el
 navegador de esa computadora.
+
+VALU (versión definitiva · 12 de diciembre de 2026)
+- Forma y color ajustados a la hoja de referencia de 8 vistas: cabeza redonda, cuerpo de huevo, brazos de aleta, logo
+  blanco en relieve y la paleta #1695A8 · #177DB4 · #1556A3 · #0C357C. Textura mate y suave (ya no parece plástico
+  brillante). El mismo VALU aparece en todas las escenas 3D, de día y de noche.
+- Ahora gira la cabeza: mira hacia la escena, sigue el cursor, se asoma, se estira, saluda, da maromas y, si nadie lo
+  toca en un rato, se queda dormido (un clic lo despierta).
+- Clic en VALU: aparece un cuadrito con un dato curioso, una pista, un reto rápido o algo que VALU dice sobre la escena.
+  Solo sale cuando le das clic; se cierra solo o tocándolo. Cada clic trae otro. Muchos clics seguidos le dan risa… y
+  si sigues, se marea.
+
+CUADRITO DE PARTICIPACIONES
+- Arriba a la derecha (debajo del botón «i»): participaciones, puntos y pesos acumulados del grupo en esta clase.
+- Toca su barra para abrirlo o cerrarlo; arrástralo de la barra para moverlo a donde no estorbe (recuerda el lugar).
+- Participación extra: escribe el nombre (sugiere los de la lista), elige el monto ($10 / $15 / $20), ajusta los puntos
+  si quieres y «Anotar». El «+» junto a cada alumno le suma otra igual; «Deshacer» quita la última.
+- Es la misma cuenta del marcador (M) y de la ruleta (R). Si las clases anteriores se dieron en esta misma computadora
+  y navegador, abajo aparece también el total del curso.
 
 ANTES DE LA CLASE
 Revisa la lista «Datos para revisar antes de la clase» al final del PDF (unidades de La Espiga, montos de la ruleta

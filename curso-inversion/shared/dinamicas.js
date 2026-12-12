@@ -25,6 +25,7 @@ const I = {
   pause: '<path d="M8.5 5.5v13M15.5 5.5v13"/>',
   reset: '<path d="M4.5 12a7.5 7.5 0 102.2-5.3"/><path d="M4.5 4v4.5H9"/>',
   min: '<path d="M5 12h14"/>',
+  chev: '<path d="M6 9.5l6 6 6-6"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
@@ -69,6 +70,54 @@ export function dynQuestionHTML(o) {
 
 // ------------------------------------------------------------------ Estilos
 const STYLE = `
+
+/* ---- cuadrito de participaciones ---- */
+.dyn-dock { position:absolute; left:1400px; top:176px; width:480px; pointer-events:auto; color:#EEF5FA; border-radius:26px;
+  background: linear-gradient(160deg, rgba(14,42,64,.86), rgba(5,18,30,.9)); border:1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 22px 60px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.16); transition: box-shadow .2s; }
+.dyn-dock.dragging { box-shadow: 0 34px 80px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.2); cursor:grabbing; }
+.dyn-dock.bump { animation: dkbump .5s cubic-bezier(.34,1.56,.64,1); }
+@keyframes dkbump { 40% { transform: scale(1.05); } }
+.dk-h { display:flex; align-items:center; gap:10px; padding:12px 12px 12px 18px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; color:#FFD27A; }
+.dk-t { font: 700 20px/1 var(--f-display, Comfortaa, sans-serif); letter-spacing:.02em; color:#EEF5FA; white-space:nowrap; }
+.dk-sum { margin-left:auto; display:flex; align-items:baseline; gap:5px; font: 600 16px/1 var(--f-sans, sans-serif); color:rgba(238,245,250,.6); white-space:nowrap; }
+.dk-sum b { font: 700 21px/1 var(--f-sans, sans-serif); color:#fff; margin-left:6px; }
+.dk-sum b:first-child { margin-left:0; }
+.dk-tg { width:40px; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#fff; display:grid; place-items:center; flex:none; }
+.dk-tg svg { transition: transform .3s cubic-bezier(.23,1,.32,1); }
+.dyn-dock.open .dk-tg svg { transform: rotate(180deg); }
+.dk-body { display:none; padding:0 18px 18px; }
+.dyn-dock.open .dk-body { display:block; }
+.dk-bar { height:10px; border-radius:6px; background:rgba(255,255,255,.1); overflow:hidden; margin-top:2px; }
+.dk-bar i { display:block; height:100%; width:0; background: linear-gradient(90deg, #E8B65A, #FFD27A); transition: width .5s; }
+.dk-bar.over i { background: linear-gradient(90deg, #E8632F, #F2A33A); }
+.dk-bud { font: 600 15px/1.3 var(--f-sans, sans-serif); color:rgba(238,245,250,.55); margin:6px 0 8px; }
+.dk-list { list-style:none; margin:0; padding:0; max-height:300px; overflow:auto; }
+.dk-list li { display:grid; grid-template-columns: 28px 1fr auto; grid-template-rows:auto auto; column-gap:10px; align-items:center; padding:9px 4px; border-top:1px solid rgba(255,255,255,.08); }
+.dk-list li i { grid-row: span 2; font: 700 18px/1 var(--f-display, Comfortaa, sans-serif); font-style:normal; color:#FFD27A; text-align:center; }
+.dk-list li b { font: 700 20px/1.15 var(--f-sans, sans-serif); }
+.dk-list li em { grid-column:2; font: 600 15px/1.2 var(--f-sans, sans-serif); font-style:normal; color:rgba(238,245,250,.62); }
+.dk-list li button { grid-column:3; grid-row:1 / span 2; width:42px; height:42px; border-radius:12px; border:1px solid rgba(232,182,90,.5); background:rgba(232,182,90,.14); color:#FFD27A; font: 700 26px/1 var(--f-sans, sans-serif); }
+.dk-list li.flash { animation: dkflash 1.2s; }
+@keyframes dkflash { 0% { background: rgba(255,210,122,.32); } 100% { background: transparent; } }
+.dk-list .dk-empty { display:block; font: 600 16px/1.35 var(--f-sans, sans-serif); color:rgba(238,245,250,.6); }
+.dk-new { margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.14); display:grid; gap:10px; }
+.dk-lbl { font: 700 17px/1 var(--f-display, Comfortaa, sans-serif); color:#FFD27A; letter-spacing:.02em; }
+.dk-new input { width:100%; height:48px; border-radius:14px; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; padding:0 14px; font: 600 19px/1 var(--f-sans, sans-serif) !important; }
+.dk-new input::placeholder { color:rgba(238,245,250,.45); }
+.dk-new input.err { border-color:#E8632F; animation: dkshake .4s; }
+@keyframes dkshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.dk-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.dk-seg { display:flex; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.2); }
+.dk-seg button { height:44px; padding:0 14px; border:0; background:rgba(255,255,255,.06); color:#EEF5FA; font: 700 18px/1 var(--f-sans, sans-serif) !important; }
+.dk-seg button.on { background: linear-gradient(180deg, #E8B65A, #C98F2E); color:#2A1A02; }
+.dk-pts { display:flex; align-items:center; gap:8px; font: 600 17px/1 var(--f-sans, sans-serif); color:rgba(238,245,250,.7); }
+.dk-pts input { width:74px; height:44px; text-align:center; padding:0 6px; }
+.dk-new .dyn-b.small { min-height:44px; padding:6px 14px; font-size:18px !important; }
+.dk-course { margin-top:10px; font: 600 14px/1.35 var(--f-sans, sans-serif); color:rgba(238,245,250,.6); }
+.dk-course:empty { display:none; }
+.dk-course b { color:#fff; }
 #dyn { position:absolute; inset:0; z-index:14; pointer-events:none; font-family: var(--f-sans, 'Open Sans', system-ui, sans-serif); }
 #dyn * { box-sizing:border-box; }
 #dyn button { font:inherit; cursor:pointer; }
@@ -244,6 +293,7 @@ export function createDinamicas(o = {}) {
     LS.set(SK(), s);
     sfx('clink'); toast(`+${money(pesos)} para ${name}`);
     if (score.panel) renderScore();
+    renderDock(name);
   }
   function totals() {
     const rows = {}; let pesos = 0, pts = 0;
@@ -489,8 +539,8 @@ export function createDinamicas(o = {}) {
     score.panel = m;
     m.querySelector('.dyn-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { curVal = +b.dataset.v; renderScore(); } });
     m.querySelector('.dyn-grid').addEventListener('click', (e) => { const b = e.target.closest('[data-name]'); if (!b) return; award(b.dataset.name, curVal, curVal === 15 ? 2 : '', 'Participación'); const nb = m.querySelector(`.dyn-grid [data-name="${window.CSS && CSS.escape ? CSS.escape(b.dataset.name) : b.dataset.name}"]`); if (nb) nb.classList.add('flash'); });
-    m.querySelector('[data-k="group"]').addEventListener('change', (e) => { G.current = e.target.value; saveG(); renderScore(); });
-    m.querySelector('[data-k="undo"]').addEventListener('click', () => { const s = score(); const e = s.log.pop(); LS.set(SK(), s); if (e) toast(`Se quitó: ${e.name} ${money(e.pesos)}`); renderScore(); });
+    m.querySelector('[data-k="group"]').addEventListener('change', (e) => { G.current = e.target.value; saveG(); renderScore(); renderDock(); });
+    m.querySelector('[data-k="undo"]').addEventListener('click', () => { const s = score(); const e = s.log.pop(); LS.set(SK(), s); if (e) toast(`Se quitó: ${e.name} ${money(e.pesos)}`); renderScore(); renderDock(); });
     m.querySelector('[data-k="copy"]').addEventListener('click', () => {
       const T = totals(); const txt = `InValue · ${MOD} · ${G.current}\n` + Object.entries(T.rows).sort((a, b) => b[1].pesos - a[1].pesos).map(([n, r]) => `${n}: ${r.n} participaciones, ${money(r.pesos)}${r.pts ? `, ${r.pts} pts` : ''}`).join('\n') + `\nTotal: ${money(T.pesos)}`;
       const done = () => toast('Resumen copiado');
@@ -499,13 +549,104 @@ export function createDinamicas(o = {}) {
     const rs = m.querySelector('[data-k="reset"]');
     rs.addEventListener('click', () => {
       if (!rs._armed) { rs._armed = true; rs.querySelector('span').textContent = '¿Seguro? Toca otra vez'; rs.classList.add('dyn-confirm'); setTimeout(() => { rs._armed = false; rs.querySelector('span').textContent = 'Reiniciar'; rs.classList.remove('dyn-confirm'); }, 3000); return; }
-      LS.set(SK(), { log: [] }); renderScore(); toast('Marcador en ceros');
+      LS.set(SK(), { log: [] }); renderScore(); renderDock(); toast('Marcador en ceros');
     });
     renderScore();
   }
   function fallback(txt) {
     const m = openModal(`<h2>${dicon('copy', 46)}Resumen</h2><div class="dyn-edit" style="display:flex;position:absolute;inset:130px 52px 44px"><textarea readonly>${esc(txt)}</textarea><p>Selecciona el texto y cópialo.</p></div>`);
     const ta = m.querySelector('textarea'); ta.focus(); ta.select();
+  }
+
+
+  // ---------- Cuadrito de participaciones (desde el M2): desplegable, movible y para anotar extras ----------
+  const DK = 'invalue.dyn.dock';
+  let dk = null;
+  function courseTotals() {
+    // acumulado del curso en este navegador: suma los marcadores de todos los módulos para el grupo actual
+    let n = 0, pesos = 0, pts = 0, mods = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith('invalue.dyn.marcador.') || !key.endsWith('.' + G.current)) continue;
+        const lg = (JSON.parse(localStorage.getItem(key)) || {}).log || []; if (!lg.length) continue;
+        mods++; for (const e of lg) { n++; pesos += e.pesos || 0; pts += e.pts || 0; }
+      }
+    } catch (e) { /* sin almacenamiento */ }
+    return { n, pesos, pts, mods };
+  }
+  function renderDock(flashName) {
+    if (!dk) return;
+    const T = totals(), log = score().log, budget = +o.budget || 0;
+    dk.querySelector('.dk-sum').innerHTML = `<b>${log.length}</b><span>part.</span><b>${T.pts}</b><span>pts</span><b>${money(T.pesos)}</b>`;
+    const rows = Object.entries(T.rows).sort((a, b) => (b[1].pts - a[1].pts) || (b[1].pesos - a[1].pesos) || (b[1].n - a[1].n));
+    dk.querySelector('.dk-list').innerHTML = rows.length ? rows.map(([n, r], i) => `<li class="${n === flashName ? 'flash' : ''}"><i>${i + 1}</i><b>${esc(n)}</b><em>${r.n} part. · ${r.pts} pts · ${money(r.pesos)}</em><button data-plus="${esc(n)}" title="Otra participación para ${esc(n)}">+</button></li>`).join('') : '<li class="dk-empty">Aún no hay participaciones. Anota la primera abajo o con la ruleta (R).</li>';
+    const bar = dk.querySelector('.dk-bar');
+    bar.style.display = budget ? '' : 'none';
+    if (budget) { bar.firstElementChild.style.width = Math.min(100, (T.pesos / budget) * 100) + '%'; bar.classList.toggle('over', T.pesos > budget); bar.title = `${money(T.pesos)} de ${money(budget)}`; }
+    dk.querySelector('.dk-bud').textContent = budget ? `${money(T.pesos)} de ${money(budget)} de la clase` : '';
+    const C = courseTotals();
+    dk.querySelector('.dk-course').innerHTML = C.mods > 1 ? `Acumulado del curso (en este navegador): <b>${C.n} part. · ${C.pts} pts · ${money(C.pesos)}</b>` : '';
+    dk.querySelector('#dk-names').innerHTML = names().map((n) => `<option value="${esc(n)}">`).join('');
+    if (flashName) { dk.classList.remove('bump'); void dk.offsetWidth; dk.classList.add('bump'); }
+  }
+  function placeDock(x, y) {
+    const W = stage.offsetWidth || 1920, H = stage.offsetHeight || 1080;
+    x = Math.max(8, Math.min(W - dk.offsetWidth - 8, x)); y = Math.max(8, Math.min(H - dk.offsetHeight - 8, y));
+    dk.style.left = x + 'px'; dk.style.top = y + 'px';
+  }
+  function makeDock() {
+    if (dk) return dk;
+    const saved = LS.get(DK, {});
+    dk = document.createElement('div'); dk.className = 'dyn-dock' + (saved.open ? ' open' : '');
+    const v0 = +(o.value || 15);
+    dk.innerHTML = `<div class="dk-h" title="Arrastra para moverlo">${dicon('trophy', 26)}<span class="dk-t">Participaciones</span><span class="dk-sum"></span><button class="dk-tg" data-k="toggle" title="Abrir o cerrar" aria-label="Abrir o cerrar el cuadro de participaciones">${dicon('chev', 24)}</button></div>
+      <div class="dk-body">
+        <div class="dk-bar"><i></i></div><div class="dk-bud"></div>
+        <ul class="dk-list"></ul>
+        <form class="dk-new" autocomplete="off">
+          <div class="dk-lbl">Nueva participación</div>
+          <input class="dk-name" list="dk-names" placeholder="Nombre del alumno" aria-label="Nombre del alumno"><datalist id="dk-names"></datalist>
+          <div class="dk-row"><div class="dk-seg">${[10, 15, 20].map((v) => `<button type="button" data-v="${v}" class="${v === v0 ? 'on' : ''}">${money(v)}</button>`).join('')}</div>
+            <label class="dk-pts"><input type="number" min="0" max="20" value="${v0 === 15 ? 2 : 1}" aria-label="Puntos"> pts</label></div>
+          <input class="dk-why" placeholder="Motivo (opcional): participación extra" aria-label="Motivo">
+          <div class="dk-row"><button type="submit" class="dyn-b gold small">${dicon('check', 22)}<span>Anotar</span></button><button type="button" class="dyn-b ghost small" data-k="undo">${dicon('undo', 20)}<span>Deshacer</span></button><button type="button" class="dyn-b ghost small" data-k="board">${dicon('trophy', 20)}<span>Marcador</span></button></div>
+        </form>
+        <div class="dk-course"></div>
+      </div>`;
+    root.appendChild(dk);
+    let val = v0;
+    const ptsIn = dk.querySelector('.dk-pts input');
+    dk.querySelector('.dk-seg').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; val = +b.dataset.v; dk.querySelectorAll('.dk-seg button').forEach((x) => x.classList.toggle('on', x === b)); ptsIn.value = val === 15 ? 2 : val === 20 ? 3 : 1; });
+    dk.querySelector('.dk-new').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = dk.querySelector('.dk-name'), name = inp.value.trim();
+      if (!name) { inp.focus(); inp.classList.add('err'); setTimeout(() => inp.classList.remove('err'), 700); return; }
+      if (!names().includes(name)) { G.groups[G.current] = [...names(), name]; saveG(); }
+      award(name, val, +ptsIn.value || 0, dk.querySelector('.dk-why').value.trim() || 'Participación extra');
+      inp.value = ''; dk.querySelector('.dk-why').value = ''; inp.blur();
+    });
+    dk.querySelector('.dk-list').addEventListener('click', (e) => { const b = e.target.closest('[data-plus]'); if (b) award(b.dataset.plus, val, +ptsIn.value || 0, 'Participación'); });
+    dk.querySelector('[data-k="undo"]').addEventListener('click', () => { const s = score(); const e = s.log.pop(); LS.set(SK(), s); if (e) toast(`Se quitó: ${e.name} ${money(e.pesos)}`); if (score.panel) renderScore(); renderDock(); });
+    dk.querySelector('[data-k="board"]').addEventListener('click', () => marcador());
+    const toggle = () => { dk.classList.toggle('open'); const r = LS.get(DK, {}); r.open = dk.classList.contains('open'); LS.set(DK, r); requestAnimationFrame(() => placeDock(dk.offsetLeft, dk.offsetTop)); };
+    dk.querySelector('[data-k="toggle"]').addEventListener('click', toggle);
+    // arrastrar por la barra (coordenadas del escenario); un toque sin arrastrar abre o cierra
+    const bar = dk.querySelector('.dk-h');
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      e.preventDefault(); e.stopPropagation();
+      const r = stage.getBoundingClientRect(), k = r.width / (stage.offsetWidth || 1920) || 1;
+      const er = dk.getBoundingClientRect(), ox = (e.clientX - er.left) / k, oy = (e.clientY - er.top) / k;
+      let moved = false; const x0 = e.clientX, y0 = e.clientY;
+      bar.setPointerCapture(e.pointerId);
+      const mv = (ev) => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) { moved = true; dk.classList.add('dragging'); } if (moved) placeDock((ev.clientX - r.left) / k - ox, (ev.clientY - r.top) / k - oy); };
+      const up = () => { dk.classList.remove('dragging'); bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); if (moved) { const s2 = LS.get(DK, {}); s2.x = dk.offsetLeft; s2.y = dk.offsetTop; LS.set(DK, s2); } else toggle(); };
+      bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+    });
+    renderDock();
+    requestAnimationFrame(() => placeDock(saved.x ?? ((stage.offsetWidth || 1920) - dk.offsetWidth - 20), saved.y ?? 176));
+    return dk;
   }
 
   // ---------- Temporizador ----------
@@ -572,9 +713,12 @@ export function createDinamicas(o = {}) {
     else if (d.dyn === 'reveal') { const qn = b.closest('.dyn-q'); if (qn) { qn.classList.toggle('on'); b.querySelector('span').textContent = qn.classList.contains('on') ? 'Ocultar respuesta' : 'Ver respuesta'; sfx('pop'); } }
   }, true);
 
+  if (o.dock) makeDock();
+
   // ---------- API ----------
   const api = {
     root, award, ruleta, marcador, timer, toast,
+    dock: () => makeDock(),
     register(name, title, items) { SETS[name] = { title, items }; },
     isOpen: () => !!modal,
     // Devuelve true si la tecla la usa el kit (el motor no debe navegar).

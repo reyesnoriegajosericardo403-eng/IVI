@@ -11,6 +11,8 @@ import { makeSets } from './world/sets.js';
 import { MODULES } from './slides/index.js';
 import { presenterMode } from './presenter.js';
 import { createDinamicas } from '../../../shared/dinamicas.js';
+import { createValuTalk } from '../../../shared/valuTalk.js';
+import TIPS from './tips.js';
 
 gsap.registerPlugin(CustomEase);
 CustomEase.create('out', '0.23,1,0.32,1');
@@ -47,6 +49,8 @@ function boot() {
   const V = valu ? valu.S : { on: 0, x: 0, y: 0, h: 1 };
   // Dinámicas en vivo (ruleta, marcador, temporizador). En el Módulo 1 no hay recompensa económica: valor 0.
   const D = createDinamicas({ stage, module: 'M1 · Introducción', sfx, budget: 0, value: 0 });
+  // VALU habla sólo cuando le dan clic: datos curiosos, pistas y plática de cada escena
+  const VT = createValuTalk({ stage, valu, sfx, tips: TIPS, slideId: () => (SLIDES[(stops[idx] || {}).slide] || {}).id || '' });
 
   // ---------- Línea de tiempo maestra ----------
   const M = gsap.timeline({ paused: true, defaults: { ease: 'out' } });
@@ -172,6 +176,7 @@ function boot() {
   let idx = 0, tw = null;
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m1') : null;
   function arrived() {
+    VT.hide(); if (valu) valu.poke();
     const st = stops[idx];
     if (st.slide !== arrived._slide) { arrived._slide = st.slide; D.onSlide(); }
     updateJourney(st); updateNotes();
@@ -283,7 +288,7 @@ function boot() {
     if (world) world.drag.active = false;
     if (d.valu && valu) valu.drag(0, false);
     if (d.moved) return;
-    if (d.valu) { valu.react(); sfx('boing'); return; }
+    if (d.valu) { VT.click(); return; }
     if (d.x < 1920 * 0.12) prev(); else next();
   };
   stage.addEventListener('pointerup', end);
@@ -291,6 +296,7 @@ function boot() {
   addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 
   addEventListener('keydown', (e) => {
+    if (valu) valu.poke();
     if (D.key(e)) return;
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
     const k = e.key;

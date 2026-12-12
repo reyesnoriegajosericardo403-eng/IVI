@@ -1,28 +1,30 @@
-// VALU: modelo procedural fiel al script de Blender (VALU_blender.py) y a la hoja de giro 360°.
-// El script mide la cabeza con radio 0.55; aquí todo se multiplica por 1/0.55 para que la cabeza tenga radio 1.
-// Pies en y = 0, mira hacia +z (el frente del script es −Y de Blender).
+// VALU: modelo procedural fiel a la hoja de giro 360° de la marca (referencia del 2026-12-12).
+// Medidas tomadas de la hoja (altura total = 1): cabeza de radio 0.198 con centro a 0.802; cuerpo de huevo con la
+// punta angosta hacia arriba, lo más ancho (0.181) a 0.27 de altura; aletas planas a los lados, un poco abiertas.
+// Unidades locales: la esfera de la cabeza mide radio 1 antes de escalarla (HEAD_S); pies en y = 0, mira hacia +z.
 import { THREE } from './kit.js';
 
-const K = 1 / 0.55, Z0 = 0.10; // escala y suelo del script
-const by = (z) => (z - Z0) * K; // altura de Blender → altura local
+const K = 1 / 0.55, Z0 = 0.10; // escala y suelo del script de Blender original (los usan los accesorios)
+const by = (z) => (z - Z0) * K;
+export const HEAD_S = 1.12; // la cabeza crece 12 %: en la hoja mide casi el 40 % de la altura
+export const HEAD_Y = 3.618 + HEAD_S; // centro de la cabeza: su base queda donde estaba (cuellos y corbatas no se mueven)
+export const VALU_H = HEAD_Y + HEAD_S; // 5.858
+export const VALU_COLORS = { teal: '#1E9DB6', blue: '#177DB4', royal: '#1556A3', deep: '#0C357C', light: '#36CBCA' };
+const DEPTH = 0.96; // en la hoja el cuerpo es casi redondo visto desde arriba
 
-export const HEAD_Y = by(2.64); // 4.618
-export const VALU_H = HEAD_Y + 1; // 5.618
-export const VALU_COLORS = { teal: '#24C5CB', blue: '#1689CE', royal: '#1255AD', deep: '#0B2C7E', light: '#36CBCA' };
-const DEPTH = 0.84; // el cuerpo es un poco menos profundo que ancho
-
-// Perfil del cuerpo (z, radio) del script, interpolado con Catmull-Rom igual que en Blender
-const PROFILE = [[0.10, 0.09], [0.14, 0.27], [0.23, 0.39], [0.40, 0.49], [0.65, 0.535], [0.95, 0.555],
-  [1.23, 0.565], [1.50, 0.555], [1.75, 0.49], [1.97, 0.39], [2.15, 0.255], [2.20, 0.06]];
+// Perfil del cuerpo [radio, y] medido en la vista de frente de la hoja (×5.738), suavizado con Catmull-Rom
+const PROFILE = [[0.25, 0], [0.43, 0.072], [0.5, 0.143], [0.655, 0.287], [0.835, 0.574], [0.952, 0.861], [1.016, 1.148],
+  [1.039, 1.435], [1.033, 1.721], [1.01, 2.008], [0.955, 2.295], [0.892, 2.582], [0.822, 2.869], [0.72, 3.156],
+  [0.585, 3.443], [0.47, 3.586], [0.3, 3.73], [0.03, 3.818]];
 const cr = (p0, p1, p2, p3, t) => 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
 const SAMPLES = (() => {
   const out = [];
   for (let i = 0; i < PROFILE.length - 1; i++) {
     const a = PROFILE[Math.max(i - 1, 0)], b = PROFILE[i], c = PROFILE[i + 1], d = PROFILE[Math.min(i + 2, PROFILE.length - 1)];
-    for (let k = 0; k < 8; k++) { const t = k / 8; out.push([cr(a[0], b[0], c[0], d[0], t), Math.max(0.015, cr(a[1], b[1], c[1], d[1], t))]); }
+    for (let k = 0; k < 8; k++) { const t = k / 8; out.push([Math.max(0.015, cr(a[0], b[0], c[0], d[0], t)), cr(a[1], b[1], c[1], d[1], t)]); }
   }
   out.push(PROFILE[PROFILE.length - 1]);
-  return out.map(([z, r]) => [r * K, by(z)]); // [radio, y]
+  return out; // [radio, y]
 })();
 export function bodyRadiusAt(y) {
   if (y <= SAMPLES[0][1]) return SAMPLES[0][0];
@@ -38,11 +40,12 @@ export function bodySurface(y, ang = 0, out = new THREE.Vector3(), lift = 0) {
   return out.set(r * Math.sin(ang), y, DEPTH * r * Math.cos(ang));
 }
 
-// Degradados del script (rampas por altura, como «Generated Z» en Blender)
+// Degradados de la hoja (paleta: turquesa #1695A8 · azul #177DB4 · rey #1556A3 · marino #0C357C), por altura
 const RAMP = {
-  head: [[0, '#0B2C7E'], [0.27, '#1255AD'], [0.72, '#1689CE'], [1, '#24C5CB']],
-  body: [[0, '#0D2C7F'], [0.33, '#1550A8'], [0.72, '#1673C2'], [1, '#22A6CB']],
-  arm: [[0, '#174AAB'], [0.42, '#1A7CC6'], [1, '#30B6C9']],
+  // ajustados franja por franja contra la hoja (render con las luces del escenario)
+  head: [[0, '#04103A'], [0.3, '#0B2A6E'], [0.55, '#0F4584'], [0.78, '#1A6194'], [1, '#1C8BA6']],
+  body: [[0, '#030A3E'], [0.3, '#122F78'], [0.55, '#0F4C86'], [0.72, '#1A6894'], [0.88, '#137596'], [1, '#147C9E']],
+  arm: [[0, '#0A2F6C'], [0.5, '#0E5592'], [1, '#1683A8']],
 };
 const _ca = new THREE.Color(), _cb = new THREE.Color();
 function ramp(stops, t, out) {
@@ -52,23 +55,66 @@ function ramp(stops, t, out) {
   }
   return out.set(stops[stops.length - 1][1]);
 }
-// pinta por altura; «lift» aclara un poco para compensar la luz del escenario (el render de la hoja es de estudio)
-function paint(geo, stops, lift = 0) {
+function paint(geo, stops) {
   geo.computeVertexNormals(); geo.computeBoundingBox();
-  const p = geo.attributes.position, n = geo.attributes.normal, bb = geo.boundingBox, h = bb.max.y - bb.min.y || 1;
-  const col = new Float32Array(p.count * 3), c = new THREE.Color(), white = new THREE.Color('#ffffff');
-  for (let i = 0; i < p.count; i++) {
-    ramp(stops, (p.getY(i) - bb.min.y) / h, c);
-    c.lerp(white, lift * (0.4 + 0.6 * Math.max(0, n.getY(i) * 0.5 + n.getZ(i) * 0.3)));
-    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-  }
+  const p = geo.attributes.position, bb = geo.boundingBox, h = bb.max.y - bb.min.y || 1;
+  const col = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { ramp(stops, (p.getY(i) - bb.min.y) / h, c); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return geo;
 }
 
-// ---- Logo facial «ō»: tubos que siguen la superficie de la esfera ----
+// Textura «soft touch»: grano muy fino como mapa de normales (casi invisible, quita el brillo de plástico)
+let GRAIN = null;
+function grainTex() {
+  if (GRAIN || typeof document === 'undefined') return GRAIN;
+  const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const g = cv.getContext('2d'), img = g.createImageData(N, N), hgt = new Float32Array(N * N);
+  let s = 12345; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < N * N; i++) hgt[i] = rnd();
+  // suavizado ligero para que el grano sea redondo, no ruido de TV
+  const sm = new Float32Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    let a = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) a += hgt[((y + dy + N) % N) * N + ((x + dx + N) % N)];
+    sm[y * N + x] = a / 9;
+  }
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const hx = sm[y * N + ((x + 1) % N)] - sm[y * N + ((x - 1 + N) % N)], hy = sm[((y + 1) % N) * N + x] - sm[((y - 1 + N) % N) * N + x];
+    const nx = -hx * 2.2, ny = -hy * 2.2, nz = 1, l = Math.hypot(nx, ny, nz), o = (y * N + x) * 4;
+    img.data[o] = (nx / l * 0.5 + 0.5) * 255; img.data[o + 1] = (ny / l * 0.5 + 0.5) * 255; img.data[o + 2] = (nz / l * 0.5 + 0.5) * 255; img.data[o + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  GRAIN = new THREE.CanvasTexture(cv); GRAIN.wrapS = GRAIN.wrapT = THREE.RepeatWrapping; GRAIN.repeat.set(7, 4);
+  return GRAIN;
+}
+// Brillo de contorno turquesa (como la luz de estudio de la hoja): se suma a la emisión según el ángulo de visión
+function addRim(mat, color = '#38c4e2', k = 0.32, pw = 2.4) {
+  const u = (mat.userData.rimU = { value: new THREE.Color(color).multiplyScalar(k) });
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uRim = u;
+    sh.fragmentShader = 'uniform vec3 uRim;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+      `#include <emissivemap_fragment>
+      { float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0); totalEmissiveRadiance += uRim * pow(fr, ${pw.toFixed(2)}); }`);
+  };
+  mat.customProgramCacheKey = () => 'valu-rim-' + color + k + pw;
+  return mat;
+}
+export function valuSkin(o = {}) {
+  const tex = grainTex();
+  const m = new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.6, metalness: 0, envMapIntensity: 0.25,
+    specularIntensity: 0.3, specularColor: new THREE.Color('#bfeaff'),
+    sheen: 0.35, sheenRoughness: 0.5, sheenColor: new THREE.Color('#1d9cc4'),
+    clearcoat: 0.06, clearcoatRoughness: 0.7,
+    ...(tex ? { normalMap: tex, normalScale: new THREE.Vector2(0.1, 0.1) } : {}),
+    ...o,
+  });
+  return addRim(m, '#2fbfe0', 0.12, 3);
+}
+
+// ---- Logo facial «ō»: tubos aplanados que siguen la superficie de la esfera ----
 function onSphere(u, v, R = 1, out = new THREE.Vector3()) { const z = Math.sqrt(Math.max(0.0001, R * R - u * u - v * v)); return out.set(u, v, z).normalize(); }
-function embossTube(path, r, flat, closed, lift = 0.02, tubSeg = 16) {
+function embossTube(path, r, flat, closed, lift = 0.016, tubSeg = 16) {
   const N = path.length, pos = [], nor = [], idx = [];
   for (let i = 0; i < N; i++) {
     const [u, v] = path[i];
@@ -80,7 +126,7 @@ function embossTube(path, r, flat, closed, lift = 0.02, tubSeg = 16) {
       const a = (j / tubSeg) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
       const off = side.clone().multiplyScalar(ca * r).add(sn.clone().multiplyScalar(Math.max(sa, -0.5) * r * flat));
       pos.push(base.x + off.x, base.y + off.y, base.z + off.z);
-      const nn = side.clone().multiplyScalar(ca).add(sn.clone().multiplyScalar(sa)).normalize(); nor.push(nn.x, nn.y, nn.z);
+      const nn = side.clone().multiplyScalar(ca).add(sn.clone().multiplyScalar(sa * 1.6)).normalize(); nor.push(nn.x, nn.y, nn.z);
     }
   }
   const segs = closed ? N : N - 1;
@@ -89,14 +135,20 @@ function embossTube(path, r, flat, closed, lift = 0.02, tubSeg = 16) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setIndex(idx);
   return g;
 }
-// barra: x ±0.285 en z 2.89 del script; óvalo: 0.225 × 0.160 centrado en z 2.595 (aquí con esquinas un poco más cuadradas, como el detalle del rostro)
-const BAR_V = (2.89 - 2.64) / 0.55, BAR_U = 0.235 / 0.55, BAR_R = 0.044 / 0.55;
-const RING_V = (2.595 - 2.64) / 0.55, RING_A = 0.225 / 0.55, RING_B = 0.160 / 0.55, RING_R = 0.055 / 0.55;
-function ringPath(n = 140, e = 2.7) {
+// Medido en la hoja (radios de la cabeza, vista de frente): barra centrada a +0.495, ancho total 0.99 y grosor 0.19;
+// aro de 1.06 × 0.80 por fuera, centrado a −0.128, con trazo de 0.17 y esquinas de rectángulo redondeado.
+const BAR_V = 0.495, BAR_R = 0.095, BAR_U = 0.496 - BAR_R;
+const RING_V = -0.128, RING_R = 0.085, RING_A = 0.531 - RING_R, RING_B = 0.40 - RING_R;
+function ringPath(n = 160, e = 3.1) {
   const pts = [];
   for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); pts.push([RING_A * Math.sign(c) * Math.pow(Math.abs(c), 2 / e), RING_V + RING_B * Math.sign(s) * Math.pow(Math.abs(s), 2 / e)]); }
   return pts;
 }
+
+// ---- Aletas: planas como en la hoja (vistas de frente son delgadas; de lado, un óvalo ancho) ----
+export const ARM_RX = 0.21, ARM_RY = 1.05, ARM_RZ = 0.34;
+// centro de reposo, distancia del pivote (hombro) al centro y apertura de la punta hacia afuera
+const ARM_C = [1.2, 2.34, 0.03], ARM_L = 1.13, ARM_TILT = 13 * Math.PI / 180;
 
 // ---- Geometrías (en caché por resolución) ----
 const CACHE = {};
@@ -105,34 +157,40 @@ function geos(seg) {
   const lathe = [new THREE.Vector2(0.0001, SAMPLES[0][1]), ...SAMPLES.map(([r, y]) => new THREE.Vector2(r, y)), new THREE.Vector2(0.0001, SAMPLES[SAMPLES.length - 1][1])];
   const body = new THREE.LatheGeometry(lathe, seg); body.scale(1, 1, DEPTH); paint(body, RAMP.body);
   const head = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.6)); paint(head, RAMP.head);
-  const arm = new THREE.SphereGeometry(1, Math.round(seg * 0.6), Math.round(seg * 0.4)); arm.scale(0.215 * K, 0.678 * K, 0.245 * K); paint(arm, RAMP.arm);
+  // aleta: elipsoide plano, un poco más llena arriba (hombro) y con la punta redondeada
+  const arm = new THREE.SphereGeometry(1, Math.round(seg * 0.6), Math.round(seg * 0.4));
+  { const p = arm.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), w = 1 + 0.08 * y; p.setXYZ(i, p.getX(i) * w, y, p.getZ(i) * w); } }
+  arm.scale(ARM_RX, ARM_RY, ARM_RZ); paint(arm, RAMP.arm);
   const barPts = []; for (let i = 0; i <= 40; i++) barPts.push([-BAR_U + (2 * BAR_U * i) / 40, BAR_V]);
-  const bar = embossTube(barPts, BAR_R, 0.75, false);
+  const bar = embossTube(barPts, BAR_R, 0.5, false);
   const cap = new THREE.SphereGeometry(BAR_R, 16, 12);
   const ringC = onSphere(0, RING_V);
-  const ring = embossTube(ringPath(), RING_R, 0.75, true); ring.translate(-ringC.x, -ringC.y, -ringC.z);
+  const ring = embossTube(ringPath(), RING_R, 0.5, true); ring.translate(-ringC.x, -ringC.y, -ringC.z);
   return (CACHE[seg] = { body, head, arm, bar, cap, ring, ringC });
 }
-
-// brazo: pivote cerca del hombro; centro de reposo en (±0.622, 1.49) del script, punta inferior hacia afuera 9°
-const ARM_C = [0.622 * K, by(1.49), 0.025 * K], ARM_L = 0.95, ARM_TILT = 9 * Math.PI / 180;
 
 export function buildValu(o = {}) {
   const seg = o.seg || 64, G = geos(seg);
   const root = new THREE.Group(); root.name = 'valu';
-  const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.34, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, envMapIntensity: 0.3 });
-  const white = new THREE.MeshPhysicalMaterial({ color: '#fbfdff', roughness: 0.33, clearcoat: 0.5, clearcoatRoughness: 0.2, emissive: '#ffffff', emissiveIntensity: 0.1, envMapIntensity: 0.6 });
+  const mat = valuSkin();
+  const white = new THREE.MeshPhysicalMaterial({ color: '#fbfdff', roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.35, sheen: 0.5, sheenColor: new THREE.Color('#ffffff'), emissive: '#ffffff', emissiveIntensity: 0.07, envMapIntensity: 0.55 });
 
   const bodyPivot = new THREE.Group(); root.add(bodyPivot);
   const body = new THREE.Mesh(G.body, mat); body.name = 'body'; bodyPivot.add(body);
+  // En los sets 3D la luz es ~2.5× la del VALU vivo: bajamos el albedo de día para conservar el azul de la referencia
+  // (de noche el set ya se oscurece solo, así que el factor vuelve a 1).
+  if (!o.live) body.onBeforeRender = (r, scene) => {
+    const ei = scene.environmentIntensity ?? 1, night = Math.min(1, Math.max(0, (1 - ei) / 0.7));
+    mat.color.setScalar(0.6 + 0.4 * night);
+  };
 
-  // cabeza: pivote en la unión con el cuerpo
-  const headPivot = new THREE.Group(); headPivot.position.y = by(2.2) - 0.1; bodyPivot.add(headPivot);
-  const head = new THREE.Group(); head.position.y = HEAD_Y - headPivot.position.y; headPivot.add(head);
+  // cabeza: pivote en la unión con el cuerpo (el cuello), para que gire y se incline con naturalidad
+  const headPivot = new THREE.Group(); headPivot.position.y = 3.6; bodyPivot.add(headPivot);
+  const head = new THREE.Group(); head.position.y = HEAD_Y - headPivot.position.y; head.scale.setScalar(HEAD_S); headPivot.add(head);
   head.add(new THREE.Mesh(G.head, mat));
   const brow = new THREE.Group(); brow.name = 'brow'; head.add(brow);
   brow.add(new THREE.Mesh(G.bar, white));
-  [-BAR_U, BAR_U].forEach((u) => { const c = new THREE.Mesh(G.cap, white); const p = onSphere(u, BAR_V).multiplyScalar(1.02); c.position.copy(p); c.lookAt(p.clone().multiplyScalar(2)); c.scale.set(1, 1, 0.75); brow.add(c); });
+  [-BAR_U, BAR_U].forEach((u) => { const c = new THREE.Mesh(G.cap, white); const p = onSphere(u, BAR_V).multiplyScalar(1.016); c.position.copy(p); c.lookAt(p.clone().multiplyScalar(2)); c.scale.set(1, 1, 0.5); brow.add(c); });
   const eye = new THREE.Group(); eye.name = 'eye'; eye.position.copy(G.ringC); head.add(eye);
   eye.add(new THREE.Mesh(G.ring, white));
 
@@ -444,7 +502,7 @@ function canvasLogo() {
 }
 // Manga: copia un poco más grande del brazo, del color de la prenda
 export function sleeve(color) {
-  const geo = new THREE.SphereGeometry(1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.62); geo.scale(0.215 * K * 1.12, 0.678 * K * 1.04, 0.245 * K * 1.12);
+  const geo = new THREE.SphereGeometry(1, 28, 18, 0, Math.PI * 2, 0, Math.PI * 0.62); geo.scale(ARM_RX * 1.14, ARM_RY * 1.04, ARM_RZ * 1.12);
   const m = new THREE.Mesh(geo, cloth(color, { side: THREE.DoubleSide })); m.position.y = -ARM_L;
   const g = new THREE.Group(); g.add(m); return g;
 }

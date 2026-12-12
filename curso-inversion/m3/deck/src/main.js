@@ -12,6 +12,8 @@ import { MODULES } from './slides/index.js';
 import { presenterMode } from './presenter.js';
 import { createFX, FX_KEYS } from './fx.js';
 import { createDinamicas } from '../../../shared/dinamicas.js';
+import { createValuTalk } from '../../../shared/valuTalk.js';
+import TIPS from './tips.js';
 import { DYN_SETS } from './content.js';
 
 gsap.registerPlugin(CustomEase);
@@ -54,7 +56,9 @@ function boot() {
   const lbox = h('div', '', '<i class="lb-t"></i><i class="lb-b"></i>', { id: 'lbox', 'aria-hidden': 'true' }); stage.appendChild(lbox);
   gsap.set(wipeEl.firstChild, { x: -3500, skewX: -12 });
   // Dinámicas en vivo (ruleta R, marcador M, temporizador T)
-  const D = createDinamicas({ stage, module: 'M3 · Instrumentos', sfx, budget: 180, value: 15 });
+  const D = createDinamicas({ stage, module: 'M3 · Instrumentos', sfx, budget: 180, value: 15, dock: true });
+  // VALU habla sólo cuando le dan clic: datos curiosos, pistas y plática de cada escena
+  const VT = createValuTalk({ stage, valu, sfx, tips: TIPS, slideId: () => (SLIDES[(stops[idx] || {}).slide] || {}).id || '' });
   for (const [k, v] of Object.entries(DYN_SETS || {})) D.register(k, v.title, v.items);
 
   // ---------- Línea de tiempo maestra ----------
@@ -194,6 +198,7 @@ function boot() {
   let idx = 0, tw = null;
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m3') : null;
   function arrived() {
+    VT.hide(); if (valu) valu.poke();
     const st = stops[idx];
     updateJourney(st); updateNotes();
     history.replaceState(null, '', '#p' + idx);
@@ -305,7 +310,7 @@ function boot() {
     if (world) world.drag.active = false;
     if (d.valu && valu) valu.drag(0, false);
     if (d.moved) return;
-    if (d.valu) { valu.react(); sfx('boing'); return; }
+    if (d.valu) { VT.click(); return; }
     if (d.x < 1920 * 0.12) prev(); else next();
   };
   stage.addEventListener('pointerup', end);
@@ -313,6 +318,7 @@ function boot() {
   addEventListener('contextmenu', (e) => { e.preventDefault(); prev(); });
 
   addEventListener('keydown', (e) => {
+    if (valu) valu.poke();
     if (D.key(e)) return;
     if (e.target.closest && e.target.closest('[contenteditable]')) { if (e.key === 'Escape') e.target.blur(); return; }
     if (e.target.tagName === 'INPUT') { if (e.key === 'Escape' || e.key === 'Enter') e.target.blur(); return; }

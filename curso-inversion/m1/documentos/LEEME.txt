@@ -18,7 +18,7 @@ CÓMO SE MANEJA
   Clic · flecha → · Espacio ......... avanzar (cada clic es una parada; son 100)
   Flecha ← · clic derecho ........... retroceder (también clic en el borde izquierdo)
   Arrastrar ......................... girar la escena 3D o a VALU
-  Clic en VALU ...................... VALU reacciona (no avanza)
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
   N ................................. notas del presentador en pantalla
   P ................................. ventana del presentador (notas, siguiente paso, reloj)
   F ................................. pantalla completa
@@ -65,6 +65,16 @@ NOVEDADES (versión del 11 de diciembre de 2026)
   la casa de bolsa (GBM, regulada por la CNBV y la SHCP); tu orden «COMPRAR» viaja a la BMV · BIVA, aparece el SIC
   con acciones extranjeras en pesos, la orden se cruza con un «VENDER», Indeval liquida y resguarda, y la acción
   llega a tu portafolio.
+
+VALU (versión definitiva · 12 de diciembre de 2026)
+- Forma y color ajustados a la hoja de referencia de 8 vistas: cabeza redonda, cuerpo de huevo, brazos de aleta, logo
+  blanco en relieve y la paleta #1695A8 · #177DB4 · #1556A3 · #0C357C. Textura mate y suave (ya no parece plástico
+  brillante). El mismo VALU aparece en todas las escenas 3D, de día y de noche.
+- Ahora gira la cabeza: mira hacia la escena, sigue el cursor, se asoma, se estira, saluda, da maromas y, si nadie lo
+  toca en un rato, se queda dormido (un clic lo despierta).
+- Clic en VALU: aparece un cuadrito con un dato curioso, una pista, un reto rápido o algo que VALU dice sobre la escena.
+  Solo sale cuando le das clic; se cierra solo o tocándolo. Cada clic trae otro. Muchos clics seguidos le dan risa… y
+  si sigues, se marea.
 
 ANTES DE LA CLASE
 Revisa la lista «Datos para revisar antes de la clase» al final del PDF.
