@@ -2,6 +2,7 @@
 import gsap from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import { SLIDES, CHAPTERS } from './content.js';
+import { createNavegador } from '../../../shared/navegador.js';
 import { $, $$, h, icon, fmt } from './ui.js';
 import { sfx, toggleSound, muteFor, sound } from './sfx.js';
 import { createWorld } from './world/world.js';
@@ -173,10 +174,11 @@ function boot() {
   }
 
   // ---------- Navegación ----------
-  let idx = 0, tw = null;
+  let idx = 0, tw = null, nav = null;
   const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m1') : null;
   function arrived() {
     VT.hide(); if (valu) valu.poke();
+    if (nav) nav.refresh();
     const st = stops[idx];
     if (st.slide !== arrived._slide) { arrived._slide = st.slide; D.onSlide(); }
     updateJourney(st); updateNotes();
@@ -214,9 +216,11 @@ function boot() {
     <dt>Arrastrar</dt><dd>Girar la escena 3D o a VALU</dd><dt>Clic en VALU</dt><dd>VALU reacciona (no avanza)</dd>
     <dt>N</dt><dd>Notas del presentador</dd><dt>P</dt><dd>Ventana del presentador</dd><dt>F</dt><dd>Pantalla completa</dd>
     <dt>S</dt><dd>Sonido (apagado al inicio)</dd><dt>D · L</dt><dd>Lápiz · Foco de luz (Esc borra)</dd>
-    <dt>G</dt><dd>Menú de capítulos</dd><dt>Q</dt><dd>Calidad alta / ligera</dd>${D.helpHTML}<dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
+    <dt>G · I · Índice</dt><dd>Capítulos y escenas: salta a cualquiera</dd><dt>Q</dt><dd>Calidad alta / ligera</dd>${D.helpHTML}<dt>Inicio · Fin</dt><dd>Primera · última</dd></dl>`;
   menu.innerHTML = '<h2>Capítulos</h2>' + SLIDES.map((S, i) => [S, i]).filter(([S]) => ['s01', 's02', 's03', 's06', 's15', 's21', 's23'].includes(S.id)).map(([S, i]) => `<button data-go="${stops.findIndex((s) => s.slide === i)}"><span>${i + 1}</span>${S.title}</button>`).join('');
   menu.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) { menu.hidden = true; go(+b.dataset.go, true); } });
+  // Índice persistente (botón arriba a la derecha · G o I): capítulos y escenas; «Ir al inicio».
+  nav = createNavegador({ stage, icon, chapters: CHAPTERS, slides: SLIDES, firstStop: (si) => stops.findIndex((s) => s.slide === si), current: () => (stops[idx] || {}).slide || 0, go: (i) => { sfx('whoosh'); go(i, true); }, sfx });
   const toggle = (el) => { el.hidden = !el.hidden; };
   function toast(msg) { const tt = $('#toast'); tt.textContent = msg; tt.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => tt.classList.remove('on'), 1600); }
 
@@ -309,11 +313,11 @@ function boot() {
     else if (k === 's' || k === 'S') toast(toggleSound() ? 'Sonido activado' : 'Sonido apagado');
     else if (k === 'd' || k === 'D') ink.toggle();
     else if (k === 'l' || k === 'L') { spot.classList.toggle('on'); }
-    else if (k === 'g' || k === 'G') toggle(menu);
+    else if (k === 'g' || k === 'G' || k === 'i' || k === 'I') { menu.hidden = true; nav.toggle(); }
     else if (k === '?' || k === 'h' || k === 'H') toggle(help);
     else if (k === 'q' || k === 'Q') { quality = quality === 1 ? 0.7 : 1; if (world) world.renderer.shadowMap.enabled = quality === 1; fit(); toast(quality === 1 ? 'Calidad alta' : 'Calidad ligera'); }
     else if (k === 'p' || k === 'P') { const u = location.href.split('#')[0]; window.open(u + (u.includes('?') ? '&' : '?') + 'presenter=1', 'invalue-presenter', 'width=1100,height=760'); }
-    else if (k === 'Escape') { help.hidden = true; menu.hidden = true; ink.clear(); spot.classList.remove('on'); closeFichas(); }
+    else if (k === 'Escape') { nav.close(); help.hidden = true; menu.hidden = true; ink.clear(); spot.classList.remove('on'); closeFichas(); }
   });
   setInterval(() => { if (performance.now() - cursorT > 1800) document.body.classList.add('nocursor'); }, 600);
 

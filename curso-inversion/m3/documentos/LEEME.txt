@@ -24,7 +24,7 @@ CÓMO SE MANEJA
   F ................................. pantalla completa
   S ................................. sonido (empieza apagado)
   D / L / Esc ....................... lápiz / foco de luz / borrar
-  G ................................. menú de capítulos
+  G · I · botón «Índice» ............ índice: capítulos y escenas; salta a cualquiera o «Ir al inicio»
   Q ................................. calidad ligera (si la computadora va lenta)
   R ................................. ruleta de alumnos (Espacio la gira; «Editar lista» para pegar tu grupo)
   M ................................. marcador de participaciones ($ y puntos; $15 = 2 pts)

@@ -291,8 +291,8 @@ tiene tres presentaciones (macro → fundamental → técnico).
 
 ### Otros
 
-- [ ] **Índice en M1–M4** — sumar el mismo botón «Índice» (curso-inversion/shared/navegador.js) a las otras
-  presentaciones y republicarlas. · archivos: curso-inversion/m1..m4/deck/src/main.js · (agregado 2026-12-12)
+- [x] **Índice en M1–M4** — el mismo botón «Índice» (curso-inversion/shared/navegador.js) ya está en M1, M2, M3
+  y M4 (tecla G o I; «Ir al inicio»); republicadas. · archivos: curso-inversion/m1..m4/deck/src/main.js · (agregado y resuelto 2026-12-12)
 - [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
   clics), dominó (ruleta, 5 min, escribir en fichas, +$15) y Q si va lenta. · archivos:
   curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html · (agregado 2026-12-12)
