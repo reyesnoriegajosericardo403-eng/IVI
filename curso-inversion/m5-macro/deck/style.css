@@ -1589,3 +1589,18 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 .emodel .ems { display: flex; align-items: center; gap: 18px; } .emodel .ems > i { color: #D9A441; display: grid; }
 .emodel .em { flex: 1; padding: 14px 18px; border-radius: 18px; background: rgba(11,34,54,.06); visibility: hidden; } .emodel .em b { display: block; font: 700 26px/1.15 var(--f-display); letter-spacing: .02em; }
 .emodel .em small { font: 600 18px/1.2 var(--f-sans); opacity: .7; } .emodel .em.hot { background: rgba(232,73,47,.12); } .emodel .em.hot b { color: #c8363f; }
+/* ---------- M5 · ajustes de revisión ---------- */
+.scene.light .glass-dark:not(.card) { background: linear-gradient(150deg, rgba(14,34,56,.92), rgba(8,22,38,.86)); border-color: rgba(255,255,255,.16); color: #fff; }
+.scene .why b ~ b { display: inline; font-family: var(--f-sans) !important; font-size: inherit !important; letter-spacing: 0 !important; -webkit-text-stroke: 0 !important; color: inherit; margin: 0; }
+.scene.light .why.glass-dark b:first-child { color: #FFD27A; }
+.scene:not(.light) .tg.on { border-color: rgba(95,211,154,.6); background: rgba(46,158,122,.22); } .scene:not(.light) .tg.on i { background: #2E9E7A; }
+.gauge .needle line { stroke: #fff; } .gauge .needle circle { fill: #fff; stroke: rgba(0,0,0,.25); stroke-width: 3; }
+.scene.light .gauge .needle line { stroke: #0A2B42; } .scene.light .gauge .needle circle { fill: #0A2B42; }
+.scene.light .gauge .gtx { fill: #3D5466; } .scene.light .gauge .gt { stroke: rgba(11,34,54,.4); }
+.d3 { width: auto; flex-wrap: nowrap; white-space: nowrap; }
+.dchain { top: 850px; }
+.oil73 .obar b { color: #9c3412; text-shadow: none; top: -2%; }
+.buyb .shares { width: 470px; padding: 16px 20px; } .buyb .sgrid { gap: 5px; } .buyb .shares h5 { font-size: 16px; }
+.textra .chip { background: rgba(10,20,36,.86) !important; }
+.cmini.glass { background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,.8)); }
+.emodel.glass { background: linear-gradient(140deg, rgba(255,255,255,.9), rgba(255,255,255,.8)); }

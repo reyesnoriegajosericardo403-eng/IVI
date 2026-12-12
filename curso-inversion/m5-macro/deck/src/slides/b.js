@@ -53,7 +53,7 @@ const o01 = {
         box.querySelector('.k1').className = 'k1 ' + (v.eq > 0.05 ? 'up' : v.eq < -0.05 ? 'dn' : '');
       },
     };
-    return simSlide(ctx, t, S, sim, { kick: 'Indicadores · complementario', cls: 'sorpresa' });
+    return simSlide(ctx, t, S, sim, { kick: 'Indicadores · complementario', cls: 'sorpresa', sets: ['city'], intro: () => cityBg(ctx, t, { ...CITY_CAM.cover, shift: 560 }) });
   },
 };
 
@@ -90,7 +90,7 @@ const REAL = POT.map(([x, y]) => [x, y + 9 * Math.sin(x / 5.1 + 0.6)]);
 const o02 = {
   build(ctx, t) {
     const bars = barsHTML([{ k: 'Nominal', v: 8, c: '#7fd0ff', txt: '8 %' }, { k: '− Inflación', v: 6, c: '#E8632F', txt: '6 %' }, { k: '= Real', v: 2, c: '#2E9E7A', txt: '≈ 2 %' }], { max: 10, h: 'Crecimiento del PIB', cls: 'nr', style: 'left:96px;top:300px;width:760px' });
-    const gap = lineChart({ w: 960, h: 440, x0: 0, x1: 32, y0: 20, y1: 90, series: [{ pts: POT, col: 'rgba(255,255,255,.7)', w: 5, dash: '10 10', label: 'PIB potencial', lx: 32, ly: 81 }, { pts: REAL, col: '#3FA9F5', w: 7, label: 'PIB real', lx: 26, ly: 82 }],
+    const gap = lineChart({ w: 960, h: 440, pad: { r: 170 }, x0: 0, x1: 32, y0: 20, y1: 90, series: [{ pts: POT, col: 'rgba(255,255,255,.7)', w: 5, dash: '10 10', label: 'PIB potencial', lx: 32, ly: 81 }, { pts: REAL, col: '#3FA9F5', w: 7, label: 'PIB real', lx: 26, ly: 82 }],
       extra: ({ X, Y }) => `<g class="gz"><text x="${X(4)}" y="${Y(64)}" fill="#ffb28a">por encima: auge, inflación</text><text x="${X(19)}" y="${Y(34)}" fill="#9fd8ff">por debajo: recesión</text></g>` });
     const html = `${bars}<div class="card glass gapcard" style="left:880px;top:290px;width:980px">${gap}</div>`;
     const { el, tt, q } = open(ctx, t, { id: 'o02', title: 'PIB real y brecha del producto', kick: 'Indicadores · complementario', sets: [], html });
@@ -189,7 +189,7 @@ const s18 = {
     const html = `${ccard({ cls: 'def', style: 'left:96px;top:290px;width:760px', dark: true, cc: '#3FA9F5', ic: 'percent', h: 'El costo del dinero', p: 'La <b>tasa de referencia</b> es a la que el banco central presta a los bancos a un día.' })}
       <div class="mode2"><div class="md dn glass-dark">${icon('lock', 34, 1.8)}<b>Sube · restrictiva</b><small>crédito caro, se frena el consumo, sube el ahorro</small></div><div class="md up glass-dark">${icon('key', 34, 1.8)}<b>Baja · acomodaticia</b><small>crédito barato, se estimula la actividad</small></div></div>
       <div class="card glass fedcard" style="left:900px;top:290px;width:960px"><h5>Tasa de la Fed (límite superior) <small>uno de los ciclos más rápidos de la historia</small></h5>${chart}</div>
-      ${ccard({ cls: 'ndq', style: 'left:900px;top:820px;width:960px', dark: true, cc: '#7B5BD6', ic: 'chart', h: 'El Nasdaq, el más golpeado', p: 'Las empresas de crecimiento valen por utilidades <b>muy lejanas</b>: con tasas altas valen menos hoy.' })}`;
+      ${ccard({ cls: 'ndq', style: 'left:900px;top:820px;width:780px', dark: true, cc: '#7B5BD6', ic: 'chart', h: 'El Nasdaq, el más golpeado', p: 'Las empresas de crecimiento valen por utilidades <b>muy lejanas</b>: con tasas altas valen menos hoy.' })}`;
     const { el, tt, q, qa } = open(ctx, t, { id: 's18', title: 'Tasas de interés', kick: 'Indicadores · tasas', sets: [], html });
     showCard(ctx, q('.def'), t + 0.9);
     ctx.show(qa('.md'), t + 1.6, { y: 24, st: 0.2 });
@@ -259,7 +259,7 @@ const o04 = {
     const html = `<div class="card glass vchart" style="left:96px;top:270px;width:1250px">${chart}<small class="cap">Datos aproximados (Fed, BLS)</small></div>
       ${ccard({ cls: 'v1', style: 'left:1380px;top:290px;width:470px', dark: true, cc: '#7fd0ff', ic: 'bolt', h: 'Más de 19 %', p: 'La tasa de fondos federales a principios de 1981. Costo: dos recesiones y desempleo de más de 10 %.' })}
       ${ccard({ cls: 'v2', style: 'left:1380px;top:640px;width:470px', dark: true, cc: '#2E9E7A', ic: 'shield', h: 'La Gran Moderación', p: 'Casi dos décadas estables. Un banco central puede provocar una recesión para <b>anclar la inflación</b>.' })}`;
-    const { el, tt, q } = open(ctx, t, { id: 'o04', title: 'La Era Volcker', kick: 'Indicadores · complementario · 1979-1982', sets: [], html });
+    const { el, tt, q } = open(ctx, t, { id: 'o04', title: 'La Era Volcker', kick: 'Indicadores · complementario · 1979-1982', sets: [], html, valu: { x: 1260, y: 1046, h: 180 } });
     const vc = q('.vchart'), svg = vc.querySelector('svg'), ser = [...svg.querySelectorAll('.ser')];
     ctx.show(vc, t + 0.8, { y: 30 });
     ctx.M.set(ser.slice(1), { autoAlpha: 0 }, t);

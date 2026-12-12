@@ -177,7 +177,7 @@ const s31 = {
       <div class="why glass-dark tq"><b>Pregunta del capítulo:</b> ¿el entorno macroeconómico fortalece o debilita la tesis de esta empresa?</div>
       <div class="textra">${['Ciclo propio de la industria', 'De dónde vienen sus ventas', 'Exposición al tipo de cambio'].map((c) => `<span class="chip">${icon('search', 22, 2)}${c}</span>`).join('')}</div>`;
     const { el, tt, q, qa } = open(ctx, t, { id: 's31', title: 'La cadena de transmisión', kick: 'De la macro a la empresa', sets: ['city'], html, look: 'analyst' });
-    setS(ctx, 'city', t, { ...CITY0, lt: 1 }, 0.6);
+    setS(ctx, 'city', t, { ...CITY0, lt: 0 }, 0.6);
     cam(ctx, 'city', t + 0.2, { ...CITY_CAM.wide, dist: 36, ty: 3.2, shift: 0 }, 1.8);
     ctx.show(q('.tq'), t + 1.0, { y: 20 });
     t = ctx.stop(Math.max(tt, t + 2.2));

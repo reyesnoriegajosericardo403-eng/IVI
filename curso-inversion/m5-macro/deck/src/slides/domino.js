@@ -72,7 +72,7 @@ export function dominoSlide(ctx, t, S) {
       <div class="dreq">${DOM_NODES.map((n) => `<span class="chip" style="--nc:${n.col}">${icon(n.ic, 22, 2)}${n.name}</span>`).join('')}<span class="chip ghost">+ fichas extra</span></div>
       <div class="dyn-btns">${dynButtons([{ dyn: 'ruleta', label: '¿Qué equipo?', value: DOM_VALUE, reason: 'Efecto dominó', cls: 'gold' }, { dyn: 'timer', min: 5, label: '5 minutos', cls: 'ghost' }])}</div></div>
     <div class="dfall" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i style="--k:${i}"></i>`).join('')}</div>`;
-  const { el, tt } = open(ctx, t, { id: S.id, title: S.title, kick: 'Dinámica · Efecto dominó', html: intro + boardHTML(S.id), look: 'casual', curtain: false });
+  const { el, tt } = open(ctx, t, { id: S.id, title: S.title, kick: 'Dinámica · Efecto dominó', html: intro + boardHTML(S.id), look: 'casual', pal: 'navy', curtain: '#04111b', fx: { dust: 0.9, bokeh: 0.5 } });
   wireBoard(el, S.id);
   const card = el.querySelector('.dsitcard'), board = el.querySelector('.dboard'), fallEl = el.querySelector('.dfall');
   showCard(ctx, card, t + 0.9);

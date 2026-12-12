@@ -15,7 +15,7 @@ export const CITY_CAM = {
   home: { az: 12, el: 16, dist: 11, tx: 0, ty: 1.0, tz: 5.4, shift: 420, fov: 30 },
   oil: { az: 34, el: 12, dist: 12, tx: 6.8, ty: 1.4, tz: -0.6, shift: -380, fov: 30 },
   fac: { az: 30, el: 14, dist: 12, tx: 5.3, ty: 1.4, tz: 3.4, shift: 420, fov: 30 },
-  sim: { az: 0, el: 21, dist: 30, tx: 0, ty: 2.1, tz: 0.4, shift: -110, fov: 30 },
+  sim: { az: 0, el: 22, dist: 35, tx: 0, ty: 2.0, tz: 0.4, shift: -120, fov: 30 },
   cover: { az: -30, el: 24, dist: 33, tx: 0.6, ty: 1.8, tz: 0.4, shift: 420, fov: 30 },
   coverIn: { az: -48, el: 9, dist: 15, tx: 2.4, ty: 2.6, tz: -1.5, shift: 0, fov: 30 },
 };
@@ -142,7 +142,7 @@ export function makeCity() {
 
   // drive: cuando un simulador está activo manda él (alturas, actividad, humo y petróleo); si no, la línea de tiempo (S)
   set.drive = { on: 0, h: SECTORS.map(() => 1), act: 0.65, ind: 0.6, oil: 0.5 };
-  set.resetTags = () => { tags.forEach((t) => { t.querySelector('.sec-v').textContent = ''; t.classList.remove('up', 'dn'); }); };
+  set.resetTags = () => { tags.forEach((t) => { t.querySelector('.sec-v').textContent = ''; t.classList.remove('up', 'dn'); }); set.bankTag.querySelector('.sec-v').textContent = 'tasa 7.00 %'; set.oilTag.querySelector('.sec-v').textContent = 'US$75'; set.facTag.querySelector('.sec-v').textContent = 'producción'; };
   set.resetTags();
   let last = 0;
   set.update = (time) => {

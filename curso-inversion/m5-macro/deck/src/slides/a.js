@@ -36,7 +36,7 @@ const s01 = {
     M.set(c.S, { ...CITY0, night: 1, nightHue: 2, act: 0.95, ind: 0.85, lt: 0 }, t);
     cam(ctx, 'city', t, CITY_CAM.coverIn, 0.01);
     useSets(ctx, t, ['city'], 0.6);
-    cam(ctx, 'city', t + 0.2, CITY_CAM.cover, 3.6, 'inout');
+    cam(ctx, 'city', t + 0.2, { ...CITY_CAM.cover, shift: 780 }, 3.6, 'inout');
     M.fromTo(el.querySelector('.scrim'), { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'inout', immediateRender: false }, t + 1.2);
     ctx.show(el.querySelector('.brand'), t + 1.6, { y: -30 });
     const tt = ctx.reveal(el.querySelector('h1'), t + 1.9, { d: 1.2 });
@@ -52,7 +52,7 @@ const s01 = {
     ctx.sfx(t + 0.7, 'boing');
     setS(ctx, 'city', t + 0.4, { lt: 1 }, 0.8);
     ctx.valu.act(t + 1.3, 'wave', 1.8);
-    ctx.valu.say(t + 1.4, '¡Corbata puesta! Hoy movemos <em>las palancas de la economía</em> y vemos qué le pasa a cada torre.', { side: 'left', w: 470 });
+    ctx.valu.say(t + 1.4, '¡Corbata puesta! Hoy movemos <em>las palancas de la economía</em> y vemos qué le pasa a cada torre.', { side: 'top', w: 470, dx: -60 });
     return ctx.stop(t + 3.2);
   },
 };
@@ -181,7 +181,7 @@ const s06 = {
     const pk = wavePt(WV, 0.2), tr = wavePt(WV, 0.6);
     const html = `<div class="card glass cc wavecard" style="left:96px;top:276px;width:1100px;--cc:#2E9E7A">${waveSVG({ ...WV, extra: `<g class="wl"><circle cx="${pk[0]}" cy="${pk[1]}" r="12"/><text x="${pk[0]}" y="${pk[1] - 26}">pico</text><circle cx="${tr[0]}" cy="${tr[1]}" r="12"/><text x="${tr[0]}" y="${tr[1] + 44}">valle</text></g>` })}
       <p class="wdef">Subidas y bajadas <b>recurrentes y naturales</b> de la actividad alrededor de su tendencia de largo plazo.</p></div>
-      <div class="d3 glass" style="left:96px;top:720px"><span class="no">«Dos trimestres con PIB negativo»</span><b>El NBER mide:</b>${['Profundidad', 'Difusión', 'Duración'].map((x) => `<span class="chip">${x}</span>`).join('')}</div>
+      <div class="d3 glass" style="left:96px;top:800px"><span class="no">«Dos trimestres con PIB negativo»</span><b>El NBER mide:</b>${['Profundidad', 'Difusión', 'Duración'].map((x) => `<span class="chip">${x}</span>`).join('')}</div>
       ${ccard({ cls: 'inv', style: 'left:1250px;top:290px;width:600px', cc: '#2E9E7A', ic: 'chart', h: 'Para invertir', p: 'Lo que mueve tu cartera es saber <b>qué sectores favorecer y cuáles evitar</b> en cada fase, con evidencia histórica.' })}`;
     const { el, tt, q } = open(ctx, t, { id: 's06', title: '¿Qué es un ciclo económico?', kick: 'Ciclos económicos', pal: 'dawn', sets: ['city'], html });
     setS(ctx, 'city', t, { ...CITY0 }, 0.6);
@@ -365,12 +365,12 @@ const ECO = Array.from({ length: 25 }, (_, i) => [i, 60 - 26 * Math.exp(-Math.po
 const MKT = Array.from({ length: 25 }, (_, i) => [i, 66 - 30 * Math.exp(-Math.pow((i - 7.5) / 3.6, 2)) + i * 1.0]);
 const s11 = {
   build(ctx, t) {
-    const chart = lineChart({ w: 1200, h: 520, x0: 0, x1: 24, y0: 25, y1: 95, cls: 'onlight', series: [{ pts: MKT, col: '#1A84C4', w: 7, label: 'Bolsa', lx: 24, ly: 90 }, { pts: ECO, col: '#2E9E7A', w: 7, label: 'Economía', lx: 24, ly: 74 }],
+    const chart = lineChart({ w: 1200, h: 520, x0: 0, x1: 24, y0: 25, y1: 95, cls: 'onlight', pad: { r: 150 }, series: [{ pts: MKT, col: '#1A84C4', w: 7, label: 'Bolsa', lx: 24, ly: 90 }, { pts: ECO, col: '#2E9E7A', w: 7, label: 'Economía', lx: 24, ly: 74 }],
       yt: [], xt: [[0, 'meses →'], [7.5, ''], [12, '']], dots: [{ x: 7.5, y: 36.5, col: '#1A84C4', label: 'mínimo de la bolsa', dy: 52, anchor: 'middle', dx: 0 }, { x: 12, y: 41.2, col: '#2E9E7A', label: 'mínimo de la economía', dy: 52, anchor: 'middle', dx: 60 }],
       extra: ({ X, Y }) => `<g class="lag"><path d="M${X(7.5)} ${Y(30)} L${X(12)} ${Y(30)}" marker-end="url(#ah)"/><text x="${(X(7.5) + X(12)) / 2}" y="${Y(30) + 40}">3 a 6 meses</text></g><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0A2B42"/></marker></defs>` });
     const html = `<div class="card glass chart11" style="left:96px;top:280px;width:1260px">${chart}</div>
       ${ccard({ cls: 'c1', style: 'left:1390px;top:300px;width:460px', cc: '#1A84C4', ic: 'clock', h: '3 a 6 meses', p: 'La bolsa suele tocar fondo <b>antes</b> que la economía (AnalystPrep, 2023).' })}
-      ${ccard({ cls: 'c2', style: 'left:1390px;top:600px;width:460px', cc: '#2E9E7A', ic: 'alert', h: 'El error contrario', p: 'Esperar a que todas las noticias suenen bien. Al arranque lideran discrecional, tecnología e industriales.' })}`;
+      ${ccard({ cls: 'c2', style: 'left:1390px;top:548px;width:460px', cc: '#2E9E7A', ic: 'alert', h: 'El error contrario', p: 'Esperar a que todas las noticias suenen bien. Al arranque lideran discrecional, tecnología e industriales.' })}`;
     const { el, tt, q } = open(ctx, t, { id: 's11', title: 'La bolsa se adelanta', kick: 'Ciclos · recuperación', pal: 'dawn', sets: [], html });
     const ch = q('.chart11'), svg = ch.querySelector('svg');
     ctx.show(ch, t + 0.8, { y: 30 });

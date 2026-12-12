@@ -3,6 +3,8 @@
 // Si el módulo tiene temas complementarios, el panel también los enciende y apaga (las escenas apagadas se saltan).
 // No avanza la presentación: todo vive dentro de [data-hot].
 const CSS = `
+#stage > .nav-btn { inset: auto; left: 1588px; top: 66px; width: auto; height: 54px; }
+#stage > .nav-pan { inset: 70px 80px 70px 80px; width: auto; height: auto; }
 .nav-btn { position:absolute; left:1588px; top:66px; z-index:11; pointer-events:auto; display:flex; align-items:center; gap:10px;
   height:54px; padding:0 22px 0 16px; border-radius:27px; cursor:pointer; color:#EEF5FA; font:700 22px/1 var(--f-sans, sans-serif);
   background:linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05)), rgba(6,22,36,.55); border:1px solid rgba(255,255,255,.22);
@@ -38,12 +40,13 @@ const CSS = `
   border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.045); color:inherit; font:600 20px/1.22 var(--f-sans, sans-serif); transition:background .2s, transform .2s; }
 .nav-s:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); }
 .nav-s .sn { font:700 20px/1 var(--f-display, Comfortaa, sans-serif); color:var(--cc); text-align:center; }
-.nav-s .tg { position:absolute; right:10px; top:-10px; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:12px; font:700 14px/1 var(--f-sans, sans-serif); background:#1d3a52; color:#cfe6f7; }
-.nav-s .tg svg { width:15px; height:15px; }
-.nav-s .tg.sim { background:#2f2463; color:#d9ceff; } .nav-s .tg.dom { background:#5a3a10; color:#ffd27a; } .nav-s .tg.opt { background:#3a3a3a; color:#eee; }
+.nav-s .nav-tag { position:absolute; inset:auto; width:auto; height:auto; right:10px; top:-10px; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:12px; font:700 14px/1 var(--f-sans, sans-serif); background:#1d3a52; color:#cfe6f7; }
+.nav-s .nav-tag svg { width:15px; height:15px; }
+.nav-s .nav-tag.t-sim { background:#2f2463; color:#d9ceff; } .nav-s .nav-tag.t-dom { background:#5a3a10; color:#ffd27a; } .nav-s .nav-tag.t-opt { background:#3a3a3a; color:#eee; }
 .nav-s.here { border-color:#FFD27A; box-shadow:0 0 0 2px rgba(255,210,122,.35); }
-.nav-s.off { opacity:.4; }
-.nav-s.off::after { content:'Apagado · clic para encenderlo'; position:absolute; left:16px; bottom:6px; font:600 13px/1 var(--f-sans, sans-serif); color:#ffb199; }
+.nav-s.off { border-style:dashed; }
+.nav-s .nav-off { display:block; margin-top:4px; font:600 14px/1 var(--f-sans, sans-serif); color:#ffb199; }
+.nav-s.off .nav-st { opacity:.55; }
 .nav-tp { border-top:1px solid rgba(255,255,255,.12); padding-top:20px; }
 .nav-tp h5 { margin:0 0 14px; font:700 20px/1 var(--f-sans, sans-serif); color:rgba(238,245,250,.7); display:flex; gap:14px; align-items:center; }
 .nav-tp h5 button { font:600 16px/1 var(--f-sans, sans-serif); padding:8px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.2); background:none; color:inherit; cursor:pointer; }
@@ -78,7 +81,7 @@ export function createNavegador(o) {
     const left = `<div class="nav-chs">${chs.map((c) => { const n = c.list.filter(([, i]) => on(i)).length; return `<button class="nav-ch ${c.k === sel ? 'sel' : ''} ${c.k === curCh ? 'here' : ''} ${n ? '' : 'off'}" data-nav-ch="${c.k}" style="--cc:${c.color}"><span class="cn">${c.k}</span><span>${c.name}</span><em>${n}</em></button>`; }).join('')}</div>`;
     const cards = C.list.map(([S, i]) => {
       const tg = o.tag ? o.tag(S) : null;
-      return `<button class="nav-s ${i === cur ? 'here' : ''} ${on(i) ? '' : 'off'}" data-nav-s="${i}" style="--cc:${C.color}"><span class="sn">${i + 1}</span><span>${S.title.replace(/^Capítulo \d+ · /, '')}</span>${tg ? `<span class="tg ${tg.cls || ''}">${tg.ic ? I(tg.ic, 15, 2.2) : ''}${tg.label}</span>` : ''}</button>`;
+      return `<button class="nav-s ${i === cur ? 'here' : ''} ${on(i) ? '' : 'off'}" data-nav-s="${i}" style="--cc:${C.color}"><span class="sn">${i + 1}</span><span class="nav-st">${S.title.replace(/^Capítulo \d+ · /, '')}${on(i) ? '' : '<small class="nav-off">Apagado · clic para encenderlo</small>'}</span>${tg ? `<span class="nav-tag t-${tg.cls || 'x'}">${tg.ic ? I(tg.ic, 15, 2.2) : ''}${tg.label}</span>` : ''}</button>`;
     }).join('');
     const tps = T ? `<div class="nav-tp"><h5>Temas complementarios <button data-nav-all="1">Todos</button><button data-nav-all="0">Ninguno</button></h5><div class="nav-tps">${T.list.map((x) => `<button class="nav-t ${T.isOn(x.k) ? 'on' : ''}" data-nav-t="${x.k}"><i></i>${x.ic ? I(x.ic, 20, 2) : ''}<span>${x.name}</span></button>`).join('')}</div></div>` : '';
     pan.innerHTML = head + left + `<div class="nav-right"><div class="nav-sc">${cards}</div>${tps}</div>`;

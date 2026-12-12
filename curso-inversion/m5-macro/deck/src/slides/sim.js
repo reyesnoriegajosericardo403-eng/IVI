@@ -104,14 +104,18 @@ export function wireSim(root, id, o, sets) {
     sim.update();
   };
   // force = viene de la línea de tiempo al avanzar; sin force (al llegar) no repite un escenario ya aplicado
+  // escenario acumulado hasta el paso k (para llegar saltando o retrocediendo)
+  const cumulative = (k) => { const tmp = { ...o.state0 }; for (let i = 0; i <= k; i++) { let p = (o.steps || [])[i]; if (typeof p === 'function') p = p(tmp); if (p) Object.assign(tmp, p); } return tmp; };
   sim.activate = (step, force) => {
     const again = sim.active && sim.lastStep === step && !force;
+    const seq = sim.active && sim.lastStep === step - 1;
     sim.active = true;
     if (again) { sim.update(); return; }
     sim.lastStep = step;
     if (city && city.drive) city.drive.on = o.city === false ? 0 : 1;
     let p = (o.steps || [])[step];
-    if (typeof p === 'function') p = p(st);
+    if (!seq) p = cumulative(step);
+    else if (typeof p === 'function') p = p(st);
     if (p) sim.tween(p, o.stepDur ?? 1.6); else sim.update();
   };
   sim.deactivate = () => { sim.active = false; sim.lastStep = -1; if (sim.tw) { sim.tw.kill(); sim.tw = null; } };

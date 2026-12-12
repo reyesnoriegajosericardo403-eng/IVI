@@ -33,7 +33,7 @@ const o07 = {
     cam(ctx, 'city', r.t0 + 0.4, CITY_CAM.cover, 3.6);
     t = ctx.stop(r.ready);
     lbOff(ctx, t);
-    cam(ctx, 'city', t + 0.2, { ...CITY_CAM.bank, shift: 420 }, 2.0);
+    setS(ctx, 'city', t + 0.2, { l_bank: 1 }, 0.6);
     ctx.valu.act(t + 0.5, 'nod', 1.0);
     return ctx.stop(t + 2.2);
   },
@@ -46,7 +46,7 @@ const o08 = {
     const html = `${mini('cn', 2.5, 4.5, 'Normal: más plazo, más tasa', '#2E9E7A')}${mini('ci', 4.75, 3.6, 'Invertida: el corto paga más que el largo', '#E8492F')}
       <div class="risks">${[['drop', 'Riesgo de inflación'], ['percent', 'Riesgo de tasa'], ['lock', 'Riesgo de liquidez']].map(([ic, n]) => `<span class="chip">${icon(ic, 22, 2)}${n}</span>`).join('')}</div>
       <div class="emodel glass"><h5>${icon('doc', 24, 2)} Estrella y Mishkin · Fed de Nueva York, 1996</h5><div class="ems"><span class="em"><b>10 años − 3 meses</b><small>la diferencia</small></span><i>${icon('arrow', 28, 2.2)}</i><span class="em"><b>Modelo probit</b><small>una fórmula sencilla</small></span><i>${icon('arrow', 28, 2.2)}</i><span class="em hot"><b>Probabilidad de recesión</b><small>en los próximos 12 meses</small></span></div></div>
-      ${ccard({ cls: 'cwhy', style: 'left:1000px;top:770px;width:840px', cc: '#E8492F', ic: 'alert', h: '¿Por qué asusta?', p: 'El mercado espera que el banco central tenga que <b>bajar tasas</b> más adelante, normalmente porque viene una desaceleración.' })}`;
+      ${ccard({ cls: 'cwhy', style: 'left:1000px;top:760px;width:690px', cc: '#E8492F', ic: 'alert', h: '¿Por qué asusta?', p: 'El mercado espera que el banco central tenga que <b>bajar tasas</b> más adelante, normalmente porque viene una desaceleración.' })}`;
     const { el, tt, q } = open(ctx, t, { id: 'o08', title: '¿Qué es la curva de rendimientos?', kick: 'Curva · complementario', pal: 'lilac', sets: ['city'], html });
     cityBg(ctx, t, { ...CITY_CAM.wide, shift: 0, dist: 40 }, { act: 0.5 });
     const cn = q('.cn'), ci = q('.ci');
