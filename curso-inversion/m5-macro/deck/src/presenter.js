@@ -18,7 +18,7 @@ export function presenterMode() {
       <div id="pm-bar" style="margin-top:24px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden"><i style="display:block;height:100%;width:0;background:#1E9FB0"></i></div></section>`;
   document.body.appendChild(root);
   function btn(p) { return `font:700 20px 'Open Sans';padding:16px 26px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:${p ? '#1E9FB0' : 'transparent'};color:#fff;cursor:pointer`; }
-  const ch = new BroadcastChannel('invalue-m4');
+  const ch = new BroadcastChannel('invalue-m5-macro');
   const $ = (s) => document.querySelector(s);
   let idx = 0, total = flat.length;
   function show() {
