@@ -21,7 +21,9 @@ const SEC8 = [['Servicios públicos', 9, 16, 9], ['Consumo básico', 7, 20, 12],
 const CITY_PE = (() => { const o = { ...CITY0 }; for (let i = 0; i < 10; i++) o['h' + i] = 0.55; SEC8.forEach(([, i, pe]) => (o['h' + i] = pe / 20)); return o; })();
 function tagCity(ctx) {
   const c = ctx.sets.city; if (!c || !c.tags) return;
-  c.tags.forEach((tg, i) => { const s = SEC8.find((x) => x[1] === i); tg.querySelector('.sec-v').textContent = s ? `P/E ${s[2]}` : ''; tg.style.visibility = s ? '' : 'hidden'; });
+  // sólo torres no contiguas (discrecional, tecnología, servicios públicos) para que las etiquetas no se encimen
+  const SHOW = [0, 4, 9];
+  c.tags.forEach((tg, i) => { const s = SHOW.includes(i) && SEC8.find((x) => x[1] === i); tg.querySelector('.sec-v').textContent = s ? `P/E ${s[2]}` : ''; tg.style.visibility = s ? '' : 'hidden'; });
 }
 const o15 = {
   build(ctx, t) {
@@ -30,6 +32,7 @@ const o15 = {
     cam(ctx, 'city', r.t0 + 0.4, CITY_CAM.cover, 3.6, 'inout');
     t = ctx.stop(r.ready);
     lbOff(ctx, t);
+    cam(ctx, 'city', t + 0.2, { ...CITY_CAM.cover, dist: 40, ty: 3.4, shift: 520 }, 1.8, 'inout');
     setS(ctx, 'city', t + 0.3, { ...CITY_PE, lt: 1 }, 1.6, 'inout');
     ctx.valu.act(t + 0.6, 'point', 1.2);
     ctx.valu.say(t + 1.0, 'Ningún analista profesional usa <em>un solo método</em>.', { side: 'top', w: 380, dx: -60 });
@@ -44,8 +47,8 @@ const o16 = {
       card('pe', 'coins', 'P/E · precio ÷ utilidad', 'precio por acción ÷ utilidad por acción', `<span>Con 10,000 acciones: utilidad por acción = 143,500 ÷ 10,000 = <b>$14.35</b></span><span class="q1">Precio de $89.38 (el valor DCF ÷ acciones) → 89.38 ÷ 14.35</span>`, 6.2, '×') +
       card('pb', 'doc', 'P/B · precio ÷ valor en libros', 'precio por acción ÷ capital contable por acción', `<span>Valor en libros por acción: 623,500 ÷ 10,000 = <b>$62.35</b> → 89.38 ÷ 62.35 · <b>43 % arriba</b> de su valor contable</span>`, 1.43, '×') +
       card('ev', 'bank', 'EV/EBITDA', 'valor de empresa ÷ EBITDA', `<span>EV = acciones a $89.38 (893,817) + deuda neta 96,500 = <b>$990,317</b> · EBITDA del Módulo 4 = <b>$275,000</b></span><span>Excluye intereses, impuestos, depreciación y amortización: compara mejor empresas con distinta deuda.</span>`, 3.6, '×') + `</div>`;
-    const { el, tt, q, qa } = open(ctx, t, { id: 'o16', title: 'Tres múltiplos clásicos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.right, shift: 620, ...CITY_PE, lt: 1 }, look: 'analyst' });
-    setS(ctx, 'city', t, { ...CITY_PE, lt: 0.7 }, 0.5);
+    const { el, tt, q, qa } = open(ctx, t, { id: 'o16', title: 'Tres múltiplos clásicos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.right, shift: 620, ...CITY_PE, lt: 0 }, look: 'analyst' });
+    setS(ctx, 'city', t, { ...CITY_PE, lt: 0 }, 0.5);
     cam(ctx, 'city', t + 0.3, { ...CITY_CAM.right, shift: 640 }, 2.0, 'inout');
     const cs = qa('.mult');
     const showM = (c, tt0, num = true) => { ctx.show(c, tt0, { x: -30, y: 0 }); if (num) { const v = c.querySelector('.mv'); ctx.count(v, tt0 + 0.6, 0, +v.dataset.v, 1.0, v.dataset.v.includes('.') && +v.dataset.v < 2 ? 2 : 1, '', v.dataset.s); } };
@@ -90,8 +93,8 @@ const o17 = {
         n.className = 'cnote ' + (hi ? 'warn' : 'up');
       },
     };
-    return simSlide(ctx, t, S, sim, { pal: 'lilac', sets: ['city'], camFrom: { ...CITY_CAM.right, shift: 640, ...CITY_PE, lt: 1 }, cls: 'compsc',
-      intro: (ctx, el) => { setS(ctx, 'city', t, { ...CITY_PE, lt: 1 }, 0.5); cam(ctx, 'city', t + 0.3, { ...CITY_CAM.right, shift: 640 }, 2.0); ctx.show(el.querySelector('.comps'), t + 1.0, { y: 30 }); },
+    return simSlide(ctx, t, S, sim, { pal: 'lilac', sets: ['city'], camFrom: { ...CITY_CAM.right, shift: 640, ...CITY_PE, lt: 0 }, cls: 'compsc',
+      intro: (ctx, el) => { setS(ctx, 'city', t, { ...CITY_PE, lt: 0 }, 0.5); cam(ctx, 'city', t + 0.3, { ...CITY_CAM.right, shift: 640 }, 2.0); ctx.show(el.querySelector('.comps'), t + 1.0, { y: 30 }); },
       beat: (ctx, el, tb, i) => { ctx.valu.act(tb + 0.3, i === 2 ? 'shake' : i === 3 ? 'think' : 'nod', 1.1); } });
   },
 };
@@ -102,8 +105,8 @@ function capeChart() {
   return lineChart({ w: 1180, h: 400, x0: 1880, x1: 2026, y0: 0, y1: 50, cls: 'onlight', pad: { l: 70, r: 40 },
     series: [{ pts: [[1880, 17], [2026, 17]], col: '#7d8a96', w: 3, dash: '10 8' }, { pts: CAPE, col: '#5B6EE1', w: 5 }],
     xt: [[1900, '1900'], [1929, '1929'], [1960, '1960'], [2000, '2000'], [2021, '2021']], yt: [[10, '10'], [17, '17'], [30, '30'], [40, '40']],
-    dots: [{ x: 1929.7, y: 32.6, col: '#E8632F', label: '1929 ≈ 32', dy: -16 }, { x: 1999.9, y: 44.2, col: '#E8632F', label: '1999 ≈ 44', dx: -16, anchor: 'end' }, { x: 2021.9, y: 38.6, col: '#E8632F', label: '2021 ≈ 38', dx: -14, dy: 34, anchor: 'end' }],
-    extra: ({ X, Y }) => `<text class="avgt" x="${X(1884)}" y="${Y(17) - 12}">promedio histórico ≈ 17</text>` });
+    dots: [{ x: 1929.7, y: 32.6, col: '#E8632F', label: '1929 ≈ 32', dy: -16 }, { x: 1999.9, y: 44.2, col: '#E8632F', label: '1999 ≈ 44', dx: -16, anchor: 'end' }, { x: 2021.9, y: 38.6, col: '#E8632F', label: '2021 ≈ 38', dx: -16, dy: 6, anchor: 'end' }],
+    extra: ({ X, Y }) => `<text class="avgt" x="${X(1883)}" y="${Y(17) + 30}">promedio histórico ≈ 17</text>` });
 }
 const o18 = {
   build(ctx, t) {
@@ -128,7 +131,7 @@ const o18 = {
     drawIn(ctx, ch.querySelector('svg'), t + 0.4, { d: 2.4, st: 0.3 });
     ctx.show([...ch.querySelectorAll('.dot, .avgt')], t + 2.4, { y: 10, st: 0.3 });
     ctx.valu.act(t + 1.6, 'think', 1.4);
-    return ctx.stop(t + 3.6);
+    return ctx.stop(t + 4.4);
   },
 };
 
@@ -139,14 +142,14 @@ const o19 = {
       <p>Más crecimiento esperado, más múltiplo; y eso conecta con las cinco fuerzas.</p></div>`;
     const html = bars + ccard({ cls: 'pro', ic: 'check', h: 'Ventajas', items: ['Rápidos', 'Datos observables de hoy', 'Permiten comparar docenas de empresas'], style: 'left:990px;top:250px;width:600px' }) +
       ccard({ cls: 'con', ic: 'alert', h: 'Desventajas', items: ['Necesitan comparables de verdad', 'Pueden arrastrar una sobrevaluación general', 'No capturan lo particular de una empresa'], chips: ['Se usan junto con el DCF'], style: 'left:990px;top:560px;width:600px' });
-    const { el, tt, q, qa } = open(ctx, t, { id: 'o19', title: 'Por sector · DCF vs. múltiplos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.wide, ...CITY_PE, lt: 1 }, look: 'analyst' });
-    setS(ctx, 'city', t, { ...CITY_PE, lt: 1 }, 0.5);
+    const { el, tt, q, qa } = open(ctx, t, { id: 'o19', title: 'Por sector · DCF vs. múltiplos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.wide, ...CITY_PE, lt: 0 }, look: 'analyst' });
+    setS(ctx, 'city', t, { ...CITY_PE, lt: 0 }, 0.5);
     cam(ctx, 'city', t + 0.3, { ...CITY_CAM.wide, dist: 40, ty: 6, tz: -6, shift: 0 }, 2.0, 'inout');
     const s8 = q('.sec8');
     ctx.show(s8, t + 0.9, { y: 26 });
     ctx.M.fromTo(qa('.s8b i'), { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: 'out', stagger: 0.08, immediateRender: false }, t + 1.2);
     ctx.valu.act(t + 2.0, 'point', 1.2);
-    t = ctx.stop(Math.max(tt, t + 2.8));
+    t = ctx.stop(Math.max(tt, t + 3.0));
     showCard(ctx, q('.pro'), t + 0.1);
     t = ctx.stop(t + 1.6);
     showCard(ctx, q('.con'), t + 0.1);
@@ -230,8 +233,9 @@ const s32 = {
       steps: [{ price: P_BASE, m: 20, flag: 0 }, { price: 70 }, { price: 80 }, { price: 70, flag: 1 }, { price: 100, flag: 0 }],
       ctrlNote: 'Regla escrita antes: comprar si el precio ≤ mínimo entre base × (1 − margen) y el pesimista; mantener hasta el valor base; vender arriba.',
       compute: (st) => {
-        const req = st.m + (st.flag ? 15 : 0), lim = Math.min(P_BASE * (1 - req / 100), P_PES), mg = ((P_BASE - st.price) / P_BASE) * 100;
-        const d = st.price <= lim + 1e-9 ? 'buy' : st.price <= P_BASE + 1e-9 ? 'hold' : 'sell';
+        const c2 = (v) => Math.round(v * 100) / 100, pb = c2(P_BASE), px = c2(st.price);
+        const req = st.m + (st.flag ? 15 : 0), lim = c2(Math.min(P_BASE * (1 - req / 100), P_PES)), mg = ((pb - px) / pb) * 100;
+        const d = px <= lim ? 'buy' : px <= pb ? 'hold' : 'sell';
         return { req, lim, mg, d, price: st.price };
       },
       render: (box, v) => {
@@ -239,13 +243,13 @@ const s32 = {
         box.querySelector('.zh').style.left = X(v.lim); box.querySelector('.zh').style.width = (parseFloat(X(P_BASE)) - parseFloat(X(v.lim))).toFixed(2) + '%';
         box.querySelector('.zs').style.left = X(P_BASE);
         box.querySelector('.dpin').style.left = X(v.price); box.querySelector('.dpx').textContent = p2(v.price);
-        const mg = box.querySelector('.dmg'); mg.textContent = (v.mg < 0 ? '−' : '') + Math.abs(v.mg).toFixed(1) + ' %'; mg.className = 'dmg ' + (v.mg >= v.req ? 'up' : v.mg >= 0 ? 'warn' : 'dn');
+        const mg = box.querySelector('.dmg'); mg.textContent = (v.mg <= -0.05 ? '−' : '') + Math.abs(v.mg).toFixed(1) + ' %'; mg.className = 'dmg ' + (v.mg >= v.req ? 'up' : v.mg >= 0 ? 'warn' : 'dn');
         box.querySelector('.dreq').textContent = v.req + ' %'; box.querySelector('.dlim').textContent = p2(v.lim);
-        const S2 = { buy: ['Comprar', 'up', 'El precio deja el margen exigido y no supera el escenario pesimista.'], hold: ['Mantener', 'warn', 'Abajo del valor base, pero sin el margen exigido: no compramos más.'], sell: ['Vender', 'dn', 'Arriba del valor base: el margen desapareció.'] }[v.d];
+        const S2 = { buy: ['Comprar', 'up', 'El precio deja el margen exigido y no supera el escenario pesimista.'], hold: ['Mantener', 'warn', 'Hasta el valor base, pero sin el margen exigido: no compramos más.'], sell: ['Vender', 'dn', 'Arriba del valor base: el margen desapareció.'] }[v.d];
         const s = box.querySelector('.stamp'); s.textContent = S2[0]; s.className = 'stamp ' + S2[1]; box.querySelector('.dwhy').textContent = S2[2];
       },
     };
-    return simSlide(ctx, t, S, sim, { pal: 'bakery', sets: ['bakery'], camFrom: { ...BK_CAM.counter, dist: 18, shift: 640, ...bakeryZero({ bake: 0.8, cust: 1 }) }, cls: 'decsc',
+    return simSlide(ctx, t, S, sim, { pal: 'bakery', sets: ['bakery'], camFrom: { ...BK_CAM.counter, dist: 17, ty: 1.5, el: 9, shift: 640, ...bakeryZero({ bake: 0.8, cust: 1 }) }, cls: 'decsc',
       intro: (ctx, el) => { setS(ctx, 'bakery', t, bakeryZero({ bake: 0.8, cust: 1 }), 0.5); ctx.show(el.querySelector('.decide'), t + 1.0, { y: 30 }); },
       beat: (ctx, el, tb, i) => { ctx.valu.act(tb + 0.3, i === 1 ? 'cheer' : i === 4 ? 'shake' : 'think', 1.1); } });
   },
@@ -330,7 +334,7 @@ const s36 = {
     ctx.valu.to(t + 0.4, { x: 1560, y: 1000, h: 330, yaw: -18 }, 1.2);
     ctx.valu.act(t + 2.4, 'wave', 1.8);
     ctx.sfx(t + 2.4, 'chime');
-    return ctx.stop(Math.max(tt, t + 3.6));
+    return ctx.stop(Math.max(tt, t + 4.6));
   },
 };
 

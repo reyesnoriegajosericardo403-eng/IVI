@@ -301,7 +301,7 @@ export function makeBakery() {
   L('<b>Impuestos</b><small>el gobierno cobra 30 % de la utilidad</small>', new THREE.Vector3(ST.gov, 3.6, 0.6), 'l_tax');
   L('<b>Utilidad neta</b><small>lo que queda para los dueños</small>', new THREE.Vector3(ST.owners + 3.2, 2.6, 0), 'l_net');
   L('<b>Efectivo</b><small>la caja</small>', new THREE.Vector3(ST.counter + 2.5, 2.9, -1.3), 'l_cash');
-  L('<b>Inventarios</b><small>harina y pan en anaquel</small>', new THREE.Vector3(ST.counter - 0.4, 3.9, -5.4), 'l_inv');
+  L('<b>Inventarios</b><small>harina y pan en anaquel</small>', new THREE.Vector3(ST.counter - 3.0, 3.9, -5.4), 'l_inv');
   L('<b>Propiedad, planta y equipo</b><small>horno, camioneta y local</small>', new THREE.Vector3(ST.kitchen + 0.5, 4.2, -3.6), 'l_ppe');
   L('<b>Cuenta por pagar</b><small>factura del proveedor</small>', new THREE.Vector3(ST.kitchen - 4.7, 3.8, 2.2), 'l_cxp');
   L('<b>Deuda con el banco</b><small>préstamo del horno</small>', new THREE.Vector3(ST.bank, 3.6, 0.6), 'l_debt');

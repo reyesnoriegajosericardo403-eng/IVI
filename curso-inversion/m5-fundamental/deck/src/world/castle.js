@@ -15,7 +15,7 @@ export const CS_CAM = {
   right: { az: -22, el: 26, dist: 32, tx: 0, ty: 1.6, tz: 0, shift: 430 },
   left: { az: 20, el: 26, dist: 32, tx: 0, ty: 1.6, tz: 0, shift: -430 },
   moat: { az: -12, el: 36, dist: 28, tx: 0, ty: 0.4, tz: 0.6, shift: 430 },
-  forces: { az: 0, el: 52, dist: 58, tx: 0, ty: 0, tz: -1.2, shift: 470 },
+  forces: { az: 0, el: 52, dist: 64, tx: 0, ty: 0, tz: -3.2, shift: 420 },
   forcesL: { az: 0, el: 50, dist: 50, tx: 0, ty: 0, tz: 0, shift: -440 },
   sim: { az: -10, el: 40, dist: 36, tx: 0, ty: 0.2, tz: 0.6, shift: 470 },
   coverIn: { az: -40, el: 12, dist: 15, tx: 0.6, ty: 3.2, tz: 0, shift: 0 },

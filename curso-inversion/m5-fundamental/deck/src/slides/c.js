@@ -60,7 +60,7 @@ function radarSVG() {
   const R = 150, ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / 5, pt = (i, k) => [(Math.cos(ang(i)) * R * k).toFixed(1), (Math.sin(ang(i)) * R * k).toFixed(1)];
   const ring = (k) => `<polygon class="rg" points="${[0, 1, 2, 3, 4].map((i) => pt(i, k).join(',')).join(' ')}"/>`;
   const lab = ['Independencia', 'Propiedad', 'Compensación', 'Transparencia', 'Derechos'];
-  return `<svg class="radar" viewBox="-250 -205 500 400" width="440" height="352">${[0.25, 0.5, 0.75, 1].map(ring).join('')}${[0, 1, 2, 3, 4].map((i) => `<line class="ra" x1="0" y1="0" x2="${pt(i, 1)[0]}" y2="${pt(i, 1)[1]}"/><text class="rl" x="${pt(i, 1.2)[0]}" y="${+pt(i, 1.2)[1] + 7}">${lab[i]}</text>`).join('')}<polygon class="rp" points="0,0 0,0 0,0 0,0 0,0"/></svg>`;
+  return `<svg class="radar" viewBox="-275 -205 550 400" width="484" height="352">${[0.25, 0.5, 0.75, 1].map(ring).join('')}${[0, 1, 2, 3, 4].map((i) => `<line class="ra" x1="0" y1="0" x2="${pt(i, 1)[0]}" y2="${pt(i, 1)[1]}"/><text class="rl" x="${(+pt(i, i === 1 || i === 4 ? 1.07 : 1.2)[0] + (i === 1 ? 6 : i === 4 ? -6 : 0)).toFixed(1)}" y="${+pt(i, i === 1 || i === 4 ? 1.07 : 1.2)[1] + 7}" style="text-anchor:${i === 1 ? 'start' : i === 4 ? 'end' : 'middle'}">${lab[i]}</text>`).join('')}<polygon class="rp" points="0,0 0,0 0,0 0,0 0,0"/></svg>`;
 }
 const o10 = {
   build(ctx, t, S) {
@@ -181,12 +181,14 @@ const s22 = {
     t = ctx.stop(t + 2.8);
     ctx.hide(q('.pw'), t, 0.4);
     showCard(ctx, q('.disc'), t + 0.4);
-    setS(ctx, 'river', t + 0.3, { l_today: 1 }, 0.5);
+    cam(ctx, 'river', t + 0.2, { ...RV_CAM.right, dist: 51, shift: 660 }, 1.8, 'inout');
+    setS(ctx, 'river', t + 0.9, { l_today: 1 }, 0.5);
     setS(ctx, 'river', t + 0.8, { disc: 1 }, 3.2, 'inout');
     ctx.sfx(t + 0.8, 'whoosh');
     ctx.valu.act(t + 1.4, 'think', 1.6);
     t = ctx.stop(t + 4.2);
     cam(ctx, 'river', t, { ...RV_CAM.wide, shift: 520 }, 1.8, 'inout');
+    setS(ctx, 'river', t, { l_today: 0 }, 0.4);
     setS(ctx, 'river', t + 0.4, { tv: 1, l_tv: 1 }, 1.6, 'out');
     showCard(ctx, q('.tvc'), t + 0.8);
     ctx.sfx(t + 0.5, 'thump');
@@ -309,9 +311,9 @@ const s25 = {
     ctx.show(q('.dcft .dr.h'), t + 0.3, { y: 0 });
     ys.forEach((r, k) => { ctx.show(r, t + 0.6 + k * 0.32, { x: -20, y: 0, d: 0.45 }); cnt([...r.querySelectorAll('.nv')], t + 0.7 + k * 0.32); });
     setS(ctx, 'river', t + 0.5, { show: 1, l_y: 1 }, 1.8, 'inout');
-    setS(ctx, 'river', t + 2.4, { disc: 1, l_today: 1 }, 2.4, 'inout');
+    setS(ctx, 'river', t + 2.4, { disc: 1 }, 2.4, 'inout');
     const su = q('.dcft .dr.sum'); ctx.show(su, t + 2.6, { x: -20, y: 0 }); cnt([su.querySelector('.nv')], t + 2.7);
-    t = ctx.stop(t + 4.4);
+    t = ctx.stop(t + 5.0);
     const tv = q('.dcft .dr.tv');
     ctx.show(tv, t + 0.1, { x: -20, y: 0 }); cnt([...tv.querySelectorAll('.nv')], t + 0.2);
     ctx.show(q('.dcft .tvf'), t + 0.6, { y: 8 });
@@ -372,17 +374,16 @@ const s27 = {
         <p>De unos <b>642,000</b> a unos <b>1,520,000</b>: pequeños cambios, grandes diferencias.</p></div>`;
     const sc = [['Pesimista', 'La rivalidad erosiona los márgenes', 2, PES.total, 'dn'], ['Base', 'El supuesto del documento', 6, BASE.total, 'mid'], ['Optimista', 'La marca permite abrir sucursales', 10, OPT.total, 'up']];
     const html = tbl + `<div class="scen">${sc.map(([n, d, g, v, c]) => `<div class="sn glass ${c}"><small>${n}</small><b class="t-display">${g} %</b><em>${d}</em><strong class="snv" data-v="${Math.round(v)}">—</strong></div>`).join('')}</div>` +
-      `<div class="why glass sdoc" style="left:96px;top:600px;max-width:1300px"><b>Ojo con el documento:</b> anota cerca de 650,000 y de 1,180,000. Con sus mismos supuestos (WACC 10 %, g 3 %, cinco años) salen 754,169 y 1,054,714; aquí usamos las calculadas.</div>` +
-      `<div class="card glass rng" style="left:96px;top:760px;width:1300px"><div class="rb"><i style="left:${((PES.total - 600000) / 600000) * 100}%;width:${((OPT.total - PES.total) / 600000) * 100}%"></i><span class="m" style="left:${((BASE.total - 600000) / 600000) * 100}%"></span></div><div class="rt"><span>600 mil</span><b>Un rango, no un número: de 754,169 a 1,054,714</b><span>1.2 M</span></div><p>Comprar sólo cuando <b>incluso el escenario pesimista</b> deje un margen razonable.</p></div>`;
+      `<div class="why glass sdoc" style="left:96px;top:650px;max-width:1300px"><b>Ojo con el documento:</b> anota cerca de 650,000 y de 1,180,000. Con sus mismos supuestos (WACC 10 %, g 3 %, cinco años) salen 754,169 y 1,054,714; aquí usamos las calculadas.</div>` +
+      `<div class="card glass rng" style="left:96px;top:800px;width:1300px"><div class="rb"><i style="left:${((PES.total - 600000) / 600000) * 100}%;width:${((OPT.total - PES.total) / 600000) * 100}%"></i><span class="m" style="left:${((BASE.total - 600000) / 600000) * 100}%"></span></div><div class="rt"><span>600 mil</span><b>Un rango, no un número: de 754,169 a 1,054,714</b><span>1.2 M</span></div><p>Comprar sólo cuando <b>incluso el escenario pesimista</b> deje un margen razonable.</p></div>`;
     const { el, tt, q, qa } = open(ctx, t, { id: 's27', title: 'Sensibilidad y escenarios', kick: 'Valuación por DCF · gráfico 7', pal: 'ice', sets: [], html, look: 'analyst' });
     const tb = q('.sens');
     ctx.show(tb, t + 0.9, { y: 26 });
     ctx.show(qa('.sens td'), t + 1.2, { s: 0.6, y: 0, st: 0.04, d: 0.4 });
     ctx.valu.act(t + 2.0, 'think', 1.4);
     t = ctx.stop(Math.max(tt, t + 2.8));
-    ctx.hide(tb, t, 0.4);
     const sn = qa('.sn');
-    ctx.show(sn, t + 0.4, { y: 30, st: 0.25, s: 0.95 });
+    ctx.show(sn, t + 0.2, { y: 30, st: 0.25, s: 0.95 });
     t = ctx.stop(t + 2.0);
     sn.forEach((c, i) => { const v = c.querySelector('.snv'); ctx.count(v, t + 0.2 + i * 0.3, 0, +v.dataset.v, 1.0, 0, '$'); });
     ctx.show(q('.sdoc'), t + 1.2, { y: 20 });

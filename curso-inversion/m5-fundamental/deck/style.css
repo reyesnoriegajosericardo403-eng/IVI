@@ -2210,3 +2210,9 @@ body.nocursor, body.nocursor * { cursor: none !important; }
 .enron .eq { padding: 20px 22px; min-height: 190px; }
 .enron .eq b { font-size: 25px; } .enron .eq small, .enron .eq span { font-size: 20px; line-height: 1.35; }
 .flags4 .fl b { font-size: 26px; } .flags4 .fl small { font-size: 20px; }
+/* referencias de la Parte 2: la regla .card.cc (680px) ganaba por especificidad */
+.card.glass.cc.p2refs { width: 1640px; max-height: 740px; padding: 26px 34px; }
+.card.cc.refs.p2refs ol { columns: 3; column-gap: 34px; }
+.card.cc.refs.p2refs li { font-size: 15.5px; line-height: 1.3; margin-bottom: 7px; padding-left: 36px; }
+/* halo blanco: el trazo del CAPE puede cruzar las etiquetas sin restarles legibilidad */
+.capech .avgt, .capech .lc .dot text { paint-order: stroke fill; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }

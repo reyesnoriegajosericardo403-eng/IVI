@@ -92,7 +92,7 @@ const o05 = {
       release: () => { const c = ctx.sets.castle; if (c && c.drive) c.drive.on = 0; },
     };
     return simSlide(ctx, t, S, sim, { pal: 'dusk', sets: ['castle'], camFrom: castleZero({ ...CS_CAM.forces, shift: 470, fon: 1, src1: 1, src2: 1 }), cls: 'porsc',
-      intro: (ctx, el) => { setS(ctx, 'castle', t, castleZero({ fon: 1, src1: 1, src2: 1, l_f0: 1, l_f1: 1, l_f2: 1, l_f3: 1, l_f4: 1 }), 0.4); cam(ctx, 'castle', t + 0.3, { ...CS_CAM.forces, dist: 60, shift: 480 }, 2.0); ctx.show(el.querySelector('.porter'), t + 1.0, { y: 30 }); },
+      intro: (ctx, el) => { setS(ctx, 'castle', t, castleZero({ fon: 1, src1: 1, src2: 1 }), 0.4); cam(ctx, 'castle', t + 0.3, { ...CS_CAM.forces, dist: 56, shift: 520 }, 2.0); ctx.show(el.querySelector('.porter'), t + 1.0, { y: 30 }); },
       beat: (ctx, el, tb, i) => { ctx.valu.act(tb + 0.3, i === 1 ? 'shake' : i === 2 ? 'cheer' : 'think', 1.1); } });
   },
 };
@@ -145,7 +145,7 @@ const s13 = {
     const html = ccard({ cls: 'bal', ic: 'scale', h: 'Balance General · Año 2', kv: [['Activo total', '$988,500'], ['Pasivo total', '$365,000'], ['Capital contable', '$623,500']], chips: ['Activo = pasivo + capital'], style: 'left:96px;top:250px;width:640px' }) +
       tableHTML([['Ventas', E.sales, null, 'top'], ['Costo de ventas', -E.cogs, null, 'neg'], ['Utilidad bruta', E.sales - E.cogs, null, 'sub'], ['Gastos de operación', -E.opex, null, 'neg'], ['Utilidad de operación', E.ebit, null, 'sub'], ['Gastos financieros', -E.int, null, 'neg'], ['Impuestos (30 %)', -(E.ebit - E.int) * E.tax, null, 'neg'], ['Utilidad neta', E.ni, null, 'total']], { cols: ['Año 2'], h0: 'Estado de Resultados', style: 'left:96px;top:250px;width:700px' });
     const { el, tt, q } = open(ctx, t, { id: 's13', title: 'La Espiga en números', kick: 'La calidad en números · cifras del Módulo 4', pal: 'photo', sets: ['scale'], html, camFrom: { ...SC_CAM.front, dist: 34, shift: 520, ...scaleFull() }, look: 'analyst' });
-    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 32, shift: 540 }, 2.0, 'inout');
+    cam(ctx, 'scale', t + 0.3, { ...SC_CAM.front, dist: 37, shift: 480 }, 2.0, 'inout');
     setS(ctx, 'scale', t + 0.8, { l_A: 1, l_P: 1 }, 0.6);
     showCard(ctx, q('.bal'), t + 0.9);
     ctx.valu.act(t + 1.8, 'point', 1.2);
@@ -155,7 +155,7 @@ const s13 = {
     ctx.show(tb, t + 0.4, { y: 20 });
     showRows(ctx, tb, [0, 1, 2, 3, 4, 5, 6, 7], t + 0.6, { st: 0.3 });
     ctx.valu.act(t + 2.4, 'nod', 1.0);
-    return ctx.stop(t + 3.8);
+    return ctx.stop(t + 4.6);
   },
 };
 
@@ -211,7 +211,7 @@ const s16 = {
       ratioHTML({ k: 'Rotación de inventarios', ic: 'swap', num: ['Costo de ventas', 690000], den: ['Inventario promedio', 130000], res: 5.3, dec: 1, min: 0, max: 8, zones: [[0, 3, AMBER, 'Lenta'], [3, 8, GREEN, 'Sana']], ticks: [[3, '3'], [5.3, '5.3']], note: '365 ÷ 5.3 ≈ <b>69 días</b>: renueva su harina y su pan unas cinco veces al año. Razonable para perecederos.', style: 'left:96px;top:676px;width:740px' });
     const { el, tt, q } = open(ctx, t, { id: 's16', title: 'Eficiencia', kick: 'La calidad en números · rotación', pal: 'bakery', sets: ['bakery'], html, camFrom: { ...BK_CAM.counter, shift: 560, ...bakeryZero({ bake: 1 }) }, look: 'analyst' });
     setS(ctx, 'bakery', t, bakeryZero({ bake: 1, cust: 1 }), 0.5);
-    cam(ctx, 'bakery', t + 0.3, { ...BK_CAM.counter, az: 4, dist: 18, ty: 2.6, shift: 600 }, 2.0, 'inout');
+    cam(ctx, 'bakery', t + 0.3, { ...BK_CAM.counter, az: 4, dist: 17, ty: 1.7, shift: 600 }, 2.0, 'inout');
     setS(ctx, 'bakery', t + 1.0, { l_inv: 1 }, 0.6);
     showCard(ctx, q('.edef'), t + 0.9);
     ctx.valu.act(t + 1.8, 'point', 1.2);

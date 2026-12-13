@@ -204,7 +204,7 @@ const s06 = {
     drawIn(ctx, ch.querySelector('svg'), t + 0.8, { d: 2.2, st: 0.5 });
     ctx.show([...ch.querySelectorAll('.dot')], t + 2.8, { y: 10, st: 0.4, s: 0.6 });
     ctx.valu.act(t + 1.4, 'think', 1.6);
-    t = ctx.stop(t + 3.8);
+    t = ctx.stop(t + 4.4);
     const ms = q('.msf');
     ctx.show(ms, t + 0.1, { y: 26 });
     ctx.count(q('.msv'), t + 0.8, 0, 20, 1.0, 0, '', ' %');
@@ -269,7 +269,7 @@ const s08 = {
     setS(ctx, 'bakery', t + 5.0, { van: 1 }, 2.4, 'none');
     ctx.sfx(t + 0.8, 'pop'); ctx.sfx(t + 2.8, 'clink'); ctx.sfx(t + 4.8, 'pop');
     ctx.valu.act(t + 3.0, 'nod', 1.0);
-    t = ctx.stop(t + 6.0);
+    t = ctx.stop(t + 7.5);
     setS(ctx, 'bakery', t, { r2: 0, l_rd: 0 }, 0.4);
     cam(ctx, 'bakery', t, { ...BK_CAM.wide, dist: 46, shift: 760 }, 1.6, 'inout');
     const fall = q('.fall');
@@ -344,15 +344,15 @@ const s10 = {
       ccard({ cls: 'mesp', ic: 'bread', h: '¿Y La Espiga?', items: ['<b>Costos de transición moderados</b>: la lealtad de sus clientes', '<b>Activos intangibles</b>: su marca local y sus recetas'], chips: ['Un foso angosto, pero foso'], style: 'left:96px;top:260px;width:680px' });
     const { el, tt, q, qa } = open(ctx, t, { id: 's10', title: 'El foso: ventajas competitivas', kick: 'Entender el negocio · moat', pal: 'mint', sets: ['castle'], html, camFrom: castleZero({ ...CS_CAM.coverIn, moat: 0.6 }), look: 'analyst' });
     setS(ctx, 'castle', t, castleZero({ moat: 0.6 }), 0.4);
-    cam(ctx, 'castle', t + 0.3, CS_CAM.right, 2.8, 'inout');
+    cam(ctx, 'castle', t + 0.3, { ...CS_CAM.right, dist: 36, ty: 2.8, shift: 400 }, 2.8, 'inout');
     setS(ctx, 'castle', t + 1.6, { l_castle: 1, l_moat: 1 }, 0.6);
     setS(ctx, 'castle', t + 1.8, { atk: 0.55 }, 2.4, 'inout');
     showCard(ctx, q('.mdef'), t + 1.0);
     ctx.valu.act(t + 2.2, 'point', 1.2);
-    t = ctx.stop(Math.max(tt, t + 3.0));
+    t = ctx.stop(Math.max(tt, t + 4.3));
     ctx.hide(q('.mdef'), t, 0.4);
     setS(ctx, 'castle', t, { l_castle: 0, l_moat: 0 }, 0.4);
-    cam(ctx, 'castle', t + 0.2, { ...CS_CAM.right, el: 32, dist: 37, shift: CS_CAM.right.shift + 170 }, 1.6, 'inout');
+    cam(ctx, 'castle', t + 0.2, { ...CS_CAM.right, el: 32, dist: 53, ty: 2.4, shift: 460 }, 1.6, 'inout');
     const sc = q('.srcs'), rows = qa('.sr');
     ctx.show(sc, t + 0.3, { x: -30, y: 0 });
     rows.forEach((r, i) => { ctx.show(r, t + 0.6 + i * 0.35, { x: -20, y: 0, d: 0.5 }); setS(ctx, 'castle', t + 0.6 + i * 0.35, { ['src' + i]: 1, ['l_m' + i]: 1 }, 0.6); ctx.sfx(t + 0.6 + i * 0.35, 'tick'); });
