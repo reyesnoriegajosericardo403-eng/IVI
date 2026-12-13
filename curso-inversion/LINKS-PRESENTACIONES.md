@@ -10,7 +10,8 @@ compartas desde la página).
 | 2 | Plataforma y conceptos clave · «Inversión en bolsa, segunda clase» | https://claude.ai/artifact/UQvVHzWk6Zjk6urrrf8EG1 | `curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html` (y el zip `InValue-M2-Entrega.zip`) | 2026-12-12 · v5 (botón «Índice» arriba a la derecha para saltar a cualquier escena · antes v4: VALU definitivo) |
 | 3 | Instrumentos de inversión · «Inversión en bolsa, tercera clase» | https://claude.ai/artifact/6KN4GXBD1NEfB7gChxpgkW | `curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html` (y el zip `InValue-M3-Entrega.zip`) | 2026-12-12 · v5 (botón «Índice» arriba a la derecha para saltar a cualquier escena · antes v4: VALU definitivo) |
 | 4 | Finanzas para inversores · «Inversión en bolsa, cuarta clase» | https://claude.ai/artifact/Kv1g2sPN4wVt6VKJ9AdkAP | `curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html` (y el zip `InValue-M4-Entrega.zip`) | 2026-12-12 · v4 (botón «Índice» arriba a la derecha para saltar a cualquier escena · antes v3: VALU definitivo) |
-| 5 · Parte 1 | Análisis macroeconómico · «Inversión en bolsa, quinta clase (1 de 3)» | https://claude.ai/artifact/4pdYhb6SYCzTu8EPdHYSw4 | `curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html` (y el zip `InValue-M5-1-Entrega.zip`) | 2026-12-12 · v1 (ciudad 3D de la economía, simulador en cada «cómo impacta», dinámica «Efecto dominó», selector de temas e Índice) |
+| 5 · Parte 1 | Análisis macroeconómico · «Inversión en bolsa, quinta clase (1 de 3)» | https://claude.ai/artifact/4pdYhb6SYCzTu8EPdHYSw4 | `curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html` (y el zip `InValue-M5-1-Entrega.zip`) | 2026-12-13 · v2 (números de escena del Índice legibles · antes v1: ciudad 3D de la economía, simulador en cada «cómo impacta», dinámica «Efecto dominó», selector de temas e Índice) |
+| 5 · Parte 2 | Análisis fundamental · «Inversión en bolsa, quinta clase (2 de 3)» | https://claude.ai/artifact/GdHwVRQSYT42jzqZXwVEMz | `curso-inversion/m5-fundamental/documentos/InValue-M5-2-Analisis-fundamental.html` (y el zip `InValue-M5-2-Entrega.zip`) | 2026-12-13 · v1 («La Espiga bajo la lupa»: un escenario 3D por capítulo, 11 simuladores, selector de temas e Índice; dinámica pendiente) |
 
 ## Datos técnicos (para Claude)
 
@@ -19,3 +20,4 @@ compartas desde la página).
 - Módulo 3 · slug del artefacto `2b0e0ebe-29bd-4d04-a179-f9050c7d5f5f` · rama `claude/stock-investment-presentation-zlawwe`.
 - Módulo 4 · slug del artefacto `992b5496-86f0-4df8-ac6d-435199ac389c` · rama `claude/stock-investment-presentation-zlawwe`.
 - Módulo 5 · Parte 1 · slug del artefacto `1ef1e551-de76-412a-bafc-37e14b407c1b` · rama `claude/stock-investment-presentation-zlawwe`.
+- Módulo 5 · Parte 2 · slug del artefacto `7e8a4b81-a7d4-4d12-ae44-3022fbd84f15` · rama `claude/stock-investment-presentation-zlawwe`.

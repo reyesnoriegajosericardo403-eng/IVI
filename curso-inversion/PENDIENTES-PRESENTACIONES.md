@@ -296,4 +296,65 @@ tiene tres presentaciones (macro → fundamental → técnico).
 - [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
   clics), dominó (ruleta, 5 min, escribir en fichas, +$15) y Q si va lenta. · archivos:
   curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html · (agregado 2026-12-12)
-- [ ] **Partes 2 y 3 del Módulo 5** — análisis fundamental y análisis técnico (pendiente su documento). · (agregado 2026-12-12)
+- [ ] **Partes 2 y 3 del Módulo 5** — la Parte 2 (análisis fundamental) ya está publicada (2026-12-13, ver su apartado
+  abajo); falta la Parte 3, análisis técnico (pendiente su documento). · (agregado 2026-12-12)
+- [x] **Índice: números de escena legibles** — en los capítulos azul marino (Apertura y Cierre) los números de escena
+  del Índice casi no se veían; se aclararon en curso-inversion/shared/navegador.js. Parte 1 reconstruida y republicada.
+  · (agregado y resuelto 2026-12-13)
+
+---
+
+## Módulo 5 · Parte 2 · Análisis fundamental
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m5-fundamental/deck/` · hilo:
+«La Espiga bajo la lupa» (la panadería del Módulo 4) · 172 paradas con todo encendido (110 con los temas por defecto).
+
+### Diseño
+
+- [x] **Un escenario 3D por capítulo, alternando día y noche** — tienda de La Espiga, castillo con foso (fuentes de
+  ventaja y cinco fuerzas), báscula de los estados financieros, mesa de consejo, río del tiempo del DCF, ciudad de
+  múltiplos (torres a la altura de su P/E) y mostrador de la decisión. · archivos:
+  curso-inversion/m5-fundamental/deck/src/world/*.js · (agregado y resuelto 2026-12-13)
+- [x] **11 simuladores «cómo impacta»** — margen de seguridad, cascada de La Espiga, foso y ROIC, tablero de la
+  industria, tablero de salud, DuPont, tarjeta de gobierno, CAPM y WACC, DCF en vivo, comparables y «¿compro, mantengo
+  o vendo?». · archivos: curso-inversion/m5-fundamental/deck/src/slides/a.js–d.js · (agregado y resuelto 2026-12-13)
+- [x] **QA visual de las 172 paradas** — cámaras, etiquetas 3D, solapes con el cuadrito de participaciones, animaciones
+  que se quedaban a medias en una parada (herramienta tools/straddle.mjs) y prueba de cada simulador
+  (tools/simtest.mjs). · (agregado y resuelto 2026-12-13)
+- [ ] **Revisar la primera versión y pedir correcciones** — recorrerla completa y anotar aquí lo que haya que
+  corregir. · dónde: toda la presentación · archivos: curso-inversion/m5-fundamental/deck/src/slides/*.js,
+  curso-inversion/m5-fundamental/deck/style.css · (agregado 2026-12-13)
+
+### Contenido
+
+- [ ] **Escenarios del documento** — con sus propios supuestos el pesimista da 754,169 y el optimista 1,054,714 (el
+  documento dice ≈ 650,000 y ≈ 1,180,000). La presentación usa los calculados y lo explica. Corregir el documento o
+  confirmar. · dónde: «Sensibilidad y escenarios» · archivos: curso-inversion/m5-fundamental/deck/src/content.js
+  (`REVIEW`) · (agregado 2026-12-13)
+- [ ] **Redondeos del DCF** — valor base exacto 893,817 (el documento 893,900) y precio por acción 89.38 (el documento
+  89.39); los márgenes no cambian. · archivos: curso-inversion/m5-fundamental/deck/src/content.js · (agregado 2026-12-13)
+- [ ] **DCF a la empresa tratado como valor de las acciones** — en rigor valor de las acciones ≈ 797,300 (893,817 −
+  deuda neta 96,500). Se respetó el ejemplo del documento y se aclara en «¿Cómo interpretarlo y usarlo?». · (agregado 2026-12-13)
+- [ ] **Otras notas del documento** — cita al «Módulo 6» como ya estudiado (la presentación dice «lo verás en el
+  Módulo 6»); falta la revisión de la OCDE de 2015 (agregada); el gráfico 5 pinta en ámbar deuda a capital 0.59 y ROE
+  23 % aunque el texto dice que están sanos; la frase «el precio es lo que pagas…» Buffett la atribuye a Graham; Porter
+  da ≈ 6.4× (el documento «casi seis»); el máximo del CAPE fue diciembre de 1999 ≈ 44. · archivos:
+  curso-inversion/m5-fundamental/deck/src/content.js (`REVIEW`) · (agregado 2026-12-13)
+- [ ] **Insumos ilustrativos** — CAPM (Rf 8 %, β 0.65, prima 5 %), múltiplos de «panaderías comparables» y semáforos
+  del tablero de salud son orientativos; ajustarlos si se quieren otros. · (agregado 2026-12-13)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Dinámica de la clase** — el autor la definirá; el cuadrito de participaciones (R ruleta, M marcador,
+  T temporizador; $15 por participación) ya está listo para integrarla. · archivos:
+  curso-inversion/m5-fundamental/deck/src/content.js, curso-inversion/m5-fundamental/deck/src/slides/ · (agregado 2026-12-13)
+- [ ] **Reconstruir y republicar M1–M4 para el Índice legible** — el arreglo de los números de escena del Índice
+  (curso-inversion/shared/navegador.js) sólo llega a M1–M4 cuando se reconstruyen y republican. · archivos:
+  curso-inversion/m1..m4/deck/ · (agregado 2026-12-13)
+- [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
+  clics) y Q si va lenta. · archivos:
+  curso-inversion/m5-fundamental/documentos/InValue-M5-2-Analisis-fundamental.html · (agregado 2026-12-13)

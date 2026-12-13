@@ -1,0 +1,92 @@
+InValue · Módulo 5 · Parte 2 · Análisis fundamental
+===================================================
+
+QUÉ HAY AQUÍ
+- InValue-M5-2-Analisis-fundamental.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M5-2-Guion-y-estudio.pdf       → Guion del presentador (qué decir en cada clic), temas complementarios,
+                                           tabla de correspondencia con el documento del módulo, glosario,
+                                           preguntas de repaso, datos para revisar antes de la clase y referencias.
+- guion.md                               → El mismo guion en texto (para editarlo o copiarlo).
+
+El Módulo 5 tiene tres presentaciones: 1) análisis macroeconómico, 2) análisis fundamental (esta) y 3) análisis técnico.
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en el HTML. Recomendado: Chrome, Edge o Safari actualizados.
+  Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada: 110 con los temas de inicio, 172 con todo)
+  Flecha ← · clic derecho ........... retroceder
+  Botón «Índice» (arriba a la der.) . capítulos, escenas y temas: salta a la escena que quieras (también tecla G o I)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
+  N · P ............................. notas en pantalla · ventana del presentador
+  F · S ............................. pantalla completa · sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  Q ................................. calidad ligera (si la computadora va lenta)
+  R · M · T ......................... ruleta · marcador · temporizador (cuadrito «Participaciones», $15 cada una)
+  Fin ............................... última escena encendida
+  ? ................................. ayuda
+
+ESCOGER LOS TEMAS (AL INICIO)
+En la escena «Hoy vemos…» hay botones con los temas complementarios. Vienen APAGADOS: la presentación los salta
+sola. Prende los que sí te va a dar tiempo de ver. Los temas son: Business Model Canvas · Dónde investigar un negocio ·
+★ Las cinco fuerzas de Porter · Métricas por sector · ★ Gobierno corporativo · CAPM y WACC · Valuaciones publicadas ·
+★ Valuación por múltiplos.
+¿Sobró tiempo? Abre el Índice y toca cualquier escena: si estaba apagada, se enciende y te lleva ahí. «Ir al inicio»
+te regresa a la portada. Las escenas apagadas se ven atenuadas y con la leyenda «Apagado · clic para encenderlo».
+La elección se guarda en el navegador.
+
+Duración estimada de la narración: unos 31 minutos con los temas de inicio y unos 48 con todos (sin contar
+participaciones ni la dinámica).
+
+EL HILO: «LA ESPIGA BAJO LA LUPA»
+Toda la clase analiza La Espiga, la panadería artesanal del Módulo 4, con sus mismas cifras del Año 2. Cada capítulo
+tiene su propio escenario 3D y se alternan capítulos de día y de noche.
+
+  Apertura ...................... del clima (Parte 1) a la empresa; «¿cuánto vale y cuánto cuesta?».
+  1. Entender el negocio ........ precio contra valor (Graham y Buffett), Mr. Market y el margen de seguridad
+                                  (simulador), cómo gana dinero La Espiga y la cascada en vivo (simulador), el foso
+                                  económico con sus cinco fuentes y «el foso y el ROIC» (simulador). Complementarios:
+                                  Business Model Canvas y dónde investigar un negocio.
+  2. ★ Cinco fuerzas de Porter .. el castillo bajo ataque, las cinco fuerzas, tablero de la industria (simulador) y
+                                  La Espiga frente a las cinco fuerzas.
+  3. La calidad en números ...... estados financieros, liquidez, endeudamiento, eficiencia, ROE y ROIC, tablero de
+                                  salud (simulador), DuPont y «tres caminos al mismo ROE» (simulador).
+                                  Complementario: métricas por sector.
+  4. ★ Gobierno corporativo ..... qué es, principios de la OCDE, los cinco pilares, tarjeta de gobierno (simulador),
+                                  señales de alerta y el caso Enron, y «el inversionista también vota».
+  5. Valuación por DCF .......... un peso de mañana vale menos, el DCF en seis pasos, La Espiga paso a paso, el DCF
+                                  en vivo (simulador), sensibilidad y escenarios, y cómo interpretarlo.
+                                  Complementarios: CAPM y WACC (simulador) y valuaciones publicadas.
+  6. ★ Valuación por múltiplos .. la ciudad con torres a la altura de su P/E, P/E · P/B · EV/EBITDA, comparables
+                                  (simulador), PEG y CAPE, y DCF contra múltiplos por sector.
+  7. La decisión ................ las seis preguntas de la tesis, el expediente lleno y «¿compro, mantengo o vendo?»
+                                  (simulador final).
+  Cierre ........................ la caja de herramientas, las fórmulas de hoy, lo que sigue, fuentes y FIN.
+
+SIMULADORES («CÓMO IMPACTA»)
+Son 11. En cada uno mueves las palancas (deslizadores, interruptores o botones de escenario) y ves el resultado en
+vivo. Cada clic de la presentación mueve las palancas por ti (como película); entre clic y clic puedes moverlas tú.
+«Restablecer» regresa al escenario de la escena. Mover un deslizador no avanza la presentación.
+
+DINÁMICA
+Pendiente: en cuanto la definas, se integra. El cuadrito «Participaciones» (R ruleta · M marcador · T temporizador,
+$15 por participación) ya está listo y se puede arrastrar a cualquier lado.
+
+VALU
+Viene de analista: corbata y lupa. Clic en VALU: dato curioso, pista o reto sobre la escena (no avanza).
+
+ANTES DE LA CLASE
+Revisa «Datos para revisar antes de la clase» al final del PDF. Los modelos de los simuladores son ilustrativos y
+las empresas son ficticias. Correcciones al documento del módulo que conviene conocer:
+- Escenarios del DCF: con los supuestos del propio documento salen 754,169 (pesimista) y 1,054,714 (optimista), no
+  ≈ 650,000 y ≈ 1,180,000. La presentación usa los calculados y lo dice en clase.
+- Valor DCF base: exacto da 893,817 (el documento redondea a 893,900); precio por acción 89.38 (el documento: 89.39).
+- El DCF con WACC da el valor de toda la empresa; el de las acciones sería ≈ 797,300 (893,817 − deuda neta 96,500).
+  La presentación respeta el ejemplo del documento y lo aclara.
+- «El precio es lo que pagas; el valor es lo que obtienes»: Buffett la atribuye a Benjamin Graham.
+- OCDE: además de 1999, 2004 y 2023 hubo una revisión en 2015 (primera como Principios G20/OCDE).
+- El documento cita el Módulo 6 como ya visto (SPIVA, Sharpe, beta); la presentación dice «lo verás en el Módulo 6».
