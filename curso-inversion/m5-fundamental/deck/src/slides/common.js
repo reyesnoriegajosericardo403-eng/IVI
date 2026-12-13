@@ -57,7 +57,10 @@ export function valuAt(set, p, height, camOver) {
 
 // ---- títulos ----
 export function titleHTML(title, o = {}) {
-  return `<div class="title-bar ${o.cls || ''}" style="${o.style || ''}">${o.kick ? `<div class="kick">${o.kick}</div>` : ''}<h2 class="${o.size || 'h2'} ${o.font || 't-display'}">${ml(Array.isArray(title) ? title : [title])}</h2><div class="rule"></div></div>`;
+  // títulos largos: se encogen para no chocar con el cuadro de participaciones (arriba a la derecha)
+  const len = (Array.isArray(title) ? title.join(' ') : String(title)).replace(/<[^>]+>/g, '').length;
+  const fs = !o.size && len > 27 ? ` style="font-size:${Math.max(52, Math.round((72 * 27.5) / len))}px"` : '';
+  return `<div class="title-bar ${o.cls || ''}" style="${o.style || ''}">${o.kick ? `<div class="kick">${o.kick}</div>` : ''}<h2 class="${o.size || 'h2'} ${o.font || 't-display'}"${fs}>${ml(Array.isArray(title) ? title : [title])}</h2><div class="rule"></div></div>`;
 }
 export function showTitle(ctx, el, t) {
   const tb = el.querySelector('.title-bar');

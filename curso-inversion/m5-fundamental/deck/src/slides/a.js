@@ -174,7 +174,7 @@ function mrMarketChart() {
   let hi = pts[0], lo = pts[0];
   pts.forEach((p) => { if (p[0] < 12 && p[1] > hi[1]) hi = p; if (p[0] > 3 && p[0] < 12 && p[1] < lo[1]) lo = p; });
   return lineChart({ w: 1240, h: 430, x0: 0, x1: 24, y0: 500, y1: 1300, cls: 'onlight', pad: { l: 110, r: 210 },
-    series: [{ pts: [[0, v], [24, v]], col: '#2E9E7A', w: 6, label: 'Valor', ly: v }, { pts, col: '#E8632F', w: 5, label: 'Precio', lx: 24, ly: pts[pts.length - 1][1] + 40 }],
+    series: [{ pts: [[0, v], [24, v]], col: '#2E9E7A', w: 6, label: 'Valor', ly: v + 70 }, { pts, col: '#E8632F', w: 5, label: 'Precio', lx: 24, ly: pts[pts.length - 1][1] - 80 }],
     xt: [[0, 'Hoy'], [6, '6 meses'], [12, '1 año'], [18, '18 meses'], [24, '2 años']], yt: [[600, '600 mil'], [900, '900 mil'], [1200, '1.2 M']],
     dots: [{ x: hi[0], y: hi[1], col: '#E8632F', label: 'Eufórico: pide de más', dy: -20 }, { x: lo[0], y: lo[1], col: '#1A84C4', label: 'Deprimido: remata', dy: 40 }] });
 }
@@ -352,7 +352,7 @@ const s10 = {
     t = ctx.stop(Math.max(tt, t + 3.0));
     ctx.hide(q('.mdef'), t, 0.4);
     setS(ctx, 'castle', t, { l_castle: 0, l_moat: 0 }, 0.4);
-    cam(ctx, 'castle', t + 0.2, { ...CS_CAM.right, el: 32, dist: 34 }, 1.6, 'inout');
+    cam(ctx, 'castle', t + 0.2, { ...CS_CAM.right, el: 32, dist: 37, shift: CS_CAM.right.shift + 170 }, 1.6, 'inout');
     const sc = q('.srcs'), rows = qa('.sr');
     ctx.show(sc, t + 0.3, { x: -30, y: 0 });
     rows.forEach((r, i) => { ctx.show(r, t + 0.6 + i * 0.35, { x: -20, y: 0, d: 0.5 }); setS(ctx, 'castle', t + 0.6 + i * 0.35, { ['src' + i]: 1, ['l_m' + i]: 1 }, 0.6); ctx.sfx(t + 0.6 + i * 0.35, 'tick'); });
@@ -362,7 +362,7 @@ const s10 = {
     ctx.valu.act(t + 0.6, 'nod', 1.0);
     t = ctx.stop(t + 2.2);
     ctx.hide(sc, t, 0.4);
-    setS(ctx, 'castle', t + 0.2, { src0: 0, src3: 0, src4: 0, l_m0: 0, l_m3: 0, l_m4: 0, moat: 0.35, l_castle: 1 }, 1.2, 'inout');
+    setS(ctx, 'castle', t + 0.2, { src0: 0, src3: 0, src4: 0, l_m0: 0, l_m3: 0, l_m4: 0, moat: 0.35, l_castle: 0 }, 1.2, 'inout');
     showCard(ctx, q('.mesp'), t + 0.6);
     ctx.valu.act(t + 1.2, 'cheer', 1.1);
     return ctx.stop(t + 2.4);

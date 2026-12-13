@@ -186,7 +186,7 @@ export const SLIDES = [
     id: 's13', ch: 3, src: ['Parte 2', 'cifras del Año 2'], title: 'La Espiga en números',
     steps: [
       'Estas son las cifras del Año 2 de La Espiga que ya conocen del Módulo 4. La balanza: activo de 988,500 igual a pasivo de 365,000 más capital de 623,500.',
-      'Del Estado de Resultados: ventas de 1,200,000, costo de ventas de 690,000, utilidad de operación de 230,000, gastos financieros de 25,000 y utilidad neta de 143,500. Con estas cifras calculamos todo.',
+      'Del Estado de Resultados: ventas de 1,200,000, costo de ventas de 690,000, gastos de operación de 280,000 y utilidad de operación de 230,000; luego gastos financieros de 25,000 e impuestos de 61,500 (30 %): utilidad neta de 143,500. Con estas cifras calculamos todo.',
     ],
   },
   {

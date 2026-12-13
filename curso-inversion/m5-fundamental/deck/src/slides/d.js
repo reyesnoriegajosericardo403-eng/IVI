@@ -139,7 +139,7 @@ const o19 = {
       <p>Más crecimiento esperado, más múltiplo; y eso conecta con las cinco fuerzas.</p></div>`;
     const html = bars + ccard({ cls: 'pro', ic: 'check', h: 'Ventajas', items: ['Rápidos', 'Datos observables de hoy', 'Permiten comparar docenas de empresas'], style: 'left:990px;top:250px;width:600px' }) +
       ccard({ cls: 'con', ic: 'alert', h: 'Desventajas', items: ['Necesitan comparables de verdad', 'Pueden arrastrar una sobrevaluación general', 'No capturan lo particular de una empresa'], chips: ['Se usan junto con el DCF'], style: 'left:990px;top:560px;width:600px' });
-    const { el, tt, q, qa } = open(ctx, t, { id: 'o19', title: 'Múltiplos por sector y DCF vs. múltiplos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.wide, ...CITY_PE, lt: 1 }, look: 'analyst' });
+    const { el, tt, q, qa } = open(ctx, t, { id: 'o19', title: 'Por sector · DCF vs. múltiplos', kick: 'Múltiplos · complementario', pal: 'lilac', sets: ['city'], html, camFrom: { ...CITY_CAM.wide, ...CITY_PE, lt: 1 }, look: 'analyst' });
     setS(ctx, 'city', t, { ...CITY_PE, lt: 1 }, 0.5);
     cam(ctx, 'city', t + 0.3, { ...CITY_CAM.wide, dist: 40, ty: 6, tz: -6, shift: 0 }, 2.0, 'inout');
     const s8 = q('.sec8');
