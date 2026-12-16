@@ -52,6 +52,8 @@ Reglas que valen para **todas** las presentaciones del curso, de aquí en adelan
 - **VALU «huevo» (sólo M5 · Parte 3, desde 2026-12-16)**: a pedido del autor, en el análisis técnico la panza es más
   redonda y abultada en el centro, literalmente como un huevo (`EGG` en `m5-tecnico/deck/src/world/valuModel.js`). Las
   demás presentaciones conservan el VALU definitivo.
+- **VALU capitán (sólo M6, desde 2026-12-16)**: en «Portafolio de inversión» lleva gorra de patrón (`skipper` en
+  `m6-portafolio/deck/src/world/valuModel.js`) y vuelve a la forma definitiva (`EGG = 0`, sin panza de huevo).
 - **Nombres de clase nuevos** (desde 2026-12-16): antes de crear una clase, buscar en `style.css` que no exista ya una
   regla global con ese nombre (`.pill`, `.d3`, `.post`, `.tg`, `.x3`, `.lk` causaron tarjetas descuadradas). Para ajustar
   una tarjeta `ccard`, usar `.card.cc.<clase>` (si no, el estilo base gana y la tarjeta se desborda).
@@ -107,3 +109,16 @@ Reglas que valen para **todas** las presentaciones del curso, de aquí en adelan
   y la presentación los salta; desde el Índice se encienden con un toque.
 - Ojo técnico: en el motor `#stage > *` ocupa todo el escenario; los elementos fijos nuevos necesitan su propia regla
   `#stage > .clase { inset: auto; … }`, y sus clases no deben chocar con las de las escenas (`.sim`, `.tg`, `.opt`).
+
+## Dirección náutica del M6 · «La travesía del portafolio» (desde 2026-12-16)
+
+- Los temas del documento son **puertos de una carta náutica**, en el mismo orden; cada puerto tiene su bandera de
+  señales (A–I) y su portada: la cámara baja sobre la carta azul hasta el puerto, que se enciende (regla de mapas).
+- Dos escenarios 3D: el **mar** (velero, faro, boyas, barcos de metas) y la **carta sobre la mesa** (ruta, banderas,
+  brújula, bitácora). Los capítulos alternan día y noche.
+- **Prefijo `m6-`** para todas las clases nuevas del M6 (además de buscar choques en `style.css`): `.hd`, `.yr`, `.ln`
+  y `.ic` son reglas globales y descuadran tarjetas si se reutilizan.
+- Sobre la carta blanca o la luz del faro, el **cristal oscuro lleva tinte** (`rgba(16,30,48,.8)`): el cristal oscuro
+  transparente se vuelve blanco y el texto desaparece.
+- QA: además de las capturas, correr un detector de bloques encimados por parada (tarjetas con `left/top` en línea que
+  se tocan, se salen por abajo o pisan a VALU) antes de entregar.

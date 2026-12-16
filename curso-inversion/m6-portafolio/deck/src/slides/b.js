@@ -63,7 +63,7 @@ const d03 = {
       (t) => showFx(ctx, q('.m6-d3f'), t + 0.9, 1),
       (t) => { showRow(ctx, q('.m6-d3f'), 1, t, { hl: 1 }); showRow(ctx, q('.m6-d3f'), 2, t + 0.5, { hl: 1 }); const d = q('.m6-d3d'); ctx.show(d, t + 0.3, { y: 24 }); showDonut(ctx, d.querySelector('svg'), t + 0.6); ctx.show(d.querySelectorAll('.m6-leg li'), t + 0.8, { x: 12, y: 0, st: 0.12, d: 0.4 }); return t + 2.4; },
       (t) => { const c = q('.m6-d3c'); ctx.show(c, t, { y: 24 }); showStack(ctx, c.querySelector('.m6-stack'), t + 0.3); ctx.valu.act(t + 0.8, 'point', 1); return t + 1.6; },
-      (t) => { ctx.hide(q('.m6-d3d'), t); const c = q('.m6-d3r'); ctx.show(c, t + 0.3, { y: 24 }); c.querySelectorAll('.m6-stack').forEach((s, i) => showStack(ctx, s, t + 0.6 + i * 0.6)); ctx.show(c.querySelector('.m6-next'), t + 1.8, { x: -10, y: 0 }); ctx.valu.act(t + 1.2, 'nod', 1); return t + 2.4; },
+      (t) => { ctx.hide(q('.m6-d3d'), t); const c = q('.m6-d3r'); ctx.show(c, t + 0.3, { y: 24 }); c.querySelectorAll('.m6-stack').forEach((s, i) => showStack(ctx, s, t + 0.6 + i * 0.6)); ctx.show(c.querySelector('.m6-next'), t + 1.8, { x: -10, y: 0 }); ctx.valu.act(t + 1.2, 'nod', 1); return t + 2.6; },
     ]);
   },
 };
@@ -220,9 +220,9 @@ const f06 = {
     cartaSet(ctx, t, { prog: 4 });
     cam(ctx, 'carta', t + 0.3, { ...CT_CAM.table, az: 24, el: 34, dist: 20, tx: -3, tz: 2 }, 3, 'inout');
     return beats(ctx, t, tt, [
-      (t) => { const c = q('.m6-wt'); ctx.show(c, t + 0.9, { y: 24 }); grow(ctx, c.querySelectorAll('.m6-wbar i'), t + 1.2); ctx.show(c.querySelectorAll('.m6-wbar em'), t + 1.9, { y: -6, st: 0.15 }); return t + 2.6; },
+      (t) => { const c = q('.m6-wt'); ctx.show(c, t + 0.9, { y: 24 }); grow(ctx, c.querySelectorAll('.m6-wbar i'), t + 1.2); ctx.show(c.querySelectorAll('.m6-wbar em'), t + 1.9, { y: -6, st: 0.15 }); return t + 2.9; },
       (t) => showCard(ctx, q('.m6-fee'), t),
-      (t) => { const g = q('.m6-feeg'); ctx.show(g, t, { y: 24 }); drawIn(ctx, g.querySelector('svg'), t + 0.3, { d: 1.6 }); ctx.show(g.querySelector('.m6-gap'), t + 2.0, { y: 8 }); ctx.valu.act(t + 1.8, 'think', 1.2); return t + 2.6; },
+      (t) => { const g = q('.m6-feeg'); ctx.show(g, t, { y: 24 }); drawIn(ctx, g.querySelector('svg'), t + 0.3, { d: 1.6 }); ctx.show(g.querySelector('.m6-gap'), t + 2.0, { y: 8 }); ctx.valu.act(t + 1.8, 'think', 1.2); return t + 2.8; },
       (t) => { ctx.show(q('.m6-gips'), t, { y: 24 }); ctx.valu.act(t + 0.6, 'nod', 1); return t + 1.4; },
     ]);
   },

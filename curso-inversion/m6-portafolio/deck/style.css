@@ -2713,7 +2713,7 @@ svg.ch .lpl text { font: 700 17px/1 var(--f-sans); fill: #fff; }
 .m6-rose .rn { font: 700 40px/1 var(--f-display); fill: #14325a; text-anchor: middle; }
 /* portada de puerto */
 .m6-vnum { left: 1000px; top: 150px; font-size: 520px; }
-.m6-cover .vk { display: flex; align-items: center; gap: 14px; }
+.m6-cover .vk { display: flex; align-items: center; gap: 14px; font-size: 19px; letter-spacing: .12em; white-space: nowrap; }
 .m6-cover .vk svg { border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .m6-cover h2 { font-size: 78px; }
 .m6-plist { list-style: none; margin-top: 22px; display: grid; gap: 10px; }

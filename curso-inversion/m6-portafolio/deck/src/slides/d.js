@@ -32,7 +32,7 @@ const c02 = {
     const b = q('.m6-brl'), bps = b.querySelectorAll('.m6-bp');
     return beats(ctx, t, tt, [
       (t) => showCard(ctx, q('.m6-c2a'), t + 1.0),
-      (t) => { ctx.show(b, t, { y: 24 }); bps.forEach((p, i) => { ctx.show(p, t + 0.3 + i * 0.4, { y: 14, d: 0.45 }); ctx.show(p.querySelectorAll('.m6-brs i'), t + 0.5 + i * 0.4, { y: -18, s: 0.6, st: 0.06, d: 0.35, ease: 'back.out(2)' }); }); ctx.show(b.querySelector('.m6-tn'), t + 2.2, { y: 8 }); ctx.sfx(t + 0.9, 'pop'); ctx.valu.act(t + 1.4, 'point', 1); return t + 2.6; },
+      (t) => { ctx.show(b, t, { y: 24 }); bps.forEach((p, i) => { ctx.show(p, t + 0.3 + i * 0.4, { y: 14, d: 0.45 }); ctx.show(p.querySelectorAll('.m6-brs i'), t + 0.5 + i * 0.4, { y: -18, s: 0.6, st: 0.06, d: 0.35, ease: 'back.out(2)' }); }); ctx.show(b.querySelector('.m6-tn'), t + 2.2, { y: 8 }); ctx.sfx(t + 0.9, 'pop'); ctx.valu.act(t + 1.4, 'point', 1); return t + 3.0; },
       (t) => showFx(ctx, q('.m6-c2f'), t, 1),
       (t) => { ctx.valu.act(t + 0.5, 'nod', 1); return showCard(ctx, q('.m6-c2p'), t); },
     ]);
@@ -154,7 +154,7 @@ const r02 = {
     return beats(ctx, t, tt, [
       (t) => { ctx.M.to(sea, { bx: 8, bz: -7, byaw: 14, duration: 3.4, ease: 'inout' }, t + 0.8); ctx.M.to(sea, { l_bandR: 1, duration: 0.5 }, t + 2.4); return showCard(ctx, q('.m6-r2a'), t + 1.0); },
       (t) => { ctx.M.to(sea, { bx: 14, bz: 0, byaw: -8, duration: 2.4, ease: 'inout' }, t + 0.4); ctx.M.to(sea, { byaw: 0, duration: 0.8 }, t + 2.8); ctx.valu.act(t + 0.6, 'point', 1); return showChain(ctx, q('.m6-r2c'), t); },
-      (t) => { ctx.show(d, t, { y: 24 }); showDonut(ctx, d.querySelector('.d1'), t + 0.3); showDonut(ctx, d.querySelector('.d2'), t + 1.1); ctx.show(d.querySelectorAll('.m6-dd b, .m6-dd small, .m6-dd .m6-arr'), t + 0.6, { y: 8, st: 0.15 }); ctx.show(d.querySelector('.m6-tn'), t + 1.8, { y: 8 }); ctx.valu.act(t + 1.6, 'think', 1.2); return t + 2.4; },
+      (t) => { ctx.M.to(sea, { l_bandR: 0, duration: 0.3 }, t); ctx.show(d, t, { y: 24 }); showDonut(ctx, d.querySelector('.d1'), t + 0.3); showDonut(ctx, d.querySelector('.d2'), t + 1.1); ctx.show(d.querySelectorAll('.m6-dd b, .m6-dd small, .m6-dd .m6-arr'), t + 0.6, { y: 8, st: 0.15 }); ctx.show(d.querySelector('.m6-tn'), t + 1.8, { y: 8 }); ctx.valu.act(t + 1.6, 'think', 1.2); return t + 2.6; },
       (t) => { const c = q('.m6-thermo'); ctx.show(c, t, { y: 24 }); ctx.M.fromTo(c.querySelector('.m6-th'), { rotation: -14 }, { rotation: 0, duration: 0.9, ease: 'elastic.out(1,0.4)', immediateRender: false }, t + 0.3); ctx.valu.act(t + 0.6, 'nod', 1); return t + 1.4; },
     ]);
   },
@@ -205,7 +205,7 @@ const r03 = {
       <div class="card glass m6-simg" style="left:680px;top:300px;width:${RW + 40}px"><svg class="m6-rsim" viewBox="0 0 ${RW} ${RH}" width="${RW}" height="${RH}"><rect class="band" x="${RP.l}" width="${RW - RP.l - RP.r}"/>${grid}
         <line class="tg60" x1="${RP.l}" x2="${RW - RP.r}" y1="${rY(60)}" y2="${rY(60)}"/><text class="ax2" x="${RW - RP.r}" y="${RH - 6}" style="text-anchor:end">años →</text><text class="ax2" x="${RP.l}" y="20">peso en acciones ↑</text>
         <path class="rln"/><g class="hdot"><circle r="12"/></g></svg></div>`;
-    seaSet(ctx, t, { buoys: 1, chan: 1, wave: 0.2, bx: -14, bz: 0, speed: 0.6, l_bandR: 1, l_bandG: 1 });
+    seaSet(ctx, t, { buoys: 1, chan: 1, wave: 0.2, bx: -14, bz: 0, speed: 0.6 });
     const sea = ctx.sets.sea;
     const drive = (v, st) => { sea.S.bx = -14 + st.yrs * 3.4; sea.S.bz = -(v.w - 60) * 0.84; sea.S.byaw = Math.max(-25, Math.min(25, (v.w - 60) * 2)); };
     return simSlide(ctx, t, S, { ...SIM_RB, drive, custom, ctrlNote: 'El barco navega los 10 años: se sale del canal de boyas (meta ± 5 pp) cuando la mezcla se desvía' }, { pal: 'sky', sets: ['sea'], camFrom: { ...SEA_CAM.high }, kick: partsKick(S), cls: 'm6', beatDur: 2.4, intro: (ctx, el, t) => { ctx.show([el.querySelector('.m6-rbk'), el.querySelector('.m6-simg')], t + 0.9, { y: 24, st: 0.2 }); cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.high, el: 34, dist: 38, tx: 4, tz: 0, shift: 0 }, 3, 'inout'); } });
@@ -221,7 +221,7 @@ const r04 = {
     seaSet(ctx, t, { buoys: 1, chan: 1, wave: 0.2, bx: 4, speed: 0.5, lhouse: 1 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.wide, el: 8, dist: 40, ty: -1, shift: 0 }, 3, 'inout');
     const ts = qa('.m6-met');
-    return beats(ctx, t, tt, ts.map((c, i) => (t) => { ctx.valu.act(t + 0.5, i % 2 ? 'nod' : 'point', 1); if (i === 3) ctx.M.to(ctx.sets.sea.S, { l_lh: 1, duration: 0.5 }, t + 0.6); return showCard(ctx, c, t + (i ? 0 : 1.0)); }));
+    return beats(ctx, t, tt, ts.map((c, i) => (t) => { ctx.valu.act(t + 0.5, i % 2 ? 'nod' : 'point', 1); return showCard(ctx, c, t + (i ? 0 : 1.0)); }));
   },
 };
 
@@ -251,7 +251,7 @@ const r06 = {
     cam(ctx, 'carta', t + 0.3, { ...CT_CAM.table, az: 10, el: 40, dist: 17, tx: 5, tz: -2 }, 3, 'inout');
     const rs = qa('.m6-rec');
     return beats(ctx, t, tt, [
-      (t) => { const c = q('.m6-r6a'); ctx.show(c, t + 1.0, { y: 24 }); ctx.show(c.querySelector('.m6-first'), t + 1.8, { x: -12, y: 0 }); ctx.valu.act(t + 1.6, 'point', 1); return t + 2.4; },
+      (t) => { const c = q('.m6-r6a'); ctx.show(c, t + 1.0, { y: 24 }); ctx.show(c.querySelector('.m6-first'), t + 1.8, { x: -12, y: 0 }); ctx.valu.act(t + 1.6, 'point', 1); return t + 2.6; },
       ...rs.map((c, i) => (t) => { ctx.valu.act(t + 0.5, 'nod', 1); return showCard(ctx, c, t); }),
     ]);
   },

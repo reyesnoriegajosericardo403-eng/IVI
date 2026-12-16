@@ -173,7 +173,7 @@ const m02 = {
 const m03 = {
   build(ctx, t, S) {
     const dial = (k, ic, lab, val, cc) => `<div class="card glass cc m6-coord m6-c${k}" style="--cc:${cc}"><span class="m6-cn">${k}</span><span class="m6-ci">${icon(ic, 34, 1.9)}</span><small>${lab}</small><b class="t-display">${val}</b></div>`;
-    const html = `<div class="m6-coords">${dial(1, 'target', 'Monto objetivo · cuánto', '<span class="cv1">$0</span>', '#1695A8')}${dial(2, 'calendar', 'Fecha objetivo · cuándo', '<span class="cv2">0</span> años', '#E0892B')}${dial(3, 'coins', 'Aportación · con cuánto al mes', '<span class="cv3q">¿?</span><span class="cv3" style="display:none">$0</span>', '#1E4FA0')}</div>` +
+    const html = `<div class="m6-coords">${dial(1, 'target', 'Monto objetivo · cuánto', '<span class="cv1">$0</span>', '#1695A8')}${dial(2, 'calendar', 'Fecha objetivo · cuándo', '<span class="cv2">0</span> años', '#E0892B')}${dial(3, 'coins', 'Aportación · al mes', '<span class="cv3q">¿?</span><span class="cv3" style="display:none">$0</span>', '#1E4FA0')}</div>` +
       fx({ k: 'La aportación que llega a la meta', cls: 'm6-m3f', style: 'left:96px;top:540px;width:780px', rows: [`Aportación = ${frac('Meta × r', '(1 + r)<sup>n</sup> − 1')}`, 'r = 7 % ÷ 12 = 0.583 % al mes · n = 5 × 12 = 60 meses', `= ${frac('300,000 × 0.00583', '1.4176 − 1')} ≈ <b class="hot">$4,190</b>`] }) +
       `<div class="card glass cc m6-m3r" style="left:930px;top:540px;width:760px;--cc:#1E4FA0"><h4>De los $300,000…</h4>${stackHTML([{ v: 83.8, c: '#14325a', k: 'Tú pones $251,422' }, { v: 16.2, c: '#1695A8', k: '' }], { cls: 'm6-m3s' })}
         <div class="m6-kv2"><span><i style="background:#14325a"></i>Tú pones · 60 × $4,190</span><b>$251,422</b><span><i style="background:#1695A8"></i>Pone el interés compuesto</span><b>$48,578</b><span><i style="background:#9aa8b4"></i>Sin rendimiento: $300,000 ÷ 60</span><b>$5,000 al mes</b></div></div>` +
@@ -184,7 +184,7 @@ const m03 = {
       (t) => { ctx.show(ds, t + 0.9, { y: 30, st: 0.2 }); return t + 2.0; },
       (t) => { ctx.M.to(ds[0], { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1 }, t); ctx.count(q('.cv1'), t + 0.2, 0, 300000, 1.4, 0, '$'); ctx.sfx(t + 0.2, 'tick'); return t + 1.8; },
       (t) => { ctx.M.to(ds[1], { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1 }, t); ctx.count(q('.cv2'), t + 0.2, 0, 5, 1.0, 0); ctx.sfx(t + 0.2, 'tick'); return t + 1.6; },
-      (t) => { const f = q('.m6-m3f'); const e = showFx(ctx, f, t, 2); ctx.M.fromTo(q('.cv3q'), { opacity: 1 }, { opacity: 0.35, duration: 0.4, yoyo: true, repeat: 3, immediateRender: false }, t + 0.4); ctx.valu.act(t + 0.8, 'think', 1.2); return e; },
+      (t) => { const f = q('.m6-m3f'); const e = showFx(ctx, f, t, 2); ctx.M.fromTo(q('.cv3q'), { opacity: 1 }, { opacity: 0.35, duration: 0.4, yoyo: true, repeat: 3, immediateRender: false }, t + 0.4); ctx.valu.act(t + 0.8, 'think', 1.2); return Math.max(e, t + 2.1); },
       (t) => { const f = q('.m6-m3f'); showRow(ctx, f, 2, t, { hl: 1 }); ctx.M.set(q('.cv3q'), { display: 'none' }, t + 0.3); ctx.M.set(q('.cv3'), { display: 'inline' }, t + 0.3); ctx.count(q('.cv3'), t + 0.3, 0, 4190, 1.2, 0, '$'); const r = q('.m6-m3r'); ctx.show(r, t + 0.6, { y: 24 }); showStack(ctx, r.querySelector('.m6-stack'), t + 1.0); ctx.show(r.querySelectorAll('.m6-kv2 > *'), t + 1.2, { y: 8, st: 0.06, d: 0.4 }); ctx.valu.act(t + 1.4, 'nod', 1); return t + 2.4; },
       (t) => { const c = q('.m6-m3i'); ctx.show(c, t, { y: 24 }); ctx.valu.act(t + 0.6, 'point', 1); return t + 1.4; },
     ]);
@@ -298,7 +298,7 @@ const p02 = {
     return beats(ctx, t, tt, [
       (t) => showCard(ctx, q('.m6-p2a'), t + 1.0),
       (t) => { const ps = qa('.m6-pc'); ctx.show(ps, t, { s: 0.7, y: 0, st: 0.15, d: 0.5, ease: 'back.out(1.8)' }); ctx.sfx(t + 0.3, 'tick'); ctx.valu.act(t + 0.8, 'point', 1); return t + 1.6; },
-      (t) => { ctx.show(q('.m6-p2c'), t, { y: 24 }); ctx.M.to(ctx.sets.sea.S, { l_lh: 1, duration: 0.5 }, t + 0.4); return t + 1.3; },
+      (t) => { ctx.show(q('.m6-p2c'), t, { y: 24 }); return t + 1.3; },
       (t) => { ctx.dim(qa('.m6-pc'), t, 0.4); const c = q('.m6-razon'); ctx.show(c, t, { y: 24 }); ctx.show(c.querySelectorAll('.m6-rz span'), t + 0.4, { x: -14, y: 0, st: 0.3 }); ctx.valu.act(t + 0.9, 'nod', 1); return t + 1.6; },
     ]);
   },

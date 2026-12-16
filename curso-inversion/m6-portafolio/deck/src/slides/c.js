@@ -24,7 +24,7 @@ const v02 = {
     const html = ccard({ cls: 'm6-v2a', h: 'Activa · el zigzag', ic: 'zigzag', p: 'Busca <b>superar</b> a un índice de referencia, el <i>benchmark</i>. Un gestor, o tú, escoge instrumentos con el análisis fundamental o técnico del Módulo 5.', style: 'left:96px;top:300px;width:740px', cc: '#D7263D' }) +
       ccard({ cls: 'm6-v2b', h: 'Pasiva · la corriente', ic: 'wave', p: 'Renuncia a eso a propósito: <b>copia</b> un índice completo con fondos indexados o ETF, como vimos en el Módulo 3.', style: 'left:900px;top:300px;width:760px', cc: '#1695A8' }) +
       `<div class="card glass cc m6-cost" style="left:96px;top:570px;width:1564px;--cc:#C9862A"><div class="m6-cr m6-hr"><span>Lo que cuesta navegar</span><b class="a">${icon('zigzag', 26, 2)} Activa</b><b class="p">${icon('wave', 26, 2)} Pasiva</b></div>${row('Análisis', 'constante', 'mínimo')}${row('Operaciones', 'frecuentes', 'pocas')}${row('Comisiones', 'más altas', 'bajas')}</div>` +
-      `<div class="card glass cc m6-v2q" style="left:96px;top:832px;width:1300px;--cc:#E0892B"><span class="ic">${icon('scale', 34, 1.8)}</span><h4>¿El zigzag gana lo suficiente para pagar sus costos?</h4><span class="m6-next">${icon('arrow', 22, 2.2)} Más de 20 años de datos</span></div>`;
+      `<div class="card glass cc m6-v2q" style="left:96px;top:866px;width:1300px;--cc:#E0892B"><span class="ic">${icon('scale', 34, 1.8)}</span><h4>¿El zigzag gana lo suficiente para pagar sus costos?</h4><span class="m6-next">${icon('arrow', 22, 2.2)} Más de 20 años de datos</span></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.wide } });
     seaSet(ctx, t, { fleet: 0, wave: 0.22, gulls: 1 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.high, el: 22, dist: 40, ty: 4 }, 3, 'inout');
@@ -117,7 +117,7 @@ const v05 = {
       (t) => showCard(ctx, ts[0], t + 1.0),
       (t) => { ctx.valu.act(t + 0.4, 'think', 1.2); return showCard(ctx, ts[1], t); },
       (t) => { ctx.valu.act(t + 0.4, 'point', 1); return showCard(ctx, ts[2], t); },
-      (t) => { const c = q('.m6-core'); ctx.show(c, t, { y: 24 }); showDonut(ctx, c.querySelector('svg'), t + 0.3); ctx.show(c.querySelectorAll('.m6-leg li, .m6-tn'), t + 0.9, { x: 12, y: 0, st: 0.25 }); ctx.valu.act(t + 1.2, 'nod', 1); return t + 2; },
+      (t) => { const c = q('.m6-core'); ctx.show(c, t, { y: 24 }); showDonut(ctx, c.querySelector('svg'), t + 0.3); ctx.show(c.querySelectorAll('.m6-leg li, .m6-tn'), t + 0.9, { x: 12, y: 0, st: 0.25 }); ctx.valu.act(t + 1.2, 'nod', 1); return t + 2.2; },
     ]);
   },
 };
@@ -142,7 +142,7 @@ const x02 = {
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.side, az: -70, dist: 26, el: 7 }, 3, 'inout');
     const a = q('.m6-x2a'), wt = a.querySelector('.wt');
     return beats(ctx, t, tt, [
-      (t) => { showCard(ctx, a, t + 1.0); ctx.gsap.set(a.querySelectorAll('.tk'), { autoAlpha: 0 }); ctx.M.fromTo(wt, { attr: { y: 190, height: 0 } }, { attr: { y: 66, height: 124 }, duration: 1.6, ease: 'inout', immediateRender: false }, t + 1.8); ctx.show(a.querySelector('.wtk'), t + 2.4, { y: 6 }); ctx.show(a.querySelector('.ok'), t + 3.0, { y: 6 }); return t + 3.2; },
+      (t) => { showCard(ctx, a, t + 1.0); ctx.gsap.set(a.querySelectorAll('.tk'), { autoAlpha: 0 }); ctx.M.fromTo(wt, { attr: { y: 190, height: 0 } }, { attr: { y: 66, height: 124 }, duration: 1.6, ease: 'inout', immediateRender: false }, t + 1.8); ctx.show(a.querySelector('.wtk'), t + 2.4, { y: 6 }); ctx.show(a.querySelector('.ok'), t + 3.0, { y: 6 }); return t + 3.7; },
       (t) => { ctx.show(q('.m6-x2c'), t, { y: 24 }); ctx.valu.act(t + 0.6, 'wave', 1.4); return t + 1.4; },
       (t) => { const c = q('.m6-rho'); ctx.show(c, t, { y: 24 }); ctx.show(c.querySelectorAll('.m6-rhos > div'), t + 0.4, { y: 14, st: 0.3 }); grow(ctx, [c.querySelector('.m6-rhobar i')], t + 0.3, { d: 1 }); ctx.valu.act(t + 1, 'point', 1); return t + 1.8; },
       (t) => { ctx.hide(a, t); const f = q('.m6-x2f'), e = showFx(ctx, f, t + 0.3, 1); showRow(ctx, f, 1, e); const h = f.querySelector('.m6-x2h'); ctx.M.set(h.querySelectorAll('.m6-hb'), { autoAlpha: 0 }, t); [0, 1, 2].forEach((i) => showHbar(ctx, h, i, e + 0.3 + i * 0.5)); ctx.valu.act(e + 1.6, 'nod', 1); return e + 2.4; },
@@ -251,7 +251,7 @@ const o03 = {
     const sea = ctx.sets.sea.S, h = q('.m6-o3h');
     return beats(ctx, t, tt, [
       (t) => { ctx.show(q('.m6-o3c'), t + 1.0, { y: 24 }); return t + 2; },
-      (t) => { const b = q('.m6-o3b'); ctx.show(b, t, { y: 24 }); ctx.M.set(h.querySelectorAll('.m6-hb'), { autoAlpha: 0 }, t); showHbar(ctx, h, 0, t + 0.3); showHbar(ctx, h, 1, t + 0.9); ctx.show(b.querySelector('.m6-quote'), t + 1.8, { y: 10 }); ctx.M.to(sea, { wave: 1, heel: 12, duration: 2, ease: 'inout' }, t + 0.6); ctx.valu.act(t + 1.2, 'shake', 1.4); return t + 2.4; },
+      (t) => { const b = q('.m6-o3b'); ctx.show(b, t, { y: 24 }); ctx.M.set(h.querySelectorAll('.m6-hb'), { autoAlpha: 0 }, t); showHbar(ctx, h, 0, t + 0.3); showHbar(ctx, h, 1, t + 0.9); ctx.show(b.querySelector('.m6-quote'), t + 1.8, { y: 10 }); ctx.M.to(sea, { wave: 1, heel: 12, duration: 2, ease: 'inout' }, t + 0.6); ctx.valu.act(t + 1.2, 'shake', 1.4); return t + 2.6; },
       (t) => { ctx.M.to(sea, { wave: 0.35, heel: 0, duration: 2.2, ease: 'inout' }, t); return showCard(ctx, q('.m6-o3d'), t); },
       (t) => { ctx.valu.act(t + 0.5, 'nod', 1); return showCard(ctx, q('.m6-o3e'), t); },
     ]);
@@ -293,7 +293,7 @@ const k02 = {
     const sea = ctx.sets.sea.S, b = q('.m6-k2b');
     return beats(ctx, t, tt, [
       (t) => showCard(ctx, q('.m6-k2a'), t + 1.0),
-      (t) => { ctx.show(b, t, { y: 24 }); ctx.show(b.querySelectorAll('.m6-cl'), t + 0.3, { y: 14, st: 0.2 }); ctx.show(b.querySelectorAll('.m6-cll span'), t + 1.0, { x: -10, y: 0, st: 0.4 }); ctx.valu.act(t + 0.8, 'point', 1); return t + 2; },
+      (t) => { ctx.show(b, t, { y: 24 }); ctx.show(b.querySelectorAll('.m6-cl'), t + 0.3, { y: 14, st: 0.2 }); ctx.show(b.querySelectorAll('.m6-cll span'), t + 1.0, { x: -10, y: 0, st: 0.4 }); ctx.valu.act(t + 0.8, 'point', 1); return t + 2.2; },
       (t) => { ctx.hide([q('.m6-k2a'), b], t); showCard(ctx, q('.m6-k2c'), t + 0.4); cam(ctx, 'sea', t, { ...SEA_CAM.side, az: -95, dist: 20, el: 4, shift: 380 }, 2.2, 'inout'); ctx.M.to(sea, { sail: 1.3, heel: 20, wave: 0.5, duration: 1.6, ease: 'inout' }, t + 1.2); ctx.M.to(sea, { sail: 1, heel: 6, wave: 0.3, duration: 1.6, ease: 'inout' }, t + 3.2); ctx.valu.act(t + 1.6, 'shake', 1.2); return t + 4.8; },
       (t) => { ctx.valu.act(t + 0.5, 'nod', 1); return showCard(ctx, q('.m6-k2d'), t); },
     ]);

@@ -251,7 +251,7 @@ export function makeSea() {
   const fleet = []; const fr = prng(77); const fcols = ['#D7263D', '#1E4FA0', '#F4C430', '#16A085', '#7C5CC4', '#E0892B', '#2C6FB7', '#C9A227'];
   for (let i = 0; i < 8; i++) { const b = sailboat({ simple: true, num: '', stripe: fcols[i], stripe2: fcols[(i + 3) % 8], pennant: fcols[i], L: 4.5, mast: 6.4 }); b.scale.setScalar(0.85); b.userData.home = [-30 + i * 6.5 + fr() * 2, -14 - fr() * 16]; b.userData.ph = fr() * 6; b.visible = false; sc.add(b); fleet.push(b); }
   // tres barcos de metas (emergencia · enganche · retiro): vela chica → grande
-  const trio = [0.55, 0.85, 1.2].map((k, i) => { const b = sailboat({ simple: true, num: ['1', '2', '3'][i], stripe: ['#1695A8', '#E0892B', '#14325a'][i], pennant: ['#1695A8', '#E0892B', '#14325a'][i], L: 5, mast: 7 }); b.userData.sails.scale.set(k, k, 1); b.userData.jib.scale.set(k, k, 1); b.userData.bulb.scale.set(2.4 * (1.6 - k * 0.6), 0.8, 0.8); b.userData.home = [-9 + i * 9, -4 - i * 3]; b.visible = false; sc.add(b); return b; });
+  const trio = [0.55, 0.85, 1.2].map((k, i) => { const b = sailboat({ simple: true, num: ['1', '2', '3'][i], stripe: ['#1695A8', '#E0892B', '#14325a'][i], pennant: ['#1695A8', '#E0892B', '#14325a'][i], L: 5, mast: 7 }); b.userData.sails.scale.set(k, k, 1); b.userData.jib.scale.set(k, k, 1); b.userData.bulb.scale.set(2.4 * (1.6 - k * 0.6), 0.8, 0.8); b.userData.home = [-5 + i * 7.5, -4 - i * 3]; b.visible = false; sc.add(b); return b; });
   // gaviotas
   const gulls = []; for (let i = 0; i < 6; i++) { const gg = gull(); gg.userData.ph = i * 1.3; gg.userData.r = 8 + i * 2.2; gg.userData.h = 9 + (i % 3) * 1.6; gg.scale.setScalar(1.3); sc.add(gg); gulls.push(gg); }
   // nubes (día)
@@ -270,8 +270,8 @@ export function makeSea() {
   // etiquetas
   addLabel(set, '<b>Destino</b><small>la meta</small>', () => new THREE.Vector3(port.position.x + 1.2, 6.2, port.position.z + 2.6), 'l_port', 'light pin');
   addLabel(set, '<b>Faro</b><small>la regla que guía</small>', () => new THREE.Vector3(20.2, 2.4, -24.6), 'l_lh', 'light pin');
-  addLabel(set, '<b>+5 pp</b><small>límite superior</small>', () => new THREE.Vector3(buoys[8].position.x, 2.4, buoys[8].position.z), 'l_bandR', 'light pin');
-  addLabel(set, '<b>−5 pp</b><small>límite inferior</small>', () => new THREE.Vector3(buoys[9].position.x, 2.4, buoys[9].position.z), 'l_bandG', 'light pin');
+  addLabel(set, '<b>+5 pp</b><small>límite superior</small>', () => new THREE.Vector3(buoys[6].position.x, 2.4, buoys[6].position.z), 'l_bandR', 'light pin');
+  addLabel(set, '<b>−5 pp</b><small>límite inferior</small>', () => new THREE.Vector3(buoys[7].position.x, 2.4, buoys[7].position.z), 'l_bandG', 'light pin');
   addLabel(set, 'Ruta (meta)', () => new THREE.Vector3(18, 1.4, 0), 'l_lane', 'light pin');
   const trioL = ['Emergencia', 'Enganche', 'Retiro'].map((n, i) => addLabel(set, `<b>${n}</b>`, () => new THREE.Vector3(trio[i].position.x, 7.6 + i * 0.4, trio[i].position.z), 'l_trio' + i, 'light pin'));
   set.spots = { boat: [0, 3.5, 0], port: [-26, 4, -40] };

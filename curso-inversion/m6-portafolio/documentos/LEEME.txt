@@ -1,0 +1,113 @@
+InValue · Módulo 6 · Portafolio de inversión
+============================================
+
+QUÉ HAY AQUÍ
+- InValue-M6-Portafolio-de-inversion.html → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M6-Guion-y-estudio.pdf          → Guion del presentador (qué decir en cada clic), temas complementarios,
+                                            tabla de correspondencia con el documento del módulo, glosario,
+                                            preguntas de repaso, datos para revisar antes de la clase y referencias.
+- guion.md                                → El mismo guion en texto (para editarlo o copiarlo).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en el HTML. Recomendado: Chrome, Edge o Safari actualizados.
+  Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada: 200 con los temas de inicio, 216 con todo)
+  Flecha ← · clic derecho ........... retroceder
+  Botón «Índice» (arriba a la der.) . puertos, escenas y temas: salta a la escena que quieras (también tecla G o I)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
+  N · P ............................. notas en pantalla · ventana del presentador
+  F · S ............................. pantalla completa · sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  Q ................................. calidad ligera (si la computadora va lenta)
+  R · M · T ......................... ruleta · marcador · temporizador (cuadrito «Participaciones», $15 cada una)
+  Fin ............................... última escena encendida
+  ? ................................. ayuda
+
+ESCOGER LOS TEMAS (AL INICIO)
+En la escena «Hoy vemos…» hay botones con los temas complementarios. Vienen APAGADOS: la presentación los salta
+sola. Prende los que sí te va a dar tiempo de ver. Son cuatro: Ponderado por tiempo o por dinero · La aritmética
+de la gestión activa · La correlación en crisis · Las Siefores generacionales.
+¿Sobró tiempo? Abre el Índice y toca cualquier escena: si estaba apagada, se enciende y te lleva ahí. «Ir al inicio»
+te regresa a la portada. La elección se guarda en el navegador.
+
+Duración estimada de la narración: unos 58 minutos con los temas de inicio y unos 63 con todos (sin contar
+participaciones ni la dinámica).
+
+EL HILO: «LA TRAVESÍA DEL PORTAFOLIO»
+Invertir se cuenta como un viaje en velero. Los temas del documento son NUEVE PUERTOS de una carta náutica, en el
+mismo orden del documento, y cada uno lleva su bandera de señales (A a la I). VALU es el capitán (gorra de
+patrón). Marina es una inversionista FICTICIA que acompaña toda la clase: sus metas, su perfil, su bitácora y su
+cartera de $211,900 (La Espiga, los ETF «Marea» y la operadora «Ancla» también son ficticios).
+Cada tema tiene 3 o 4 partes, marcadas arriba del título («Parte 2 de 4»). Los capítulos alternan día y noche.
+
+  Apertura ...................... qué es un portafolio y la ruta de la travesía.
+  Bloque I · Planear la travesía
+  1. ¿Qué quiero lograr? ........ la meta es el destino; las tres coordenadas (monto, fecha, aportación) con la
+                                  inflación; simulador de la calculadora de la meta; corto, mediano y largo plazo
+                                  (y el fondo de emergencia); varias metas a la vez.
+  2. Mi perfil de inversionista . de qué se construye (CNBV 2015, razonabilidad); capacidad contra tolerancia; los
+                                  tres perfiles y la aversión a la pérdida; el perfil cambia (cuestionario).
+  3. Datos del portafolio ....... la bitácora mínima de Marina; peso y clase de activo; costo base, valor de
+                                  mercado e ISR del 10 %.
+  4. Portafolio profesional ..... rendimiento total; volatilidad; índice de Sharpe (simulador); pesos, comisiones
+                                  y GIPS. Complementario: ponderado por tiempo o por dinero.
+  Bloque II · Elegir el rumbo
+  5. Pasiva vs. activa .......... dos formas de navegar; la evidencia del SPIVA (EE. UU. y México); la brecha del
+                                  comportamiento (DALBAR); núcleo y satélite.
+                                  Complementario: la aritmética de la gestión activa (Sharpe, 1991).
+  6. Diversificación ............ Markowitz y la correlación (simulador); tipos; ¿cuántas acciones bastan?
+                                  (Statman); errores comunes; recomendaciones por perfil y la UPIA.
+                                  Complementario: la correlación en crisis.
+  7. Asset allocation ........... entre clases, no dentro; Brinson y la lectura correcta del 90 %; asignación por
+                                  perfil; lastre y vela (simulador); beta por sector y la beta de la cartera
+                                  (simulador). Complementario: las Siefores generacionales.
+  8. DCA ........................ concepto y fórmula del costo promedio; un problema de conducta (Vanguard ≈ 68 %);
+                                  momentos de aplicación; ejemplo de $2,000 al mes y el simulador de promedio de costo.
+  Bloque III · Mantener el rumbo
+  9. Rebalanceo ................. la deriva y el termostato (simulador de deriva); métodos; lo que dice la
+                                  evidencia (Vanguard, Daryanani); costos y recomendación práctica por perfil.
+  Cierre ........................ un proceso sin atajos, la bitácora del capitán (diez preguntas), referencias y FIN.
+
+SIMULADORES («CÓMO IMPACTA»)
+Son 7: la calculadora de la meta, el índice de Sharpe, la correlación, lastre y vela (asignación), la beta de la
+cartera, el promedio de costo (DCA) y la deriva del rebalanceo. Cada clic mueve las palancas por ti (como
+película); entre clic y clic puedes moverlas tú. «Restablecer» regresa al escenario de la escena. Mover un
+deslizador no avanza la presentación. Los supuestos son ilustrativos y vienen escritos en cada simulador.
+
+DINÁMICA
+Pendiente: en cuanto la definas, se integra. El cuadrito «Participaciones» (R ruleta · M marcador · T temporizador,
+$15 por participación) ya está listo y se puede arrastrar a cualquier lado.
+
+VALU
+En este módulo es el capitán del velero, con gorra de patrón. Clic en VALU: dato curioso, pista o reto sobre la
+escena (no avanza).
+
+FUENTES
+Todo el contenido extra viene de fuentes oficiales y comprobables: CFA Institute (incluidos el Financial Analysts
+Journal y las GIPS), S&P Dow Jones Indices (SPIVA), DALBAR, Vanguard, CNBV, CONDUSEF, CONSAR, Banco de México,
+la Ley del ISR, la Uniform Law Commission y los artículos originales de Markowitz, Sharpe, Brinson, Ibbotson y
+Kaplan, Statman, Longin y Solnik, Daryanani, Das-Markowitz-Scheid-Statman y Kahneman y Tversky. La lista completa
+en formato APA está en la escena «Referencias» y al final del PDF.
+
+ANTES DE LA CLASE
+Revisa «Datos para revisar antes de la clase» al final del PDF. Correcciones al documento del módulo que conviene
+conocer:
+- SPIVA (gráfico 2): el 65 % es el dato de 2024 a UN año, no a 10 años. Al cierre de 2025: 79 % a un año,
+  ≈ 90 % a 15 años y ≈ 93 % a 20 años.
+- Brinson, Hood y Beebower: el 93.6 % explica los altibajos de un fondo en el tiempo, no las diferencias entre
+  fondos. Ibbotson y Kaplan (2000): ≈ 90 % en el tiempo, ≈ 40 % entre fondos y ≈ 100 % del nivel de rendimiento.
+- La Uniform Prudent Investor Act es de 1994; lo de 1992 es el Restatement (Third) of Trusts.
+- Vanguard, invertir todo de una vez contra DCA: ≈ 68 % (dos de cada tres); el rango 62–74 % no está en la fuente.
+- Vanguard (2022), deriva: el caso verificable es 60/40 desde 1989 → ≈ 80/20 en 2021; el «72/28 de 2020–2021» del
+  documento no aparece en el artículo y se usa como ilustración.
+- Vanguard (2024): beneficio de 15–22 pb al año (el documento dice 5–21 pb).
+- Daryanani (2008): el «+0.4 pp al año» no se pudo confirmar; se dice sólo que el beneficio puede más que
+  duplicarse frente al rebalanceo anual.
+- Se agregaron datos que el documento no trae: SPIVA México 2025 (75.6 %), DALBAR 2025 (72 pb, la tercera brecha
+  más chica desde 1985), Sharpe (1966) y Nobel 1990, Statman (1987), Longin y Solnik (2001), Das y otros (2010),
+  Kahneman y Tversky, CNBV (2015), ISR del 10 % (art. 129 LISR) y las Siefores generacionales (CONSAR, 2019).

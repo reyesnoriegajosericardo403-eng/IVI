@@ -414,3 +414,60 @@ encendido · VALU «huevo» (panza más redonda) sólo en esta parte.
   curso-inversion/m5-tecnico/deck/src/content.js, curso-inversion/m5-tecnico/deck/src/slides/ · (agregado 2026-12-16)
 - [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores y Q si va lenta.
   · archivos: curso-inversion/m5-tecnico/documentos/InValue-M5-3-Analisis-tecnico.html · (agregado 2026-12-16)
+
+## Módulo 6 · Portafolio de inversión
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m6-portafolio/deck/` · hilo:
+«La travesía del portafolio» (carta náutica con 9 puertos en el orden del documento, banderas de señales A–I, Marina
+como inversionista ficticia) · 200 paradas con los temas de inicio, 216 con todo · VALU capitán (gorra de patrón).
+
+### Diseño
+
+- [x] **Cada tema en 3 o 4 partes** — los 9 temas del documento, en su orden, con tira «Parte n de N» y portada de
+  puerto sobre la carta náutica. · archivos: curso-inversion/m6-portafolio/deck/src/content.js,
+  curso-inversion/m6-portafolio/deck/src/slides/*.js · (agregado y resuelto 2026-12-16)
+- [x] **Escenarios 3D** — mar con velero, faro, boyas y tres barcos de metas; carta náutica sobre la mesa con ruta,
+  banderas, brújula y bitácora; capítulos alternos de día y de noche. · archivos:
+  curso-inversion/m6-portafolio/deck/src/world/sea.js, curso-inversion/m6-portafolio/deck/src/world/carta.js
+  · (agregado y resuelto 2026-12-16)
+- [x] **Simuladores «cómo impacta»** — calculadora de la meta, índice de Sharpe, correlación, lastre y vela, beta de la
+  cartera, promedio de costo (DCA) y deriva del rebalanceo. · (agregado y resuelto 2026-12-16)
+- [x] **QA visual de las 216 paradas** — tarjetas encimadas (detector automático por parada), cristal oscuro ilegible
+  sobre la carta blanca, choques de clases heredadas (`.hd`, `.yr`, `.ln`), etiquetas 3D bajo el Índice y la lámina de
+  referencias. · (agregado y resuelto 2026-12-16)
+- [ ] **Revisar la primera versión y pedir correcciones** — recorrerla completa y anotar aquí lo que haya que
+  corregir. · dónde: toda la presentación · archivos: curso-inversion/m6-portafolio/deck/src/slides/*.js,
+  curso-inversion/m6-portafolio/deck/style.css · (agregado 2026-12-16)
+- [ ] **Referencias de diseño del autor** — el autor tiene referencias de diseño para compartir después de ver esta
+  primera versión; aplicarlas sin romper ESTILO.md. · (agregado 2026-12-16)
+
+### Contenido
+
+- [ ] **SPIVA (gráfico 2 del documento)** — el 65 % es el dato de 2024 a un año, no a 10 años. La presentación usa el
+  cierre de 2025 (79 % a un año, ≈ 90 % a 15 y ≈ 93 % a 20) y agrega México (75.6 %). Corregir el documento.
+  · archivos: curso-inversion/m6-portafolio/deck/src/slides/c.js · (agregado 2026-12-16)
+- [ ] **Brinson, Hood y Beebower** — el documento lee el 90 % como diferencias entre fondos; es la variación en el
+  tiempo (Ibbotson y Kaplan 2000: ≈ 90 / 40 / 100). Corregir el documento. · (agregado 2026-12-16)
+- [ ] **UPIA** — la ley es de 1994; 1992 es el Restatement (Third) of Trusts. · (agregado 2026-12-16)
+- [ ] **Vanguard** — suma total contra DCA ≈ 68 % (no 62–74 %); beneficio del rebalanceo 15–22 pb (no 5–21 pb); el
+  caso «72/28 de 2020–2021» no aparece en el artículo (se usa como ilustración). · (agregado 2026-12-16)
+- [ ] **Daryanani (2008)** — el «+0.4 pp al año» no se pudo confirmar; la presentación sólo dice que el beneficio
+  puede más que duplicarse. · (agregado 2026-12-16)
+- [ ] **Betas por sector** — son las del gráfico 7 del documento (ilustrativas, metodología Damodaran); confirmar con
+  el archivo de enero de 2026 si se quieren citar como datos. · (agregado 2026-12-16)
+- [ ] **Datos agregados que no están en el documento** — SPIVA México 2025, DALBAR 2025 (72 pb), Sharpe 1966 y
+  Nobel 1990, Statman 1987, Longin y Solnik 2001, Das y otros 2010, Kahneman y Tversky, CNBV 2015, ISR del 10 %
+  (art. 129 LISR) y Siefores generacionales (CONSAR 2019). Confirmar que se queden. · (agregado 2026-12-16)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Dinámica de la clase** — el autor la definirá; el cuadrito de participaciones (R ruleta, M marcador,
+  T temporizador; $15 por participación) ya está listo para integrarla. · archivos:
+  curso-inversion/m6-portafolio/deck/src/content.js, curso-inversion/m6-portafolio/deck/src/slides/
+  · (agregado 2026-12-16)
+- [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores y Q si va lenta.
+  · archivos: curso-inversion/m6-portafolio/documentos/InValue-M6-Portafolio-de-inversion.html · (agregado 2026-12-16)

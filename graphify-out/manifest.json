@@ -1128,9 +1128,9 @@
     "semantic_hash": ""
   },
   "docs/memoria-proyecto/06-pendientes.md": {
-    "mtime": 1797404354.125286,
-    "seen": 1797422916.7067204,
-    "ast_hash": "a108fee2a8d525dfb749ad4614b0dad3",
+    "mtime": 1797446737.6843905,
+    "seen": 1797448466.4544451,
+    "ast_hash": "3201412e227bf4b985ea57d4add690c5",
     "semantic_hash": ""
   },
   "docs/memoria-proyecto/README.md": {
@@ -3888,21 +3888,21 @@
     "semantic_hash": ""
   },
   "curso-inversion/ESTILO.md": {
-    "mtime": 1797404332.9331896,
-    "seen": 1797422916.7066278,
-    "ast_hash": "0925a615a317193934627ebb7c877e6d",
+    "mtime": 1797446720.331896,
+    "seen": 1797448466.4524713,
+    "ast_hash": "8f56f3d8652fcbcf4a072372eb330618",
     "semantic_hash": ""
   },
   "curso-inversion/LINKS-PRESENTACIONES.md": {
-    "mtime": 1797422870.2018216,
-    "seen": 1797422916.7066295,
-    "ast_hash": "08a75e7c0a5484881f0d5e02be4ff798",
+    "mtime": 1797448445.7535954,
+    "seen": 1797448466.4524758,
+    "ast_hash": "6baff5cbb932c9ca17ee098d61741a9a",
     "semantic_hash": ""
   },
   "curso-inversion/PENDIENTES-PRESENTACIONES.md": {
-    "mtime": 1797404324.8099585,
-    "seen": 1797422916.7066307,
-    "ast_hash": "eeac00870529d8654038fde35d66d994",
+    "mtime": 1797446708.845098,
+    "seen": 1797448466.4524796,
+    "ast_hash": "6addfc2d911f1a44a6747ad725ce1446",
     "semantic_hash": ""
   },
   "curso-inversion/m1/DESIGN.md": {
@@ -3930,9 +3930,9 @@
     "semantic_hash": ""
   },
   "curso-inversion/m1/documentos/InValue-M1-Introduccion.html": {
-    "mtime": 1797115938.8492079,
-    "seen": 1797422916.7066376,
-    "ast_hash": "968fe5d1e39804b2d2814283ae9235f8",
+    "mtime": 1797441422.296784,
+    "seen": 1797448466.4526236,
+    "ast_hash": "8c8fdf07175bd17fcc174eaa2fd69b02",
     "semantic_hash": ""
   },
   "curso-inversion/m1/documentos/LEEME.txt": {
@@ -3978,9 +3978,9 @@
     "semantic_hash": ""
   },
   "curso-inversion/m2/documentos/InValue-M2-Plataforma-y-conceptos.html": {
-    "mtime": 1797115938.8932078,
-    "seen": 1797422916.706648,
-    "ast_hash": "3f0a44efb7663f243b57e5101fc47286",
+    "mtime": 1797441423.476784,
+    "seen": 1797448466.4529102,
+    "ast_hash": "46fff8a7125c848af741b1bb44c4a598",
     "semantic_hash": ""
   },
   "curso-inversion/m2/documentos/LEEME.txt": {
@@ -4014,9 +4014,9 @@
     "semantic_hash": ""
   },
   "curso-inversion/m3/documentos/InValue-M3-Instrumentos-de-inversion.html": {
-    "mtime": 1797115938.977208,
-    "seen": 1797422916.7066562,
-    "ast_hash": "3c74fc343693e40c29906e47a9b4d628",
+    "mtime": 1797441424.476784,
+    "seen": 1797448466.4530942,
+    "ast_hash": "d512f20bbfae023a3a384148d66fe6e6",
     "semantic_hash": ""
   },
   "curso-inversion/m3/documentos/LEEME.txt": {
@@ -4056,9 +4056,9 @@
     "semantic_hash": ""
   },
   "curso-inversion/m4/documentos/InValue-M4-Finanzas-para-inversores.html": {
-    "mtime": 1797115939.049208,
-    "seen": 1797422916.706665,
-    "ast_hash": "f2694d6a456e3fbb84c3134f13a566bf",
+    "mtime": 1797441425.5007842,
+    "seen": 1797448466.4533055,
+    "ast_hash": "144c72993541aa86cdc3cbf8bd009723",
     "semantic_hash": ""
   },
   "curso-inversion/m4/documentos/LEEME.txt": {
@@ -4229,6 +4229,282 @@
     "ast_hash": "1282640ebf995041ce6b5a210c55cbe4",
     "semantic_hash": ""
   },
+  "curso-inversion/m6-portafolio/deck/build.mjs": {
+    "mtime": 1797442097.0195816,
+    "seen": 1797448466.4424367,
+    "ast_hash": "12ddf841fef48b7ca8971a39fc769688",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/package.json": {
+    "mtime": 1797443167.1302097,
+    "seen": 1797448466.442441,
+    "ast_hash": "9980d2c3b1275363b3a00a154a469ddd",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/content.js": {
+    "mtime": 1797443638.9101274,
+    "seen": 1797448466.4424436,
+    "ast_hash": "44adcdc96d230ccc733daf23506b6c65",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/flags.js": {
+    "mtime": 1797443031.8408794,
+    "seen": 1797448466.4424458,
+    "ast_hash": "2e792aa43de2c0a68a4293b13db6482e",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/fx.js": {
+    "mtime": 1797442097.006915,
+    "seen": 1797448466.4424481,
+    "ast_hash": "11aa3c29a0ad1aa789f868ebff1f7e10",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/main.js": {
+    "mtime": 1797443155.5334237,
+    "seen": 1797448466.4424505,
+    "ast_hash": "ddfc72e9aa4d3515c281dbe857612197",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/presenter.js": {
+    "mtime": 1797443167.1223009,
+    "seen": 1797448466.4424524,
+    "ast_hash": "0b62b2f066d34ecdacca628ed90df3ee",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/sfx.js": {
+    "mtime": 1797442097.0074043,
+    "seen": 1797448466.4424548,
+    "ast_hash": "1a97848bf0fef2210edfadffd6a43d7c",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/a.js": {
+    "mtime": 1797447982.4469433,
+    "seen": 1797448466.4424577,
+    "ast_hash": "8105d0c933161961b9db15f1d01e283a",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/b.js": {
+    "mtime": 1797446864.316684,
+    "seen": 1797448466.4424596,
+    "ast_hash": "a7418eff3c5270a3af140ae8927a3f93",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/c.js": {
+    "mtime": 1797448359.7620525,
+    "seen": 1797448466.442462,
+    "ast_hash": "4d13d502738ee8a1c71bce928116f58a",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/common.js": {
+    "mtime": 1797443208.7706547,
+    "seen": 1797448466.4424636,
+    "ast_hash": "611027083e2ba5d979a1385d3b29147d",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/covers.js": {
+    "mtime": 1797443645.180916,
+    "seen": 1797448466.4424655,
+    "ast_hash": "530e494c1d690fe9e40f3ec9087637bb",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/d.js": {
+    "mtime": 1797447982.4484813,
+    "seen": 1797448466.4424677,
+    "ast_hash": "35089ba81dd9e00050ea37c40a9618a7",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/generic.js": {
+    "mtime": 1797442097.016265,
+    "seen": 1797448466.44247,
+    "ast_hash": "f0fc70e95c96f19db53b2a6c12562dbf",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/index.js": {
+    "mtime": 1797444634.3409748,
+    "seen": 1797448466.4424722,
+    "ast_hash": "968bb2c90b0aee1113a140cb2eac8651",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/m6.js": {
+    "mtime": 1797444175.642821,
+    "seen": 1797448466.4424748,
+    "ast_hash": "f38ec9c4d6460ef1d23f1bb86334480f",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/parts.js": {
+    "mtime": 1797443212.7340946,
+    "seen": 1797448466.442477,
+    "ast_hash": "7cc349128f6b0a66fc08227993bee470",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/sim.js": {
+    "mtime": 1797442097.0135999,
+    "seen": 1797448466.4424791,
+    "ast_hash": "dbeb4da32a94c3896baad77c3b921bb4",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/simslide.js": {
+    "mtime": 1797443155.5329127,
+    "seen": 1797448466.442481,
+    "ast_hash": "2f9a50b7882f523875cb7d8472624397",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/slides/viz.js": {
+    "mtime": 1797442097.0138357,
+    "seen": 1797448466.4424832,
+    "ast_hash": "2931d84fc8ac8c13806fe1686a6eed6b",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/tips.js": {
+    "mtime": 1797444673.4696484,
+    "seen": 1797448466.442485,
+    "ast_hash": "20bdac2065d7dce970ee7aeb67e15640",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/topics.js": {
+    "mtime": 1797443155.532659,
+    "seen": 1797448466.4424872,
+    "ast_hash": "c0ddfca8ffb6ddb4d6acb79ee44f215a",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/ui.js": {
+    "mtime": 1797443244.6895957,
+    "seen": 1797448466.4424896,
+    "ast_hash": "788850acb7cd1e06fd1948e1d37458a5",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/valu.js": {
+    "mtime": 1797442591.0675273,
+    "seen": 1797448466.4424913,
+    "ast_hash": "33eca112f9af8878e9bced8048027958",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/carta.js": {
+    "mtime": 1797443351.9822874,
+    "seen": 1797448466.4424934,
+    "ast_hash": "6b1db069ad761945a1d29a6d69fe6c50",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/kit.js": {
+    "mtime": 1797443155.5309641,
+    "seen": 1797448466.4424953,
+    "ast_hash": "21a4c6430d836b4d4d85236b89fe35cb",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/props.js": {
+    "mtime": 1797442097.0081918,
+    "seen": 1797448466.4424973,
+    "ast_hash": "688f97aae98766958d4099e47758a558",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/sea.js": {
+    "mtime": 1797447850.3935292,
+    "seen": 1797448466.4424994,
+    "ast_hash": "6882005685d6013d7cf9f2dc566b6e8e",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/sets.js": {
+    "mtime": 1797443155.5316825,
+    "seen": 1797448466.4425013,
+    "ast_hash": "4d085a608ec26be7d13c6b758fc4bf61",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/valuModel.js": {
+    "mtime": 1797442607.4808543,
+    "seen": 1797448466.4425037,
+    "ast_hash": "d1770d275e02bdb0957ddff1c017833a",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/src/world/world.js": {
+    "mtime": 1797442097.0085838,
+    "seen": 1797448466.4425058,
+    "ast_hash": "66cb8c7375ed6d8a067343f993a57fb1",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/style.css": {
+    "mtime": 1797447850.396759,
+    "seen": 1797448466.4425077,
+    "ast_hash": "2308ef2ec80c74abe8b2f7a0fead8348",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/guion.mjs": {
+    "mtime": 1797443167.1307547,
+    "seen": 1797448466.44251,
+    "ast_hash": "26b544e6ca5724ce3505f0b2a127aac5",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/map.mjs": {
+    "mtime": 1797442098.373066,
+    "seen": 1797448466.4425113,
+    "ast_hash": "0d379228b00fefdbef728ec80972fd66",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/shots.mjs": {
+    "mtime": 1797442098.372021,
+    "seen": 1797448466.4425135,
+    "ast_hash": "d68be308529d494e0d582c91dbe6cf25",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/simtest.mjs": {
+    "mtime": 1797442098.372979,
+    "seen": 1797448466.4425151,
+    "ast_hash": "4bdfc71d866eb9b77add599772d7da0a",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/standalone.mjs": {
+    "mtime": 1797443167.13127,
+    "seen": 1797448466.4425173,
+    "ast_hash": "75de2c420675cacb7101a3a0c1ed484c",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/tools/straddle.mjs": {
+    "mtime": 1797442098.372121,
+    "seen": 1797448466.442519,
+    "ast_hash": "44de06882bc1f2bd38981c7f905f7d98",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/README.md": {
+    "mtime": 1797442097.018396,
+    "seen": 1797448466.4541085,
+    "ast_hash": "eb588d75506a2eccceca4a97263e3e69",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/index.html": {
+    "mtime": 1797443167.1297235,
+    "seen": 1797448466.4541116,
+    "ast_hash": "6e6aa9b01ac204bef5fb9c643083798d",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/documentos/InValue-M6-Portafolio-de-inversion.html": {
+    "mtime": 1797448396.3571985,
+    "seen": 1797448466.4541147,
+    "ast_hash": "4c013dc5f3397f8cb60b4f65cde6965c",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/documentos/LEEME.txt": {
+    "mtime": 1797446683.1810966,
+    "seen": 1797448466.4541175,
+    "ast_hash": "259f28d18f3433ed4189b6a7ca9bfd65",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/documentos/guion.md": {
+    "mtime": 1797448396.4051983,
+    "seen": 1797448466.45412,
+    "ast_hash": "6ea52c85a4e95b338ae8762a9305bfb8",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/prompt-maestro.md": {
+    "mtime": 1797442160.0488276,
+    "seen": 1797448466.4541223,
+    "ast_hash": "c2119477bea5246fdc1a5fe35a3a99f3",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/documentos/InValue-M6-Guion-y-estudio.pdf": {
+    "mtime": 1797448397.1211984,
+    "seen": 1797448466.4553556,
+    "ast_hash": "c0002b9e69137c9ccded2a26f2814f19",
+    "semantic_hash": ""
+  },
   "curso-inversion/m1/deck/package-lock.json": {
     "mtime": 1796869028.4864674,
     "seen": 1797422916.706754,
@@ -4268,6 +4544,12 @@
   "curso-inversion/m5-tecnico/deck/package-lock.json": {
     "mtime": 1796914624.0,
     "seen": 1797422916.70676,
+    "ast_hash": "358e8ab08e95dd03cca3fb8c5acb1768",
+    "semantic_hash": ""
+  },
+  "curso-inversion/m6-portafolio/deck/package-lock.json": {
+    "mtime": 1797442097.0196717,
+    "seen": 1797448466.455704,
     "ast_hash": "358e8ab08e95dd03cca3fb8c5acb1768",
     "semantic_hash": ""
   },
