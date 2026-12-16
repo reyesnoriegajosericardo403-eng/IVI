@@ -297,7 +297,8 @@ tiene tres presentaciones (macro → fundamental → técnico).
   clics), dominó (ruleta, 5 min, escribir en fichas, +$15) y Q si va lenta. · archivos:
   curso-inversion/m5-macro/documentos/InValue-M5-1-Analisis-macroeconomico.html · (agregado 2026-12-12)
 - [ ] **Partes 2 y 3 del Módulo 5** — la Parte 2 (análisis fundamental) ya está publicada (2026-12-13, ver su apartado
-  abajo); falta la Parte 3, análisis técnico (pendiente su documento). · (agregado 2026-12-12)
+  abajo); falta la Parte 3, análisis técnico (pendiente su documento). · (agregado 2026-12-12) · resuelto 2026-12-16: Parte 3 creada
+  (ver su apartado abajo).
 - [x] **Índice: números de escena legibles** — en los capítulos azul marino (Apertura y Cierre) los números de escena
   del Índice casi no se veían; se aclararon en curso-inversion/shared/navegador.js. Parte 1 reconstruida y republicada.
   · (agregado y resuelto 2026-12-13)
@@ -358,3 +359,58 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
   clics) y Q si va lenta. · archivos:
   curso-inversion/m5-fundamental/documentos/InValue-M5-2-Analisis-fundamental.html · (agregado 2026-12-13)
+
+---
+
+## Módulo 5 · Parte 3 · Análisis técnico
+
+Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-inversion/m5-tecnico/deck/` · hilo:
+«La idea → La ecuación dibujada → En la plataforma» con el caso Trigal (empresa ficticia) · 166 paradas con todo
+encendido · VALU «huevo» (panza más redonda) sólo en esta parte.
+
+### Diseño
+
+- [x] **Matemática visual de cada fórmula** — SMA, EMA, cruce dorado, RSI (de RS a la escala 0–100), divergencias,
+  Fibonacci, velas, MACD, Bollinger, OBV, VWAP, riesgo/beneficio, regla del 1 % y trailing stop: primero la idea, luego
+  la ecuación dibujada paso a paso y al final cómo se ve en una plataforma de gráficas (colores por defecto de
+  TradingView, sin logotipos ni capturas). · archivos: curso-inversion/m5-tecnico/deck/src/slides/a.js–d.js,
+  curso-inversion/m5-tecnico/deck/src/slides/chart.js · (agregado y resuelto 2026-12-16)
+- [x] **Escenarios 3D** — escritorio de trading con tres monitores (de día y de noche), velas 3D, pista de precios y el
+  mercado de arroz de Dojima. · archivos: curso-inversion/m5-tecnico/deck/src/world/*.js · (agregado y resuelto 2026-12-16)
+- [x] **Simuladores «cómo impacta»** — simple contra exponencial, RSI, laboratorio de velas, MACD, Bollinger y riesgo y
+  tamaño de posición. · (agregado y resuelto 2026-12-16)
+- [x] **QA visual de las 166 paradas** — choques de nombres de clase con estilos heredados (tarjeta del RSI, etiquetas de
+  la orden, velas posteriores), tarjetas que tocaban a VALU o se desbordaban, etiquetas encimadas en las gráficas y
+  animaciones que cruzaban una parada (tools/straddle.mjs). · (agregado y resuelto 2026-12-16)
+- [ ] **Revisar la primera versión y pedir correcciones** — recorrerla completa y anotar aquí lo que haya que
+  corregir. · dónde: toda la presentación · archivos: curso-inversion/m5-tecnico/deck/src/slides/*.js,
+  curso-inversion/m5-tecnico/deck/style.css · (agregado 2026-12-16)
+
+### Contenido
+
+- [ ] **RSI del documento** — en la fórmula de Wilder los promedios dividen entre los 14 periodos (los días sin subida
+  o sin bajada cuentan como cero); la frase del documento sólo da RS = 2 en un caso particular. La presentación lo
+  explica con un ejemplo. · archivos: curso-inversion/m5-tecnico/deck/src/content.js (`REVIEW`) · (agregado 2026-12-16)
+- [ ] **Fuerza relativa comparada** — el documento divide rendimientos (15 % ÷ 5 % = 3), lo que falla si el índice
+  rinde 0 % o negativo; la presentación usa la línea de cociente precio ÷ índice (1.15 ÷ 1.05 = 9.5 % mejor). Confirmar.
+  · (agregado 2026-12-16)
+- [ ] **Gráficos 6, 8, 9, 10, 14 y 15 del documento** — medias, bandas y MACD con picos falsos en las orillas (relleno
+  de ceros); la envolvente alcista dibujada con una sola vela; la estrella del amanecer en desorden. La presentación los
+  recalcula y redibuja; corregir el documento. · (agregado 2026-12-16)
+- [ ] **Datos agregados que no están en el documento** — creador del RSI (Wilder, 1978), histograma del MACD (Aspray,
+  1986), aciertos mínimos con 1:3 (25 %), valor de la posición en la regla del 1 % (25,000 = 25 %) y resultado del
+  diario (+2,250 = 2.25 R). Confirmar que se queden. · (agregado 2026-12-16)
+- [ ] **Referencias al Módulo 6 como ya estudiado y al «Manual Práctico de Decisión del Módulo 5»** — la
+  presentación dice «lo verás en el Módulo 6»; confirmar si el manual existe. · (agregado 2026-12-16)
+
+### Edición
+
+- (sin pendientes)
+
+### Otros
+
+- [ ] **Dinámica de la clase** — el autor la definirá (igual que la de la Parte 2); el cuadrito de participaciones
+  (R ruleta, M marcador, T temporizador; $15 por participación) ya está listo para integrarla. · archivos:
+  curso-inversion/m5-tecnico/deck/src/content.js, curso-inversion/m5-tecnico/deck/src/slides/ · (agregado 2026-12-16)
+- [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores y Q si va lenta.
+  · archivos: curso-inversion/m5-tecnico/documentos/InValue-M5-3-Analisis-tecnico.html · (agregado 2026-12-16)

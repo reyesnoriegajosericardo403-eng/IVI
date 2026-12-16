@@ -26,7 +26,7 @@ export function lineChart(o) {
 export function drawIn(ctx, svg, t, o = {}) {
   const paths = [...svg.querySelectorAll(o.sel || '.ln-path')];
   paths.forEach((p, i) => {
-    if (p.getAttribute('stroke-dasharray')) { ctx.M.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.8, immediateRender: false }, t + i * (o.st ?? 0.35)); return; }
+    if (p.getAttribute('stroke-dasharray')) { ctx.gsap.set(p, { opacity: 0 }); ctx.M.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.8, immediateRender: false }, t + i * (o.st ?? 0.35)); return; }
     p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1';
     ctx.M.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: o.d ?? 1.8, ease: 'inout', immediateRender: false }, t + i * (o.st ?? 0.35));
   });

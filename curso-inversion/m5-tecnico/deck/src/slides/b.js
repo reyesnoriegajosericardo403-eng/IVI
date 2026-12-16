@@ -321,7 +321,7 @@ const s21 = {
     const S = SERIES.div, R = rsiParts(S.c, 14).rsi, a = 14, b = S.n, cut = 56, i1 = 27, i2 = 53, [lo, hi] = range(a, b, [S.l, S.h], 0.06);
     const pf = pfBox({ x: 96, y: 262, w: 1150, h: 690, theme: pfTheme('s21'), a, b, panes: [{ k: 'p', h: 0.6, lo, hi, dec: 0 }, { k: 'r', h: 0.4, lo: 20, hi: 100 }], gap: 14, pad: { r: 80, b: 20 }, sym: 'EJEMPLO', legend: '<span class="pl-sym">EJEMPLO · 1D</span>', legends: [[388, indLeg('RSI 14', [[f1(R[b - 1]), '#7E57C2']])]],
       build: (Cc) => Cc.grid('p') + Cc.sep() + Cc.hline(70, { pane: 'r', dash: '6 6', w: 1.5 }) + Cc.hline(30, { pane: 'r', dash: '6 6', w: 1.5 }) +
-        `<g class="pre">${Cc.candles(S, { i1: cut })}</g><g class="post">${Cc.candles(S, { i0: cut })}</g>` +
+        `<g class="pre">${Cc.candles(S, { i1: cut })}</g><g class="aft">${Cc.candles(S, { i0: cut })}</g>` +
         Cc.line(R.map((v, i) => (i < cut ? v : null)), { pane: 'r', col: '#7E57C2', w: 3, cls: 'r1' }) + Cc.line(R.map((v, i) => (i >= cut - 1 ? v : null)), { pane: 'r', col: '#7E57C2', w: 3, cls: 'r2' }) +
         `<g class="dv"><line x1="${Cc.X(i1)}" y1="${Cc.Y('p', S.h[i1]) - 10}" x2="${Cc.X(i2)}" y2="${Cc.Y('p', S.h[i2]) - 10}" stroke="${TV.dn}" stroke-width="4" stroke-dasharray="10 7"/><line x1="${Cc.X(i1)}" y1="${Cc.Y('r', R[i1]) - 8}" x2="${Cc.X(i2)}" y2="${Cc.Y('r', R[i2]) - 8}" stroke="${TV.dn}" stroke-width="4" stroke-dasharray="10 7"/>
           <text class="lab" x="${Cc.X(i2) + 14}" y="${Cc.Y('p', S.h[i2]) - 20}" fill="${TV.dn}">precio: máximo más alto ↑</text><text class="lab" x="${Cc.X(i2) + 14}" y="${Cc.Y('r', R[i2]) + 40}" fill="${TV.dn}">RSI: máximo más bajo ↓</text>` +
@@ -334,11 +334,11 @@ const s21 = {
     const e = growCandles(ctx, p.querySelector('.pre'), t + 1.0, { d: 1.2 });
     drawIn(ctx, svg, t + 1.2, { sel: '.r1', d: 1.4 });
     ctx.show([...p.querySelectorAll('.dv > *')], e + 0.3, { y: 0, s: 0.8, st: 0.12, d: 0.4 });
-    ctx.M.set(p.querySelector('.post'), { autoAlpha: 0 }, t); ctx.M.set(svg.querySelector('.r2'), { autoAlpha: 0 }, t);
+    ctx.M.set(p.querySelector('.aft'), { autoAlpha: 0 }, t); ctx.M.set(svg.querySelector('.r2'), { autoAlpha: 0 }, t);
     showCard(ctx, q('.dv1'), e + 0.6);
     t = ctx.stop(Math.max(tt, e + 1.9));
-    ctx.M.set(p.querySelector('.post'), { autoAlpha: 1 }, t + 0.1);
-    growCandles(ctx, p.querySelector('.post'), t + 0.1, { d: 0.9 });
+    ctx.M.set(p.querySelector('.aft'), { autoAlpha: 1 }, t + 0.1);
+    growCandles(ctx, p.querySelector('.aft'), t + 0.1, { d: 0.9 });
     ctx.M.set(svg.querySelector('.r2'), { autoAlpha: 1 }, t + 0.1); drawIn(ctx, svg, t + 0.1, { sel: '.r2', d: 0.9 });
     showCard(ctx, q('.dv2'), t + 0.8);
     ctx.valu.act(t + 1.2, 'think', 1.2);

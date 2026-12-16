@@ -49,6 +49,12 @@ Reglas que valen para **todas** las presentaciones del curso, de aquí en adelan
   saluda, brinca, da maromas, se ríe con cosquillas, se marea si le dan muchos clics y se duerme si nadie lo toca.
 - **Clic en VALU**: cuadrito tipo globo con un dato curioso, pista, reto rápido o plática **solo cuando le dan clic**;
   los textos de cada escena viven en `m*/deck/src/tips.js` (exactos, cortos, con humor, sin recomendar inversiones).
+- **VALU «huevo» (sólo M5 · Parte 3, desde 2026-12-16)**: a pedido del autor, en el análisis técnico la panza es más
+  redonda y abultada en el centro, literalmente como un huevo (`EGG` en `m5-tecnico/deck/src/world/valuModel.js`). Las
+  demás presentaciones conservan el VALU definitivo.
+- **Nombres de clase nuevos** (desde 2026-12-16): antes de crear una clase, buscar en `style.css` que no exista ya una
+  regla global con ese nombre (`.pill`, `.d3`, `.post`, `.tg`, `.x3`, `.lk` causaron tarjetas descuadradas). Para ajustar
+  una tarjeta `ccard`, usar `.card.cc.<clase>` (si no, el estilo base gana y la tarjeta se desborda).
 - **Cuadrito de participaciones** (desde el M2): desplegable y movible, arriba a la derecha bajo el botón «i»; misma
   cuenta que el marcador (M) y la ruleta (R).
 

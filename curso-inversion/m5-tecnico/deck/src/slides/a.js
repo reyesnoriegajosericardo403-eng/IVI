@@ -169,18 +169,18 @@ const s05 = {
 // ---------- s06 · Anatomía de una vela ----------
 const s06 = {
   build(ctx, t) {
-    const W = 1500, H = 470, lo = 100.0, hi = 103.7, X = (i) => 80 + (i / 59) * 720, Y = (p) => +(30 + ((hi - p) / (hi - lo)) * (H - 70)).toFixed(1), CXc = 1010;
+    const W = 1500, H = 470, lo = 100.0, hi = 103.7, X = (i) => 80 + (i / 59) * 720, Y = (p) => +(30 + ((hi - p) / (hi - lo)) * (H - 70)).toFixed(1), CXc = 965;
     const d = DAY.c.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p)).join(' ');
     const grid = [100.5, 101, 101.5, 102, 102.5, 103, 103.5].map((p) => `<line class="g" x1="70" x2="1400" y1="${Y(p)}" y2="${Y(p)}"/><text class="yt" x="58" y="${Y(p) + 6}">${p.toFixed(1)}</text>`).join('');
-    const pts = [['o', 0, DAY.o, 'Apertura', 'Open', '#2962FF', -1], ['h', DAY.iH, DAY.h, 'Máximo', 'High', '#089981', -1], ['l', DAY.iL, DAY.l, 'Mínimo', 'Low', '#F23645', 1], ['c', 59, DAY.cl, 'Cierre', 'Close', '#7E57C2', -1]];
-    const dots = pts.map(([k, i, p, es, en, col, s]) => `<g class="pdot p-${k}"><circle cx="${X(i)}" cy="${Y(p)}" r="11" fill="${col}"/><text x="${X(i)}" y="${Y(p) + s * 30 + (s > 0 ? 10 : 0)}" fill="${col}">${es} · ${f2(p)}</text></g>`).join('');
+    const pts = [['o', 0, DAY.o, 'Apertura', 'Open', '#2962FF', -1], ['h', DAY.iH, DAY.h, 'Máximo', 'High', '#089981', -1], ['l', DAY.iL, DAY.l, 'Mínimo', 'Low', '#F23645', 1], ['c', 59, DAY.cl, 'Cierre', 'Close', '#7E57C2', 1]];
+    const dots = pts.map(([k, i, p, es, en, col, s]) => `<g class="pdot p-${k}"><circle cx="${X(i)}" cy="${Y(p)}" r="11" fill="${col}"/><text x="${k === 'o' ? X(i) - 14 : X(i)}" y="${Y(p) + s * 30 + (s > 0 ? 10 : 0)}" fill="${col}"${k === 'o' ? ' text-anchor="start"' : ''}>${es} · ${f2(p)}</text></g>`).join('');
     const guides = pts.map(([k, i, p, , , col]) => `<line class="guide gd-${k}" x1="${X(i) + 14}" x2="${CXc - 40}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}"/>`).join('');
     const yb = Y(DAY.cl), yo = Y(DAY.o);
     const candle = `<g class="big"><line class="wk" x1="${CXc}" x2="${CXc}" y1="${Y(DAY.h)}" y2="${Y(DAY.l)}"/><rect class="bd" x="${CXc - 46}" y="${yb}" width="92" height="${(yo - yb).toFixed(1)}" rx="6"/></g>
-      <g class="ann"><path class="br" d="M${CXc + 70} ${Y(DAY.h)} q14 0 14 14 V${yb - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(Y(DAY.h) + yb) / 2 + 8}">mecha superior → el máximo</text>
-        <path class="br" d="M${CXc + 70} ${yb} q14 0 14 14 V${yo - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(yb + yo) / 2 + 8}">cuerpo → de la apertura al cierre</text>
-        <path class="br" d="M${CXc + 70} ${yo} q14 0 14 14 V${Y(DAY.l) - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(yo + Y(DAY.l)) / 2 + 8}">mecha inferior → el mínimo</text></g>
-      <g class="mini"><line x1="1420" x2="1420" y1="${Y(103.0)}" y2="${Y(101.6)}" stroke="#F23645" stroke-width="4"/><rect x="1404" y="${Y(102.8)}" width="32" height="${(Y(101.9) - Y(102.8)).toFixed(1)}" rx="4" fill="#F23645"/><text x="1420" y="${Y(101.6) + 34}">si cierra abajo</text><text x="1420" y="${Y(101.6) + 58}">de donde abrió:</text><text x="1420" y="${Y(101.6) + 82}">roja</text></g>`;
+      <g class="ann"><path class="br" d="M${CXc + 70} ${Y(DAY.h)} q14 0 14 14 V${yb - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(Y(DAY.h) + yb) / 2 + 8}">mecha superior → máximo</text>
+        <path class="br" d="M${CXc + 70} ${yb} q14 0 14 14 V${yo - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(yb + yo) / 2 + 8}">cuerpo → apertura a cierre</text>
+        <path class="br" d="M${CXc + 70} ${yo} q14 0 14 14 V${Y(DAY.l) - 14} q0 14 -14 14"/><text x="${CXc + 100}" y="${(yo + Y(DAY.l)) / 2 + 8}">mecha inferior → mínimo</text></g>
+      <g class="mini"><line x1="1430" x2="1430" y1="${Y(103.0)}" y2="${Y(101.6)}" stroke="#F23645" stroke-width="4"/><rect x="1414" y="${Y(102.8)}" width="32" height="${(Y(101.9) - Y(102.8)).toFixed(1)}" rx="4" fill="#F23645"/><text x="1430" y="${Y(101.6) + 34}">si cierra abajo</text><text x="1430" y="${Y(101.6) + 58}">de donde abrió:</text><text x="1430" y="${Y(101.6) + 82}">roja</text></g>`;
     const html = `<div class="anat card glass"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${grid}<path class="ln-path dayp" pathLength="1" d="${d}"/>${guides}${dots}${candle}</svg></div>` +
       ccard({ cls: 'match', ic: 'flag', h: 'Una vela = el resumen de un partido de un día', p: `Empezó en <b>${f2(DAY.o)}</b>, terminó en <b>${f2(DAY.cl)}</b>, llegó hasta <b>${f2(DAY.h)}</b> y bajó a <b>${f2(DAY.l)}</b>. Cerró arriba de donde abrió: <b style="color:#089981">ganaron los compradores</b>.`, style: 'left:96px;top:806px;width:1440px' });
     const { el, tt, q, qa } = open(ctx, t, { id: 's06', title: 'Anatomía de una vela', kick: 'Elemento 1 · las velas', pal: 'white', sets: [], html });
@@ -339,7 +339,7 @@ const s09 = {
     const iH = d5.h.indexOf(wk.h), iL = d5.l.indexOf(wk.l);
     const days = d5.o.map((o, i) => cnd(XD(i), o, d5.h[i], d5.l[i], d5.c[i], 54, 'dd') + `<text class="dl" x="${XD(i)}" y="${H - 12}">${['lun', 'mar', 'mié', 'jue', 'vie'][dateOf(a + i).getUTCDay() - 1] || ''}</text>`).join('');
     const links = [['A = apertura del lunes', 0, d5.o[0], '#2962FF'], ['Máx = el más alto de la semana', iH, wk.h, '#089981'], ['Mín = el más bajo de la semana', iL, wk.l, '#F23645'], ['C = cierre del viernes', 4, wk.c, '#7E57C2']];
-    const lk = links.map(([s, i, p, col], k) => `<g class="lk"><line x1="${XD(i) + 30}" x2="${XW - 60}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}"/><circle cx="${XD(i)}" cy="${Y(p)}" r="8" fill="${col}"/><text x="${XW + 80}" y="${Y(p) + 8}" fill="${col}">${s}</text></g>`).join('');
+    const lk = links.map(([s, i, p, col], k) => `<g class="lk3"><line x1="${XD(i) + 30}" x2="${XW - 60}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}"/><circle cx="${XD(i)}" cy="${Y(p)}" r="8" fill="${col}"/><text x="${XW + 80}" y="${Y(p) + 8}" fill="${col}">${s}</text></g>`).join('');
     const grid = []; for (let p = Math.ceil(lo); p <= hi; p += 1) grid.push(`<line class="g" x1="40" x2="${W}" y1="${Y(p)}" y2="${Y(p)}"/><text class="yt" x="30" y="${Y(p) + 6}">${p}</text>`);
     const html = `<div class="tfrow">${TFS.map(([k, s]) => `<div class="tfp card glass"><b>${k}</b><small>cada vela = ${s}</small></div>`).join('')}</div>
       <div class="agg card glass"><svg viewBox="0 0 1500 ${H}" width="1500" height="${H}">${grid.join('')}${days}${lk}${cnd(XW, wk.o, wk.h, wk.l, wk.c, 90, 'wk')}<text class="wl" x="${XW}" y="${H - 12}">1 vela semanal</text></svg></div>` +
@@ -352,7 +352,7 @@ const s09 = {
     const ag = q('.agg');
     ctx.show(ag, t + 0.3, { y: 30 });
     ctx.show([...ag.querySelectorAll('.dd, .dl')], t + 0.6, { y: 20, st: 0.1, d: 0.45 });
-    ctx.show([...ag.querySelectorAll('.lk')], t + 1.6, { x: -20, y: 0, st: 0.4, d: 0.5 });
+    ctx.show([...ag.querySelectorAll(".lk3")], t + 1.6, { x: -20, y: 0, st: 0.4, d: 0.5 });
     ctx.show(ag.querySelector('.wk'), t + 3.4, { y: 0, d: 0.3 });
     ctx.M.fromTo(ag.querySelector('.wk'), { scaleY: 0.1, transformOrigin: '50% 50%', transformBox: 'fill-box' }, { scaleY: 1, duration: 0.8, ease: 'back.out(1.4)', immediateRender: false }, t + 3.4);
     ctx.show(ag.querySelector('.wl'), t + 3.8, { y: 8 });
