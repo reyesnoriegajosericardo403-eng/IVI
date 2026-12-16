@@ -353,9 +353,9 @@ Presentación: ver `curso-inversion/LINKS-PRESENTACIONES.md` · código: `curso-
 - [ ] **Dinámica de la clase** — el autor la definirá; el cuadrito de participaciones (R ruleta, M marcador,
   T temporizador; $15 por participación) ya está listo para integrarla. · archivos:
   curso-inversion/m5-fundamental/deck/src/content.js, curso-inversion/m5-fundamental/deck/src/slides/ · (agregado 2026-12-13)
-- [ ] **Reconstruir y republicar M1–M4 para el Índice legible** — el arreglo de los números de escena del Índice
+- [x] **Reconstruir y republicar M1–M4 para el Índice legible** — el arreglo de los números de escena del Índice
   (curso-inversion/shared/navegador.js) sólo llega a M1–M4 cuando se reconstruyen y republican. · archivos:
-  curso-inversion/m1..m4/deck/ · (agregado 2026-12-13)
+  curso-inversion/m1..m4/deck/ · (agregado 2026-12-13 · resuelto 2026-12-16: M1 v7, M2 v6, M3 v6, M4 v5 y zips)
 - [ ] **Ensayar en el iPad y en el proyector** — selector de temas, Índice (G o I), simuladores (mover palancas entre
   clics) y Q si va lenta. · archivos:
   curso-inversion/m5-fundamental/documentos/InValue-M5-2-Analisis-fundamental.html · (agregado 2026-12-13)
