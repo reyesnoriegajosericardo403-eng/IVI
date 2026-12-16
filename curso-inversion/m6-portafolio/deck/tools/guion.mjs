@@ -21,7 +21,7 @@ const label = (i) => (i === 0 ? 'Al llegar' : `Clic ${i}`);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // ---------- Markdown ----------
-let md = `# Guion del presentador — InValue · Módulo 5 · Parte 3 · Análisis técnico\n\n`;
+let md = `# Guion del presentador — InValue · Módulo 6 · Portafolio de inversión\n\n`;
 md += `Duración estimada de la narración: **${mmss(base)} min** con los temas que vienen encendidos y **${mmss(total)} min** con todos (a ${WPM} palabras por minuto, más ~${ANIM} s de animación por clic). Sin contar participaciones ni dinámicas.\n\n`;
 md += `Las escenas marcadas **[complementario]** se encienden en el selector de temas (al inicio) o en el **Índice** (botón arriba a la derecha, tecla G o I); apagadas, la presentación las salta sola.\n\n`;
 md += `${SLIDES.length} escenas · ${nClicks} paradas (cada clic es una parada). La presentación avanza con clic, flecha derecha o espacio.\n\n`;
@@ -61,7 +61,7 @@ dl dt{font-weight:700;margin-top:6pt;color:#0A2B42}dl dd{margin:0 0 0 0;color:#3
 .pb{break-before:page}
 .tag{display:inline-block;font:700 7.5pt/1 O;letter-spacing:.06em;text-transform:uppercase;padding:2pt 5pt;border-radius:4pt;background:#E8EEF3;color:#3D5466;margin-left:4pt;vertical-align:1pt}.tag.d{background:#FFF1DA;color:#8a5a12}
 </style></head><body>
-<section class="cover"><div class="k">InValue · Inversión en bolsa</div><h1>Módulo 5 · Parte 3 · Análisis técnico</h1><p class="lead">Guion del presentador y material de estudio de la quinta clase (parte 3 de 3). Hilo: «El momento de entrar».</p>
+<section class="cover"><div class="k">InValue · Inversión en bolsa</div><h1>Módulo 6 · Portafolio de inversión</h1><p class="lead">Guion del presentador y material de estudio de la sexta clase. Hilo: «La travesía del portafolio», con Marina, una inversionista ficticia. Cada tema en tres o cuatro partes, en el orden del documento del módulo.</p>
 <div class="box">Duración estimada de la narración: <b>${mmss(base)} min</b> con los temas encendidos de inicio · <b>${mmss(total)} min</b> con todos · ${SLIDES.length} escenas · ${nClicks} clics.<br>La dinámica de participación (pendiente de definir) se suma a este tiempo.</div>
 <h3>Temas complementarios</h3><p>Al inicio hay un selector de temas: los complementarios vienen apagados y la presentación los salta. Si sobra tiempo, abre el <b>Índice</b> (botón arriba a la derecha · tecla G o I) y toca cualquier escena: si estaba apagada se enciende y te lleva ahí.</p><table><tr><th>Tema</th><th>De qué trata</th><th>De inicio</th></tr>${[...OPTS, ...DOMS].map((o) => `<tr><td>${esc(o.name)}</td><td>${esc(o.sub)}</td><td>${o.on ? 'encendido' : 'apagado'}</td></tr>`).join('')}</table>
 <h3>Cómo se maneja</h3><table><tr><td><b>Clic · → · Espacio</b></td><td>Avanzar una parada</td><td><b>← · clic derecho</b></td><td>Retroceder</td></tr><tr><td><b>Arrastrar</b></td><td>Girar la escena 3D o a VALU</td><td><b>Clic en VALU</b></td><td>VALU reacciona (no avanza)</td></tr><tr><td><b>N · P</b></td><td>Notas · ventana del presentador</td><td><b>F · S</b></td><td>Pantalla completa · sonido</td></tr><tr><td><b>D · L</b></td><td>Lápiz · foco de luz (Esc borra)</td><td><b>G · I</b></td><td>Índice: capítulos, escenas y temas</td></tr><tr><td><b>?</b></td><td>Ayuda</td><td><b>R · M · T</b></td><td>Ruleta · marcador · temporizador</td></tr><tr><td><b>Q</b></td><td>Calidad alta / ligera</td></tr></table></section>
@@ -80,6 +80,6 @@ html += `</section><section class="pb"><h2>Material de estudio</h2><h3>Glosario<
 const { chromium } = createRequire(import.meta.url)('playwright');
 const b = await chromium.launch(); const p = await b.newPage();
 await p.setContent(html, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
-await p.pdf({ path: join(DOCS, 'InValue-M5-3-Guion-y-estudio.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font:8px sans-serif;color:#7d8a96;width:100%;text-align:center">InValue · Módulo 5 · Parte 2 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
+await p.pdf({ path: join(DOCS, 'InValue-M6-Guion-y-estudio.pdf'), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: '<div style="font:8px sans-serif;color:#7d8a96;width:100%;text-align:center">InValue · Módulo 6 · Portafolio de inversión · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' } });
 await b.close();
 console.log('ok guion.md + PDF ·', mmss(base), '/', mmss(total), 'min ·', nClicks, 'clics');

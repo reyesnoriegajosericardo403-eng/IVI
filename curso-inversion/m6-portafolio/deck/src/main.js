@@ -59,7 +59,7 @@ function boot() {
   const lbox = h('div', '', '<i class="lb-t"></i><i class="lb-b"></i>', { id: 'lbox', 'aria-hidden': 'true' }); stage.appendChild(lbox);
   gsap.set(wipeEl.firstChild, { x: -3500, skewX: -12 });
   // Dinámicas en vivo (ruleta R, marcador M, temporizador T)
-  const D = createDinamicas({ stage, module: 'M5 · Técnico', sfx, budget: 60, value: 15, dock: true });
+  const D = createDinamicas({ stage, module: 'M6 · Portafolio', sfx, budget: 60, value: 15, dock: true });
   // VALU habla sólo cuando le dan clic: datos curiosos, pistas y plática de cada escena
   const VT = createValuTalk({ stage, valu, sfx, tips: TIPS, slideId: () => (SLIDES[(stops[idx] || {}).slide] || {}).id || '' });
   for (const [k, v] of Object.entries(DYN_SETS || {})) D.register(k, v.title, v.items);
@@ -194,7 +194,7 @@ function boot() {
 
   // ---------- Journey ----------
   const jr = $('#journey');
-  const segs = [1, 2, 3, 4, 5].map((c) => { const s = h('div', 'seg', '<i></i>'); s.firstChild.style.background = CHAPTERS[c].color; jr.appendChild(s); return s; });
+  const segs = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((c) => { const s = h('div', 'seg', '<i></i>'); s.firstChild.style.background = CHAPTERS[c].color; jr.appendChild(s); return s; });
   const chOn = (c) => SLIDES.some((S, i) => S.ch === c && topics.slideOn(i));
   const slidesOf = (c) => SLIDES.map((s, i) => [s, i]).filter(([s]) => s.ch === c);
   function updateJourney(st) {
@@ -202,7 +202,7 @@ function boot() {
     segs.forEach((seg, k) => {
       const c = k + 1; let f = 0;
       seg.style.display = chOn(c) ? '' : 'none';
-      if (ch === 6 || c < ch) f = 1;
+      if (ch === 10 || c < ch) f = 1;
       else if (c === ch) { const list = slidesOf(c); const pos = list.findIndex(([, i]) => i === st.slide); f = (pos + (st.step + 1) / SLIDES[st.slide].steps.length) / list.length; }
       seg.firstChild.style.transform = `scaleX(${f})`;
     });
@@ -210,7 +210,7 @@ function boot() {
 
   // ---------- Navegación ----------
   let idx = 0, tw = null, nav = null;
-  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m5-tecnico') : null;
+  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('invalue-m6-portafolio') : null;
   function arrived() {
     VT.hide(); if (valu) valu.poke();
     const st = stops[idx];
@@ -277,7 +277,7 @@ function boot() {
   }
   const firstStop = (si) => stops.findIndex((s) => s.slide === si);
   nav = createNavegador({ stage, icon, chapters: CHAPTERS, slides: SLIDES, firstStop, current: () => (stops[idx] || {}).slide || 0, go: jump, sfx, topics,
-    tag: (S) => (/^Cómo impacta/.test(S.title) ? { cls: 'sim', ic: 'lever', label: 'Simulador' } : S.opt ? { cls: 'opt', label: '★ Complementario' } : null) });
+    tag: (S) => (/^Simulador/.test(S.title) ? { cls: 'sim', ic: 'lever', label: 'Simulador' } : S.opt ? { cls: 'opt', label: '★ Complementario' } : null) });
   topics.on(() => { updateJourney(stops[idx]); });
   if (chan) chan.onmessage = (e) => { const m = e.data; if (m.type === 'next') next(); else if (m.type === 'prev') prev(); else if (m.type === 'go') go(m.idx, true); else if (m.type === 'hello') arrived(); };
 

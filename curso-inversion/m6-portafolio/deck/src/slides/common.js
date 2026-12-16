@@ -1,5 +1,5 @@
-// Piezas compartidas de las escenas del M5 · Parte 3 (Técnico): paletas, títulos, tarjetas Liquid Glass, portadas de capítulo,
-// tablas con contadores y barras. (Los simuladores viven en sim.js.)
+// Piezas compartidas de las escenas del M6 (Portafolio de inversión): paletas, títulos, tarjetas Liquid Glass, portadas de
+// capítulo, tablas con contadores y barras. (Los simuladores viven en sim.js; las piezas náuticas, en m6.js.)
 import { ml, icon, fmt } from '../ui.js';
 import { THREE, camRig } from '../world/kit.js';
 import { STUDY, SLIDES, SKIP, CHAPTERS } from '../content.js';
@@ -25,12 +25,16 @@ export const PAL = {
   n4: ['#0c0a1f', '#2a1f55', '#05040f', '#1e1745'],
   // Parte 3: n0 azul plataforma (MACD y Bollinger)
   n0: ['#050d1f', '#10264a', '#030814', '#0b1c3a'],
+  // M6: cielo de mar (día) y noche de farol (cierre)
+  sky: ['#eef8fd', '#cfe8f6', '#ffffff', '#dcedf7'],
+  chart: ['#f4f9fc', '#dcecf6', '#ffffff', '#e6f1f8'],
+  n7: ['#120a06', '#3a2412', '#080402', '#2c1a0c'],
 };
-export const THEME = { navy: 'dark', night: 'dark', n0: 'dark', n1: 'dark', n2: 'dark', n3: 'dark', n4: 'dark' };
-// Capítulos de noche (alternan con los de día): 2 confirmar la entrada (morado, el color del RSI) · 4 MACD y Bollinger
-// (azul de plataforma) · 6 cierre (ámbar). En los de día la plataforma se ve clara; en los de noche, oscura.
-export const NIGHT_CH = { 2: 4, 4: 0, 6: 3 };
-export const FXCH = { 0: { dust: 0.45, bokeh: 0.35 }, 1: { dust: 0.55 }, 2: { dust: 0.5, bokeh: 0.4 }, 3: { dust: 0.7, embers: 0.2 }, 4: { dust: 0.45, bokeh: 0.4 }, 5: { dust: 0.55 }, 6: { dust: 0.45, embers: 0.3 } };
+export const THEME = { navy: 'dark', night: 'dark', n0: 'dark', n1: 'dark', n2: 'dark', n3: 'dark', n4: 'dark', n7: 'dark' };
+// Capítulos de noche (alternan con los de día): 2 perfil (morado) · 4 portafolio profesional (azul medianoche) ·
+// 6 diversificación (verde azulado) · 8 DCA (ámbar) · 10 cierre (farol cálido).
+export const NIGHT_CH = { 2: 4, 4: 0, 6: 1, 8: 3, 10: 7 };
+export const FXCH = { 0: { dust: 0.35, bokeh: 0.35 }, 1: { dust: 0.4 }, 2: { bokeh: 0.45, dust: 0.3 }, 3: { dust: 0.45 }, 4: { bokeh: 0.4, frost: 0.25 }, 5: { dust: 0.4 }, 6: { bubbles: 0.35, bokeh: 0.3 }, 7: { dust: 0.4 }, 8: { embers: 0.3, dust: 0.35 }, 9: { dust: 0.4 }, 10: { embers: 0.25, bokeh: 0.4 } };
 export const pfTheme = (id) => (nightOf(id) >= 0 ? 'dark' : 'light');
 export const CHCOL = CHAPTERS.map((c) => c.color);
 export const chOf = (id) => { const S = SLIDES.find((x) => x.id === id); return S ? S.ch : 0; };
@@ -95,9 +99,9 @@ export function showCard(ctx, card, t, o = {}) {
 }
 export const CORNER = { x: 1800, y: 1040, h: 210 };
 
-const VS = { on: 1, point: 0, think: 0, hold: 0, carry: 0, hoodie: 0, phones: 0, sit: 0, hardhat: 0, jacket: 0, shieldH: 0, coinH: 0, arrowH: 0, basket: 0, fill: 0, brow: 0, lupa: 0, chef: 0, apron: 0, tie: 0, lookX: 0, lookY: 0, follow: 1 };
-// Vestuarios de VALU: corbata de analista (todo el M5) y, en esta Parte 3, audífonos de analista técnico
-export const LOOK = { econ: { tie: 1 }, analyst: { tie: 1, lupa: 1 }, plain: {}, casual: { hoodie: 1 }, phones: { tie: 1, phones: 1 } };
+const VS = { on: 1, point: 0, think: 0, hold: 0, carry: 0, hoodie: 0, phones: 0, sit: 0, hardhat: 0, jacket: 0, shieldH: 0, coinH: 0, arrowH: 0, basket: 0, fill: 0, brow: 0, lupa: 0, chef: 0, apron: 0, tie: 0, skipper: 0, captain: 0, lookX: 0, lookY: 0, follow: 1 };
+// Vestuarios de VALU: en el M6, gorra de capitán (skipper) toda la travesía; con lupa al revisar evidencia
+export const LOOK = { skipper: { skipper: 1 }, lupa: { skipper: 1, lupa: 1 }, plain: {} };
 // Arranque común de una escena: fondo, título, set, glosario «i» y VALU en su esquina.
 export function open(ctx, t, o) {
   const nh = o.night ?? nightOf(o.id);
@@ -121,7 +125,7 @@ export function open(ctx, t, o) {
   useSets(ctx, t + 0.3, o.sets || [], 0.8);
   ctx.enter(el, t + 0.3, 0.4);
   const v = { ...CORNER, ...(o.valu || {}) };
-  ctx.valu.set(t, { ...VS, ...LOOK[o.look || 'phones'], ...(o.valuSet || {}) }, 0.3);
+  ctx.valu.set(t, { ...VS, ...LOOK[o.look || 'skipper'], ...(o.valuSet || {}) }, 0.3);
   ctx.valu.to(t + 0.2, { x: v.x, y: v.y, h: v.h, yaw: v.yaw ?? -20 }, 1.2);
   const tt = o.title ? showTitle(ctx, el, t + 0.7) : t + 1.2;
   const sk = el.querySelector('.skipnum'); if (sk) ctx.show(sk, t + 1.4, { y: -10 });

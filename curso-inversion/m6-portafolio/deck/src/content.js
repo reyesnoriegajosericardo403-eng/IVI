@@ -256,7 +256,7 @@ export const SLIDES = [
       'Simulador: dos barcos, A y B. Mueve su rendimiento y su volatilidad y mira cuál navega mejor por cada ola. Empezamos con el ejemplo: 0.33 contra 0.50.',
       'Si A sube su rendimiento a 16 %, su Sharpe llega a 0.60 y ahora sí supera a B: ganó más y compensó su oleaje.',
       'Si la tasa libre de riesgo sube a 9 %, el premio de los dos se encoge. Con Cetes más altos, arriesgarse paga menos.',
-      'Y si B se vuelve tan agitado como A, su ventaja desaparece. Mueve tú las palancas: el índice siempre compara premio contra oleaje.',
+      'Regresamos al ejemplo, pero ahora B se vuelve tan agitado como A: su ventaja desaparece, porque con el mismo oleaje gana el que rinde más. Mueve tú las palancas: el índice siempre compara premio contra oleaje.',
     ],
   },
   {
@@ -421,10 +421,10 @@ export const SLIDES = [
   {
     id: 'k05', ch: 7, part: [3, 4], src: ['Sección 2 · Asset allocation · Por perfil'], title: 'Simulador · Lastre y vela',
     steps: [
-      'Simulador: mueve el porcentaje en renta variable y mira cómo cambian el rendimiento esperado, el oleaje y el año malo. Son supuestos ilustrativos: acciones con 10 % esperado y volatilidad de 18 %; renta fija con 7 % y 5 %.',
-      'Conservador, 15 % en acciones: el barco casi no se escora. Rendimiento esperado cercano a 7.5 % y un año muy malo cerca de 1 %.',
-      'Moderado, 50 %: más velocidad y más escora. Rendimiento esperado de 8.5 % y un año muy malo cerca de menos 2 %.',
-      'Agresivo, 80 %: el más rápido en promedio, pero un año muy malo puede rondar menos 10 %. La pregunta no es cuál rinde más, sino cuál aguantas sin saltar del barco.',
+      'Simulador: mueve el porcentaje en renta variable y mira cómo cambian el rendimiento esperado, el oleaje y el año muy malo, que aquí es el rendimiento esperado menos dos veces la volatilidad. Supuestos ilustrativos: acciones con 10 % esperado y volatilidad de 18 %; renta fija con 7 % y 6 %; correlación de 0.1.',
+      'Conservador, 15 % en acciones: el barco casi no se escora. Rendimiento esperado cercano a 7.5 %, oleaje de 6 % y un año muy malo cerca de menos 4.6 %.',
+      'Moderado, 50 %: más velocidad y más escora. Rendimiento esperado de 8.5 %, oleaje cercano a 10 % y un año muy malo cerca de menos 11 %.',
+      'Agresivo, 80 %: el más rápido en promedio, 9.4 %, pero un año muy malo puede rondar menos 20 %. La pregunta no es cuál rinde más, sino cuál aguantas sin saltar del barco.',
     ],
   },
   {
@@ -650,10 +650,10 @@ export const REVIEW = [
   'Fondo de emergencia de tres a seis meses de gastos fijos: recomendación difundida por la CONDUSEF; confirmar el material vigente en condusef.gob.mx.',
   'Siefores generacionales: transición del 13 de diciembre de 2019 (CONSAR). Confirmar el número vigente de Siefores en gob.mx/consar.',
   'Ejemplos numéricos propios (verificados): meta de 300 mil a 5 años al 7 % → 4,190.36 al mes; a 10 años → 1,733.25; retiro de 3 millones a 30 años al 8 % → 2,012.94; meta con inflación de 3 % → 347,782.',
-  'Volatilidad: A = 6, 9, 7, 10, 8 % (σ 1.58; 146,880 al final con 100 mil); B = 25, −12, 18, −5, 14 % (σ 15.76; 140,579). Sharpe: A 0.33, B 0.50 con Rf 7 %. Comisiones: 535,285 contra 405,458 (diferencia 129,827).',
+  'Volatilidad: A = 6, 9, 7, 10, 8 % (σ muestral 1.58; 146,870 al final con 100 mil); B = 25, −12, 18, −5, 14 % (σ muestral 15.76; 140,573). Sharpe: A 0.33, B 0.50 con Rf 7 %. Comisiones: 535,285 contra 405,458 (diferencia 129,827).',
   'TWR/MWR: TWR −1 %; MWR ≈ −7.29 % (raíz de 100,000(1 + r) + 100,000(1 + r)^0.5 = 189,000).',
   'Markowitz: 60/40, σ 18 % y 6 % → 13.2 % (ρ = 1), 11.06 % (ρ = 0), 8.4 % (ρ = −1).',
-  'Simulador de asignación (supuestos ilustrativos): acciones 10 % y σ 18 %; renta fija 7 % y σ 5 %; ρ = 0.1. «Año muy malo» = rendimiento esperado − 2σ.',
+  'Simuladores de correlación y de asignación (supuestos ilustrativos): acciones 10 % y σ 18 %; renta fija 7 % y σ 6 %; en asignación ρ = 0.1. «Año muy malo» = rendimiento esperado − 2σ (15 % en acciones → 7.45 % y −4.6 %; 50 % → 8.5 % y −11.0 %; 80 % → 9.4 % y −19.7 %).',
   'Betas por sector ilustrativas (gráfico 7 del documento, con base en la metodología de Damodaran): servicios públicos 0.45, consumo básico 0.60, salud 0.75, consumo discrecional 1.15, tecnología 1.30, semiconductores 1.55. Confirmar contra el archivo de Damodaran de enero de 2026 antes de citarlas como datos.',
   'Simulador de deriva: rendimientos ilustrativos (no históricos) a 10 años; regla de umbral de 5 puntos revisada una vez al año.',
   'Marina, La Espiga y los montos de su bitácora son ficticios.',

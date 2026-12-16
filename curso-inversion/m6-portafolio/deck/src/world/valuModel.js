@@ -17,7 +17,7 @@ const PROFILE = [[0.25, 0], [0.43, 0.072], [0.5, 0.143], [0.655, 0.287], [0.835,
   [1.039, 1.435], [1.033, 1.721], [1.01, 2.008], [0.955, 2.295], [0.892, 2.582], [0.822, 2.869], [0.72, 3.156],
   [0.585, 3.443], [0.47, 3.586], [0.3, 3.73], [0.03, 3.818]];
 // M5 · Parte 3: VALU «huevo», un poco más gordito en el centro de la panza (pedido del autor, 2026-12-16)
-export const EGG = 0.13;
+export const EGG = 0; // M6: VALU definitivo (sin panza de huevo)
 const egg = (y) => 1 + EGG * Math.exp(-(((y - 1.5) / 0.95) ** 2));
 const cr = (p0, p1, p2, p3, t) => 0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
 const SAMPLES = (() => {
@@ -289,6 +289,41 @@ function dutchHat() {
   return g;
 }
 // gorro de marinero (lana)
+// M6: gorra de capitán (skipper): corona blanca, banda azul marino, visera negra brillante, cordón y ancla de latón
+function skipperCap() {
+  const g = new THREE.Group();
+  const white = cloth('#f7f5ef', { roughness: 0.7 }), navy = cloth('#14253f', { roughness: 0.8 });
+  const visorM = new THREE.MeshPhysicalMaterial({ color: '#0d0f14', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 1.0, 0.34, 48, 1, true), navy); band.position.y = 0.12; g.add(band);
+  const bandIn = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.99, 0.34, 48, 1, true), navy); bandIn.material = navy.clone(); bandIn.material.side = THREE.BackSide; bandIn.position.y = 0.12; g.add(bandIn);
+  // corona: disco ancho, ligeramente abombado y caído hacia atrás
+  const crownG = new THREE.CylinderGeometry(1.16, 1.0, 0.36, 56, 3);
+  const cp = crownG.attributes.position;
+  for (let i = 0; i < cp.count; i++) { const x = cp.getX(i), y = cp.getY(i), z = cp.getZ(i), d = Math.hypot(x, z); if (y > 0.1) cp.setY(i, y + 0.12 * (1 - (d / 1.16) ** 2)); }
+  crownG.computeVertexNormals();
+  const crown = new THREE.Mesh(crownG, white); crown.position.y = 0.46; g.add(crown);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(1.16, 56), white); top.rotation.x = -Math.PI / 2; top.position.y = 0.65; top.scale.set(1, 1, 1); g.add(top);
+  const piping = new THREE.Mesh(new THREE.TorusGeometry(1.16, 0.03, 8, 64), white); piping.rotation.x = Math.PI / 2; piping.position.y = 0.64; g.add(piping);
+  // visera al frente (+z)
+  // media luna: borde interior pegado a la banda (r = 1) y borde exterior que sobresale 0.42 al centro y se afila a los lados
+  const vs = new THREE.Shape(); vs.absarc(0, 0, 1.0, Math.PI * 0.08, Math.PI * 0.92, false); vs.absarc(0, 0.434, 0.986, Math.PI + 0.189, -0.189, true); vs.closePath();
+  const vg = new THREE.ExtrudeGeometry(vs, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2, curveSegments: 24 });
+  vg.rotateX(Math.PI / 2);
+  const visor = new THREE.Mesh(vg, visorM); visor.position.set(0, -0.03, 0.02); visor.rotation.x = 0.32; g.add(visor);
+  // cordón dorado y botones
+  const cord = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.028, 8, 48, Math.PI * 0.62), metal('#D9A441')); cord.rotation.set(Math.PI / 2, 0, Math.PI * 0.19); cord.position.y = 0.04; g.add(cord);
+  [-1, 1].forEach((sd) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), metal('#D9A441')); b.position.set(sd * 0.8, 0.05, 0.6); g.add(b); });
+  // ancla bordada al frente
+  const anc = new THREE.Group(); anc.position.set(0, 0.2, 1.0); anc.rotation.x = -0.05; g.add(anc);
+  const am = metal('#E3B54F');
+  const shank = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 8), am); anc.add(shank);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.018, 6, 16), am); ring.position.y = 0.19; anc.add(ring);
+  const stock = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.18, 8), am); stock.rotation.z = Math.PI / 2; stock.position.y = 0.1; anc.add(stock);
+  const arms = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 6, 20, Math.PI), am); arms.rotation.z = Math.PI; arms.position.y = -0.06; anc.add(arms);
+  const laurel = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.014, 6, 24, Math.PI * 1.3), am); laurel.rotation.z = -Math.PI * 1.15; laurel.position.y = 0.04; anc.add(laurel);
+  g.position.y = 0.52; g.rotation.x = -0.14; g.scale.setScalar(0.92);
+  return g;
+}
 function sailorCap(color = '#B33A2E') {
   const g = new THREE.Group(), m = cloth(color, { roughness: 0.95 });
   const c = new THREE.Mesh(new THREE.SphereGeometry(0.82, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), m); c.scale.y = 0.9; g.add(c);
@@ -380,6 +415,7 @@ function buildAccessories(P) {
   const mk = (name, obj, parent) => { obj.userData.base = obj.scale.clone(); obj.visible = false; parent.add(obj); P.acc[name] = obj; };
   mk('chef', chefHat(), hatSlot);
   mk('captain', tricorn('#15151c', '#D9A441'), hatSlot);
+  mk('skipper', skipperCap(), hatSlot);
   mk('merchant', beret('#7A1F2B', true), hatSlot);
   mk('tie', tie(), P.bodyPivot);
   mk('cape', cape(), P.bodyPivot);
@@ -414,6 +450,7 @@ export function wearHat(P, kind, color) {
   else if (kind === 'merchant') o = beret(color || '#7A1F2B', true);
   else if (kind === 'tricorn') o = tricorn(color || '#1b1b22', null);
   else if (kind === 'captain') o = tricorn('#15151c', '#D9A441');
+  else if (kind === 'skipper') o = skipperCap();
   else if (kind === 'top') o = topHat();
   else if (kind === 'chef') o = chefHat();
   else if (kind === 'dutch') o = dutchHat();

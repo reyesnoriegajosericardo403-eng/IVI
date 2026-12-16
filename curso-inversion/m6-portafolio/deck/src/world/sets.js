@@ -1,11 +1,8 @@
-// Registro de sets 3D del M5 · Parte 3 (cada uno en su archivo). Si uno falla, los demás siguen.
-import { makeStudio } from './studio.js';
-import { makeCandles } from './candles.js';
-import { makeDesk } from './desk.js';
-import { makeDojima } from './dojima.js';
-import { makeTrack } from './track.js';
+// Registro de sets 3D del M6 (cada uno en su archivo). Si uno falla, los demás siguen.
+import { makeSea } from './sea.js';
+import { makeCarta } from './carta.js';
 
-const MAKERS = { studio: makeStudio, candles: makeCandles, desk: makeDesk, dojima: makeDojima, track: makeTrack };
+const MAKERS = { sea: makeSea, carta: makeCarta };
 
 export function makeSets() {
   const sets = {};

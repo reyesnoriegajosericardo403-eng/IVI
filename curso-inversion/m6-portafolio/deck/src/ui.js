@@ -71,6 +71,27 @@ const P = {
   bread: '<path d="M4 11.5a8 5.5 0 0 1 16 0v6.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M8.5 9.5l1.5 2M12 8.5l1.5 2M15.5 9.5l1.5 2"/>',
   wallet: '<path d="M4 7.5h14.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 7.5l11-3v3M15.5 13.5h4.5"/><circle cx="16.5" cy="13.5" r=".6"/>',
   play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+  // M6 · náutica
+  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v13.5M8 10.5h8"/><path d="M4.5 14c.5 4 3.5 6.5 7.5 6.5s7-2.5 7.5-6.5M3 15.5l1.5-1.5 1.5 1.5M18 15.5l1.5-1.5 1.5 1.5"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5"/>',
+  wave: '<path d="M2.5 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 3-2"/><path d="M2.5 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 3-2"/>',
+  sail: '<path d="M11 3v15"/><path d="M11 4l7 12h-7zM9.5 6L5 16h4.5"/><path d="M3 19c1.5 1 3 1.5 9 1.5s7.5-.5 9-1.5"/>',
+  light: '<path d="M9 21l1-11h4l1 11zM10 10l.5-3h3l.5 3M12 7V4.5"/><path d="M15.5 6l4-2M15.5 9l4 1M8.5 6l-4-2M8.5 9l-4 1"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2"/>',
+  layers: '<path d="M12 3.5l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16l9 4.5 9-4.5"/>',
+  book: '<path d="M12 6c-2-1.5-5-2-8.5-1.5V19c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V4.5C17 4 14 4.5 12 6z"/><path d="M12 6v14.5"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5.5"/><circle cx="12" cy="17" r="1.3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/>',
+  ring: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M6 6l3.2 3.2M18 6l-3.2 3.2M6 18l3.2-3.2M18 18l-3.2-3.2"/>',
+  baby: '<circle cx="12" cy="7.5" r="3.5"/><path d="M6 20.5c.5-4.5 3-7 6-7s5.5 2.5 6 7"/><path d="M10.5 7.5h.01M13.5 7.5h.01"/>',
+  briefcase: '<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2M3 12.5h18"/>',
+  gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z"/>',
+  thermo: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+  barrel: '<ellipse cx="12" cy="5" rx="6" ry="2"/><path d="M6 5c-1 5-1 9 0 14M18 5c1 5 1 9 0 14"/><ellipse cx="12" cy="19" rx="6" ry="2"/><path d="M5.5 10h13M5.5 14h13"/>',
+  ruler: '<path d="M3 16.5L16.5 3 21 7.5 7.5 21z"/><path d="M7 12.5l1.5 1.5M10 9.5l2 2M13 6.5l1.5 1.5"/>',
+  pie: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 2.5v6.5h6.5A6.5 6.5 0 0 0 15 2.5z"/>',
+  crown: '<path d="M4 18.5h16M5 16l-1.5-9 5 4 3.5-6 3.5 6 5-4-1.5 9z"/>',
 };
 export function icon(name, size = 24, stroke = 1.6) {
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;

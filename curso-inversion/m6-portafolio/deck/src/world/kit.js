@@ -93,8 +93,11 @@ export function camRig(set, time, drag) {
   const drift = Math.sin(time * 0.2) * 1 * D2R * S.drift;
   const breath = 1 + Math.sin(time * 0.13 + 1.3) * 0.022 * S.drift, bob = Math.sin(time * 0.31) * 0.035 * S.drift;
   const az = S.az * D2R + set._yaw + drift, el = clamp(S.el * D2R + set._pitch, -0.2, 1.52), dist = S.dist * breath;
-  cam.position.set(S.tx + dist * Math.cos(el) * Math.sin(az), S.ty + bob + dist * Math.sin(el), S.tz + dist * Math.cos(el) * Math.cos(az));
-  cam.lookAt(S.tx, S.ty + bob * 0.6, S.tz);
+  // M6: la cámara sigue un punto del set (el barquito de la carta) en la proporción S.follow
+  const fp = S.follow && set.followPos ? set.followPos() : null, k = S.follow || 0;
+  const tx = S.tx + (fp ? fp.x * k : 0), ty = S.ty + (fp ? fp.y * k : 0), tz = S.tz + (fp ? fp.z * k : 0);
+  cam.position.set(tx + dist * Math.cos(el) * Math.sin(az), ty + bob + dist * Math.sin(el), tz + dist * Math.cos(el) * Math.cos(az));
+  cam.lookAt(tx, ty + bob * 0.6, tz);
   if (cam.fov !== S.fov) { cam.fov = S.fov; cam.updateProjectionMatrix(); }
   if (S.shift) cam.setViewOffset(1920, 1080, -S.shift, 0, 1920, 1080); else if (cam.view) cam.clearViewOffset();
 }

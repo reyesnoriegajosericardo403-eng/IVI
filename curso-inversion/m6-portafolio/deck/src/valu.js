@@ -48,7 +48,7 @@ export function createValu(canvas) {
     on: 0, x: 1500, y: 980, h: 360, yaw: 0, roll: 0, lookX: 0, lookY: 0,
     wave: 1, hop: 1, spin: 1, cheer: 1, nod: 1, shake: 1, bounce: 1,
     think: 0, point: 0, pointAng: 30, brow: 0, eyeS: 1, talk: 0, follow: 1,
-    chef: 0, apron: 0, tie: 0, captain: 0, lupa: 0, merchant: 0, wink: 0, angry: 0,
+    chef: 0, apron: 0, tie: 0, captain: 0, skipper: 0, lupa: 0, merchant: 0, wink: 0, angry: 0,
     phones: 0, hardhat: 0, hoodie: 0, jacket: 0, shieldH: 0, coinH: 0, arrowH: 0, stick: 0, basket: 0, hold: 0, carry: 0, fill: 0, sit: 0,
   };
   const st = {
@@ -238,7 +238,7 @@ export function createValu(canvas) {
     P.brow.rotation.z = -sad * 0.18 + S.think * 0.16 + rDizzy * Math.sin(time * 4) * 0.2 + sl * 0.06;
 
     // accesorios (los que el módulo no tiene no existen y se ignoran)
-    setAcc(P, 'chef', S.chef); setAcc(P, 'apron', S.apron); setAcc(P, 'tie', S.tie); setAcc(P, 'captain', S.captain); setAcc(P, 'lupa', S.lupa);
+    setAcc(P, 'chef', S.chef); setAcc(P, 'apron', S.apron); setAcc(P, 'tie', S.tie); setAcc(P, 'captain', S.captain); setAcc(P, 'skipper', S.skipper); setAcc(P, 'lupa', S.lupa);
     setAcc(P, 'merchant', S.merchant); setAcc(P, 'cape', S.merchant); setAcc(P, 'bag', S.merchant);
     setAcc(P, 'phones', S.phones); setAcc(P, 'hardhat', S.hardhat);
     setAcc(P, 'hoodie', S.hoodie); setAcc(P, 'hoodieL', S.hoodie); setAcc(P, 'hoodieR', S.hoodie);

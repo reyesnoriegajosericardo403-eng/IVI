@@ -1,7 +1,7 @@
 // Temas complementarios y dominós extra: qué está encendido (se guarda en el navegador) y qué escenas se saltan.
 import { OPTS, DOMS, SLIDES } from './content.js';
 
-const KEY = 'invalue.m5.tecnico.temas';
+const KEY = 'invalue.m6.portafolio.temas';
 const ALL = [...OPTS, ...DOMS];
 let state = {};
 try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
