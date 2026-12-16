@@ -22,9 +22,9 @@ const s13 = {
   build(ctx, t) {
     const r = chapterCover(ctx, t, { id: 's13', n: 2, title: 'Confirmar la entrada', sub: 'Indicadores: fórmulas objetivas y repetibles para quitarle subjetividad al «a mí me parece que ya va a subir». Vamos a dibujar cada una.', pal: 'white', sets: ['desk'], camFrom: DK_CAM.coverIn, chips: ['Medias móviles', 'Cruce dorado', 'RSI', 'Divergencias', 'Rompimientos'] });
     cam(ctx, 'desk', r.t0 + 0.3, DK_CAM.cover, 3.6, 'inout');
-    setS(ctx, 'desk', r.t0 + 1.2, { l_m1: 1 }, 0.5);
+    setS(ctx, 'desk', r.t0 + 1.2, { focus: 2 }, 0.5);
     t = ctx.stop(Math.max(r.ready, r.t0 + 4.1));
-    lbOff(ctx, t); setS(ctx, 'desk', t, { l_m1: 0 }, 0.4);
+    lbOff(ctx, t); setS(ctx, 'desk', t, { focus: 0 }, 0.4);
     return t + 0.8;
   },
 };

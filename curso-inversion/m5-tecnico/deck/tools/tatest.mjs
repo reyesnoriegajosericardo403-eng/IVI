@@ -77,6 +77,7 @@ console.log('Afirmaciones de las escenas sobre las series cortas');
   const pk = (a, b) => { let i0 = a; for (let i = a; i < b; i++) if (d.c[i] > d.c[i0]) i0 = i; return i0; };
   const i1 = pk(20, 32), i2 = pk(44, 56), r1 = Math.max(...rd.slice(20, 32)), r2 = Math.max(...rd.slice(44, 56));
   ok(d.c[i2] > d.c[i1] && r2 < r1 - 10, `div: máximo de precio más alto (${d.c[i1]} → ${d.c[i2]}) con RSI más bajo (${r1.toFixed(1)} → ${r2.toFixed(1)})`);
+  ok(d.h[53] > d.h[27] && rd[53] < rd[27] - 10, `div (lo que muestra la lámina, velas 27 y 53): máximos ${d.h[27].toFixed(2)} → ${d.h[53].toFixed(2)} · RSI ${rd[27].toFixed(1)} → ${rd[53].toFixed(1)}`);
   const sq = SERIES.sq, bw = bollinger(sq.c, 20, 2).width, wMin = Math.min(...bw.slice(44, 62)), wMax = Math.max(...bw.slice(66, 90)), wPre = Math.max(...bw.slice(19, 40));
   ok(wMin < wPre / 3 && wMax > wMin * 8, `sq: ancho de banda ${(wPre * 100).toFixed(1)} % → ${(wMin * 100).toFixed(1)} % (squeeze) → ${(wMax * 100).toFixed(1)} %`);
   const ac = SERIES.acc, oa = obv(ac.c, ac.v), cr = [Math.min(...ac.c.slice(0, 57)), Math.max(...ac.c.slice(0, 57))];

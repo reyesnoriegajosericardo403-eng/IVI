@@ -173,7 +173,7 @@ const s06 = {
     const d = DAY.c.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p)).join(' ');
     const grid = [100.5, 101, 101.5, 102, 102.5, 103, 103.5].map((p) => `<line class="g" x1="70" x2="1400" y1="${Y(p)}" y2="${Y(p)}"/><text class="yt" x="58" y="${Y(p) + 6}">${p.toFixed(1)}</text>`).join('');
     const pts = [['o', 0, DAY.o, 'Apertura', 'Open', '#2962FF', -1], ['h', DAY.iH, DAY.h, 'Máximo', 'High', '#089981', -1], ['l', DAY.iL, DAY.l, 'Mínimo', 'Low', '#F23645', 1], ['c', 59, DAY.cl, 'Cierre', 'Close', '#7E57C2', 1]];
-    const dots = pts.map(([k, i, p, es, en, col, s]) => `<g class="pdot p-${k}"><circle cx="${X(i)}" cy="${Y(p)}" r="11" fill="${col}"/><text x="${k === 'o' ? X(i) - 14 : X(i)}" y="${Y(p) + s * 30 + (s > 0 ? 10 : 0)}" fill="${col}"${k === 'o' ? ' text-anchor="start"' : ''}>${es} · ${f2(p)}</text></g>`).join('');
+    const dots = pts.map(([k, i, p, es, en, col, s]) => `<g class="pdot p-${k}"><circle cx="${X(i)}" cy="${Y(p)}" r="11" fill="${col}"/><text x="${k === 'o' ? X(i) - 14 : X(i)}" y="${Y(p) + s * 30 + (s > 0 ? 10 : 0)}" fill="${col}"${k === 'o' ? ' style="text-anchor:start"' : ''}>${es} · ${f2(p)}</text></g>`).join('');
     const guides = pts.map(([k, i, p, , , col]) => `<line class="guide gd-${k}" x1="${X(i) + 14}" x2="${CXc - 40}" y1="${Y(p)}" y2="${Y(p)}" stroke="${col}"/>`).join('');
     const yb = Y(DAY.cl), yo = Y(DAY.o);
     const candle = `<g class="big"><line class="wk" x1="${CXc}" x2="${CXc}" y1="${Y(DAY.h)}" y2="${Y(DAY.l)}"/><rect class="bd" x="${CXc - 46}" y="${yb}" width="92" height="${(yo - yb).toFixed(1)}" rx="6"/></g>
@@ -494,7 +494,7 @@ const o05 = {
       `<div class="seeb card glass">${beam}</div>` +
       fx({ cls: 'vwfx', k: 'VWAP · precio promedio ponderado por volumen', rows: [`Precio típico = ${frac('Máx + Mín + C', '3')}`, `VWAP = ${frac('Σ (precio típico × volumen)', 'Σ volumen')}`, `${frac(fmt(Math.round(pv)), fmt(vv))} = <b class="hot">${f2(VW)}</b>`], note: 'Es el centro de gravedad del volumen: donde se equilibra la balanza.', style: 'left:960px;top:300px;width:620px' }) + pf.html +
       ccard({ cls: 'school', ic: 'doc', h: 'Como el promedio de la escuela', p: 'que pesa más los exámenes finales que las tareas. Los institucionales califican su compra contra el VWAP del día.', style: 'left:1300px;top:300px;width:530px' });
-    const { el, tt, q, qa } = open(ctx, t, { id: 'o05', title: 'Precio promedio ponderado por volumen (VWAP)', kick: stepper(0), pal: 'white', sets: ['desk'], html, camFrom: DK_CAM.wide });
+    const { el, tt, q, qa } = open(ctx, t, { id: 'o05', title: 'VWAP: el precio promedio del día', kick: stepper(0), pal: 'white', sets: ['desk'], html, camFrom: DK_CAM.wide });
     cam(ctx, 'desk', t + 0.3, DK_CAM.right, 2.4, 'inout');
     const w2 = q('.w2');
     ctx.show(w2, t + 0.9, { y: 30 }); ctx.show([...w2.children], t + 1.1, { y: 14, st: 0.25, d: 0.5 });

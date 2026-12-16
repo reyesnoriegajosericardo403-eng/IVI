@@ -117,7 +117,7 @@ export function makeDojima() {
   ground.receiveShadow = true;
 
   addLabel(set, '<b>Mercado de arroz de Dojima</b><small>Osaka · siglo XVIII</small>', new THREE.Vector3(-4.5, 8.6, -7), 'l_dojima', 'light');
-  addLabel(set, '<b>Banderas en los techos</b><small>de Sakata a Osaka, el precio viajaba de bandera en bandera</small>', new THREE.Vector3(-14, 8, -40), 'l_flags', 'light');
+  addLabel(set, '<b>Banderas en los techos</b><small>de Sakata a Osaka, el precio viajaba de bandera en bandera</small>', new THREE.Vector3(-7, 9, -40), 'l_flags', 'light');
   addLabel(set, '<b>Pacas de arroz</b><small>el precio subía y bajaba con la cosecha… y con el miedo</small>', new THREE.Vector3(4.5, 3.4, 2.4), 'l_rice', 'light');
 
   set.update = (time) => {

@@ -26,7 +26,8 @@ const sims = await page.evaluate(() => Object.keys(window.__sims));
 const slideIdx = Object.fromEntries(SLIDES.map((S, i) => [S.id, i]));
 const stopOf = await page.evaluate(({ ids, si }) => Object.fromEntries(ids.map((id) => [id, window.__stops.findIndex((s) => s.slide === si[id])])), { ids: sims, si: slideIdx });
 let bad = 0;
-const snap = () => page.evaluate((id) => { const b = document.querySelector('#sim-' + id); return b ? b.innerText.replace(/\s+/g, ' ') : ''; }, cur);
+// texto + estilos en línea (los interruptores que sólo muestran u ocultan líneas cambian la opacidad, no el texto)
+const snap = () => page.evaluate((id) => { const b = document.querySelector('#sim-' + id); return b ? b.innerText.replace(/\s+/g, ' ') + '|' + [...b.querySelectorAll('[style]')].map((e) => e.getAttribute('style')).join(';') : ''; }, cur);
 let cur = '';
 for (const id of sims) {
   cur = id;

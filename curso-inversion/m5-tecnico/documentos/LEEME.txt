@@ -1,0 +1,99 @@
+InValue · Módulo 5 · Parte 3 · Análisis técnico
+===============================================
+
+QUÉ HAY AQUÍ
+- InValue-M5-3-Analisis-tecnico.html   → La presentación completa en UN solo archivo. Funciona sin internet.
+- InValue-M5-3-Guion-y-estudio.pdf     → Guion del presentador (qué decir en cada clic), temas complementarios,
+                                         tabla de correspondencia con el documento del módulo, glosario,
+                                         preguntas de repaso, datos para revisar antes de la clase y referencias.
+- guion.md                             → El mismo guion en texto (para editarlo o copiarlo).
+
+El Módulo 5 tiene tres presentaciones: 1) análisis macroeconómico, 2) análisis fundamental y 3) análisis técnico (esta).
+
+CÓMO ABRIRLA
+- En computadora (Mac o Windows): doble clic en el HTML. Recomendado: Chrome, Edge o Safari actualizados.
+  Para proyectar: tecla F (pantalla completa).
+- En iPad: lo más cómodo es usar el enlace publicado en Claude (se abre en el navegador). La app Archivos a veces
+  muestra el HTML como vista previa sin animaciones; si pasa, compártelo a Safari o usa el enlace.
+
+CÓMO SE MANEJA
+  Clic · flecha → · Espacio ......... avanzar (cada clic es una parada: 130 con los temas de inicio, 166 con todo)
+  Flecha ← · clic derecho ........... retroceder
+  Botón «Índice» (arriba a la der.) . capítulos, escenas y temas: salta a la escena que quieras (también tecla G o I)
+  Arrastrar ......................... girar la escena 3D o a VALU
+  Clic en VALU ...................... dato curioso, pista o reto de VALU (no avanza)
+  N · P ............................. notas en pantalla · ventana del presentador
+  F · S ............................. pantalla completa · sonido (empieza apagado)
+  D / L / Esc ....................... lápiz / foco de luz / borrar
+  Q ................................. calidad ligera (si la computadora va lenta)
+  R · M · T ......................... ruleta · marcador · temporizador (cuadrito «Participaciones», $15 cada una)
+  Fin ............................... última escena encendida
+  ? ................................. ayuda
+
+ESCOGER LOS TEMAS (AL INICIO)
+En la escena «Hoy vemos…» hay botones con los temas complementarios. Vienen APAGADOS: la presentación los salta
+sola. Prende los que sí te va a dar tiempo de ver. Los temas son: Heikin-Ashi y Renko · La Teoría de Dow ·
+Multitemporalidad · OBV y VWAP · Sesgos psicológicos · Retrocesos de Fibonacci · Fuerza relativa y correlación ·
+Más patrones de velas · Trailing stop y caso espejo · Backtesting y diario.
+¿Sobró tiempo? Abre el Índice y toca cualquier escena: si estaba apagada, se enciende y te lleva ahí. «Ir al inicio»
+te regresa a la portada. La elección se guarda en el navegador.
+
+Duración estimada de la narración: unos 39 minutos con los temas de inicio y unos 53 con todos (sin contar
+participaciones ni la dinámica).
+
+EL HILO: «DE LA ECUACIÓN A LA PANTALLA» Y EL CASO TRIGAL
+Cada herramienta se cuenta en tres tiempos, marcados arriba del título:
+  1 · La idea ............... una comparación de la vida diaria (la alberca y la manguera, el acelerómetro…).
+  2 · La ecuación dibujada .. la fórmula se arma paso a paso con barras, pesos, curvas y números reales.
+  3 · En la plataforma ...... cómo se ve ya calculada en una plataforma de gráficas (colores por defecto de las
+                              plataformas más usadas; sin logotipos ni capturas).
+Todo converge en Trigal, una harinera FICTICIA que le vende la harina a La Espiga (Módulo 4): su gráfica diaria
+se usa en toda la clase y en el capítulo 5 reúne seis señales para comprar con orden limitada.
+
+  Apertura ...................... qué, cuánto y cuándo; «no predice: inclina la probabilidad».
+  1. Leer la gráfica ............ anatomía de una vela, velas contra línea, tendencias, temporalidades, soportes y
+                                  resistencias, volumen, y cómo se ve todo junto en la plataforma.
+                                  Complementarios: Heikin-Ashi y Renko, Teoría de Dow, multitemporalidad, OBV, VWAP
+                                  y sesgos.
+  2. Confirmar la entrada ....... SMA y EMA (simulador), cruce dorado, RSI de RS a 0–100 (simulador), divergencias,
+                                  rompimientos y rebotes, y errores al adivinar el piso o el techo.
+                                  Complementarios: Fibonacci, fuerza relativa y correlación.
+  3. Velas japonesas ............ Homma y el mercado de arroz de Dojima, cuatro patrones clásicos, laboratorio de
+                                  velas (simulador) y antes de confiar en una vela.
+                                  Complementarios: tres patrones más, banderas y triángulos.
+  4. MACD y Bollinger ........... MACD paso a paso y con números (simulador), Bandas de Bollinger paso a paso, el
+                                  squeeze (simulador) y cuándo usar cada indicador.
+  5. El último paso ............. orden a mercado contra limitada (libro de órdenes), el caso Trigal con seis
+                                  señales, riesgo/beneficio, regla del 1 % al 2 % y el simulador de riesgo y tamaño.
+                                  Complementarios: trailing stop, caso espejo (venta), backtesting, diario y
+                                  recomendaciones.
+  Cierre ........................ el proceso en seis pasos, checklist, fórmulas, las 16 herramientas, el Módulo 5
+                                  completo, fuentes y FIN.
+
+SIMULADORES («CÓMO IMPACTA»)
+Son 6: simple contra exponencial, el RSI, laboratorio de velas, el MACD, Bandas de Bollinger y riesgo y tamaño de
+posición. Cada clic mueve las palancas por ti (como película); entre clic y clic puedes moverlas tú.
+«Restablecer» regresa al escenario de la escena. Mover un deslizador no avanza la presentación.
+
+DINÁMICA
+Pendiente: en cuanto la definas, se integra (igual que la de la Parte 2). El cuadrito «Participaciones»
+(R ruleta · M marcador · T temporizador, $15 por participación) ya está listo y se puede arrastrar a cualquier lado.
+
+VALU
+Viene de analista técnico, con audífonos, y en esta parte con la panza más redonda, como un huevo.
+Clic en VALU: dato curioso, pista o reto sobre la escena (no avanza).
+
+ANTES DE LA CLASE
+Revisa «Datos para revisar antes de la clase» al final del PDF. Trigal y sus precios son ficticios (serie
+reproducible); los simuladores son ilustrativos. Correcciones al documento del módulo que conviene conocer:
+- RSI: en la fórmula de Wilder los promedios de ganancias y pérdidas dividen entre los 14 periodos (los días sin
+  subida o sin bajada cuentan como cero), no entre los días que subió o bajó.
+- Fuerza relativa comparada: dividir rendimientos (15 % ÷ 5 %) falla si el índice rinde 0 % o negativo; la
+  presentación usa la línea de cociente precio ÷ índice (1.15 ÷ 1.05 → 9.5 % mejor que el mercado).
+- Gráficos 6, 9, 10 y 15 del documento: medias, bandas y MACD caen a valores falsos en las orillas (efecto de
+  calcular con ceros); la presentación los recalcula como lo hacen las plataformas.
+- Gráficos 8 y 14: la envolvente alcista necesita dos velas y la estrella del amanecer va roja larga → pequeña →
+  verde larga; la presentación las redibuja.
+- Se agregaron datos que el documento no trae: Wilder (1978) creó el RSI; Aspray (1986) agregó el histograma del
+  MACD; con 1:3 basta acertar más del 25 % para no perder; en la regla del 1 % la posición vale 25,000 (25 %).
+- El documento cita el Módulo 6 como ya visto; la presentación dice «lo verás en el Módulo 6».

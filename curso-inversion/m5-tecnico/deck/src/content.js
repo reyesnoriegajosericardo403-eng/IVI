@@ -147,7 +147,7 @@ export const SLIDES = [
     ],
   },
   {
-    id: 'o05', ch: 1, opt: 'volumen', src: ['Parte 1 · VWAP'], title: 'Precio promedio ponderado por volumen (VWAP)',
+    id: 'o05', ch: 1, opt: 'volumen', src: ['Parte 1 · VWAP'], title: 'VWAP: el precio promedio del día',
     steps: [
       'El VWAP es el precio promedio del día, pero cada precio pesa según cuántas acciones se negociaron ahí. No trata igual una operación de 100 acciones que una de 100,000.',
       'Se calcula así: para cada tramo, el precio típico, que es máximo más mínimo más cierre entre tres, por su volumen; se suma todo y se divide entre el volumen total. Es el centro de gravedad del volumen.',
