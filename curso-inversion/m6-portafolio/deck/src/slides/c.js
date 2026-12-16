@@ -23,7 +23,7 @@ const v02 = {
     const row = (k, a, p) => `<div class="m6-cr"><span>${k}</span><b class="a">${a}</b><b class="p">${p}</b></div>`;
     const html = ccard({ cls: 'm6-v2a', h: 'Activa · el zigzag', ic: 'zigzag', p: 'Busca <b>superar</b> a un índice de referencia, el <i>benchmark</i>. Un gestor, o tú, escoge instrumentos con el análisis fundamental o técnico del Módulo 5.', style: 'left:96px;top:300px;width:740px', cc: '#D7263D' }) +
       ccard({ cls: 'm6-v2b', h: 'Pasiva · la corriente', ic: 'wave', p: 'Renuncia a eso a propósito: <b>copia</b> un índice completo con fondos indexados o ETF, como vimos en el Módulo 3.', style: 'left:900px;top:300px;width:760px', cc: '#1695A8' }) +
-      `<div class="card glass cc m6-cost" style="left:96px;top:540px;width:1564px;--cc:#C9862A"><div class="m6-cr m6-hr"><span>Lo que cuesta navegar</span><b class="a">${icon('zigzag', 26, 2)} Activa</b><b class="p">${icon('wave', 26, 2)} Pasiva</b></div>${row('Análisis', 'constante', 'mínimo')}${row('Operaciones', 'frecuentes', 'pocas')}${row('Comisiones', 'más altas', 'bajas')}</div>` +
+      `<div class="card glass cc m6-cost" style="left:96px;top:570px;width:1564px;--cc:#C9862A"><div class="m6-cr m6-hr"><span>Lo que cuesta navegar</span><b class="a">${icon('zigzag', 26, 2)} Activa</b><b class="p">${icon('wave', 26, 2)} Pasiva</b></div>${row('Análisis', 'constante', 'mínimo')}${row('Operaciones', 'frecuentes', 'pocas')}${row('Comisiones', 'más altas', 'bajas')}</div>` +
       `<div class="card glass cc m6-v2q" style="left:96px;top:832px;width:1300px;--cc:#E0892B"><span class="ic">${icon('scale', 34, 1.8)}</span><h4>¿El zigzag gana lo suficiente para pagar sus costos?</h4><span class="m6-next">${icon('arrow', 22, 2.2)} Más de 20 años de datos</span></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.wide } });
     seaSet(ctx, t, { fleet: 0, wave: 0.22, gulls: 1 });
@@ -44,8 +44,8 @@ const v03 = {
     const html = citeHTML({ cls: 'm6-v3c', yr: '2002', who: 'S&P Dow Jones Indices · reporte SPIVA', h: 'Fondos activos contra su índice', p: 'Cuenta también a los fondos que cerraron por malos resultados: sin sesgo de supervivencia.', style: 'left:96px;top:300px;width:720px', cc: '#1E4FA0' }) +
       `<div class="card glass cc m6-v3b" style="left:880px;top:300px;width:800px;--cc:#D7263D"><h4>Fondos activos de acciones grandes de EE. UU. <b>por debajo</b> del S&amp;P 500</h4>
         ${hbarsHTML([{ k: '1 año · 2025', v: 79, c: '#D7263D', ghost: 65, gk: '2024: 65 %' }, { k: '15 años', v: 89.93, c: '#a51d30', txt: '≈ 90 %' }, { k: '20 años', v: 92.89, c: '#7a1424', txt: '≈ 93 %' }], { cls: 'm6-spiva' })}${src('SPIVA U.S. Year-End 2025')}</div>` +
-      `<div class="card glass cc m6-fix" style="left:96px;top:540px;width:720px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Corrección al documento</span><p>El gráfico pone <b>65 % a 10 años</b>, pero ése es el dato de <b>2024 a un año</b>. A 10, 15 y 20 años la cifra es mucho más alta.</p></div>` +
-      `<div class="card glass cc m6-mx" style="left:880px;top:680px;width:800px;--cc:#2E9E5B"><span class="m6-big t-display">75.6 %</span><div><h4>México · 2025</h4><p>de los fondos de acciones mexicanas quedó por debajo del S&amp;P/BMV IRT, que subió <b>35.2 %</b>.</p>${src('SPIVA Latin America Year-End 2025')}</div></div>`;
+      `<div class="card glass cc m6-fix" style="left:96px;top:620px;width:720px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Corrección al documento</span><p>El gráfico pone <b>65 % a 10 años</b>, pero ése es el dato de <b>2024 a un año</b>. A 10, 15 y 20 años la cifra es mucho más alta.</p></div>` +
+      `<div class="card glass cc m6-mx" style="left:880px;top:723px;width:800px;--cc:#2E9E5B"><span class="m6-big t-display">75.6 %</span><div><h4>México · 2025</h4><p>de los fondos de acciones mexicanas quedó por debajo del S&amp;P/BMV IRT, que subió <b>35.2 %</b>.</p>${src('SPIVA Latin America Year-End 2025')}</div></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { paper: true, pal: 'chart', html });
     const hb = q('.m6-spiva');
     return beats(ctx, t, tt, [
@@ -63,7 +63,7 @@ const o02 = {
     const html = citeHTML({ cls: 'm6-o2c', yr: '1991', who: 'William F. Sharpe · Financial Analysts Journal (CFA Institute)', h: 'La aritmética de la gestión activa', p: 'Un argumento sin estadística: sólo sumas y restas.', style: 'left:96px;top:300px;width:720px', cc: '#7C5CC4' }) +
       `<div class="card glass cc m6-o2d" style="left:900px;top:300px;width:760px;--cc:#1695A8"><h4>El mercado completo <small>proporción ilustrativa</small></h4><div class="m6-dw">${donutSVG([{ v: 45, c: '#1695A8' }, { v: 55, c: '#D7263D' }], { r: 110, w: 54 })}
         <ul class="m6-leg"><li class="lp"><i style="background:#1695A8"></i><span><b>Pasivos</b> · por definición, el rendimiento del mercado antes de costos</span></li><li class="la"><i style="background:#D7263D"></i><span><b>Activos</b> · en conjunto, también el mercado antes de costos</span></li></ul></div></div>` +
-      fx({ k: 'Pura aritmética', cls: 'm6-o2f', style: 'left:96px;top:520px;width:720px', rows: ['Mercado = pasivos + activos', 'Antes de costos: activos <b>en conjunto</b> = mercado', 'Después de costos: activo promedio <b class="hot">&lt;</b> pasivo promedio'], note: 'No dice que ningún gestor gane; dice que <b>el promedio no puede</b>, porque paga más.' });
+      fx({ k: 'Pura aritmética', cls: 'm6-o2f', style: 'left:96px;top:606px;width:760px', rows: ['Mercado = pasivos + activos', 'Antes de costos: activos <b>en conjunto</b> = mercado', 'Después de costos: activo promedio <b class="hot">&lt;</b> pasivo promedio'], note: 'No dice que ningún gestor gane; dice que <b>el promedio no puede</b>, porque paga más.' });
     const { el, tt, q, qa } = scene(ctx, t, S, { paper: true, pal: 'chart', html });
     const d = q('.m6-o2d');
     return beats(ctx, t, tt, [
@@ -84,8 +84,8 @@ const v04 = {
     const bars = vbarsSVG(DAL.flatMap(([y, s, i]) => [{ v: s, c: '#1E4FA0', k: '', txt: f1(s) }, { v: i, c: '#E0892B', k: '', txt: f1(i) }]), { w: W, h: 380, min: -25, max: 32, yt: [[-20, '−20 %'], [0, '0'], [10, '10 %'], [20, '20 %'], [30, '30 %']], cls: 'm6-dal', pad: P, extra: yrs });
     const html = citeHTML({ cls: 'm6-v4c', yr: '1994', who: 'DALBAR · Quantitative Analysis of Investor Behavior', h: 'El inversionista contra su propio mercado', p: 'No mide fondos: mide lo que la gente <b>realmente</b> gana al entrar y salir.', style: 'left:96px;top:300px;width:700px', cc: '#E0892B' }) +
       `<div class="card glass cc m6-v4b" style="left:860px;top:300px;width:840px;--cc:#1E4FA0"><div class="m6-lg2"><span><i style="background:#1E4FA0"></i>S&amp;P 500</span><span><i style="background:#E0892B"></i>Inversionista promedio de acciones</span></div>${bars}
-        <div class="chips m6-gaps"><span class="chip hot">2024 · brecha de 848 pb</span><span class="chip">2025 · 72 pb, de las más chicas desde 1985</span></div></div>` +
-      `<div class="card glass cc m6-capt" style="left:96px;top:520px;width:700px;--cc:#D7263D"><div class="hd"><span class="ic">${icon('anchor', 34, 1.8)}</span><h4>El problema no es el barco: es el capitán</h4></div>
+        <div class="chips m6-gaps"><span class="chip hot">2024 · brecha de 848 pb</span><span class="chip">2025 · 72 pb: la 3.ª más chica desde 1985</span></div></div>` +
+      `<div class="card glass cc m6-capt" style="left:96px;top:610px;width:700px;--cc:#D7263D"><div class="hd"><span class="ic">${icon('anchor', 34, 1.8)}</span><h4>El problema no es el barco: es el capitán</h4></div>
         <div class="m6-emo"><div><b>Euforia</b><span>compra caro</span></div><div><b>Pánico</b><span>vende barato</span></div></div><p>Por eso el perfil bien definido y la disciplina valen tanto como el instrumento.</p></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['carta'], pal: 'chart', html, camFrom: { ...CT_CAM.table } });
     cartaAt(ctx, t, 5);
@@ -106,7 +106,7 @@ const v05 = {
     const T = [['search', 'No siempre es inútil', 'En mercados menos eficientes, como algunos emergentes o la deuda especulativa, ciertos gestores han mostrado ventajas.', '#2C6FB7'],
       ['percent', 'La pregunta con evidencia', '¿Pago más comisión por una gestión que, en el mercado más grande y estudiado, rara vez compensa su costo?', '#E0892B'],
       ['anchor', 'Y el capitán', 'Aun con un vehículo pasivo y barato, el propio comportamiento puede ser la mayor fuente de bajo rendimiento.', '#D7263D']];
-    const html = T.map(([ic, h, p, c], i) => tileHTML(ic, h, p, { cls: 'm6-v5t', style: `left:96px;top:${300 + i * 178}px;width:760px`, cc: c })).join('') +
+    const html = T.map(([ic, h, p, c], i) => tileHTML(ic, h, p, { cls: 'm6-v5t', style: `left:96px;top:${300 + i * 218}px;width:760px`, cc: c })).join('') +
       `<div class="card glass cc m6-core" style="left:920px;top:300px;width:740px;--cc:#1695A8"><h4>Para Marina: núcleo y satélite</h4><div class="m6-dw">${donutSVG([{ v: 85, c: '#1695A8' }, { v: 15, c: '#D7263D' }], { r: 108, w: 52 })}
         <ul class="m6-leg"><li><i style="background:#1695A8"></i><span><b>Núcleo pasivo y barato</b> · la mayor parte</span></li><li><i style="background:#D7263D"></i><span><b>Satélite activo</b> · una porción pequeña que pueda vigilar</span></li></ul></div><p class="m6-tn">Proporción ilustrativa. Lo esencial: que las emociones no manejen el timón.</p></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.stern } });
@@ -134,9 +134,9 @@ const x02 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-x2a', dark: 1, h: 'Compartimentos estancos', ic: 'layers', p: 'Repartir el capital entre activos que <b>no se mueven igual</b>: baja el riesgo total sin sacrificar en la misma proporción el rendimiento.', html: hullSVG(), style: 'left:96px;top:300px;width:760px' }) +
       citeHTML({ cls: 'm6-x2c', dark: 1, yr: '1952', who: 'Harry Markowitz · «Portfolio Selection», Journal of Finance', h: 'Nobel de Economía 1990', p: 'La pregunta dejó de ser qué acción es barata y pasó a ser <b>cómo se mueven juntas</b>.', style: 'left:900px;top:300px;width:760px', cc: '#7fe3d0' }) +
-      `<div class="card glass-dark cc m6-rho" style="left:900px;top:512px;width:760px;--cc:#7fe3d0"><h4>La correlación ρ · de −1 a +1</h4><div class="m6-rhos">
+      `<div class="card glass-dark cc m6-rho" style="left:900px;top:564px;width:760px;--cc:#7fe3d0"><h4>La correlación ρ · de −1 a +1</h4><div class="m6-rhos">
         <div><b>ρ = +1</b>${mini(P1, P1b)}<small>se mueven idéntico: no hay diversificación</small></div><div><b>ρ = 0</b>${mini(P1, P0)}<small>independientes</small></div><div><b>ρ = −1</b>${mini(P1, PM)}<small>se mueven al revés</small></div></div><div class="m6-rhobar"><i></i><span>−1</span><span>0</span><span>+1</span></div></div>` +
-      fx({ k: 'Dos activos: 60 % acciones (σ 18 %) y 40 % bonos (σ 6 %)', dark: 1, cls: 'm6-x2f', style: 'left:96px;top:662px;width:760px', rows: ['σ<sub>p</sub>² = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·<b class="hot">ρ</b>·σ₁·σ₂', { cls: 'm6-x2r', html: hbarsHTML([{ k: 'ρ = 1', v: 13.2, c: '#ff7a8a', txt: '13.2 %' }, { k: 'ρ = 0', v: 11.06, c: '#FFD27A', txt: '11.1 %' }, { k: 'ρ = −1', v: 8.4, c: '#7fe3d0', txt: '8.4 %' }], { max: 15, cls: 'm6-x2h' }) }] });
+      fx({ k: 'Dos activos: 60 % acciones (σ 18 %) y 40 % bonos (σ 6 %)', dark: 1, cls: 'm6-x2f', style: 'left:96px;top:300px;width:760px', rows: ['σ<sub>p</sub>² = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·<b class="hot">ρ</b>·σ₁·σ₂', { cls: 'm6-x2r', html: hbarsHTML([{ k: 'ρ = 1', v: 13.2, c: '#ff7a8a', txt: '13.2 %' }, { k: 'ρ = 0', v: 11.06, c: '#FFD27A', txt: '11.1 %' }, { k: 'ρ = −1', v: 8.4, c: '#7fe3d0', txt: '8.4 %' }], { max: 15, cls: 'm6-x2h' }) }] });
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.boat } });
     seaSet(ctx, t, { lamp: 1, gulls: 0, wave: 0.3 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.side, az: -70, dist: 26, el: 7 }, 3, 'inout');
@@ -145,7 +145,7 @@ const x02 = {
       (t) => { showCard(ctx, a, t + 1.0); ctx.gsap.set(a.querySelectorAll('.tk'), { autoAlpha: 0 }); ctx.M.fromTo(wt, { attr: { y: 190, height: 0 } }, { attr: { y: 66, height: 124 }, duration: 1.6, ease: 'inout', immediateRender: false }, t + 1.8); ctx.show(a.querySelector('.wtk'), t + 2.4, { y: 6 }); ctx.show(a.querySelector('.ok'), t + 3.0, { y: 6 }); return t + 3.2; },
       (t) => { ctx.show(q('.m6-x2c'), t, { y: 24 }); ctx.valu.act(t + 0.6, 'wave', 1.4); return t + 1.4; },
       (t) => { const c = q('.m6-rho'); ctx.show(c, t, { y: 24 }); ctx.show(c.querySelectorAll('.m6-rhos > div'), t + 0.4, { y: 14, st: 0.3 }); grow(ctx, [c.querySelector('.m6-rhobar i')], t + 0.3, { d: 1 }); ctx.valu.act(t + 1, 'point', 1); return t + 1.8; },
-      (t) => { const f = q('.m6-x2f'), e = showFx(ctx, f, t, 1); showRow(ctx, f, 1, e); const h = f.querySelector('.m6-x2h'); ctx.M.set(h.querySelectorAll('.m6-hb'), { autoAlpha: 0 }, t); [0, 1, 2].forEach((i) => showHbar(ctx, h, i, e + 0.3 + i * 0.5)); ctx.valu.act(e + 1.6, 'nod', 1); return e + 2.4; },
+      (t) => { ctx.hide(a, t); const f = q('.m6-x2f'), e = showFx(ctx, f, t + 0.3, 1); showRow(ctx, f, 1, e); const h = f.querySelector('.m6-x2h'); ctx.M.set(h.querySelectorAll('.m6-hb'), { autoAlpha: 0 }, t); [0, 1, 2].forEach((i) => showHbar(ctx, h, i, e + 0.3 + i * 0.5)); ctx.valu.act(e + 1.6, 'nod', 1); return e + 2.4; },
     ]);
   },
 };
@@ -243,8 +243,8 @@ const o03 = {
   build(ctx, t, S) {
     const html = citeHTML({ cls: 'm6-o3c', dark: 1, yr: '2001', who: 'François Longin y Bruno Solnik · Journal of Finance', h: 'La correlación sube en los mercados bajistas', p: 'No en los alcistas: justo cuando más duele.', style: 'left:96px;top:300px;width:760px', cc: '#ff7a8a' }) +
       `<div class="card glass-dark cc m6-o3b" style="left:900px;top:300px;width:760px;--cc:#ff7a8a"><h4>Correlación entre mercados accionarios <small>ilustrativo</small></h4>${hbarsHTML([{ k: 'Mercado alcista', v: 35, c: '#7fe3d0', txt: 'más baja' }, { k: 'Mercado bajista', v: 80, c: '#ff7a8a', txt: 'más alta' }], { cls: 'm6-o3h' })}<p class="m6-quote">«En las crisis, las correlaciones se van a uno»</p></div>` +
-      ccard({ cls: 'm6-o3d', dark: 1, h: 'La defensa: otra clase de activo', ic: 'shield', p: 'No más acciones de otros países, sino <b>deuda de alta calidad y efectivo</b>, que suelen comportarse distinto en esos momentos.', chips: ['Deuda de alta calidad', 'Efectivo'], style: 'left:96px;top:540px;width:760px', cc: '#7fe3d0' }) +
-      ccard({ cls: 'm6-o3e', dark: 1, h: 'El primer compartimento estanco', ic: 'anchor', p: 'Por eso el <b>asset allocation</b>, el siguiente puerto, va antes que cualquier acción.', style: 'left:900px;top:640px;width:760px', cc: '#FFD27A' });
+      ccard({ cls: 'm6-o3d', dark: 1, h: 'La defensa: otra clase de activo', ic: 'shield', p: 'No más acciones de otros países, sino <b>deuda de alta calidad y efectivo</b>, que suelen comportarse distinto en esos momentos.', chips: ['Deuda de alta calidad', 'Efectivo'], style: 'left:96px;top:576px;width:760px', cc: '#7fe3d0' }) +
+      ccard({ cls: 'm6-o3e', dark: 1, h: 'El primer compartimento estanco', ic: 'anchor', p: 'Por eso el <b>asset allocation</b>, el siguiente puerto, va antes que cualquier acción.', style: 'left:900px;top:680px;width:760px', cc: '#FFD27A' });
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.side } });
     seaSet(ctx, t, { lamp: 1, gulls: 0, wave: 0.7, heel: 6 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.side, az: -110, dist: 24, el: 5 }, 3, 'inout');
@@ -294,7 +294,7 @@ const k02 = {
     return beats(ctx, t, tt, [
       (t) => showCard(ctx, q('.m6-k2a'), t + 1.0),
       (t) => { ctx.show(b, t, { y: 24 }); ctx.show(b.querySelectorAll('.m6-cl'), t + 0.3, { y: 14, st: 0.2 }); ctx.show(b.querySelectorAll('.m6-cll span'), t + 1.0, { x: -10, y: 0, st: 0.4 }); ctx.valu.act(t + 0.8, 'point', 1); return t + 2; },
-      (t) => { ctx.hide([q('.m6-k2a'), b], t); showCard(ctx, q('.m6-k2c'), t + 0.4); cam(ctx, 'sea', t, { ...SEA_CAM.side, az: -95, dist: 20, el: 4, shift: -380 }, 2.2, 'inout'); ctx.M.to(sea, { sail: 1.3, heel: 20, wave: 0.5, duration: 1.6, ease: 'inout' }, t + 1.2); ctx.M.to(sea, { sail: 1, heel: 6, wave: 0.3, duration: 1.6, ease: 'inout' }, t + 3.2); ctx.valu.act(t + 1.6, 'shake', 1.2); return t + 4.8; },
+      (t) => { ctx.hide([q('.m6-k2a'), b], t); showCard(ctx, q('.m6-k2c'), t + 0.4); cam(ctx, 'sea', t, { ...SEA_CAM.side, az: -95, dist: 20, el: 4, shift: 380 }, 2.2, 'inout'); ctx.M.to(sea, { sail: 1.3, heel: 20, wave: 0.5, duration: 1.6, ease: 'inout' }, t + 1.2); ctx.M.to(sea, { sail: 1, heel: 6, wave: 0.3, duration: 1.6, ease: 'inout' }, t + 3.2); ctx.valu.act(t + 1.6, 'shake', 1.2); return t + 4.8; },
       (t) => { ctx.valu.act(t + 0.5, 'nod', 1); return showCard(ctx, q('.m6-k2d'), t); },
     ]);
   },
@@ -305,7 +305,7 @@ const k03 = {
   build(ctx, t, S) {
     const html = citeHTML({ cls: 'm6-k3c', yr: '1986', who: 'Brinson, Hood y Beebower · Financial Analysts Journal', h: '91 planes de pensiones de EE. UU.', p: 'De 1974 a 1983: ¿qué explica los altibajos del rendimiento de cada plan?', style: 'left:96px;top:300px;width:720px', cc: '#2C6FB7' }) +
       `<div class="m6-bnum" style="left:880px;top:300px;width:800px"><div class="glass card"><small>1986 · 91 planes</small><b class="t-display n1">93.6 %</b><span>la política de asignación de activos</span></div><div class="glass card"><small>1991 · 82 planes</small><b class="t-display n2">91.5 %</b><span>lo confirmaron</span></div></div>` +
-      `<div class="card glass cc m6-ik" style="left:96px;top:560px;width:1564px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Corrección a la lectura del documento · Ibbotson y Kaplan, Financial Analysts Journal, 2000</span>
+      `<div class="card glass cc m6-ik" style="left:96px;top:610px;width:1564px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Corrección a la lectura del documento · Ibbotson y Kaplan, Financial Analysts Journal, 2000</span>
         <div class="m6-rings"><div>${ringSVG(90, '#2C6FB7', '≈ 90 %')}<b>de los altibajos</b><small>de un fondo en el tiempo</small></div><div>${ringSVG(40, '#E0892B', '≈ 40 %')}<b>de las diferencias</b><small>entre fondos</small></div><div>${ringSVG(100, '#2E9E5B', '≈ 100 %')}<b>del nivel</b><small>de rendimiento</small></div></div></div>` +
       `<div class="card glass cc m6-k3z" style="left:96px;top:300px;width:1564px;--cc:#2C6FB7"><span class="ic">${icon('pie', 40, 1.8)}</span><h4>La decisión más importante no es qué acción comprar, sino <b>qué porcentaje</b> va a renta variable frente a renta fija.</h4></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { paper: true, pal: 'chart', html });
@@ -355,7 +355,7 @@ const SIM_LV = {
     box.querySelector('.m6-lvs .rv').style.flex = Math.max(0.001, v.w * 100); box.querySelector('.m6-lvs .rf').style.flex = Math.max(0.001, 100 - v.w * 100);
     box.querySelector('.m6-lvs .rv span').textContent = Math.round(v.w * 100) + ' % vela'; box.querySelector('.m6-lvs .rf span').textContent = Math.round(100 - v.w * 100) + ' % lastre';
     const set = (cls, k) => { box.querySelector(cls).style.transform = `scaleX(${Math.max(0, Math.min(1, k)).toFixed(3)})`; };
-    set('.m6-mt .e i', v.E / 12); set('.m6-mt .s i', v.s / 20); set('.m6-mt .b i', -v.bad / 30);
+    set('.m6-mt.e i', v.E / 12); set('.m6-mt.s i', v.s / 20); set('.m6-mt.b i', -v.bad / 30);
   },
 };
 const k05 = {
@@ -382,8 +382,8 @@ const o04 = {
       series: [{ pts: ages, col: '#D7263D', w: 6, area: 1, label: 'renta variable', lx: 22, ly: 90 }, { pts: [[20, 100], [65, 100]], col: '#3d86c6', w: 0, label: 'renta fija', lx: 50, ly: 92 }], pad: { r: 40 } });
     const html = citeHTML({ cls: 'm6-o4c', yr: '2019', who: 'CONSAR · diciembre de 2019', h: 'Siefores generacionales', p: 'Tu Afore invierte en un fondo agrupado por <b>año de nacimiento</b>.', style: 'left:96px;top:300px;width:720px', cc: '#2C6FB7' }) +
       `<div class="card glass cc m6-o4g" style="left:880px;top:300px;width:800px;--cc:#D7263D"><h4>Fondo con fecha objetivo <small>trayectoria ilustrativa</small></h4><div class="m6-glw">${glide}</div></div>` +
-      ccard({ cls: 'm6-o4d', h: 'Asset allocation que cambia por diseño', ic: 'compass', p: 'Una ruta de lastre y vela pensada para tu edad.', style: 'left:96px;top:520px;width:720px', cc: '#16A085' }) +
-      `<div class="m6-ba" style="left:880px;top:700px;width:800px"><div class="card glass"><small>Antes</small><b>Cambiabas de Siefore</b><span>al cumplir ciertas edades</span></div><span class="m6-arr">${icon('arrow', 34, 2.4)}</span><div class="card glass on"><small>Ahora</small><b>Tu fondo te acompaña</b><span>toda la vida laboral y se ajusta solo</span></div></div>`;
+      ccard({ cls: 'm6-o4d', h: 'Asset allocation que cambia por diseño', ic: 'compass', p: 'Una ruta de lastre y vela pensada para tu edad.', style: 'left:96px;top:586px;width:720px', cc: '#16A085' }) +
+      `<div class="m6-ba" style="left:880px;top:806px;width:800px"><div class="card glass"><small>Antes</small><b>Cambiabas de Siefore</b><span>al cumplir ciertas edades</span></div><span class="m6-arr">${icon('arrow', 34, 2.4)}</span><div class="card glass on"><small>Ahora</small><b>Tu fondo te acompaña</b><span>toda la vida laboral y se ajusta solo</span></div></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['carta'], pal: 'chart', html, camFrom: { ...CT_CAM.table } });
     cartaAt(ctx, t, 7);
     cam(ctx, 'carta', t + 0.3, { ...CT_CAM.table, az: -30, el: 32, dist: 19, tx: 3, tz: 2 }, 3, 'inout');
@@ -408,14 +408,14 @@ const k06 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-k6a', h: '¿Cuánto viento atrapa la vela?', ic: 'sail', p: 'La <b>beta</b> mide qué tan sensible es una acción o un sector a los movimientos del mercado.', style: 'left:96px;top:300px;width:720px', cc: '#2C6FB7' }) +
       `<div class="card glass cc m6-k6b" style="left:880px;top:300px;width:800px;--cc:#D7263D"><h4>Beta ilustrativa por sector <small>metodología Damodaran · NYU Stern</small></h4>${betaSVG()}</div>` +
-      citeHTML({ cls: 'm6-k6c', yr: '1964', who: 'William F. Sharpe · modelo CAPM, a partir de Markowitz', h: 'Betas por sector, no por acción', p: 'Aswath Damodaran (NYU Stern) publica una base que promedia muchas empresas para reducir el ruido de una sola.', style: 'left:96px;top:500px;width:720px', cc: '#7C5CC4' }) +
-      fx({ k: 'Beta de la cartera', cls: 'm6-k6f', style: 'left:96px;top:740px;width:720px', rows: ['β<sub>cartera</sub> = Σ peso × β', '<span class="m6-lbl">Un conservador lleno de semiconductores carga más riesgo de mercado del que tolera.</span>'] });
+      citeHTML({ cls: 'm6-k6c', yr: '1964', who: 'William F. Sharpe · modelo CAPM, a partir de Markowitz', h: 'Betas por sector, no por acción', p: 'Aswath Damodaran (NYU Stern) publica una base que promedia muchas empresas para reducir el ruido de una sola.', style: 'left:96px;top:300px;width:720px', cc: '#7C5CC4' }) +
+      fx({ k: 'Beta de la cartera', cls: 'm6-k6f', style: 'left:96px;top:645px;width:720px', rows: ['β<sub>cartera</sub> = Σ peso × β', '<span class="m6-lbl">Un conservador lleno de semiconductores carga más riesgo de mercado del que tolera.</span>'] });
     const { el, tt, q, qa } = scene(ctx, t, S, { paper: true, pal: 'chart', html });
     const b = q('.m6-k6b'), bars = b.querySelectorAll('.m6-bb');
     return beats(ctx, t, tt, [
       (t) => showCard(ctx, q('.m6-k6a'), t + 1.0),
       (t) => { ctx.show(b, t, { y: 24 }); ctx.gsap.set(b.querySelectorAll('.bv'), { autoAlpha: 0 }); grow(ctx, b.querySelectorAll('.m6-bb rect'), t + 0.3, { d: 0.7, st: 0.14 }); ctx.show(b.querySelectorAll('.bv'), t + 1.0, { x: -8, y: 0, st: 0.14 }); ctx.valu.act(t + 1.2, 'point', 1); return t + 2.4; },
-      (t) => { ctx.show(q('.m6-k6c'), t, { y: 24 }); return t + 1.2; },
+      (t) => { ctx.hide(q('.m6-k6a'), t); ctx.show(q('.m6-k6c'), t + 0.3, { y: 24 }); return t + 1.5; },
       (t) => { const e = showFx(ctx, q('.m6-k6f'), t, 2); ctx.valu.act(t + 0.8, 'think', 1.2); return e; },
     ]);
   },

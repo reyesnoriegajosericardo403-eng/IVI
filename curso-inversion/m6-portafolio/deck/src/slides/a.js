@@ -152,8 +152,8 @@ const a04 = {
 const m02 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-m2a', h: 'Ningún capitán zarpa sin destino', ic: 'flag', p: 'Sin destino no hay forma de escoger barco, ruta ni provisiones. Sin meta no se puede escoger <b>horizonte</b>, <b>riesgo</b> ni <b>instrumentos</b>.', style: 'left:96px;top:300px;width:760px' }) +
-      chainHTML([['target', 'Meta', '¿para qué es el dinero?'], ['clock', 'Horizonte', '¿cuánto tiempo falta?'], ['wave', 'Riesgo', '¿cuánto oleaje aguanta?']], { cls: 'm6-m2c', style: 'left:96px;top:540px;width:1000px' }) +
-      `<div class="m6-pair m6-m2p" style="left:96px;top:760px;width:1000px">${ccard({ h: 'Meta a 30 años', ic: 'sun', p: 'Puede aguantar las caídas de la bolsa: hay tiempo para recuperarse.', cc: '#14325a', cls: 'm6-half' })}${ccard({ h: 'Meta a 3 años', ic: 'shield', p: 'Necesita aguas tranquilas: instrumentos líquidos y estables.', cc: '#1695A8', cls: 'm6-half' })}</div>` +
+      chainHTML([['target', 'Meta', '¿para qué es el dinero?'], ['clock', 'Horizonte', '¿cuánto tiempo falta?'], ['wave', 'Riesgo', '¿cuánto oleaje aguanta?']], { cls: 'm6-m2c', style: 'left:96px;top:580px;width:1000px' }) +
+      `<div class="m6-pair m6-m2p" style="left:96px;top:790px;width:1000px">${ccard({ h: 'Meta a 30 años', ic: 'sun', p: 'Puede aguantar las caídas de la bolsa: hay tiempo para recuperarse.', cc: '#14325a', cls: 'm6-half' })}${ccard({ h: 'Meta a 3 años', ic: 'shield', p: 'Necesita aguas tranquilas: instrumentos líquidos y estables.', cc: '#1695A8', cls: 'm6-half' })}</div>` +
       `<div class="card glass cc m6-ips" style="left:1150px;top:300px;width:540px;--cc:#C9A227"><div class="m6-ipsh">${icon('doc', 30, 1.8)}<b>Política de Inversión</b><small>la carta de navegación por escrito</small></div>
         <h5>Objetivos</h5><ul><li>Rendimiento</li><li>Riesgo</li></ul><h5>Restricciones</h5><ul><li>Horizonte</li><li>Liquidez</li><li>Impuestos</li><li>Legales y regulatorias</li><li>Circunstancias de cada quien</li></ul>${src('CFA Institute · Elements of an Investment Policy Statement for Individual Investors')}</div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.stern, shift: 300 } });
@@ -177,7 +177,7 @@ const m03 = {
       fx({ k: 'La aportación que llega a la meta', cls: 'm6-m3f', style: 'left:96px;top:540px;width:780px', rows: [`Aportación = ${frac('Meta × r', '(1 + r)<sup>n</sup> − 1')}`, 'r = 7 % ÷ 12 = 0.583 % al mes · n = 5 × 12 = 60 meses', `= ${frac('300,000 × 0.00583', '1.4176 − 1')} ≈ <b class="hot">$4,190</b>`] }) +
       `<div class="card glass cc m6-m3r" style="left:930px;top:540px;width:760px;--cc:#1E4FA0"><h4>De los $300,000…</h4>${stackHTML([{ v: 83.8, c: '#14325a', k: 'Tú pones $251,422' }, { v: 16.2, c: '#1695A8', k: '' }], { cls: 'm6-m3s' })}
         <div class="m6-kv2"><span><i style="background:#14325a"></i>Tú pones · 60 × $4,190</span><b>$251,422</b><span><i style="background:#1695A8"></i>Pone el interés compuesto</span><b>$48,578</b><span><i style="background:#9aa8b4"></i>Sin rendimiento: $300,000 ÷ 60</span><b>$5,000 al mes</b></div></div>` +
-      `<div class="card glass cc m6-m3i" style="left:96px;top:826px;width:1200px;--cc:#C9A227"><span class="ic">${icon('thermo', 34, 1.8)}</span><div><h4>Meta en pesos del futuro</h4><p>$300,000 × (1.03)<sup>5</sup> ≈ <b>$347,782</b> · inflación en el objetivo del Banco de México (3 %)</p></div></div>`;
+      `<div class="card glass cc m6-m3i" style="left:930px;top:836px;width:760px;--cc:#C9A227"><span class="ic">${icon('thermo', 34, 1.8)}</span><div><h4>Meta en pesos del futuro</h4><p>$300,000 × (1.03)<sup>5</sup> ≈ <b>$347,782</b> · inflación en el objetivo del Banco de México (3 %)</p></div></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { paper: true, pal: 'chart', html });
     const ds = qa('.m6-coord');
     return beats(ctx, t, tt, [
@@ -268,11 +268,11 @@ const m06 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-m6a', h: 'Tres metas, tres horizontes', ic: 'target', items: ['<b>Emergencia</b> · ya', '<b>Enganche</b> · 5 años', '<b>Retiro</b> · 30 años'], style: 'left:96px;top:300px;width:600px' }) +
       `<div class="card glass cc m6-split" style="left:96px;top:300px;width:600px;--cc:#1695A8"><h4>Un portafolio, tres compartimentos</h4><div class="m6-boxes"><i style="--bc:#1695A8">Emergencia</i><i style="--bc:#E0892B">Enganche</i><i style="--bc:#14325a">Retiro</i></div><p>Inversión por objetivos <em>(goals-based investing)</em>: una sub-cartera por meta.</p></div>` +
-      citeHTML({ cls: 'm6-m6c', yr: '2010', who: 'Das, Markowitz, Scheid y Statman · Journal of Financial and Quantitative Analysis', h: 'Cajitas a propósito', p: 'Thaler estudió la <b>contabilidad mental</b>; usar una cartera por meta puede ser tan eficiente como una sola.', style: 'left:96px;top:620px;width:600px', cc: '#7C5CC4' }) +
+      citeHTML({ cls: 'm6-m6c', yr: '2010', who: 'Das, Markowitz, Scheid y Statman · Journal of Financial and Quantitative Analysis', h: 'Cajitas a propósito', p: 'Thaler estudió la <b>contabilidad mental</b>; usar una cartera por meta puede ser tan eficiente como una sola.', style: 'left:96px;top:690px;width:720px', cc: '#7C5CC4' }) +
       `<div class="card glass cc m6-mix" style="left:96px;top:300px;width:600px;--cc:#14325a"><h4>La mezcla de cada barco <small>ilustrativa</small></h4>${[['Emergencia', 100, 0], ['Enganche', 60, 40], ['Retiro', 20, 80]].map(([k, d, r]) => `<div class="m6-mxr"><b>${k}</b>${stackHTML([{ v: d, c: '#7fb3d8', k: d ? d + ' % deuda' : '' }, { v: r, c: '#D7263D', k: r ? r + ' % RV' : '' }])}</div>`).join('')}</div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.wide, shift: 300 } });
     seaSet(ctx, t, { boat: 0, trio: 0, wave: 0.22 });
-    cam(ctx, 'sea', t + 0.3, { az: -12, el: 9, dist: 30, tx: 1, ty: 3.5, tz: -7, fov: 34, shift: 360 }, 3, 'inout');
+    cam(ctx, 'sea', t + 0.3, { az: -12, el: 9, dist: 30, tx: 1, ty: 5, tz: -7, fov: 34, shift: 360 }, 3, 'inout');
     const s = ctx.sets.sea.S;
     return beats(ctx, t, tt, [
       (t) => { ctx.M.to(s, { trio: 1, duration: 1.4, ease: 'back.out(1.2)' }, t + 0.8); ctx.M.to(s, { l_trio0: 1, l_trio1: 1, l_trio2: 1, duration: 0.6, stagger: 0.2 }, t + 1.8); return showCard(ctx, q('.m6-m6a'), t + 1.0); },
@@ -289,7 +289,7 @@ const p02 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-p2a', dark: 1, h: 'Qué barco tienes y qué tan bien navegas', ic: 'user', p: 'El perfil describe tu <b>tolerancia al riesgo</b>, tu <b>horizonte</b> y tu <b>experiencia</b>.', style: 'left:96px;top:300px;width:720px' }) +
       `<div class="m6-pieces" style="left:900px;top:300px;width:760px">${PIECES.map(([ic, k], i) => `<div class="m6-pc glass-dark"><span>${icon(ic, 32, 1.9)}</span><b>${k}</b></div>`).join('')}</div>` +
-      citeHTML({ cls: 'm6-p2c', yr: '2015', who: 'CNBV · Disposiciones de servicios de inversión (DOF, 9 de enero de 2015)', h: 'Conocer al cliente antes de asesorarlo', p: 'Perfil del cliente (cuestionario) y perfil del producto.', style: 'left:96px;top:530px;width:720px', cc: '#7C5CC4' }) +
+      citeHTML({ cls: 'm6-p2c', yr: '2015', who: 'CNBV · Disposiciones de servicios de inversión (DOF, 9 de enero de 2015)', h: 'Conocer al cliente antes de asesorarlo', p: 'Perfil del cliente (cuestionario) y perfil del producto.', style: 'left:96px;top:563px;width:720px', cc: '#7C5CC4' }) +
       `<div class="card glass-dark cc m6-razon" style="left:900px;top:640px;width:760px;--cc:#7C5CC4"><h4>${icon('scale', 30, 2)} Razonabilidad</h4>
         <div class="m6-rz"><span class="ok">${icon('check', 26, 2.6)} Riesgo del producto ≤ tu perfil</span><span class="no">${icon('x', 26, 2.6)} Producto más riesgoso que tu perfil: no te lo deberían recomendar</span></div><p>Contesta el cuestionario con honestidad, no con la respuesta que suena mejor.</p></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.wide, az: 10, shift: 0 } });
@@ -319,7 +319,7 @@ const p03 = {
     return beats(ctx, t, tt, [
       (t) => { ctx.show([q('.m6-cap'), q('.m6-tol')], t + 0.9, { y: 30, st: 0.2, a: 0.35 }); return t + 2; },
       (t) => { const c = q('.m6-cap'); ctx.M.to(c, { opacity: 1, duration: 0.5 }, t); ctx.show(c.querySelectorAll('li'), t + 0.3, { x: -12, y: 0, st: 0.2 }); ctx.valu.act(t + 0.6, 'point', 1); return t + 1.4; },
-      (t) => { const c = q('.m6-tol'); ctx.M.to(c, { opacity: 1, duration: 0.5 }, t); ctx.show(c.querySelectorAll('li'), t + 0.3, { x: -12, y: 0, st: 0.2 }); ctx.M.to(ctx.sets.sea.S, { wave: 0.8, duration: 1.4, ease: 'inout' }, t); ctx.valu.act(t + 0.6, 'dizzy', 2.0); return t + 1.6; },
+      (t) => { const c = q('.m6-tol'); ctx.M.to(c, { opacity: 1, duration: 0.5 }, t); ctx.show(c.querySelectorAll('li'), t + 0.3, { x: -12, y: 0, st: 0.2 }); ctx.M.to(ctx.sets.sea.S, { wave: 0.8, duration: 1.4, ease: 'inout' }, t); ctx.valu.act(t + 0.6, 'shake', 1.4); return t + 1.6; },
       (t) => { ctx.M.to(ctx.sets.sea.S, { wave: 0.3, duration: 1.4, ease: 'inout' }, t); ctx.dim(q('.m6-cap'), t, 0.55); showCard(ctx, q('.m6-min'), t + 0.2); ctx.valu.act(t + 0.8, 'nod', 1); return t + 1.6; },
     ]);
   },
@@ -334,7 +334,7 @@ const PROF = [
 const p04 = {
   build(ctx, t, S) {
     const html = `<div class="m6-profs">${PROF.map(([k, c, g, p, hz, ins]) => `<div class="card glass-dark cc m6-prof" style="--cc:${c}"><div class="m6-pg">${gauge(g, c, 1)}</div><h4 class="t-display">${k}</h4><p>${p}</p><dl><dt>Horizonte</dt><dd>${hz}</dd></dl><div class="chips">${ins.map((x) => `<span class="chip">${x}</span>`).join('')}</div></div>`).join('')}</div>
-      <div class="card glass-dark cc m6-loss" style="left:96px;top:796px;width:1300px;--cc:#ff7a8a"><svg viewBox="0 0 260 150" width="260" height="150" class="m6-vf"><line x1="10" x2="250" y1="75" y2="75" class="ax"/><line x1="130" x2="130" y1="8" y2="142" class="ax"/><path pathLength="1" class="vf" d="M14 146 C60 140 110 118 130 75 C150 50 200 34 250 28"/><text x="200" y="22">ganancia</text><text x="18" y="132">pérdida</text></svg>
+      <div class="card glass-dark cc m6-loss" style="left:96px;top:766px;width:1300px;--cc:#ff7a8a"><svg viewBox="0 0 260 150" width="260" height="150" class="m6-vf"><line x1="10" x2="250" y1="75" y2="75" class="ax"/><line x1="130" x2="130" y1="8" y2="142" class="ax"/><path pathLength="1" class="vf" d="M14 146 C60 140 110 118 130 75 C150 50 200 34 250 28"/><text x="200" y="22">ganancia</text><text x="18" y="132">pérdida</text></svg>
         <div><h4>Perder duele el doble</h4><p>Una pérdida pesa más o menos <b>dos veces</b> lo que alegra una ganancia del mismo tamaño. Un conservador con todo en bolsa probablemente venda en pánico y vuelva real una caída temporal.</p>${src('Kahneman y Tversky (1979, 1992)')}</div></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.wide } });
     seaSet(ctx, t, { lamp: 1, gulls: 0, wave: 0.3, trio: 1, boat: 0 });
@@ -353,7 +353,7 @@ const p04 = {
 const p05 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-p5a', dark: 1, h: 'El perfil no es un tatuaje', ic: 'swap', p: 'Revísalo cuando cambien tu edad, tus ingresos, tu familia o tu experiencia.', src: 'CONDUSEF', style: 'left:96px;top:300px;width:700px' }) +
-      `<div class="card glass-dark cc m6-quiz" style="left:96px;top:520px;width:700px;--cc:#b48cff"><small>Pregunta de cuestionario</small><h4>Tu cartera cae 20 %. ¿Qué haces?</h4><ol>${['Vendo todo', 'Vendo una parte', 'No hago nada', 'Compro más'].map((x, i) => `<li><b>${'ABCD'[i]}</b>${x}<i>${'●'.repeat(i + 1)}</i></li>`).join('')}</ol><p>Cada respuesta suma puntos; contestarlo cada año muestra con números si tu perfil cambió.</p></div>` +
+      `<div class="card glass-dark cc m6-quiz" style="left:96px;top:575px;width:700px;--cc:#b48cff"><small>Pregunta de cuestionario</small><h4>Tu cartera cae 20 %. ¿Qué haces?</h4><ol>${['Vendo todo', 'Vendo una parte', 'No hago nada', 'Compro más'].map((x, i) => `<li><b>${'ABCD'[i]}</b>${x}<i>${'●'.repeat(i + 1)}</i></li>`).join('')}</ol><p>Cada respuesta suma puntos; contestarlo cada año muestra con números si tu perfil cambió.</p></div>` +
       `<div class="m6-events" style="left:860px;top:300px;width:800px">${[['baby', 'Un hijo'], ['briefcase', 'Cambio de trabajo'], ['gift', 'Una herencia'], ['flag', 'Se acerca la fecha de tu meta']].map(([ic, k]) => `<div class="m6-ev glass-dark">${icon(ic, 32, 1.9)}<b>${k}</b></div>`).join('')}</div>` +
       `<div class="card glass-dark cc m6-glide" style="left:860px;top:560px;width:800px;--cc:#FFD27A"><h4>El enganche de Marina <small>ilustrativo</small></h4>
         <svg viewBox="0 0 740 250" width="740" height="250"><line class="ax" x1="60" x2="720" y1="210" y2="210"/><text class="yt" x="50" y="60">40 %</text><text class="yt" x="50" y="212">0 %</text>

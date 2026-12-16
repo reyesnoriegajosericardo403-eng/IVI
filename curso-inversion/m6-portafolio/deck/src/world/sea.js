@@ -269,11 +269,11 @@ export function makeSea() {
 
   // etiquetas
   addLabel(set, '<b>Destino</b><small>la meta</small>', () => new THREE.Vector3(port.position.x + 1.2, 6.2, port.position.z + 2.6), 'l_port', 'light pin');
-  addLabel(set, '<b>Faro</b><small>la regla que guía</small>', () => new THREE.Vector3(22, 10.6, -26), 'l_lh', 'light pin');
+  addLabel(set, '<b>Faro</b><small>la regla que guía</small>', () => new THREE.Vector3(20.2, 2.4, -24.6), 'l_lh', 'light pin');
   addLabel(set, '<b>+5 pp</b><small>límite superior</small>', () => new THREE.Vector3(buoys[8].position.x, 2.4, buoys[8].position.z), 'l_bandR', 'light pin');
   addLabel(set, '<b>−5 pp</b><small>límite inferior</small>', () => new THREE.Vector3(buoys[9].position.x, 2.4, buoys[9].position.z), 'l_bandG', 'light pin');
   addLabel(set, 'Ruta (meta)', () => new THREE.Vector3(18, 1.4, 0), 'l_lane', 'light pin');
-  const trioL = ['Emergencia', 'Enganche', 'Retiro'].map((n, i) => addLabel(set, `<b>${n}</b>`, () => new THREE.Vector3(trio[i].position.x, 7.8 + i * 0.8, trio[i].position.z), 'l_trio' + i, 'light pin'));
+  const trioL = ['Emergencia', 'Enganche', 'Retiro'].map((n, i) => addLabel(set, `<b>${n}</b>`, () => new THREE.Vector3(trio[i].position.x, 7.6 + i * 0.4, trio[i].position.z), 'l_trio' + i, 'light pin'));
   set.spots = { boat: [0, 3.5, 0], port: [-26, 4, -40] };
   set.boat = boatG;
 

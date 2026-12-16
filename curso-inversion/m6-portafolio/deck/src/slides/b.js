@@ -54,7 +54,7 @@ const d03 = {
     const cls = [['Renta fija', 47.9, '#3d86c6'], ['Renta variable', 48.4, '#D7263D'], ['Efectivo', 3.8, '#9aa8b4']];
     const html = fx({ k: 'El dato que más se vigila', cls: 'm6-d3f', style: 'left:96px;top:300px;width:700px', rows: [`Peso = ${frac('valor de la posición', 'valor total de la cartera')}`, `Cetes: ${frac('$60,600', '$211,900')} = <b class="hot">28.6 %</b>`, `ETF México: ${frac('$56,000', '$211,900')} = <b class="hot">26.4 %</b>`] }) +
       `<div class="card glass cc m6-d3d" style="left:860px;top:300px;width:820px;--cc:#C9862A"><h4>La cartera de Marina · ${money(TOT)}</h4><div class="m6-dw">${donutSVG(POS.map((p) => ({ v: (100 * p.v) / TOT, c: p.col })), { r: 118, w: 50, cls: 'dA' })}<ul class="m6-leg">${legend}</ul></div></div>` +
-      `<div class="card glass cc m6-d3c" style="left:96px;top:640px;width:700px;--cc:#1E4FA0"><h4>Por clase de activo: su mezcla real</h4>${stackHTML(cls.map(([k, v, c]) => ({ v, c, k: `${k} ${pc(v)}` })), { cls: 'm6-d3s' })}<p>Ésta es la mezcla que define su riesgo.</p></div>` +
+      `<div class="card glass cc m6-d3c" style="left:96px;top:730px;width:700px;--cc:#1E4FA0"><h4>Por clase de activo: su mezcla real</h4>${stackHTML(cls.map(([k, v, c]) => ({ v, c, k: `${k} ${pc(v)}` })), { cls: 'm6-d3s' })}<p>Ésta es la mezcla que define su riesgo.</p></div>` +
       `<div class="card glass cc m6-d3r" style="left:860px;top:300px;width:820px;--cc:#2E9E5B"><h4>Si las acciones suben 30 % <small>y lo demás se queda igual</small></h4>
         <div class="m6-drift"><div><small>Hoy</small>${stackHTML([{ v: 47.9, c: '#3d86c6' }, { v: 48.4, c: '#D7263D', k: '48.4 %' }, { v: 3.8, c: '#9aa8b4' }])}</div><div><small>Después</small>${stackHTML([{ v: 41.8, c: '#3d86c6' }, { v: 54.9, c: '#D7263D', k: '54.9 %' }, { v: 3.3, c: '#9aa8b4' }])}</div></div>
         <p>El peso de la renta variable <b>crece solo</b>. Vigilarlo es lo que avisa cuándo rebalancear.</p><span class="m6-next">${icon('arrow', 22, 2.2)} Puerto 9 · Rebalanceo</span></div>`;
@@ -152,7 +152,7 @@ const f03 = {
 const f04 = {
   build(ctx, t, S) {
     const html = citeHTML({ cls: 'm6-f4c', yr: '1966', who: 'William F. Sharpe · «Mutual Fund Performance», Journal of Business', h: 'Nobel de Economía 1990', p: 'Compartido con Harry Markowitz y Merton Miller.', style: 'left:96px;top:300px;width:720px', cc: '#FFD27A', dark: 1 }) +
-      ccard({ cls: 'm6-f4q', dark: 1, h: '¿Cuánto rendimiento extra por cada unidad de oleaje?', ic: 'scale', style: 'left:96px;top:500px;width:720px' }) +
+      ccard({ cls: 'm6-f4q', dark: 1, h: '¿Cuánto rendimiento extra por cada unidad de oleaje?', ic: 'scale', style: 'left:96px;top:610px;width:720px' }) +
       fx({ k: 'Índice de Sharpe', dark: 1, cls: 'm6-f4f', style: 'left:900px;top:300px;width:760px', rows: [`Sharpe = ${frac('R<sub>p</sub> − R<sub>f</sub>', 'σ<sub>p</sub>')}`, '<span class="m6-lbl">arriba: el <b>premio</b> sobre Cetes · abajo: el <b>oleaje</b></span>'] }) +
       `<div class="card glass-dark cc m6-f4ab" style="left:900px;top:570px;width:760px;--cc:#3fb6d6"><div class="m6-ab"><div><h5>A · 12 % · σ 15 %</h5><p>${frac('12 − 7', '15')} = <b>0.33</b></p><i style="--w:33%;--bc:#ff7a8a"></i></div><div class="win"><h5>B · 10 % · σ 6 %</h5><p>${frac('10 − 7', '6')} = <b>0.50</b></p><i style="--w:50%;--bc:#3fb6d6"></i></div></div><small>Cetes al 7 % · B ganó menos, pero pagó más por cada unidad de oleaje.</small></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['carta'], html, camFrom: { ...CT_CAM.table } });
@@ -186,7 +186,7 @@ const SIM_SH = {
     const f = (x) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(2);
     box.querySelector('.sa').textContent = f(v.A); box.querySelector('.sb').textContent = f(v.B);
     box.querySelector('.ka').classList.toggle('win', v.A > v.B + 0.005); box.querySelector('.kb').classList.toggle('win', v.B > v.A + 0.005);
-    const g = box.querySelector('svg');
+    const g = box.querySelector('.m6-shg svg');
     const ray = (r, s) => { const k = (r - st.rf) / s, xe = SC.xm, ye = st.rf + k * xe; return `M${sx(0)} ${sy(st.rf)} L${sx(xe)} ${sy(Math.max(-2, Math.min(SC.ym + 2, ye)))}`; };
     g.querySelector('.la').setAttribute('d', ray(st.rA, st.sA)); g.querySelector('.lb').setAttribute('d', ray(st.rB, st.sB));
     const pa = g.querySelector('.pa'), pb = g.querySelector('.pb'), rf = g.querySelector('.rf');
@@ -209,13 +209,13 @@ const f05 = {
 // ---------- f06 · Pesos, comisiones y honestidad ----------
 const f06 = {
   build(ctx, t, S) {
-    const fee = lineChart({ w: 780, h: 320, x0: 0, x1: 20, y0: 80000, y1: 560000, yt: [[100000, '$100k'], [300000, '$300k'], [500000, '$500k']], xt: [[0, 'hoy'], [10, '10 años'], [20, '20 años']],
+    const fee = lineChart({ w: 780, h: 270, x0: 0, x1: 20, y0: 80000, y1: 560000, yt: [[100000, '$100k'], [300000, '$300k'], [500000, '$500k']], xt: [[0, 'hoy'], [10, '10 años'], [20, '20 años']],
       series: [{ pts: Array.from({ length: 21 }, (_, y) => [y, 100000 * 1.0875 ** y]), col: '#3fb6d6', w: 6, label: '0.25 % · $535,285', ly: 545000 }, { pts: Array.from({ length: 21 }, (_, y) => [y, 100000 * 1.0725 ** y]), col: '#ff7a8a', w: 6, label: '1.75 % · $405,458', ly: 395000 }], pad: { r: 230 } });
     const W = [['Renta fija', 47.9, 50, '#3d86c6'], ['Renta variable', 48.4, 45, '#D7263D'], ['Efectivo', 3.8, 5, '#9aa8b4']];
     const html = `<div class="card glass-dark cc m6-wt" style="left:96px;top:300px;width:720px;--cc:#3fb6d6"><h4>Peso real contra peso meta <small>meta ilustrativa</small></h4>${W.map(([k, v, m, c]) => `<div class="m6-wr"><span>${k}</span><div class="m6-wbar"><i style="width:${v * 1.6}%;--bc:${c}"></i><em style="left:${m * 1.6}%"></em></div><b>${pc(v)}</b></div>`).join('')}<p>Nada debe crecer de más: es la señal que activa el rebalanceo.</p></div>
-      ${ccard({ cls: 'm6-fee', dark: 1, h: 'Comisiones: erosión silenciosa', ic: 'percent', p: 'La CONDUSEF pide <b>investigarlas y vigilarlas</b>: se cobran año tras año, ganes o pierdas.', src: 'CONDUSEF (2022)', style: 'left:96px;top:640px;width:720px' })}
+      ${ccard({ cls: 'm6-fee', dark: 1, h: 'Comisiones: erosión silenciosa', ic: 'percent', p: 'La CONDUSEF pide <b>investigarlas y vigilarlas</b>: se cobran año tras año, ganes o pierdas.', src: 'CONDUSEF (2022)', style: 'left:96px;top:669px;width:720px' })}
       <div class="card glass-dark cc m6-feeg" style="left:880px;top:300px;width:820px;--cc:#ff7a8a"><h4>$100,000 · 20 años · 9 % bruto</h4>${fee}<p class="m6-gap">La diferencia, <b>$129,827</b>, se la quedó la comisión.</p></div>
-      ${citeHTML({ cls: 'm6-gips', yr: '1999', who: 'CFA Institute · Global Investment Performance Standards (GIPS)', h: 'Medir igual, siempre', p: 'Normas voluntarias y mundiales: prohíben mostrar sólo la mejor cuenta o escoger el periodo que más luce.', style: 'left:880px;top:760px;width:820px', cc: '#FFD27A', dark: 1 })}`;
+      ${citeHTML({ cls: 'm6-gips', yr: '1999', who: 'CFA Institute · Global Investment Performance Standards (GIPS)', h: 'Medir igual, siempre', p: 'Normas voluntarias y mundiales: prohíben mostrar sólo la mejor cuenta o escoger el periodo que más luce.', style: 'left:880px;top:742px;width:820px', cc: '#FFD27A', dark: 1 })}`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['carta'], html, camFrom: { ...CT_CAM.table } });
     cartaSet(ctx, t, { prog: 4 });
     cam(ctx, 'carta', t + 0.3, { ...CT_CAM.table, az: 24, el: 34, dist: 20, tx: -3, tz: 2 }, 3, 'inout');

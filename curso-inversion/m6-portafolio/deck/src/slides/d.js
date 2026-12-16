@@ -44,9 +44,9 @@ const c03 = {
   build(ctx, t, S) {
     const html = `<div class="card glass-dark cc m6-vg" style="left:96px;top:300px;width:760px;--cc:#FFB25B"><div class="m6-vgr">${ringSVG(68, '#FFB25B', '≈ 68 %')}<div><small>Vanguard · Estados Unidos, Reino Unido y Australia</small><h4>Invertir todo de una vez ganó alrededor de 2 de cada 3 veces</h4></div></div></div>` +
       ccard({ cls: 'm6-c3b', dark: 1, h: '¿Por qué?', ic: 'chart', p: 'Los mercados suben más veces de las que bajan: el dinero invertido de inmediato pasa <b>más tiempo trabajando</b>.', style: 'left:96px;top:590px;width:760px', cc: '#3fb6d6' }) +
-      `<div class="card glass-dark cc m6-fix" style="left:96px;top:800px;width:760px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Nota sobre el documento</span><p>Menciona un rango de <b>62 a 74 %</b>; en la fuente encontramos alrededor de <b>68 %</b>.</p></div>` +
+      `<div class="card glass-dark cc m6-fix" style="left:96px;top:860px;width:760px;--cc:#E0892B"><span class="m6-fixk">${icon('alert', 24, 2)} Nota sobre el documento</span><p>Menciona un rango de <b>62 a 74 %</b>; en la fuente encontramos alrededor de <b>68 %</b>.</p></div>` +
       ccard({ cls: 'm6-c3c', dark: 1, h: 'Entonces, ¿para qué sirve?', ic: 'shield', p: 'Resuelve un problema de <b>conducta</b>: el miedo a entrar justo antes de una caída, que hace que mucha gente posponga su entrada para siempre.', chips: ['Por partes casi siempre gana a quedarse en efectivo'], style: 'left:900px;top:300px;width:760px', cc: '#7fe3d0' }) +
-      ccard({ cls: 'm6-c3d', dark: 1, h: 'La disciplina que sí se ejecuta', ic: 'anchor', p: 'Como vimos con DALBAR: la estrategia perfecta en el papel no sirve si por ansiedad <b>nunca la ejecutas</b>.', style: 'left:900px;top:600px;width:760px', cc: '#FFD27A' });
+      ccard({ cls: 'm6-c3d', dark: 1, h: 'La disciplina que sí se ejecuta', ic: 'anchor', p: 'Como vimos con DALBAR: la estrategia perfecta en el papel no sirve si por ansiedad <b>nunca la ejecutas</b>.', style: 'left:900px;top:633px;width:760px', cc: '#FFD27A' });
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.boat } });
     seaSet(ctx, t, { lamp: 1, gulls: 0, wave: 0.25 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.boat, az: -12, dist: 26, el: 6, shift: 0 }, 3, 'inout');
@@ -124,7 +124,7 @@ const SIM_DCA = {
 const c06 = {
   build(ctx, t, S) {
     const custom = `<div class="card glass-dark m6-simk m6-dk" style="left:96px;top:300px;width:520px"><small>Costo promedio</small><b class="k1 t-display">$0</b>
-        <dl class="m6-kv3"><dt>Precio promedio simple</dt><dd class="k2"></dd><dt>Unidades con DCA</dt><dd class="k3"></dd><dt>Unidades si invierte todo en el mes 1</dt><dd class="k4"></dd></dl><p class="m6-win"></p></div>
+        <dl class="m6-kv3"><dt>Precio promedio simple</dt><dd class="k2"></dd><dt>Unidades con DCA</dt><dd class="k3"></dd><dt>Unidades con todo en el mes 1</dt><dd class="k4"></dd></dl><p class="m6-win"></p></div>
       <div class="card glass-dark m6-simg" style="left:680px;top:300px;width:${DW + 40}px"><svg class="m6-dsim" viewBox="0 0 ${DW} ${DH}" width="${DW}" height="${DH}">
         <line class="ax" x1="${DP.l}" x2="${DW - DP.r}" y1="${DH - DP.b}" y2="${DH - DP.b}"/>
         ${[0, 1, 2, 3].map((i) => `<rect class="u${i} ub" x="${(dX(i) - 46).toFixed(1)}" width="92" rx="10"/><text class="ut${i} utx" x="${dX(i).toFixed(1)}"></text><text class="xt" x="${dX(i).toFixed(1)}" y="${DH - DP.b + 34}">Mes ${i + 1}</text>`).join('')}
@@ -143,10 +143,10 @@ const c06 = {
 const r02 = {
   build(ctx, t, S) {
     const html = ccard({ cls: 'm6-r2a', h: 'Ningún portafolio se queda quieto', ic: 'wave', p: 'Si las acciones suben más que los bonos, su peso <b>crece solo</b> y la cartera toma más riesgo sin que lo decidas. En la industria, <i>drift</i>; en el mar, <b>deriva</b>.', style: 'left:96px;top:300px;width:740px', cc: '#2E9E5B' }) +
-      chainHTML([['chart', 'Vende', 'lo que creció de más'], ['coins', 'Compra', 'lo que quedó abajo'], ['target', 'Vuelve', 'a la mezcla original']], { cls: 'm6-r2c', style: 'left:96px;top:560px;width:740px' }) +
+      chainHTML([['chart', 'Vende', 'lo que creció de más'], ['coins', 'Compra', 'lo que quedó abajo'], ['target', 'Vuelve', 'a la mezcla original']], { cls: 'm6-r2c', style: 'left:96px;top:602px;width:740px' }) +
       `<div class="card glass cc m6-r2d" style="left:900px;top:300px;width:780px;--cc:#2C6FB7"><h4>60/40 sin rebalancear · Vanguard (2022)</h4><div class="m6-dd"><div>${donutSVG([{ v: 60, c: '#D7263D' }, { v: 40, c: '#3d86c6' }], { r: 82, w: 40, cls: 'd1' })}<b>60 / 40</b><small>fin de 1989</small></div><span class="m6-arr">${icon('arrow', 40, 2.4)}</span><div>${donutSVG([{ v: 80, c: '#D7263D' }, { v: 20, c: '#3d86c6' }], { r: 82, w: 40, cls: 'd2' })}<b>≈ 80 / 20</b><small>fin de 2021</small></div></div>
         <p class="m6-tn">El documento usa un caso 2020–2021 que termina en 72/28; no está en el artículo: lo tomamos como ilustración.</p></div>` +
-      `<div class="card glass cc m6-thermo" style="left:900px;top:720px;width:780px;--cc:#E0892B"><span class="m6-th">${icon('thermo', 46, 1.8)}</span><div><h4>Es un termostato</h4><p>Devuelve la cartera a su nivel de riesgo, justo cuando un activo subió mucho y podría estar más caro y vulnerable.</p></div></div>`;
+      `<div class="card glass cc m6-thermo" style="left:96px;top:811px;width:740px;--cc:#E0892B"><span class="m6-th">${icon('thermo', 46, 1.8)}</span><div><h4>Es un termostato</h4><p>Devuelve la cartera a su nivel de riesgo, justo cuando un activo subió mucho y podría estar más caro y vulnerable.</p></div></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['sea'], html, camFrom: { ...SEA_CAM.high } });
     seaSet(ctx, t, { buoys: 1, chan: 1, wave: 0.22, bx: -10, bz: 0, byaw: 0, speed: 0.6 });
     cam(ctx, 'sea', t + 0.3, { ...SEA_CAM.high, el: 30, dist: 34, tx: 2, shift: 0 }, 3, 'inout');
@@ -261,7 +261,7 @@ const r06 = {
 // ---------- z01 · Un proceso sin atajos ----------
 const z01 = {
   build(ctx, t, S) {
-    const blk = (b, chs, ic) => `<div class="card glass-dark cc m6-zb" style="--cc:${CHAPTERS[chs[0]].color}"><span class="ic">${icon(ic, 34, 1.8)}</span><h4>${BLOCKS[b]}</h4><ul>${chs.map((c) => `<li>${flagSVG(CHAPTERS[c].flag, 30, 21)}<span>${CHAPTERS[c].title}</span></li>`).join('')}</ul></div>`;
+    const blk = (b, chs, ic) => `<div class="card glass-dark cc m6-zb" style="--cc:${CHAPTERS[chs[0]].color}"><span class="ic">${icon(ic, 34, 1.8)}</span><h4>${BLOCKS[b]}</h4><ul>${chs.map((c) => `<li>${flagSVG(CHAPTERS[c].flag, 30, 21)}<span>${CHAPTERS[c].name}</span></li>`).join('')}</ul></div>`;
     const html = `<div class="m6-zbs" style="left:96px;top:300px;width:1564px">${blk(1, [1, 2, 3, 4], 'target')}${blk(2, [5, 6, 7, 8], 'compass')}${blk(3, [9], 'anchor')}</div>` +
       `<div class="card glass-dark cc m6-zt" style="left:96px;top:780px;width:1300px;--cc:#FFD27A"><span class="ic">${icon('book', 34, 1.8)}</span><p>Ninguna decisión por intuición o por moda: todas desde un <b>método verificable</b>, respaldado por reguladores, universidades y gestoras con datos.</p></div>`;
     const { el, tt, q, qa } = scene(ctx, t, S, { sets: ['carta'], html, camFrom: { ...CT_CAM.overL }, pal: 'n7' });
